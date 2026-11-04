@@ -250,6 +250,24 @@ h4 {
   font-size: 0.83em;
 }
 
+/* Phones: keep the topic content beside the course menu instead of dropping
+   below it. A flex column normally can't shrink narrower than its longest
+   word, nested list, or embedded video, so pages with long paths or links
+   (like /etc/NetworkManager/system-connections/) wrapped under the menu. */
+.course-topic {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.course-topic iframe,
+.course-topic img,
+.course-topic table,
+.course-topic pre {
+  max-width: 100%;
+}
+.course-topic pre {
+  overflow-x: auto;
+}
+
 /* SmartHome pages: headings changed from h3→h2, h4→h3, h5→h3 for WCAG AAA
    compliance. h2 needs centring to match the old h3 visual appearance. */
 .smarthome-content h2 {
@@ -481,4 +499,26 @@ nav.navbar {
     color: #ffffff;
     outline: 2px solid #ffffff;
     outline-offset: 2px;
+}
+/* HowTo pages: suggested activities and discussions. Each item starts with
+   an underlined title for visual separation, then the time estimate. */
+.activity-heading {
+  font-size: 1.1rem;
+  font-weight: normal;
+  text-decoration: underline;
+  margin-top: 1rem;
+  margin-bottom: 0.75rem;
+}
+.activity-list > li {
+  margin-bottom: 0.9rem;
+}
+.activity-title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: #2c365e;
+}
+.activity-time {
+  font-weight: normal;
+  font-style: italic;
 }
