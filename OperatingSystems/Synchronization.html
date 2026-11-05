@@ -1,0 +1,306 @@
+---
+title: Synchronization
+layout: opsys
+---
+<!--Learning Outcomes for this topic-->
+<h1>Synchronization</h1>
+<p>Learning outcomes:
+    <ul>
+        <li>Explain what race conditions and critical sections are, and why mutual exclusion is needed</li>
+        <li>Describe software and hardware solutions to mutual exclusion, and the locks used on multiprocessor systems</li>
+        <li>Explain how semaphores and monitors synchronize processes and threads, using everyday examples</li>
+        <li>Apply synchronization ideas to classic problems, such as the bounded buffer, readers and writers, and dining philosophers</li>
+    </ul>
+</p>
+
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+
+<!--Download PowerPoint-->
+<p>
+    <a href="/OperatingSystems/CIS121 Week 6 Synchronization.pptx">Would you like to download my PowerPoint to follow along?</a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<p>
+    <ul>
+        <li>Synchronization as a Concept</li>
+            <ul>
+                <li>Synchronization means coordinating processes and threads that run at the same time</li>
+                <li>They may compete for the same resource, get in each other's way, or work together</li>
+                <li>Concurrent: more than one thread exists at once. Asynchronous: they run on their own, and only sometimes need to coordinate</li>
+                <li>Like coworkers sharing one printer, one kitchen, or one shared document</li>
+            </ul>
+        <li>Race Conditions</li>
+            <ul>
+                <li>A race condition happens when the result depends on who gets there first</li>
+                <li>Everyday examples:</li>
+                <ul>
+                    <li>Two people buy the last concert ticket at the same moment, and the site sells it twice</li>
+                    <li>Two ATMs take money from the same account at once, and the balance ends up wrong</li>
+                    <li>Two people edit the same cell in a shared spreadsheet, and one change disappears</li>
+                </ul>
+                <li>A context switch can happen at any moment, even in the middle of updating a value</li>
+                <li>The fix: make sure only one process changes shared data at a time</li>
+            </ul>
+        <li>Example of a Critical Section</li>
+            <ul>
+                <li>Two cars approach an intersection, one on Road A and one on Road B</li>
+                <li>If they get there at the same time, they crash</li>
+                <li>The intersection is part of both roads: a critical section. Only one car should be in it at a time</li>
+                <li>Traffic lights and stop signs provide mutual exclusion</li>
+            </ul>
+        <li>Mutual Exclusion</li>
+            <ul>
+                <li>Only one process at a time can use a shared resource</li>
+                <ul>
+                    <li>Like a single-stall bathroom with a lock: one person inside, and everyone else waits</li>
+                </ul>
+                <li>Without it, shared data can be left half-changed (inconsistent)</li>
+                <li>Others wait until the resource is unlocked, so access happens one at a time</li>
+                <li>Waits must stay reasonable, or nothing gets done</li>
+                <li>This is the most basic synchronization rule</li>
+            </ul>
+        <li>Critical Section</li>
+            <ul>
+                <li>A critical section is the part of a program that uses a shared resource</li>
+                <li>Most code is safe to run at the same time as other code, but the parts that change shared data must be protected</li>
+                <li>Only one thread can be in its critical section at once</li>
+                <li>Keep critical sections short. If a thread gets stuck inside one, everyone else is stuck waiting</li>
+            </ul>
+        <li>Critical Sections in Two Processes</li>
+            <ul>
+                <li>Diagram: two processes, P1 and P2, each have a private variable y and share a variable x. Each one's critical section changes x, then copies it into y. If both run their critical sections at the same time, x can end up wrong</li>
+            </ul>
+        <li>Example of Critical Sections</li>
+            <ul>
+                <li>Shared resource: a printer buffer, with two processes</li>
+                <ul>
+                    <li>The producer makes a character and places it in the buffer</li>
+                    <li>The consumer removes a character from the buffer and uses it</li>
+                </ul>
+                <li>Placing and removing are critical sections: they must not happen at the same instant</li>
+                <li>Like a print queue: your computer adds jobs, and the printer takes them out</li>
+            </ul>
+        <li>The Critical Section Problem</li>
+            <ul>
+                <li>Every process using a shared resource must follow the same rules (a protocol)</li>
+                <li>A good protocol gives:</li>
+                <ul>
+                    <li>Mutual exclusion: only one process in the critical section at a time</li>
+                    <li>Progress: if no one is inside, someone waiting gets to go in</li>
+                    <li>Bounded waiting: no process waits forever</li>
+                </ul>
+                <li>Like a four-way stop: one car at a time, someone always goes, and everyone gets a turn</li>
+            </ul>
+        <li>Definition of a Critical Section Protocol</li>
+            <ul>
+                <li>Entry section: check whether anyone else is in the critical section. If so, wait. If not, put up a "busy" sign and go in</li>
+                <li>Critical section: use the shared resource</li>
+                <li>Exit section: take the sign down, so someone waiting can go in</li>
+                <li>Like flipping the "occupied" sign on a bathroom door</li>
+            </ul>
+        <li>Synchronization Solutions</li>
+            <ul>
+                <li>Software solutions: rules the processes follow, using shared variables</li>
+                <li>Hardware solutions: special instructions built into the processor</li>
+                <ul>
+                    <li>Faster, and they make the software simpler to write</li>
+                </ul>
+                <li>Operating system tools build on these: locks, semaphores, and monitors</li>
+            </ul>
+        <li>Software Solutions</li>
+            <ul>
+                <li>Dekker's algorithm: the first correct solution for two threads</li>
+                <ul>
+                    <li>Each thread raises a flag to say it wants in. If both want in, a "favored" thread goes first, and the favor takes turns</li>
+                    <li>It took several broken tries to get right, which shows how hard this is</li>
+                </ul>
+                <li>Peterson's algorithm: a simpler version of the same idea</li>
+                <li>Lamport's bakery algorithm: works for any number of threads (<a href="https://lamport.azurewebsites.net/pubs/pubs.html">Leslie Lamport: The Writings of Leslie Lamport</a>)</li>
+                <ul>
+                    <li>Like a deli counter: take a numbered ticket, and the lowest number goes next</li>
+                </ul>
+                <li>All three waste CPU time by checking again and again (busy waiting)</li>
+            </ul>
+        <li>Disabling Interrupts</li>
+            <ul>
+                <li>Turn off interrupts so the running thread can't be interrupted inside its critical section</li>
+                <li>Only works with one processor. On a multi-core system it only stops one core, and the others keep going (Week 4)</li>
+                <ul>
+                    <li>Like putting your phone on Do Not Disturb: it silences your phone, not your roommate's</li>
+                </ul>
+                <li>Can cause deadlock if the thread waits for I/O, because the I/O interrupt never gets through</li>
+                <li>Rarely used today</li>
+            </ul>
+        <li>Test-and-Set Instruction</li>
+            <ul>
+                <li>A special instruction that checks a value and changes it in one step that can't be interrupted (atomic)</li>
+                <ul>
+                    <li>Like checking that a seat is empty and sitting down in one move, so no one can slip in between</li>
+                </ul>
+                <li>Test-and-set: read a lock's value, and set it to "taken" at the same time</li>
+                <li>Today's processors offer compare-and-swap, and Linux builds its locks on it (<a href="https://docs.kernel.org/locking/mutex-design.html">Linux kernel documentation: Generic Mutex Subsystem</a>)</li>
+                <li>The software still has to use these instructions correctly</li>
+            </ul>
+        <li>Semaphores</li>
+            <ul>
+                <li>A semaphore is a counter that controls access to a resource, like a traffic light</li>
+                <li>Only two operations can change it:</li>
+                <ul>
+                    <li>Wait (P): if the count is above 0, subtract 1 and go. If it's 0, wait in line</li>
+                    <li>Signal (V): add 1, and let the next waiting process go</li>
+                </ul>
+                <li>P and V come from Dutch words chosen by Edsger Dijkstra, who invented semaphores (<a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html">E.W. Dijkstra: Cooperating sequential processes (EWD 123)</a>)</li>
+                <li>The OS provides semaphores, so programs don't have to build their own (<a href="https://man7.org/linux/man-pages/man7/sem_overview.7.html">Linux manual page: sem_overview</a>)</li>
+            </ul>
+        <li>Binary and Counting Semaphores</li>
+            <ul>
+                <li>Binary semaphore: 0 or 1, so one process at a time</li>
+                <ul>
+                    <li>Like the single bathroom key at a gas station: take it, use it, and bring it back</li>
+                </ul>
+                <li>Counting semaphore: 0 or more, so up to that many processes at once</li>
+                <ul>
+                    <li>Like a parking garage sign showing spaces left. When it reaches 0, the next car waits</li>
+                    <li>Or a print room with 3 printers: up to 3 jobs print at once</li>
+                </ul>
+                <li>Binary semaphores give mutual exclusion: wait before the critical section, and signal after</li>
+            </ul>
+        <li>Thread Synchronization with Semaphores</li>
+            <ul>
+                <li>Semaphores can also tell other threads that something happened</li>
+                <li>Producer and consumer:</li>
+                <ul>
+                    <li>The producer makes a value, then signals</li>
+                    <li>The consumer waits for that signal before reading the value</li>
+                    <li>The producer can't replace the value until it's been used</li>
+                </ul>
+                <li>Like a restaurant: the cook puts a plate in the window and rings the bell, and the server waits for the bell</li>
+            </ul>
+        <li>Monitors</li>
+            <ul>
+                <li>A monitor bundles shared data with the only procedures allowed to use it</li>
+                <ul>
+                    <li>Like a room with one door and a guard: only one person inside at a time, and everyone else waits in line</li>
+                </ul>
+                <li>Mutual exclusion is enforced automatically at the door</li>
+                <li>A thread inside can wait for something to happen (a condition variable), stepping out so someone else can go in</li>
+                <li>Easier to use correctly than semaphores, because the rules are built in. Languages like Java build monitors in</li>
+            </ul>
+        <li>Synchronization Case Studies</li>
+            <ul>
+                <li>Classic problems that test a synchronization solution:</li>
+                <ul>
+                    <li>Bounded buffer (producer and consumer)</li>
+                    <li>Readers and writers</li>
+                    <li>Dining philosophers</li>
+                </ul>
+                <li>Each one shows up in real systems you use every day</li>
+            </ul>
+        <li>Bounded-Buffer Problem</li>
+            <ul>
+                <li>A producer adds items to a buffer with a fixed number of slots, and a consumer takes them out</li>
+                <li>Real examples:</li>
+                <ul>
+                    <li>A print queue: your computer adds jobs, and the printer takes them out</li>
+                    <li>Video streaming: your device downloads ahead into a buffer while the player uses it up</li>
+                </ul>
+                <li>The producer waits if the buffer is full, and the consumer waits if it's empty</li>
+                <li>Three semaphores solve it: a binary one to protect the buffer, one counting the full slots, and one counting the empty slots</li>
+            </ul>
+        <li>Readers and Writers Problem</li>
+            <ul>
+                <li>Many processes read shared data, and some write (change) it</li>
+                <li>Any number of readers can read at the same time</li>
+                <li>A writer needs the data to itself</li>
+                <li>Like a class schedule posted online: thousands of students can view it at once, but while the registrar updates it, nobody should see a half-changed version</li>
+                <li>Read/write locks, below, are built for this</li>
+            </ul>
+        <li>Read/Write Locks</li>
+            <ul>
+                <li>A read/write lock has two modes:</li>
+                <ul>
+                    <li>Shared (read) mode: many readers hold it at once</li>
+                    <li>Exclusive (write) mode: one writer holds it, and nobody else</li>
+                </ul>
+                <li>Like a museum painting: crowds can look at it together, but a restorer works on it alone, with the room closed</li>
+                <li>Linux uses read/write locks inside the kernel (<a href="https://docs.kernel.org/locking/locktypes.html">Linux kernel documentation: Lock types and their rules</a>)</li>
+            </ul>
+        <li>Locks on Multiprocessors</li>
+            <ul>
+                <li>Spin lock: keep checking until the lock is free</li>
+                <ul>
+                    <li>Like standing at the bathroom door and trying the handle over and over</li>
+                    <li>Wastes CPU time, but reacts the instant the lock is released. Good for very short waits (<a href="https://docs.kernel.org/locking/spinlocks.html">Linux kernel documentation: Locking lessons</a>)</li>
+                </ul>
+                <li>Sleep/wakeup lock: waiting processes sleep, and the lock holder wakes the next one when it's done</li>
+                <ul>
+                    <li>Like sitting in a waiting room until your name is called</li>
+                </ul>
+                <li>Spin, then sleep: spin for a moment, then sleep if it's still taken. Linux's mutexes do this</li>
+            </ul>
+        <li>The Thundering Herd</li>
+            <ul>
+                <li>If every waiting process wakes up when a lock is released, they all rush for it, but only one can win</li>
+                <ul>
+                    <li>Like a waiting room where everyone jumps up when one name is called</li>
+                </ul>
+                <li>The rest go back to sleep, after wasting time and CPU</li>
+                <li>Sleep/wakeup locks avoid this by waking just the next process in line</li>
+                <li>Linux's futexes let programs lock and unlock without calling the kernel at all, unless they actually have to wait (<a href="https://man7.org/linux/man-pages/man2/futex.2.html">Linux manual page: futex</a>)</li>
+            </ul>
+        <li>Dining Philosophers</li>
+            <ul>
+                <li>Five philosophers sit at a round table, with one chopstick between each pair</li>
+                <li>Each one needs both chopsticks next to them to eat</li>
+                <li>If everyone picks up their left chopstick at the same time, nobody can ever get a right one, and everyone waits forever</li>
+                <li>That's deadlock, next week's topic (Week 7)</li>
+                <li>It models any system where processes need more than one shared resource at once</li>
+            </ul>
+        <li>Message Passing and Synchronization</li>
+            <ul>
+                <li>Sending messages between processes also needs synchronization (Week 2)</li>
+                <li>Asynchronous: the sender leaves the message in a mailbox and keeps going. The receiver waits until a message arrives</li>
+                <ul>
+                    <li>Like sending a text message</li>
+                </ul>
+                <li>Synchronous: both processes take part at the same time, over a direct channel</li>
+                <ul>
+                    <li>Like a phone call</li>
+                </ul>
+            </ul>
+        <li>Synchronization and Crashes</li>
+            <ul>
+                <li>A bank transfer must take money out of one account and add it to another, as one atomic transaction</li>
+                <li>If the system crashes halfway, recovery must either finish the transaction or undo it</li>
+                <li>Systems use transaction logs and checkpoints for this, covered in the File Systems week</li>
+                <li>Most real systems use both: logs for everyday recovery, and checkpoints for disasters</li>
+            </ul>
+        <li>Synchronization You've Seen</li>
+            <ul>
+                <li>Print queues: many computers share one printer, one job at a time</li>
+                <li>Google Docs: several people type at once, and the system merges the changes so no one's work disappears (<a href="https://drive.googleblog.com/2010/09/whats-different-about-new-google-docs_22.html">Google: What's different about the new Google Docs: Conflict resolution</a>)</li>
+                <li>Ticket and shopping sites: the last ticket or last item can only be sold once</li>
+                <li>Databases lock records, so two cashiers can't sell the same item at the same time</li>
+                <li>Your own computer: the OS uses locks thousands of times every second (<a href="https://docs.kernel.org/locking/index.html">Linux kernel documentation: Locking</a>)</li>
+            </ul>
+    </ul>
+</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:
+    <ul>
+        <li>Discussion: two people try to buy the last concert ticket at the same moment. How is that a synchronization problem, and how could a system solve it?</li>
+        <li>Activity: act out Lamport's bakery algorithm. Hand out numbered slips of paper, and have people take turns at a "critical section" (like writing on the whiteboard) in ticket order. What happens if two people get the same number?</li>
+        <li>Activity: find a race condition in everyday life (a shared fridge, a group chat, a shared spreadsheet, a parking spot). Describe what goes wrong, and how a lock, semaphore, or other rule would fix it</li>
+        <li>Activity: try the dining philosophers with 5 people and 5 pens around a table. Each person needs 2 pens to "eat" (write their name). Can you get stuck? What rule would prevent it?</li>
+        <li>Discussion: a parking garage sign says "12 spaces left". How is that like a counting semaphore? What happens when it reaches 0?</li>
+    </ul>
+</p>
+
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

@@ -1,0 +1,323 @@
+---
+title: Processes and Threads
+layout: opsys
+---
+<!--Learning Outcomes for this topic-->
+<h1>Processes and Threads</h1>
+<p>Learning outcomes:
+    <ul>
+        <li>Explain the difference between a program, a process, and a thread</li>
+        <li>Describe the process states and the transitions between them, and identify them on a Linux system</li>
+        <li>Explain what a process control block stores, and how interrupts and context switches let a system run many processes</li>
+        <li>Compare user-level and kernel-level threads, and explain why modern apps use multiple processes and threads</li>
+    </ul>
+</p>
+
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+
+<!--Download PowerPoint-->
+<p>
+    <a href="/OperatingSystems/CIS121 Week 2 Processes and Threads.pptx">Would you like to download my PowerPoint to follow along?</a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<p>
+    <ul>
+        <li>Processes and Threads</li>
+            <ul>
+                <li>A program is a recipe. A process is someone actually cooking it</li>
+                <ul>
+                    <li>One program can run as several processes, such as two windows of the same app</li>
+                </ul>
+                <li>A process is a program in memory that is running, or waiting for the CPU, I/O, or another service</li>
+                <li>Computers do many things at once: play music, load a web page, download a file, and check email</li>
+                <ul>
+                    <li>Processes let the OS keep track of all of them (<a href="https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads">Microsoft: About processes and threads</a>)</li>
+                </ul>
+            </ul>
+        <li>What's Inside a Process</li>
+            <ul>
+                <li>Each process gets its own private section of memory, called its address space</li>
+                <ul>
+                    <li>Code (text): the instructions the CPU runs</li>
+                    <li>Data: the information the program is working with</li>
+                    <li>Stack: the program's to-do list, tracking which task it's in the middle of</li>
+                </ul>
+                <li>One process can't read another process's memory, which keeps programs from interfering with each other</li>
+            </ul>
+        <li>Process Creation</li>
+            <ul>
+                <li>A new process is created when:</li>
+                <ul>
+                    <li>You open an app or type a command</li>
+                    <li>A user logs in</li>
+                    <li>The system starts a service at boot. On Linux, systemd does this (<a href="https://systemd.io/">systemd</a>)</li>
+                    <li>A running process creates another one</li>
+                </ul>
+                <li>A process is created if there's enough memory, and it waits if other resources it needs aren't available</li>
+            </ul>
+        <li>Process Behavior</li>
+            <ul>
+                <li>A process needs the CPU and I/O at different times, and usually has to wait for them</li>
+                <li>The OS keeps a waiting line (queue) for each of these services</li>
+                <li>At one moment a process may be in line for the CPU, and later in line for the drive or the network</li>
+                <li>When it has finished everything it needs to do, the process ends (terminates)</li>
+            </ul>
+        <li>Process States</li>
+            <ul>
+                <li>New: being created</li>
+                <li>Ready: waiting in line for the CPU</li>
+                <li>Running: using the CPU right now</li>
+                <li>Blocked (waiting): waiting for I/O or some other event, like a file to load or a key press</li>
+                <li>Terminated: finished, and being cleaned up</li>
+                <li>Some systems add suspended states for processes moved out of memory (see the diagrams below)</li>
+            </ul>
+        <li>Process State-Transition Diagrams</li>
+            <ul>
+                <li>Diagrams: a process is created, waits in Ready, runs, and can be interrupted back to Ready, block while waiting for I/O or a resource, or terminate. The simpler version shows Ready, Running, and Blocked, with dispatch, timer runout, block, and wakeup moving a process between them</li>
+                <li>Diagram: the same states plus suspend and resume. A suspended process is moved out of memory until it is resumed</li>
+            </ul>
+        <li>Process States on Linux</li>
+            <ul>
+                <li>ps and top show each process's state as a letter (<a href="https://man7.org/linux/man-pages/man1/ps.1.html">Linux manual page: ps</a>)</li>
+                <ul>
+                    <li>R: running, or ready to run</li>
+                    <li>S: sleeping (blocked, waiting for an event)</li>
+                    <li>D: waiting on a device, usually the disk, and can't be interrupted</li>
+                    <li>T: stopped, such as after pressing Ctrl+Z</li>
+                    <li>Z: zombie. Finished, but its parent hasn't collected its exit status yet</li>
+                </ul>
+                <li>A few zombies are harmless. Lots of them usually means a buggy parent program</li>
+            </ul>
+        <li>Process Control Block (PCB)</li>
+            <ul>
+                <li>The PCB holds everything the OS needs to manage a process, such as:</li>
+                <ul>
+                    <li>Process ID number (PID)</li>
+                    <li>Process state</li>
+                    <li>Program counter: where it is in the code</li>
+                    <li>Scheduling priority</li>
+                    <li>Credentials: which user it runs as</li>
+                    <li>Its parent process and child processes</li>
+                    <li>Where its code and data are in memory</li>
+                    <li>Resources it has, such as open files</li>
+                </ul>
+                <li>On Linux, the PCB is called the task_struct</li>
+            </ul>
+        <li>PCB Example</li>
+            <ul>
+                <li>Example: the process table lists each PID and points to that process's PCB</li>
+            </ul>
+        <li>Process Operations</li>
+            <ul>
+                <li>A process may create (spawn) a new process</li>
+                <ul>
+                    <li>The creating process is the parent, and the new one is the child</li>
+                    <li>Each child has exactly one parent, so processes form a tree</li>
+                </ul>
+                <li>When a parent ends, the OS either ends its children too, or lets them keep running</li>
+                <ul>
+                    <li>On Linux, orphaned children are adopted by process 1 (systemd)</li>
+                </ul>
+            </ul>
+        <li>Process Tree Example: Linux</li>
+            <ul>
+                <li><strong>Historical note:</strong> this older tree starts with init, and shows kernel helpers like khubd and pdflush that modern Linux no longer has</li>
+                <li>Today most distros start systemd as process 1, and it starts everything else</li>
+                <li>Run pstree to see your own system's tree (<a href="https://man7.org/linux/man-pages/man1/pstree.1.html">Linux manual page: pstree</a>)</li>
+            </ul>
+        <li>Interprocess Communication (IPC)</li>
+            <ul>
+                <li>Processes often need to share data or work together</li>
+                <li>Common ways:</li>
+                <ul>
+                    <li>Pipes: one program's output feeds into the next. In a Linux shell, ls | grep txt is a pipe (<a href="https://man7.org/linux/man-pages/man7/pipe.7.html">Linux manual page: pipe</a>)</li>
+                    <li>Signals: short alerts. Ctrl+C sends one to stop a program, and kill sends one to a process ID (<a href="https://man7.org/linux/man-pages/man7/signal.7.html">Linux manual page: signal</a>)</li>
+                    <li>Sockets: connections between processes, even on different computers. This is how your browser talks to websites</li>
+                    <li>Shared memory: two processes share one section of memory</li>
+                </ul>
+            </ul>
+        <li>Message Passing</li>
+            <ul>
+                <li>One process sends a message, and another receives it</li>
+                <ul>
+                    <li>Messages can go one way, or both ways</li>
+                </ul>
+                <li>Blocking: the sender waits until the message is received</li>
+                <li>Nonblocking: the sender keeps working without waiting</li>
+                <li>Like a phone call, where you wait for an answer, compared with a text message, where you send it and keep going</li>
+            </ul>
+        <li>Processes on Linux and Unix</li>
+            <ul>
+                <li>Every process has a process ID (PID) and its own private memory space</li>
+                <li>The kernel keeps each PCB in protected memory that programs can't touch</li>
+                <li>Processes ask the kernel for help through system calls (Week 1)</li>
+                <li>fork creates a copy of a process. This is how the shell starts each command you type</li>
+                <li>Nice values run from -20 to 19. Lower numbers mean higher priority (<a href="https://man7.org/linux/man-pages/man1/nice.1.html">Linux manual page: nice</a>)</li>
+                <ul>
+                    <li>nice and renice change them, and top shows them in the NI column</li>
+                </ul>
+            </ul>
+        <li>Seeing and Stopping Processes</li>
+            <ul>
+                <li>Windows: Task Manager (Ctrl+Shift+Esc). Select a frozen app and choose End task (<a href="https://learn.microsoft.com/en-us/shows/inside/task-manager">Microsoft Learn: Task Manager</a>)</li>
+                <li>macOS: Activity Monitor, or Force Quit (Option+Command+Esc) (<a href="https://support.apple.com/en-us/102586">Apple: How to force an app to quit</a>)</li>
+                <li>Linux: top, htop, or ps aux show what's running (<a href="https://htop.dev/">htop</a>)</li>
+                <ul>
+                    <li>kill followed by a process ID asks a program to stop. kill -9 forces it (<a href="https://man7.org/linux/man-pages/man1/kill.1.html">Linux manual page: kill</a>)</li>
+                </ul>
+                <li>Forcing a program to quit can lose unsaved work, so try closing it normally first</li>
+            </ul>
+        <li>Modern Apps Use Many Processes</li>
+            <ul>
+                <li>Web browsers run websites in separate processes (<a href="https://www.chromium.org/Home/chromium-security/site-isolation/">Chromium: Site Isolation</a>)</li>
+                <ul>
+                    <li>Chrome calls this Site Isolation, and Firefox calls it Project Fission (<a href="https://wiki.mozilla.org/Project_Fission">Mozilla: Project Fission</a>)</li>
+                    <li>One crashed tab doesn't take down the others, and a bad site can't easily read another site's data</li>
+                </ul>
+                <li>That's why Task Manager may show dozens of browser processes</li>
+                <li>Phones stop background apps to save battery and memory (<a href="https://developer.android.com/guide/components/activities/process-lifecycle">Android: Processes and app lifecycle</a>)</li>
+                <ul>
+                    <li>Android and iOS can end an app you aren't using, and restart it when you come back (<a href="https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle">Apple: Managing your app's life cycle</a>)</li>
+                </ul>
+            </ul>
+        <li>Threads</li>
+            <ul>
+                <li>A thread is one path of work inside a process</li>
+                <ul>
+                    <li>If a process is a kitchen, threads are the cooks: they share the space and ingredients, but each does a different task</li>
+                </ul>
+                <li>Threads share the process's code, memory, and open files, but each has its own place in the code and its own stack</li>
+                <li>Most programs today use several threads</li>
+                <ul>
+                    <li>A game can draw graphics, play sound, and load the next level at the same time</li>
+                </ul>
+                <li>Why threads?</li>
+                <ul>
+                    <li>Easier to split up work that can happen at once</li>
+                    <li>Spread work across several processor cores</li>
+                    <li>Sharing memory is faster than passing messages between processes</li>
+                </ul>
+            </ul>
+        <li>Threads in a Process</li>
+            <ul>
+                <li>The OS manages both processes and threads</li>
+                <li>Switching between threads is faster than switching between processes, because they share memory</li>
+                <li>Each thread has a small record of its own (a thread descriptor): ID, state, priority, and its stack</li>
+                <li>A process starts with one thread, the main thread, and can create more</li>
+            </ul>
+        <li>Life Cycle of a Thread</li>
+            <ul>
+                <li>Diagram: a thread is born, becomes ready, runs, and can wait for an event, sleep, block on I/O, or finish (dead)</li>
+            </ul>
+        <li>Threading Models</li>
+            <ul>
+                <li>Who manages the threads, the program or the kernel?</li>
+                <ul>
+                    <li>User-level threads: the program manages them</li>
+                    <li>Kernel-level threads: the operating system manages them</li>
+                    <li>A mix of both (many-to-many)</li>
+                </ul>
+                <li>Today, Linux and Windows use one-to-one: every thread is a kernel-level thread</li>
+                <li>Programmers create threads with libraries, such as POSIX threads (Pthreads) on Linux, or Java's thread classes (<a href="https://man7.org/linux/man-pages/man7/pthreads.7.html">Linux manual page: pthreads</a>)</li>
+            </ul>
+        <li>User-level Threads</li>
+            <ul>
+                <li>The program manages its own threads with a thread library, and the kernel doesn't know they exist</li>
+                <li>Fast to create and switch between</li>
+                <li>But if one thread blocks, the whole process blocks, and it can only use one core</li>
+            </ul>
+        <li>Kernel-Level Threads</li>
+            <ul>
+                <li>The kernel creates and schedules each thread</li>
+                <li>If one thread blocks, the others keep running</li>
+                <li>Threads can run on several cores at the same time</li>
+                <li>Linux and Windows work this way today (one-to-one)</li>
+            </ul>
+        <li>Combining User- and Kernel-level Threads</li>
+            <ul>
+                <li>Many-to-many: many user threads share a smaller number of kernel threads</li>
+                <li><strong>Historical note:</strong> popular in older systems like Solaris, but Linux and Windows moved to one-to-one. Still worth knowing because it's back: Go's goroutines and Java's virtual threads (2023) work this way (<a href="https://openjdk.org/jeps/444">Java: JEP 444, Virtual Threads</a>)</li>
+                <li>Thread pools: worker threads that stay ready, so new tasks don't wait for a thread to be created. Web servers use them</li>
+                <li>Scheduler activations: the kernel tells the program's thread library when one of its threads blocks, so the library can run another</li>
+                <li>Diagram: three processes with different numbers of user threads, mapped onto a smaller number of kernel threads</li>
+            </ul>
+        <li>Multi-Core Processors</li>
+            <ul>
+                <li>A core is a complete processor, and most computers and phones today have several (<a href="https://www.ibm.com/think/topics/central-processing-unit">IBM: What is a CPU?</a>)</li>
+                <li>Each core can run a different thread at the same time</li>
+                <li>Hyper-threading (simultaneous multithreading) lets one core juggle two threads</li>
+                <li>Newer chips mix fast performance cores with power-saving efficiency cores (<a href="https://www.intel.com/content/www/us/en/gaming/resources/how-hybrid-design-works.html">Intel: How Intel Core processors work</a>)</li>
+                <ul>
+                    <li>Apple silicon, recent Intel Core chips, and most phone processors do this</li>
+                    <li>The OS decides which threads go on which cores (Week 5, Processor Scheduling)</li>
+                </ul>
+            </ul>
+        <li>Interrupts and Context Switches</li>
+            <ul>
+                <li>The CPU switches between processes so fast it looks like they all run at once</li>
+                <ul>
+                    <li>Running many processes this way (multiprogramming) is covered in Week 4</li>
+                </ul>
+                <li>Interrupt: a signal that makes the CPU stop and deal with something</li>
+                <li>Context switch: the CPU saves one process and loads another</li>
+                <li>The scheduler decides which process runs next (Week 5)</li>
+            </ul>
+        <li>Context Switch</li>
+            <ul>
+                <li>The OS saves the current process's state (its place in the code, its registers, and more) into its PCB, then loads the next one's</li>
+                <li>Like putting a bookmark in one book before picking up another</li>
+                <li>Switching is overhead: time spent switching instead of doing real work</li>
+                <li>How fast it is depends on the hardware</li>
+            </ul>
+        <li>Interrupts</li>
+            <ul>
+                <li>Interrupts let the system respond to events right away, instead of constantly checking (more on this in the Storage, I/O, and Backups week)</li>
+                <li>Traps: caused by the running program itself, such as dividing by zero or touching memory it isn't allowed to use</li>
+                <li>Hardware interrupts: caused by outside events, such as a key press, a mouse move, or a finished download</li>
+                <li>Handling an interrupt:</li>
+                <ul>
+                    <li>The CPU finishes its current instruction and pauses the process</li>
+                    <li>It runs the kernel's interrupt handler, found in a table called the interrupt vector</li>
+                    <li>Then it goes back to the process, or switches to another one</li>
+                </ul>
+            </ul>
+        <li>Linux Threads</li>
+            <ul>
+                <li>Linux treats processes and threads the same way: both are tasks</li>
+                <li>fork creates a new process. clone creates a new task and chooses what to share with the parent (<a href="https://man7.org/linux/man-pages/man2/clone.2.html">Linux manual page: clone</a>)</li>
+                <ul>
+                    <li>Share everything, and the new task is a thread</li>
+                </ul>
+                <li>See threads with top -H or ps -eLf</li>
+                <li>The diagram in the PowerPoint shows the states a Linux task moves through: created, active, running, expired, sleeping, stopped, zombie, and dead</li>
+            </ul>
+        <li>Containers: Groups of Processes</li>
+            <ul>
+                <li>A container is a group of processes kept separate from the rest of the system (<a href="https://www.redhat.com/en/topics/containers/whats-a-linux-container">Red Hat: What is a Linux container?</a>)</li>
+                <ul>
+                    <li>They get their own view of files, the network, and other processes</li>
+                </ul>
+                <li>Containers share the host's kernel, so they start fast and use little memory</li>
+                <li>Docker and Kubernetes run apps this way. More in Week 14, Virtual Machines</li>
+            </ul>
+    </ul>
+</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:
+    <ul>
+        <li>Activity: open Task Manager (Windows), Activity Monitor (Mac), or run top (Linux). How many processes and threads are running right now? Which one is using the most CPU?</li>
+        <li>Activity: on a Linux system or virtual machine, run pstree. What is process 1 called? Can you find the shell you're typing in, and the processes it started?</li>
+        <li>Activity: in top, look at the S column. Which states can you find (R, S, D, T, Z)? Press Shift+H to switch to showing threads. How does the number change?</li>
+        <li>Discussion: open several tabs in your web browser, then look at Task Manager or Activity Monitor. How many browser processes are there? Why would browser makers design it this way?</li>
+        <li>Discussion: why might your phone close an app you weren't using? What would happen if it never did?</li>
+    </ul>
+</p>
+
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

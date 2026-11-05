@@ -1,0 +1,195 @@
+---
+title: Storage, I/O, and Backups
+layout: opsys
+---
+<!--Learning Outcomes for this topic-->
+<h1>Storage, I/O, and Backups</h1>
+<p>Learning outcomes:
+    <ul>
+        <li>Explain how the operating system communicates with devices, including drivers, interrupts, and caching</li>
+        <li>Compare storage technologies such as SSDs, hard drives, flash, tape, and cloud storage</li>
+        <li>Describe how RAID protects against a failed drive, and why RAID is not a backup</li>
+        <li>Design a backup plan using the 3-2-1 rule, full and incremental backups, and snapshots</li>
+    </ul>
+</p>
+
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+
+<!--Download PowerPoint-->
+<p>
+    <a href="/OperatingSystems/CIS121 Week 10 Storage IO and Backups.pptx">Would you like to download my PowerPoint to follow along?</a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<p>
+    <ul>
+        <li>How the OS Talks to Devices (I/O)</li>
+            <ul>
+                <li>I/O means input and output: anything going into or out of the computer, such as a keyboard, a screen, a drive, or the network</li>
+                <li>Device drivers translate between the operating system and each kind of device</li>
+                <li>A device controller is the chip on the device, or on the motherboard, that does the actual work</li>
+                <li>On Linux, devices show up as files in /dev, such as /dev/sda or /dev/nvme0n1</li>
+                <ul>
+                    <li>The lsblk command lists drives (<a href="https://man7.org/linux/man-pages/man8/lsblk.8.html">Linux manual page: lsblk</a>), and lsusb lists USB devices (<a href="https://man7.org/linux/man-pages/man8/lsusb.8.html">Linux manual page: lsusb</a>)</li>
+                </ul>
+            </ul>
+        <li>Waiting for Devices</li>
+            <ul>
+                <li>Devices are much slower than the CPU, so how does the CPU know when they're done?</li>
+                <li>Polling: the CPU keeps checking. Like checking your mailbox every five minutes</li>
+                <li>Interrupts: the device signals the CPU when it's done. Like a doorbell</li>
+                <li>DMA (direct memory access): the device copies data straight into memory without the CPU handling every byte. Like a delivery service that puts the packages away for you</li>
+                <li>Interrupts and DMA free the CPU to do other work while it waits</li>
+            </ul>
+        <li>Buffering and Caching</li>
+            <ul>
+                <li>A buffer holds data while it waits to be sent or used, like a waiting room</li>
+                <li>A cache keeps copies of recently used data in fast memory, so the next read is quicker</li>
+                <li>Write caching: the operating system may say a file is saved before it's really on the drive</li>
+                <ul>
+                    <li>That's why you should eject a USB drive before pulling it out</li>
+                    <li>Windows calls this Safely Remove Hardware (<a href="https://support.microsoft.com/en-us/windows/hardware/safely-remove-hardware-in-windows">Microsoft: Safely remove hardware in Windows</a>). On Linux, use Eject in the file manager, or the umount command</li>
+                </ul>
+            </ul>
+        <li>Connecting Storage</li>
+            <ul>
+                <li>SATA: the older connection for hard drives and some SSDs (<a href="https://sata-io.org/">SATA-IO</a>)</li>
+                <li>NVMe: fast SSDs that connect straight to the PCI Express bus (<a href="https://nvmexpress.org/">NVM Express</a>)</li>
+                <li>USB: external drives, flash drives, and almost everything else. USB-C is the common plug today (<a href="https://www.usb.org/">USB Implementers Forum</a>)</li>
+                <li>Thunderbolt: a very fast external connection, common on Macs and high-end laptops (<a href="https://www.thunderbolttechnology.net/">Thunderbolt Technology Community</a>)</li>
+                <li>Network: NAS boxes and cloud storage connect over the network instead of a cable</li>
+            </ul>
+        <li>Permanent (non-volatile) Storage Devices</li>
+            <ul>
+                <li>Solid-state drives (SSDs): the most common drive in new computers. No moving parts, so they're fast and quiet (<a href="https://www.ibm.com/think/topics/solid-state-drives">IBM: What is a solid-state drive?</a>)</li>
+                <li>Hard disk drives (HDDs): spinning disks with a moving arm. Slower, but cheaper per terabyte, so still common in servers, home NAS boxes, and backup drives</li>
+                <li>Flash memory: USB drives, SD cards, and microSD cards</li>
+                <li>Cloud storage: OneDrive, Google Drive, iCloud, and Dropbox store your files on someone else's drives over the Internet</li>
+                <li>Magnetic tape: still used by large companies and data centers for cheap long-term backup and archives (<a href="https://www.lto.org/">LTO tape</a>)</li>
+                <li><strong>Historical note:</strong> CDs, DVDs, and Blu-ray discs were once the main way to share software and back up files. Most laptops no longer have a disc drive. Still worth knowing because older archives, software, and some game consoles still use discs, and you may need to recover data from them</li>
+            </ul>
+        <li>How Hard Drives and SSDs Work</li>
+            <ul>
+                <li>Hard drive: spinning platters, with a read/write head on a moving arm</li>
+                <ul>
+                    <li>Seek time: how long it takes to move the arm to the right track</li>
+                    <li>Rotational latency: how long it takes the disk to spin to the right spot</li>
+                </ul>
+                <li>SSD: flash memory chips and a controller, with no moving parts</li>
+                <ul>
+                    <li>Much faster, quieter, and harder to break if dropped</li>
+                </ul>
+            </ul>
+        <li>SSDs and Free Space</li>
+            <ul>
+                <li>TRIM: the operating system tells the SSD which blocks are free, so it can clean them up ahead of time</li>
+                <li>Defragmenting (moving file pieces back together) helps hard drives, but SSDs shouldn't be defragmented. Windows and Linux run TRIM on SSDs instead (<a href="https://wiki.archlinux.org/title/Solid_state_drive">ArchWiki: Solid state drive</a>)</li>
+                <li>The SSD spreads writes evenly across its chips (wear leveling), because each flash cell can only be written so many times</li>
+            </ul>
+        <li>Disk Scheduling</li>
+            <ul>
+                <li><strong>Historical note:</strong> hard drives used to be the slowest part of a computer, so the operating system reordered requests to cut down on arm movement</li>
+                <ul>
+                    <li>First come, first served (FCFS): simple, but the arm jumps all over the disk</li>
+                    <li>Shortest seek time first (SSTF): go to the closest request next</li>
+                    <li>SCAN, the elevator algorithm: sweep across the disk in one direction, then back, like an elevator stopping at floors</li>
+                </ul>
+                <li>Still worth knowing because hard drives are still in servers and NAS boxes, and the elevator idea shows up all over computing</li>
+                <li>Today, Linux picks an I/O scheduler for each drive. Fast NVMe SSDs often use none, and hard drives often use mq-deadline or BFQ (<a href="https://docs.kernel.org/block/index.html">Linux kernel documentation: Block layer</a>)</li>
+            </ul>
+        <li>Partition Tables: GPT and MBR</li>
+            <ul>
+                <li>A partition table is the map of where each partition on a drive starts and ends (partitions are covered in the <a href="/OperatingSystems/FileSystems.html">File Systems</a> week)</li>
+                <li>GPT (GUID Partition Table): the modern standard, used with UEFI. It handles huge drives, and up to 128 partitions on Windows (<a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-and-gpt-faq">Microsoft: Windows and GPT FAQ</a>)</li>
+                <li><strong>Historical note:</strong> MBR (Master Boot Record) was the standard on computers with BIOS. It's limited to drives of about 2 TB and 4 main partitions. Still worth knowing because older computers and some USB drives still use it</li>
+            </ul>
+        <li>RAID</li>
+            <ul>
+                <li>RAID (redundant array of independent disks) combines several drives so they act as one (<a href="https://www.kernel.org/doc/html/latest/admin-guide/md.html">Linux kernel documentation: RAID arrays</a>)</li>
+                <li>RAID 0 (striping): splits data across drives. Fast, but if one drive dies, everything is lost</li>
+                <li>RAID 1 (mirroring): two drives with identical copies. Survives one dead drive</li>
+                <li>RAID 5: data plus parity spread over 3 or more drives. Survives one dead drive</li>
+                <li>RAID 6: like RAID 5 with double parity. Survives two dead drives</li>
+                <li>RAID 10: mirroring plus striping. Fast and safe, but half the space goes to copies</li>
+            </ul>
+        <li>RAID in Practice</li>
+            <ul>
+                <li>Parity: extra data, worked out with math, that can rebuild a dead drive's data</li>
+                <li>Hardware RAID: a controller card does the work</li>
+                <li>Software RAID: the operating system does the work. Linux uses mdadm (<a href="https://man7.org/linux/man-pages/man8/mdadm.8.html">Linux manual page: mdadm</a>), and ZFS and Btrfs have their own RAID</li>
+                <li>RAID is not a backup. It survives a dead drive, but not deletion, ransomware, fire, or theft</li>
+            </ul>
+        <li>Network and Cloud Storage</li>
+            <ul>
+                <li>NAS (network-attached storage): a box of drives that shares files over the network, for a home or office (<a href="https://www.ibm.com/think/topics/network-attached-storage">IBM: What is network attached storage?</a>)</li>
+                <li>SAN (storage area network): a separate fast network that gives servers raw drive space, used by large companies (<a href="https://www.ibm.com/think/topics/storage-area-network">IBM: What is a storage area network?</a>)</li>
+                <li>Cloud storage: rent space from providers like Microsoft, Google, Amazon, or Apple</li>
+                <ul>
+                    <li>Object storage, such as Amazon S3, holds huge numbers of files for websites and apps (<a href="https://aws.amazon.com/what-is/object-storage/">AWS: What is object storage?</a>)</li>
+                </ul>
+            </ul>
+        <li>Data Integrity Protection</li>
+            <ul>
+                <li>Computer systems often store critical information, such as inventories, financial records, and personal information</li>
+                <li>Crashes, power outages, natural disasters, ransomware, and simple mistakes can destroy this information</li>
+                <li>The results can be catastrophic</li>
+                <li>Systems should be fault tolerant: plan for disasters, and provide ways to recover from them</li>
+            </ul>
+        <li>Backup and Recovery</li>
+            <ul>
+                <li>Backup: store extra copies of information</li>
+                <li>Recovery: restore data after a failure</li>
+                <li>Physical safeguards such as locks and fire alarms are the lowest level of data protection</li>
+                <li>Full backups copy everything</li>
+                <li>Incremental backups copy only what has changed since the last backup of any kind</li>
+                <li>Differential backups copy everything that has changed since the last full backup</li>
+            </ul>
+        <li>Types of Backups</li>
+            <ul>
+                <li>Physical backups copy a storage device bit by bit, such as a full disk image</li>
+                <li>Logical backups copy the files and folder structure. On Linux, tools like tar and rsync do this</li>
+                <li>Snapshots save the state of a file system at a moment in time, so you can roll back</li>
+                <ul>
+                    <li>Linux: Timeshift (<a href="https://github.com/linuxmint/timeshift">Timeshift on GitHub</a>), and Btrfs or ZFS snapshots</li>
+                    <li>Windows: File History (<a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/backup-and-restore-with-file-history">Microsoft: Backup and restore with File History</a>)</li>
+                    <li>macOS: Time Machine (<a href="https://support.apple.com/en-us/104984">Apple: Back up your Mac with Time Machine</a>)</li>
+                </ul>
+            </ul>
+        <li>The 3-2-1 Backup Rule</li>
+            <ul>
+                <li>Keep 3 copies of your data, on 2 different types of storage, with 1 copy somewhere else (offsite or in the cloud)</li>
+                <li>Keep at least one backup offline, because ransomware tries to find and encrypt backups too. Test that you can actually restore from your backups (<a href="https://www.cisa.gov/stopransomware/ransomware-guide">CISA: #StopRansomware Guide</a>)</li>
+                <li>Watch out:</li>
+                <ul>
+                    <li>RAID is not a backup. It protects you if one drive fails, but not if a file is deleted or encrypted by ransomware</li>
+                    <li>Cloud sync is not a backup either. If you delete a file in a synced OneDrive or Google Drive folder, it's deleted everywhere (though most services keep deleted files for a limited time)</li>
+                </ul>
+            </ul>
+        <li>Disaster Recovery</li>
+            <ul>
+                <li>Plan ahead: what happens if the building floods, or ransomware hits? (<a href="https://www.ibm.com/think/topics/disaster-recovery">IBM: What is disaster recovery?</a>)</li>
+                <li>Recovery point objective (RPO): how much data can you afford to lose? An hour? A day?</li>
+                <li>Recovery time objective (RTO): how long can you be down before it really hurts?</li>
+                <li>The answers decide how often you back up, and how fast you need to be able to restore (<a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST SP 800-34, Contingency Planning Guide</a>, which defines RPO and RTO)</li>
+                <li>Ransomware and backups come up again in Week 12, Security and Protection</li>
+            </ul>
+    </ul>
+</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:
+    <ul>
+        <li>Activity: find out what kind of drive your computer has. On Windows, open Task Manager, choose Performance, and click your disk. On macOS, open System Information and choose Storage. On Linux, run lsblk -d -o NAME,ROTA,SIZE (ROTA 1 means a spinning hard drive, 0 means an SSD). How full is it?</li>
+        <li>Discussion: is syncing your files to OneDrive or Google Drive the same as having a backup? What would happen if you deleted a file by accident, or got ransomware?</li>
+        <li>Activity: make a 3-2-1 backup plan for your own schoolwork and photos, using free or low-cost options. Where is each copy, and which one is offline?</li>
+        <li>Discussion: a small business has a NAS with RAID 1 and says "we're covered, we have backups." Are they? What could still go wrong?</li>
+        <li>Discussion: for your schoolwork, what's your RPO (how much work could you lose) and RTO (how fast do you need it back)? Does your current setup meet those?</li>
+    </ul>
+</p>
+
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

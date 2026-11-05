@@ -1,0 +1,435 @@
+---
+title: Operating System Basics
+layout: opsys
+---
+<!--Learning Outcomes for this topic-->
+<h1>Operating System Basics</h1>
+<p>Learning outcomes:
+    <ul>
+        <li>Explain what an operating system is, and how system software differs from application software</li>
+        <li>Describe the goals of an operating system from the user and system points of view</li>
+        <li>Compare the main families of operating systems, including Windows, Linux, and other Unix-like systems</li>
+        <li>Summarize how operating systems have changed from the 1940s to today, including mobile, embedded, and cloud systems</li>
+    </ul>
+</p>
+
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+
+<!--Download PowerPoint-->
+<p>
+    <a href="/OperatingSystems/CIS121 Week 1 Basics.pptx">Would you like to download my PowerPoint to follow along?</a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<p>
+    <ul>
+        <li>What is an Operating System?</li>
+            <ul>
+                <li>A huge resource manager (<a href="https://www.ibm.com/think/topics/operating-systems">IBM: What is an operating system?</a>)</li>
+                <li>It sits between the hardware (processor, memory, storage, network) and the programs you run, and decides who gets what and when</li>
+                <li>Without one, every app would have to know how to talk to every piece of hardware on its own</li>
+            </ul>
+        <li>The Early Years (1940s to 1960s)</li>
+            <ul>
+                <li>1940s</li>
+                <ul>
+                    <li>Early computers did not include operating systems</li>
+                    <li>People set up each job by hand, using switches and plugboards</li>
+                </ul>
+                <li>1950s</li>
+                <ul>
+                    <li>Executed one job at a time</li>
+                    <ul>
+                        <li>Included technologies to smooth job-to-job transitions</li>
+                        <li>Single-stream batch-processing systems</li>
+                        <li>Programs and data submitted one after another on punched cards or tape</li>
+                    </ul>
+                </ul>
+                <li>1960s</li>
+                <ul>
+                    <li>Still batch-processing systems</li>
+                    <li>Process multiple jobs at once</li>
+                    <ul>
+                        <li>Multiprogramming (covered in Week 4)</li>
+                    </ul>
+                    <li>One job could use the processor while other jobs used peripheral devices, such as printers or tape drives</li>
+                    <li>Advanced operating systems developed to serve multiple interactive users at the same time (timesharing)</li>
+                    <li>1969: Ken Thompson and Dennis Ritchie start Unix at Bell Labs. Linux, macOS, Android, and iOS all trace ideas back to it (<a href="https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html">Dennis Ritchie: The Evolution of the Unix Time-sharing System</a>, the history written by one of its creators)</li>
+                </ul>
+            </ul>
+        <li>Personal Computers and Networks (1970s to 1990s)</li>
+            <ul>
+                <li>1970s</li>
+                <ul>
+                    <li>Supported batch processing, timesharing, and real-time applications</li>
+                    <li>1973: Unix is rewritten in the C language, which makes it much easier to move to new hardware</li>
+                    <li>DARPA, part of the US Department of Defense, funds the development of TCP/IP, which became the base of the Internet</li>
+                </ul>
+                <li>1980s</li>
+                <ul>
+                    <li>Decade of personal computers and workstations</li>
+                    <li>Computing moved out of the computer room to the places it was needed, such as offices and homes</li>
+                    <li>Graphical user interfaces (GUIs) go mainstream with the Apple Macintosh (1984) and Microsoft Windows (1985)</li>
+                    <li>1983: Richard Stallman starts the GNU Project to build a free Unix-like system</li>
+                </ul>
+                <li>1990s</li>
+                <ul>
+                    <li>Operating system support for networking and the Internet became standard</li>
+                    <li>Microsoft became dominant on desktop computers, especially after Windows 95</li>
+                    <li>1991: Linus Torvalds releases the Linux kernel. Combined with GNU tools, it becomes a complete free operating system (<a href="https://www.gnu.org/gnu/linux-and-gnu.html">GNU Project: Linux and GNU</a>, why some people call it GNU/Linux)</li>
+                    <li>Building software out of reusable pieces (object-oriented design) became popular</li>
+                    <li>Most commercial software was sold as ready-to-run programs without the source code (closed source)</li>
+                    <li>Free and open-source software, where anyone can read and change the code, became increasingly common</li>
+                </ul>
+            </ul>
+        <li>Mobile, Cloud, and Everywhere Computing (2000s to Today)</li>
+            <ul>
+                <li>2000s</li>
+                <ul>
+                    <li>Apple's Mac OS X (2001) moves the Mac onto a Unix-based system</li>
+                    <li>Linux becomes the most common operating system for web servers</li>
+                    <li>Virtualization lets one physical server run many virtual machines (covered in Week 14)</li>
+                    <li>Smartphones arrive: iPhone (2007) and Android (2008). Android is built on the Linux kernel</li>
+                </ul>
+                <li>2010s</li>
+                <ul>
+                    <li>Cloud computing: companies rent servers by the hour instead of buying them</li>
+                    <li>Containers (such as Docker) package an app with everything it needs to run</li>
+                    <li>Since 2017, every one of the world's 500 fastest supercomputers runs Linux (<a href="https://www.top500.org/statistics/list/">TOP500 List Statistics</a>, choose "Operating System Family")</li>
+                </ul>
+                <li>2020s</li>
+                <ul>
+                    <li>ARM processors, long used in phones, move into laptops and servers, such as Apple Silicon Macs and Windows on ARM</li>
+                    <li>Security moves into the hardware: Windows 11 requires TPM 2.0 and Secure Boot (covered in Week 12)</li>
+                    <li>Parts of the Linux kernel can now be written in Rust, a language designed to prevent many common security bugs</li>
+                    <li>AI assistants are being built into operating systems, such as Copilot in Windows and Apple Intelligence on Apple devices</li>
+                </ul>
+            </ul>
+        <li>Software</li>
+            <ul>
+                <li>Low-level language</li>
+                <ul>
+                    <li>Close to what the hardware understands, such as machine code (1s and 0s) and assembly language</li>
+                    <li>Fast, but hard for people to read and write</li>
+                </ul>
+                <li>High-level language</li>
+                <ul>
+                    <li>Reads more like English, such as Python, C, or Rust</li>
+                    <li>A program called a compiler or interpreter translates it into something the hardware understands</li>
+                </ul>
+                <li>Application software vs System software</li>
+                <li>These programs perform computations, control, manage, and carry out other important tasks.</li>
+            </ul>
+        <li>System Software</li>
+            <ul>
+                <li>The system software is the set of programs that control the activities and functions of the various hardware components, programming tools and abstractions, and other utilities to monitor the state of the computer system.</li>
+                <li>In short: the software that keeps the computer running, so that your apps can run</li>
+                <li>Three types of users can be identified: system programmers, application programmers, and end-users.</li>
+                <li>Examples:</li>
+                <ul>
+                    <li>The operating system itself</li>
+                    <li>Device Drivers, the translators that let the OS talk to a specific printer, graphics card, or Wi-Fi chip</li>
+                    <li>Firmware, the software built into hardware, such as UEFI, which starts the computer before the OS loads</li>
+                    <li><strong>Historical note:</strong> BIOS was the startup firmware on PCs for about 40 years. UEFI has replaced it on new computers (<a href="https://uefi.org/faq">UEFI Forum: UEFI FAQs</a>). Still worth knowing because many people (and settings menus) still call UEFI "the BIOS", and older machines you support on the job may still use it</li>
+                    <li>Utilities, such as backup tools, disk checkers, and package managers like apt and dnf on Linux</li>
+                </ul>
+            </ul>
+        <li>Application Software</li>
+            <ul>
+                <li>Application software is the programs people use to get things done</li>
+                <li>Application programs are developed by individuals and organizations for solving specific problems</li>
+                <li>Installed apps, which run directly on your operating system:</li>
+                <ul>
+                    <li>Web browsers, such as Chrome, Firefox, Safari, or Edge</li>
+                    <li>Games, such as those installed through Steam or a console store</li>
+                    <li>Media and creative apps, such as VLC, GIMP, or a video editor</li>
+                    <li>Phone apps, such as Spotify, Discord, or your bank's app</li>
+                </ul>
+                <li>Web apps, which run inside the browser instead of being installed (<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">MDN: How the web works</a>)</li>
+                <ul>
+                    <li>Email, such as Gmail or Outlook on the web</li>
+                    <li>Office tools, such as Google Docs or Microsoft 365 online</li>
+                    <li>Your school's learning system, such as Brightspace</li>
+                    <li>The browser is the installed app. The operating system manages the browser, and the browser runs the web app</li>
+                </ul>
+            </ul>
+        <li>Kernel</li>
+            <ul>
+                <li>Software that contains the core components of the operating system (<a href="https://www.redhat.com/en/topics/linux/what-is-the-linux-kernel">Red Hat: What is the Linux kernel?</a>)</li>
+                <li>It's the first part of the OS to load, and it stays in memory the whole time the computer is on</li>
+                <li>Main parts:</li>
+                <ul>
+                    <li>Processor scheduler, which decides which program runs next</li>
+                    <li>Memory manager, which hands out memory and keeps programs out of each other's space</li>
+                    <li>I/O manager, which handles input and output devices</li>
+                    <li>Interprocess communication (IPC) manager, which lets programs send messages to each other</li>
+                    <li>File system manager, which keeps track of files and folders</li>
+                </ul>
+                <li>Kernel designs</li>
+                <ul>
+                    <li>Monolithic kernel: everything runs together in one big program. Linux is monolithic, but it can load extra pieces (modules), such as a new driver, while it's running</li>
+                    <li>Microkernel: only the bare minimum runs in the kernel, and everything else runs as separate programs. More reliable if one piece crashes, but often slower</li>
+                    <li>Hybrid kernel: a mix of both. Windows and macOS use hybrid designs</li>
+                </ul>
+            </ul>
+        <li>Operating System Goals in General</li>
+            <ul>
+                <li>Efficiency, getting the most work out of the hardware</li>
+                <li>Robustness, not crashing when something goes wrong</li>
+                <li>Scalability, still working well when you add more processors, memory, or users</li>
+                <li>Extensibility, being able to add new features later</li>
+                <li>Portability, being able to run on different kinds of hardware</li>
+                <li>Security, keeping attackers out</li>
+                <li>Protection, keeping users and programs from damaging each other</li>
+                <li>Interactivity, responding quickly to the user</li>
+                <li>Usability, being easy for people to use</li>
+            </ul>
+        <li>User Goals</li>
+            <ul>
+                <li>Convenient to use</li>
+                <li>Easy to learn</li>
+                <li>Reliable</li>
+                <li>Safe</li>
+                <li>Fast</li>
+            </ul>
+        <li>System Goals</li>
+            <ul>
+                <li>Easy to design</li>
+                <li>Easy to implement and maintain</li>
+                <li>Flexible</li>
+                <li>Reliable</li>
+                <li>Error-free</li>
+                <li>Efficient</li>
+            </ul>
+        <li>User Interfaces</li>
+            <ul>
+                <li>Three levels of interface:</li>
+                <ul>
+                    <li>Graphical user interface (GUI)</li>
+                    <ul>
+                        <li>Windows, icons, menus, and a pointer</li>
+                        <li>Today this also includes touch screens and voice assistants</li>
+                        <li>On Linux, the GUI is a separate program you can swap out, such as GNOME or KDE Plasma</li>
+                    </ul>
+                    <li>Command level (also known as the shell)</li>
+                    <ul>
+                        <li>Shell</li>
+                        <ul>
+                            <li>Command-line interpreter: you type a command, and it runs it</li>
+                            <li>Common Linux shells are bash and zsh. Windows has PowerShell</li>
+                            <li>Most servers have no GUI at all, so IT jobs still use the shell every day</li>
+                        </ul>
+                    </ul>
+                    <li>System calls invoked from user programs</li>
+                    <ul>
+                        <li>This is how a program asks the kernel to do something for it, such as open a file or send data over the network</li>
+                        <li>Think of a restaurant: you (the program) can't walk into the kitchen (the hardware), so you give your order to the server (a system call)</li>
+                        <li>System calls are part of the Application Programming Interface (API)</li>
+                    </ul>
+                </ul>
+            </ul>
+        <li>Structure of an OS</li>
+            <ul>
+                <li>Basic Structure of an OS</li>
+                <li>Abstract View of an OS</li>
+                <ul>
+                    <li>Layers from the bottom up: hardware, kernel, system software, applications, and you</li>
+                </ul>
+            </ul>
+        <li>Services Provided by the OS</li>
+            <ul>
+                <li>Process Control, execution, scheduling, etc.</li>
+                <li>Communication between processes</li>
+                <li>File Manipulation</li>
+                <li>Device Manipulation</li>
+                <li>Information Maintenance, such as keeping the time, date, and system logs</li>
+                <li>Memory Management</li>
+                <li>Security and protection, such as user accounts and permissions</li>
+            </ul>
+        <li>Categories of Operating Systems</li>
+            <ul>
+                <li>Batch systems, in which a set of jobs are submitted in sequence for processing.</li>
+                <ul>
+                    <li>Still used today for big jobs with no one waiting on them, such as running payroll overnight or scheduled tasks (cron jobs) on Linux</li>
+                </ul>
+                <li>Interactive systems, which support computing for online users. The most common type of operating systems that support interactive computing is time-sharing, which are multi-user systems.</li>
+                <ul>
+                    <li>Your laptop and phone are interactive systems</li>
+                </ul>
+                <li>Real-time systems, which support application programs with very tight timing constraints (<a href="https://www.freertos.org/Documentation/01-FreeRTOS-quick-start/01-Beginners-guide/01-RTOS-fundamentals">FreeRTOS: RTOS fundamentals</a>)</li>
+                <ul>
+                    <li>Hard real-time: missing a deadline is a failure, such as a car's airbag or anti-lock brakes</li>
+                    <li>Soft real-time: missing a deadline is annoying but not dangerous, such as a video call stuttering</li>
+                </ul>
+                <li>Hybrid systems, which support batch and interactive computing.</li>
+            </ul>
+        <li>Operating System Families</li>
+            <ul>
+                <li>Windows</li>
+                <li>Unix and Unix-like</li>
+                <ul>
+                    <li>Linux, including Android and ChromeOS, which are built on the Linux kernel</li>
+                    <li>BSD, such as FreeBSD, found in some network equipment and game consoles</li>
+                    <li>macOS and iOS, built on Apple's Darwin, which has BSD roots. macOS is officially certified as Unix</li>
+                </ul>
+                <li>Mainframe systems, such as IBM z/OS, still run many banks, airlines, and government systems</li>
+            </ul>
+        <li>Windows</li>
+            <ul>
+                <li><a href="https://en.wikipedia.org/wiki/List_of_Microsoft_Windows_versions">List of Microsoft Windows versions (Wikipedia)</a></li>
+                <li><a href="https://web.archive.org/web/20160204065151/http://www.neowin.net/news/trivia-tuesday-a-microsoft-family-tree">A Microsoft family tree (archived copy, covers versions up to 2012)</a></li>
+                <li><a href="https://www.microsoft.com/en-us/windows/end-of-support">Microsoft: End of support for Windows 10, Windows 8.1, and Windows 7</a></li>
+            </ul>
+        <li>Unix and Unix-Like</li>
+            <ul>
+                <li><a href="https://en.wikipedia.org/wiki/File:Unix_history-simple.svg">Simplified Unix family tree (Wikipedia)</a></li>
+                <li><a href="https://www.levenez.com/unix/">Éric Lévénez's full Unix history chart</a></li>
+            </ul>
+        <li>An example of a sub-tree: Linux distributions</li>
+            <ul>
+                <li>A distribution (distro) is the Linux kernel bundled with tools, a GUI, and apps</li>
+                <li>Many distros are built on other distros. For example, Linux Mint is built on Ubuntu, which is built on Debian</li>
+                <li><a href="https://github.com/FabioLolix/LinuxTimeline">Linux Distributions Timeline</a></li>
+            </ul>
+        <li>Operating Systems Today</li>
+            <ul>
+                <li>Desktop and laptop</li>
+                <ul>
+                    <li>Windows 11 (Microsoft)</li>
+                    <li>macOS (Apple)</li>
+                    <li>Linux distributions, such as Ubuntu, Fedora, and Linux Mint</li>
+                    <li>ChromeOS (Google), common on school laptops</li>
+                </ul>
+                <li>Servers and cloud</li>
+                <ul>
+                    <li>Linux distributions, such as Red Hat Enterprise Linux (RHEL), Ubuntu Server, and Debian</li>
+                    <li>Windows Server</li>
+                    <li>FreeBSD</li>
+                    <li>IBM z/OS on mainframes (this is the modern version of OS/390)</li>
+                </ul>
+                <li>Mobile</li>
+                <ul>
+                    <li>Android (Google, built on Linux, see <a href="https://source.android.com/docs/core/architecture/kernel">Android Open Source Project: Kernel overview</a>)</li>
+                    <li>iOS and iPadOS (Apple)</li>
+                </ul>
+                <li>TVs, cars, and smart devices</li>
+                <ul>
+                    <li>Full operating systems: Google TV and Android TV, Samsung Tizen, LG webOS, Android Automotive, and Automotive Grade Linux</li>
+                    <li>Small real-time operating systems: FreeRTOS and Zephyr, found in sensors, smart plugs, and fitness trackers</li>
+                </ul>
+                <li>Every operating system version eventually stops getting security updates (end of life). For example, Microsoft ended support for Windows 10 in October 2025. You can look up any version on <a href="https://endoflife.date/">endoflife.date</a></li>
+            </ul>
+        <li>Historical and Legacy Operating Systems</li>
+            <ul>
+                <li><strong>Historical note:</strong> These were major operating systems, but few or no new systems use them today:</li>
+                <ul>
+                    <li>Older Windows versions: 98, Me, CE, 2000, XP, Vista, 7, and 8</li>
+                    <li>Solaris (Sun Microsystems, now Oracle)</li>
+                    <li>OSF/1 (OSF, DEC)</li>
+                    <li>IRIX (Silicon Graphics)</li>
+                    <li>OS/2 (IBM)</li>
+                    <li>VMS (DEC/Compaq/HP), still sold today as OpenVMS by VMS Software</li>
+                </ul>
+                <li>Still important because replacing old systems is expensive or risky, so companies often keep them running for years, such as a factory machine or medical device that only works with Windows XP. IT workers need to recognize these systems, and know why running an OS that no longer gets security updates is a risk</li>
+            </ul>
+        <li>Current Trends</li>
+            <ul>
+                <li>Middleware</li>
+                <ul>
+                    <li>Software that connects other programs, often over a network and between different kinds of machines</li>
+                </ul>
+                <li>Web services and cloud services</li>
+                <ul>
+                    <li>Ready-to-use pieces of software on the Internet, such as maps, payments, or logins, that other apps can use</li>
+                </ul>
+                <li>Cloud computing, where the OS runs on rented servers in someone else's data center</li>
+                <li>Virtual machines (VMs) and containers</li>
+                <ul>
+                    <li>A VM is a software version of a whole computer (covered in Week 14)</li>
+                    <li>A container shares the host's kernel but keeps each app in its own box</li>
+                </ul>
+                <li>Embedded operating systems and the Internet of Things (IoT)</li>
+                <li>Mobile</li>
+                <li>Distributed Systems (covered in Week 14)</li>
+                <li>Security built into hardware, and memory-safe languages such as Rust</li>
+                <li>AI features built into the operating system</li>
+            </ul>
+        <li>Mobile Operating Systems</li>
+            <ul>
+                <li>A mobile operating system controls a mobile device, such as a smartphone, tablet, or smartwatch (<a href="https://source.android.com/docs/setup/about">Android Open Source Project: AOSP overview</a>)</li>
+                <li><strong>Historical note:</strong> Early mobile operating systems were much smaller and simpler than desktop ones. Today Android and iOS are full operating systems, built on the same foundations as Linux and macOS. Still worth knowing because it explains why phones now need the same security updates as laptops</li>
+                <li>Mobile operating systems focus on:</li>
+                <ul>
+                    <li>Battery life</li>
+                    <li>Wireless connections, such as cellular, Wi-Fi, and Bluetooth</li>
+                    <li>Touch screens</li>
+                    <li>Keeping apps separated from each other for security (sandboxing)</li>
+                </ul>
+            </ul>
+        <li>Embedded Operating Systems</li>
+            <ul>
+                <li>An embedded system is a computer built inside another device to do a specific job (<a href="https://www.yoctoproject.org/">The Yocto Project</a>, a Linux Foundation project for building Linux for embedded devices)</li>
+                <li>Embedded systems range from tiny to very powerful</li>
+                <ul>
+                    <li>Small controllers (microcontrollers): run no operating system, or a small real-time operating system such as FreeRTOS or Zephyr</li>
+                    <ul>
+                        <li>Examples: a microwave, a car's airbag or anti-lock brake controller, a fitness tracker, a smart light bulb</li>
+                        <li>Very compact, very efficient, and very specialized</li>
+                        <li>Many have hard timing deadlines, so they use a real-time operating system</li>
+                    </ul>
+                    <li>Powerful devices: run a full operating system, usually based on Linux</li>
+                    <ul>
+                        <li>Smart TVs and streaming sticks run full operating systems such as Google TV, Tizen, or webOS, and install apps like a phone does (see the <a href="https://developer.android.com/tv">Android TV</a> and <a href="https://webostv.developer.lge.com/">LG webOS TV</a> developer sites)</li>
+                        <li>Car dashboards and infotainment screens run full operating systems such as <a href="https://source.android.com/docs/automotive">Android Automotive</a>, <a href="https://www.automotivelinux.org/">Automotive Grade Linux</a>, or QNX</li>
+                        <li>Routers, smart speakers, and game consoles</li>
+                    </ul>
+                </ul>
+                <li>Connected cars can be hacked remotely: in 2015, researchers took control of a Jeep through its entertainment system over the internet (Week 13, Networking)</li>
+                <li>A modern car has both: a full operating system for the screen and maps, and dozens of small real-time controllers for things like brakes, airbags, and the engine</li>
+            </ul>
+        <li>Internet of Things (IoT)</li>
+            <ul>
+                <li>Everyday devices that connect to the Internet, such as smart doorbells, thermostats, speakers, plugs, cameras, and appliances (<a href="https://www.ibm.com/think/topics/internet-of-things">IBM: What is the Internet of Things?</a>)</li>
+                <li>Most IoT devices are embedded systems, so they run anything from a tiny real-time operating system to full Linux</li>
+                <li>Challenges</li>
+                <ul>
+                    <li>Hacking: once a device is on the internet, it can be attacked from anywhere. In 2016, the Mirai malware took over home routers and cameras that still had their default passwords, more in Week 13, Networking</li>
+                    <li>Security: many devices ship with weak default passwords, and some never get security updates (<a href="https://www.nist.gov/itl/applied-cybersecurity/nist-cybersecurity-iot-program">NIST Cybersecurity for IoT Program</a>)</li>
+                    <li>Short support life: a company can stop updating a device, or shut down the app it needs, while it still works</li>
+                    <li>Brands that don't work together. <a href="https://csa-iot.org/all-solutions/matter/">Matter</a> is a standard, released in 2022, so devices from different companies can work together</li>
+                </ul>
+                <li>Want to see IoT in action? Check out my <a href="/SmartHome/smarthomewelcome.html">Smart Home Project</a></li>
+            </ul>
+        <li>System Implementation</li>
+            <ul>
+                <li>Traditionally written in assembly language, operating systems can now be written in higher-level languages.</li>
+                <li>Unix was one of the first, rewritten in C in 1973. Linux, Windows, and macOS are still mostly written in C and C++</li>
+                <li>Code written in a high-level language:</li>
+                <ul>
+                    <li>can be written faster.</li>
+                    <li>is more compact.</li>
+                    <li>is easier to understand and debug.</li>
+                </ul>
+                <li>An operating system is far easier to port (move to some other hardware) if it is written in a high-level language. This is why Linux runs on everything from a Raspberry Pi to a supercomputer</li>
+                <li>New trend: memory-safe languages such as Rust, which stop many security bugs before they happen. Since 2022, parts of the Linux kernel can be written in Rust (<a href="https://docs.kernel.org/rust/index.html">Linux kernel documentation: Rust</a>)</li>
+            </ul>
+    </ul>
+</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:
+    <ul>
+        <li>Discussion: how many operating systems did you use today? Think about phones, cars, TVs, and appliances.</li>
+        <li>Activity: Find out which operating system and version your phone and your computer run. Look them up on <a href="https://endoflife.date/">endoflife.date</a>. Are they still getting security updates? When will they stop?</li>
+        <li>Activity: Pick a Linux distribution you've heard of, such as Ubuntu, Linux Mint, or Fedora. Find it on the <a href="https://github.com/FabioLolix/LinuxTimeline">Linux Distributions Timeline</a>. Which distro is it built on?</li>
+        <li>Discussion: Linux runs on every one of the 500 fastest supercomputers, most web servers, and most phones (through Android), but only a small share of desktop computers. Why do you think that is?</li>
+        <li>Discussion: A local business still uses a Windows 7 computer to run an expensive machine, and the machine's software won't run on anything newer. What are the risks, and what could they do about it?</li>
+    </ul>
+</p>
+
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

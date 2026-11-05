@@ -1,0 +1,202 @@
+---
+title: Deadlock
+layout: opsys
+---
+<!--Learning Outcomes for this topic-->
+<h1>Deadlock</h1>
+<p>Learning outcomes:
+    <ul>
+        <li>Define deadlock, livelock, and indefinite postponement, using everyday examples and the dining philosophers</li>
+        <li>Identify the four necessary conditions for deadlock, and explain how breaking one prevents it</li>
+        <li>Compare deadlock prevention, avoidance, detection, and recovery, and apply the Banker's algorithm to a simple example</li>
+        <li>Describe how real systems, such as Linux, Windows, and databases, handle deadlock today</li>
+    </ul>
+</p>
+
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+
+<!--Download PowerPoint-->
+<p>
+    <a href="/OperatingSystems/CIS121 Week 7 Deadlock.pptx">Would you like to download my PowerPoint to follow along?</a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<p>
+    <ul>
+        <li>Deadlock</li>
+            <ul>
+                <li>Deadlock: processes are each waiting for something that will never happen, because they're waiting on each other</li>
+                <li>System deadlock: one or more processes are stuck this way</li>
+                <li>Like gridlock: every car is waiting for the car ahead to move, so nobody moves</li>
+            </ul>
+        <li>Deadlock in Spooling Systems</li>
+            <ul>
+                <li>A spooler holds print jobs in a waiting area (a spool) until the printer is ready</li>
+                <li>If the spool fills up with half-finished jobs, the printer waits for a whole job and the jobs wait for space</li>
+                <li>Fix: stop taking in new jobs when the spool is nearly full, and start printing before a job is finished</li>
+                <li>Video streaming uses the same idea: it starts playing before the whole video has downloaded (Week 6, bounded buffer)</li>
+            </ul>
+        <li>Examples of Deadlock</li>
+            <ul>
+                <li>Two programs each need the same two files</li>
+                <ul>
+                    <li>Program A opens the spreadsheet and waits for the report. Program B opens the report and waits for the spreadsheet</li>
+                </ul>
+                <li>Two bank transfers at the same moment</li>
+                <ul>
+                    <li>One moves money from account 1 to 2 and locks account 1 first. The other moves money from 2 to 1 and locks account 2 first. Each waits for the other's lock</li>
+                </ul>
+                <li>Everyday versions: two roommates, one holding the TV remote and waiting for the charger, the other holding the charger and waiting for the remote</li>
+                <li><strong>Historical note:</strong> textbooks often use two tape drives. Still worth knowing because the example works the same with any two resources</li>
+            </ul>
+        <li>Dining Philosophers: A Recap</li>
+            <ul>
+                <li>Five philosophers, five chopsticks, and each needs both chopsticks next to them to eat (Week 6)</li>
+                <li>A good solution must:</li>
+                <ul>
+                    <li>Never deadlock</li>
+                    <li>Never let anyone starve</li>
+                    <li>Never let two philosophers use the same chopstick at once (mutual exclusion)</li>
+                </ul>
+            </ul>
+        <li>Dining Philosophers: A Solution</li>
+            <ul>
+                <li>Number the chopsticks 1 to 5, and every philosopher picks up the lower-numbered chopstick first</li>
+                <li>Then nobody can be waiting in a full circle, so deadlock is impossible</li>
+                <li>This is called resource ordering. It breaks the circular wait condition (below), and real systems use it too</li>
+                <li>Several earlier attempts didn't work. They led to deadlock, to everyone trying and failing over and over (livelock), or to only one person eating at a time (<a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD310.html">E.W. Dijkstra: Hierarchical ordering of sequential processes (EWD 310), where the problem first appeared</a>)</li>
+                <ul>
+                    <li>Curious about those attempts and how the solutions improved? See Dijkstra's original paper above, or this overview (<a href="https://en.wikipedia.org/wiki/Dining_philosophers_problem">Wikipedia: Dining philosophers problem</a>)</li>
+                </ul>
+            </ul>
+        <li>Starvation and Livelock</li>
+            <ul>
+                <li>Indefinite postponement (starvation): a process waits forever because the system keeps choosing others</li>
+                <ul>
+                    <li>Fixed with aging: raise its priority the longer it waits (Week 5)</li>
+                </ul>
+                <li>Livelock: processes keep reacting to each other, so they're busy but make no progress</li>
+                <ul>
+                    <li>Like two people in a hallway who keep stepping the same way to let each other pass</li>
+                </ul>
+                <li>Deadlock: nobody moves. Livelock: everybody moves, but nobody gets anywhere</li>
+            </ul>
+        <li>Resource Concepts</li>
+            <ul>
+                <li>Preemptible resources can be taken away without losing work</li>
+                <ul>
+                    <li>The CPU and memory: the OS can pause a process and give them to someone else</li>
+                </ul>
+                <li>Nonpreemptible resources cannot be taken away without losing work</li>
+                <ul>
+                    <li>A printer halfway through a page, a file in the middle of being saved, or a lock on a bank account mid-transfer</li>
+                </ul>
+                <li>Deadlocks happen over nonpreemptible resources</li>
+            </ul>
+        <li>Four Necessary Conditions for Deadlock</li>
+            <ul>
+                <li>Deadlock can only happen if all four are true at once:</li>
+                <ul>
+                    <li>Mutual exclusion: only one process can use the resource at a time. Only one person can hold the remote</li>
+                    <li>Hold and wait: a process keeps what it has while waiting for more. Holding the remote while waiting for the charger</li>
+                    <li>No preemption: you can't take a resource away. Nobody grabs the remote out of someone's hand</li>
+                    <li>Circular wait: a circle of processes, each waiting on the next. Each roommate waits on the other</li>
+                </ul>
+                <li>Break any one of the four, and deadlock cannot happen</li>
+            </ul>
+        <li>Deadlock Prevention</li>
+            <ul>
+                <li>Prevention: design the system so one of the four conditions can never be true</li>
+                <li>Mutual exclusion usually can't be removed, since some things really can only be used by one at a time</li>
+                <li>Deny hold and wait: ask for everything you need at once. Wasteful, because resources sit unused</li>
+                <li>Deny no preemption: take resources away when needed. Processes may lose work and have to restart</li>
+                <li>Deny circular wait: number the resources and always request them in order. Usually the most efficient choice, and the dining philosophers solution</li>
+            </ul>
+        <li>Deadlock Avoidance</li>
+            <ul>
+                <li>Avoidance: before granting a request, check whether it could lead to deadlock later. If it could, make the process wait</li>
+                <li>Safe state: the OS can guarantee every process will be able to finish</li>
+                <li>Unsafe state: not deadlocked yet, but the OS can't guarantee everyone finishes</li>
+                <li>Dijkstra's Banker's algorithm only grants requests that keep the system in a safe state (<a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD623.html">E.W. Dijkstra: The mathematics behind the Banker's Algorithm (EWD 623)</a>)</li>
+                <ul>
+                    <li>Like a bank that only lends money if it can still cover every customer's maximum loan</li>
+                </ul>
+            </ul>
+        <li>Banker's Algorithm: An Example</li>
+            <ul>
+                <li>The system has 12 of a resource. Three processes each say up front the most they will ever need</li>
+                <li>P1: needs at most 4, holds 1, may still ask for 3</li>
+                <li>P2: needs at most 6, holds 4, may still ask for 2</li>
+                <li>P3: needs at most 8, holds 5, may still ask for 3</li>
+                <li>10 are in use, so 2 are free. This is safe: P2 can finish with the 2 free ones and return 6. Then P1 can finish, and then P3</li>
+                <li>If P1 asks for 1 more now, only 1 would be free, and no process could be sure to finish. That would be unsafe, so P1 has to wait</li>
+            </ul>
+        <li>Weaknesses of the Banker's Algorithm</li>
+            <ul>
+                <li>It needs a fixed number of resources and a fixed group of processes</li>
+                <li>Every process must know its maximum needs in advance</li>
+                <li>Requests are only promised to be granted within some "finite time", which could be a long wait</li>
+                <li>These rules don't fit real computers, where programs start and stop all the time, so it's rarely used as is</li>
+            </ul>
+        <li>Deadlock Detection</li>
+            <ul>
+                <li>Detection: let deadlocks happen, notice them, then fix them</li>
+                <li>The OS keeps a graph of who is waiting for whom (a wait-for graph). A circle in the graph means deadlock</li>
+                <li>The check can run every time a resource is requested, which catches deadlock early but adds overhead, or every so often</li>
+                <li>Detection finds which processes and resources are involved, so recovery knows what to fix</li>
+            </ul>
+        <li>A Wait-For Graph</li>
+            <ul>
+                <li>Diagram: P1 waits for P2, P2 waits for P3, and P3 waits for P1. The arrows form a circle, which means these three processes are deadlocked</li>
+            </ul>
+        <li>Deadlock Recovery</li>
+            <ul>
+                <li>Stop processes: end all of them, or one at a time until the circle is broken</li>
+                <li>Take resources back: give a resource to another process, then let the first one try again</li>
+                <li>Roll back: return a process to a saved checkpoint and restart it from there (File Systems week)</li>
+                <li>Suspend and resume: put a process on hold without losing its work</li>
+            </ul>
+        <li>Choosing Which Process to Stop</li>
+            <ul>
+                <li>Things to consider:</li>
+                <ul>
+                    <li>Its priority</li>
+                    <li>How long it has run, and how much it has left</li>
+                    <li>What resources it holds, and what it still needs</li>
+                    <li>How many processes have to be stopped</li>
+                    <li>Whether someone is waiting on it, like an open app, or it is a background job</li>
+                </ul>
+                <li>Watch out for starvation: if the same process is picked every time, it never finishes</li>
+            </ul>
+        <li>What Real Systems Do</li>
+            <ul>
+                <li>Linux and Windows mostly don't stop deadlocks between your apps. Deadlocks are rare, and the checks would slow everything down, so programs are left to avoid them (the ostrich approach)</li>
+                <ul>
+                    <li>If an app freezes this way, you force quit it (Week 2)</li>
+                </ul>
+                <li>Inside the kernel, Linux uses a tool called lockdep to catch locks taken in the wrong order before they cause a deadlock (<a href="https://docs.kernel.org/locking/lockdep-design.html">Linux kernel documentation: Runtime locking correctness validator (lockdep)</a>)</li>
+                <li>Databases detect deadlocks and cancel one of the transactions involved (<a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL: Explicit locking and deadlocks</a>)</li>
+                <ul>
+                    <li>That's why an app sometimes says "something went wrong, please try again" (<a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide">Microsoft: SQL Server deadlocks guide</a>)</li>
+                </ul>
+            </ul>
+    </ul>
+</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:
+    <ul>
+        <li>Discussion: describe a deadlock from everyday life, such as a four-way stop or a traffic jam. Which of the four conditions does it meet?</li>
+        <li>Activity: think of a deadlock in a group project, a shared apartment, or at work. Describe who was holding what and waiting for what. Which one of the four conditions would you break to fix it, and how?</li>
+        <li>Activity: work through the Banker's algorithm example. Then try a new request: P3 asks for 2 more. Would you grant it? Show why the system would be safe or unsafe</li>
+        <li>Discussion: deadlock and livelock both mean nothing gets done. Using the hallway example, explain the difference. Can you think of another everyday livelock?</li>
+        <li>Discussion: Linux and Windows mostly don't prevent deadlocks between apps, but databases do detect them. Why do you think they made different choices?</li>
+    </ul>
+</p>
+
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

@@ -1,0 +1,265 @@
+---
+title: Performance and Processor Design
+layout: opsys
+---
+<!--Learning Outcomes for this topic-->
+<h1>Performance and Processor Design</h1>
+<p>Learning outcomes:
+    <ul>
+        <li>Describe common performance measures, such as throughput, response time, and utilization, and why GHz alone does not show how fast a computer is</li>
+        <li>Compare ways to evaluate performance, including benchmarks, monitoring, and simulation, and judge whether a benchmark result can be trusted</li>
+        <li>Identify bottlenecks and saturation, and explain how feedback loops affect performance</li>
+        <li>Explain how instruction sets such as x86 and ARM differ, and why programs built for one do not run directly on the other</li>
+    </ul>
+</p>
+
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+
+<!--Download PowerPoint-->
+<p>
+    <a href="/OperatingSystems/CIS121 Week 3 Performance and Processor Design.pptx">Would you like to download my PowerPoint to follow along?</a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<p>
+    <ul>
+        <li>Performance</li>
+            <ul>
+                <li>Performance measures how well a system does its job</li>
+                <li>You usually need several measures, because "fast" can mean different things</li>
+                <li>Performance matters to people buying computers, people building software and systems, and everyday users</li>
+                <li>It depends on the software, especially the operating system, and the hardware, especially the processor</li>
+            </ul>
+        <li>Why GHz Alone Doesn't Tell You How Fast a Computer Is</li>
+            <ul>
+                <li><strong>Historical note:</strong> for years, clock speed (GHz) was the number everyone compared. Still worth knowing because it's still printed on every spec sheet</li>
+                <li>Today, speed also depends on:</li>
+                <ul>
+                    <li>How many cores there are, and how much work each clock tick gets done (<a href="https://www.ibm.com/think/topics/central-processing-unit">IBM: What is a CPU?</a>)</li>
+                    <li>Cache: small, very fast memory right on the processor</li>
+                    <li>Memory and storage: for many tasks, an SSD makes a bigger difference than a faster processor</li>
+                    <li>Heat: chips slow themselves down when they get too hot (thermal throttling)</li>
+                    <li>Software: an efficient operating system and apps</li>
+                </ul>
+                <li>That's why we test with benchmarks instead of comparing numbers on a box</li>
+            </ul>
+        <li>Why Performance Monitoring and Evaluation Are Needed</li>
+            <ul>
+                <li>Common reasons to evaluate performance:</li>
+                <ul>
+                    <li>Selection: choosing which system to buy</li>
+                    <li>Projection: predicting how a system that doesn't exist yet will perform</li>
+                    <li>Monitoring: watching a running system to find problems</li>
+                </ul>
+                <li>Useful when building a system, deciding whether to buy or upgrade, and tuning a system to run better</li>
+            </ul>
+        <li>Performance: External Goals</li>
+            <ul>
+                <li>Goals you can measure from the outside, without looking inside the system</li>
+                <ul>
+                    <li>Throughput: get the most work done</li>
+                    <li>Response time: respond quickly</li>
+                    <li>Fairness: every user and process gets a fair share</li>
+                    <li>Battery life and power use: get the most work done per watt</li>
+                </ul>
+                <li>These goals often conflict. Running faster usually uses more battery</li>
+            </ul>
+        <li>Performance: Internal Goals</li>
+            <ul>
+                <li>Goals for the parts inside the computer</li>
+                <ul>
+                    <li>CPU utilization: the percent of time the CPU is busy</li>
+                    <li>Disk utilization: the percent of time the drive is busy</li>
+                    <li>Disk access time: how long one disk request takes</li>
+                </ul>
+                <li>Busy isn't always good: 100% disk use in Task Manager usually means things are waiting</li>
+            </ul>
+        <li>Performance Measures</li>
+            <ul>
+                <li>Absolute measures can be counted, like throughput. Relative measures are judgments, like ease of use</li>
+                <li>Turnaround time: from submitting a job to getting the result</li>
+                <li>Response time: from pressing a key or clicking until the system responds</li>
+                <li>System reaction time: from a request until it first gets CPU time</li>
+            </ul>
+        <li>Performance Measures Examples</li>
+            <ul>
+                <li>Variance in response time: how consistent response times are. A system that's usually fast but sometimes freezes feels slow</li>
+                <li>Throughput: work done per unit of time</li>
+                <li>Workload: the amount of work given to the system</li>
+                <li>Capacity: the most throughput the system can handle</li>
+                <li>Utilization: the fraction of time a resource is in use</li>
+            </ul>
+        <li>Performance Evaluation Techniques</li>
+            <ul>
+                <li>Different techniques for different purposes</li>
+                <ul>
+                    <li>Some test the whole system, and others test one part</li>
+                    <li>A thorough evaluation uses more than one technique</li>
+                </ul>
+                <li>Before you start, decide:</li>
+                <ul>
+                    <li>What you're measuring (the metrics)</li>
+                    <li>Under what workload</li>
+                    <li>And why: what question are you trying to answer?</li>
+                </ul>
+            </ul>
+        <li>Evaluation Techniques at a Glance</li>
+            <ul>
+                <li>A table in the PowerPoint sums up the main techniques: trace, profile, timing, microbenchmarks, application-specific evaluation, analytic modeling, benchmarks, synthetic programs, simulation, and performance monitoring</li>
+            </ul>
+        <li>Measuring a Real System</li>
+            <ul>
+                <li>Benchmarks: run a standard test and compare the score</li>
+                <li>Monitoring: watch a running system with tools like Task Manager or top</li>
+                <li>Profiling: find which parts of the OS or a program use the most time</li>
+                <li>Tracing: record every request, to replay or study later</li>
+                <li>Timings and microbenchmarks: measure one small thing, like how long it takes to start a process</li>
+            </ul>
+        <li>Predicting Performance</li>
+            <ul>
+                <li>Simulation: a computer model of the system, useful before it's built</li>
+                <ul>
+                    <li>Results must be checked against the real system, and bugs in the model give wrong answers</li>
+                </ul>
+                <li>Analytic models: math models, such as queuing theory (the math of waiting in lines)</li>
+                <ul>
+                    <li>Fast, but real systems are often too complex to model exactly</li>
+                </ul>
+                <li>Synthetic programs: fake programs built to test one part, such as memory speed</li>
+            </ul>
+        <li>Benchmarks</li>
+            <ul>
+                <li>Run a standard program and time it, so systems can be compared fairly</li>
+                <li>A good benchmark gives nearly the same result each run, and matches what you'll actually use the system for</li>
+                <li>Industry standards: SPEC for processors and servers, and TPC for databases (<a href="https://www.spec.org/">SPEC</a>)</li>
+                <li>Ones you may see in reviews: Geekbench, Cinebench, and 3DMark (<a href="https://www.3dmark.com/">3DMark</a>)</li>
+                <li>On Linux: the free Phoronix Test Suite (<a href="https://www.phoronix-test-suite.com/">Phoronix Test Suite</a>)</li>
+            </ul>
+        <li>Can You Trust a Benchmark?</li>
+            <ul>
+                <li>Some companies have tuned devices to score higher on benchmarks than in normal use</li>
+                <ul>
+                    <li>In 2026, UL, the maker of 3DMark, delisted the RedMagic 11 Pro phones. They spotted the benchmark app by name and scored up to 24% higher (<a href="https://benchmarks.ul.com/news/3dmark-delisting-of-redmagic-11-pro-phones">UL: 3DMark delisting of REDMAGIC 11 Pro phones</a>)</li>
+                </ul>
+                <li>Ask who ran the test, and why</li>
+                <li>Check whether real-world tests agree with the benchmark score</li>
+            </ul>
+        <li>Performance Monitoring</li>
+            <ul>
+                <li>Monitoring finds slow spots that administrators and developers can fix</li>
+                <li>Software monitors</li>
+                <ul>
+                    <li>Windows: Task Manager, Resource Monitor, and Performance Monitor (<a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/perfmon">Microsoft: perfmon</a>)</li>
+                    <li>macOS: Activity Monitor (<a href="https://support.apple.com/guide/activity-monitor/welcome/mac">Apple: Activity Monitor User Guide</a>)</li>
+                    <li>Linux: top, htop, free (memory), vmstat, iostat (drives), and the /proc folder (<a href="https://man7.org/linux/man-pages/man8/vmstat.8.html">Linux manual page: vmstat</a>)</li>
+                    <li>Monitors use resources themselves, so they can change the results slightly</li>
+                </ul>
+                <li>Hardware monitors</li>
+                <ul>
+                    <li>Counters built into the processor record events like cache misses</li>
+                    <li>On Linux, the perf tool reads them (<a href="https://perfwiki.github.io/">perf wiki</a>)</li>
+                </ul>
+            </ul>
+        <li>Bottlenecks and Saturation</li>
+            <ul>
+                <li>Bottleneck: the slowest part, holding everything else back</li>
+                <ul>
+                    <li>Work arrives faster than it can be handled</li>
+                    <li>Fixing one bottleneck can reveal the next one</li>
+                </ul>
+                <li>Everyday examples</li>
+                <ul>
+                    <li>Task Manager shows the disk at 100% while everything feels slow</li>
+                    <li>RAM is full, so the system starts using the drive as extra memory (swapping)</li>
+                    <li>Slow Wi-Fi makes a fast computer feel slow online</li>
+                </ul>
+                <li>Saturated resource: so busy that processes get in each other's way. When memory is saturated, it's called thrashing (Week 11)</li>
+            </ul>
+        <li>Feedback Loops</li>
+            <ul>
+                <li>Feedback loop: information about how busy the system is changes where new work goes</li>
+                <li>Negative feedback pushes things back toward balance (negative doesn't mean bad)</li>
+                <ul>
+                    <li>Like a maps app: when one road jams up, it sends drivers another way, so the jam doesn't get worse (<a href="https://blog.google/products-and-platforms/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/">Google: How AI helps predict traffic and determine routes</a>)</li>
+                    <li>In a computer: when one server's line is long, new work goes to a less busy one</li>
+                </ul>
+                <li>Positive feedback pushes things further the same way, and can be misleading</li>
+                <ul>
+                    <li>If the CPU looks idle, the scheduler may add more processes</li>
+                    <li>But low CPU use can be caused by thrashing, so adding processes makes it even worse</li>
+                </ul>
+            </ul>
+        <li>What Is an Instruction Set?</li>
+            <ul>
+                <li>An instruction set is the list of basic commands a processor understands, such as add, compare, or load from memory</li>
+                <li>Programs are translated (compiled) into machine code: the 1s and 0s for one instruction set</li>
+                <li>The two big families today are x86 and ARM</li>
+                <li>An operating system has to be built separately for each one. That's why Linux distros offer x86 (amd64) and ARM (arm64) versions (<a href="https://www.debian.org/ports/">Debian: Ports</a>)</li>
+            </ul>
+        <li>CISC and RISC</li>
+            <ul>
+                <li>CISC (complex instruction set computer): many instructions, some doing a lot of work in one step</li>
+                <ul>
+                    <li>x86 processors from Intel and AMD</li>
+                </ul>
+                <li>RISC (reduced instruction set computer): fewer, simpler instructions that each run very fast</li>
+                <ul>
+                    <li>ARM and RISC-V processors (<a href="https://www.arm.com/architecture/cpu">Arm: CPU architecture</a>)</li>
+                </ul>
+                <li>The line has blurred: modern x86 chips break complex instructions into simpler, RISC-like steps inside</li>
+            </ul>
+        <li>RISC and CISC: The Classic Comparison</li>
+            <ul>
+                <li><strong>Historical note:</strong> a classic comparison table (in the PowerPoint) is from the mid-2000s. It compares instruction length, how instructions are decoded, how many instructions and registers there are, and how well each handles pipelining. Its examples (Pentium, Athlon, MIPS, SPARC, G5) are mostly retired</li>
+                <li>Still worth knowing because terms like pipelining and registers are still used today</li>
+            </ul>
+        <li>Processors Today</li>
+            <ul>
+                <li>x86-64 (Intel and AMD): most Windows PCs, older Macs, and many servers</li>
+                <li>ARM: almost every phone and tablet, Apple silicon Macs, Windows on ARM laptops, and cloud servers like AWS Graviton (<a href="https://aws.amazon.com/ec2/graviton/">AWS Graviton</a>)</li>
+                <ul>
+                    <li>Known for good performance per watt, which means long battery life</li>
+                </ul>
+                <li>RISC-V: an open design anyone can use without paying license fees, growing especially in small and embedded devices (<a href="https://riscv.org/about/">RISC-V International: About RISC-V</a>)</li>
+            </ul>
+        <li>Why Programs Don't Just Swap Between ARM and x86</li>
+            <ul>
+                <li>A program's machine code is written for one instruction set, like a recipe in a language the cook can't read</li>
+                <li>Ways around it:</li>
+                <ul>
+                    <li>Translation (emulation): Rosetta 2 on Macs, and Prism on Windows. Works for most apps, but can be slower (<a href="https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation">Microsoft: How emulation works on Arm</a>)</li>
+                    <li>Apps built for both: Apple's Universal apps (<a href="https://support.apple.com/en-us/102527">Apple: Using Intel-based apps on a Mac with Apple silicon</a>)</li>
+                    <li>Rebuild the program for each type: Linux distros offer separate packages</li>
+                </ul>
+                <li>Web apps, and programs in languages like Python and Java, run anywhere, because the browser or the language translates for them</li>
+                <li>What still breaks: drivers can't be translated, so some printers, and games whose anti-cheat runs as a driver, may not work on ARM laptops</li>
+            </ul>
+        <li>Beyond the CPU</li>
+            <ul>
+                <li>GPUs (graphics processing units): thousands of small cores, built for graphics and now also used for AI (<a href="https://www.ibm.com/think/topics/gpu">IBM: What is a GPU?</a>)</li>
+                <li>NPUs (neural processing units): chips built for AI tasks, now in many laptops and phones (<a href="https://learn.microsoft.com/en-us/windows/ai/npu-devices/">Microsoft: Copilot+ PCs developer guide</a>)</li>
+                <ul>
+                    <li>Windows Copilot+ PCs require one, and Apple calls theirs the Neural Engine</li>
+                </ul>
+                <li>The OS has to decide which work goes to which chip, and manage the power each one uses</li>
+            </ul>
+    </ul>
+</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:
+    <ul>
+        <li>Discussion: what makes a computer feel slow? Which of the performance measures from this week would show the problem?</li>
+        <li>Activity: open Task Manager (Windows), Activity Monitor (Mac), or htop (Linux), then open a big app or game. Watch the CPU, memory, and disk. Which one hits its limit first? That is your bottleneck</li>
+        <li>Activity: find out what processor your phone and your computer use. Is each one ARM or x86? On Windows, look in Settings, System, About. On a Mac, choose About This Mac. On Linux, run uname -m (x86_64 means x86, aarch64 means ARM)</li>
+        <li>Discussion: a phone review says one phone scored 20% higher on a benchmark than another. What questions would you ask before believing it means the phone is 20% faster?</li>
+        <li>Discussion: you want to play a Windows game on a new ARM laptop. What might work, what might not, and why?</li>
+    </ul>
+</p>
+
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

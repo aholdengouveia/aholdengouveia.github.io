@@ -1,0 +1,353 @@
+---
+title: File Systems
+layout: opsys
+---
+<!--Learning Outcomes for this topic-->
+<h1>File Systems</h1>
+<p>Learning outcomes:
+    <ul>
+        <li>Describe how files and directories are organized, including Linux paths, links, and mounting</li>
+        <li>Compare file allocation and free space methods, and identify where they're used in file systems today such as ext4, NTFS, and FAT</li>
+        <li>Explain what metadata a file system keeps, and how partitions, formatting, and mounting work</li>
+        <li>Describe how journaling and copy-on-write protect data when a system crashes</li>
+    </ul>
+</p>
+
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+
+<!--Download PowerPoint-->
+<p>
+    <a href="/OperatingSystems/CIS121 Week 9 File Systems.pptx">Would you like to download my PowerPoint to follow along?</a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<p>
+    <ul>
+        <li>Files</li>
+            <ul>
+                <li>A file is a named collection of data that is handled as a unit, such as a photo, a song, an essay, or a program (<a href="https://en.wikipedia.org/wiki/File_system">Wikipedia: File system</a>)</li>
+                <li>Files live on secondary storage, which keeps data when the power is off (more in the <a href="/OperatingSystems/Storage.html">Storage, I/O, and Backups</a> week)</li>
+                <li>Operating systems give you an interface to find and organize your files, such as File Explorer, Finder, or the Linux command line</li>
+                <ul>
+                    <li>File systems can protect data from corruption, or from total loss after a disaster</li>
+                    <li>Systems that manage large amounts of shared data, such as a store's inventory, often use a database instead of plain files</li>
+                </ul>
+            </ul>
+        <li>Bits, Bytes, and Files</li>
+            <ul>
+                <li>Bit: a single 1 or 0, the smallest piece of data</li>
+                <li>Byte: 8 bits, enough for one basic character like the letter A</li>
+                <li>Character: a byte or group of bytes that stands for a letter, number, symbol, or emoji</li>
+                <ul>
+                    <li>Unicode is the standard today. It covers almost every writing system in the world, plus emoji</li>
+                    <li>UTF-8 is the most common way to store Unicode. About 99% of websites use it (<a href="https://w3techs.com/technologies/overview/character_encoding">W3Techs: character encodings</a>)</li>
+                    <li>ASCII is the original 128 English characters. UTF-8 was designed so that plain ASCII text is also valid UTF-8</li>
+                    <li><strong>Historical note:</strong> EBCDIC is an older character set made by IBM. Still worth knowing because IBM mainframes in banks and government still use it, and data moved off them has to be converted (<a href="https://www.ibm.com/docs/en/zos-basic-skills?topic=mainframe-ebcdic-character-set">IBM: The EBCDIC character set</a>)</li>
+                </ul>
+                <li>A file is a sequence of bytes</li>
+                <ul>
+                    <li>A text file's bytes are characters you can read</li>
+                    <li>A photo's bytes are compressed image data that a photo app turns back into a picture</li>
+                    <li>The program that opens the file decides what the bytes mean</li>
+                </ul>
+            </ul>
+        <li>File Systems</li>
+            <ul>
+                <li>Organize files and manage access to data</li>
+                <li>Keep track of where each file's data is stored, and which space is free</li>
+                <li>Device independence: users should be able to use names like /home/sam/essay.docx instead of physical device names like /dev/nvme0n1</li>
+                <li>Protect files with permissions, so only the right people can use them</li>
+                <li>Help the system recover after a crash (see journaling, below)</li>
+                <li>May provide encryption, so the data is only useful to the people it's meant for</li>
+                <ul>
+                    <li>Full-disk encryption is now common: LUKS on Linux, BitLocker on Windows, and FileVault on macOS</li>
+                    <li>If a laptop is stolen, the thief can't read the drive without the password or key</li>
+                </ul>
+            </ul>
+        <li>Directories</li>
+            <ul>
+                <li>Directories (folders) are files that hold the names and locations of other files, to organize and quickly find them</li>
+                <li>A directory entry stores information such as the file name, location, size, type, when it was last accessed, and when it was created and modified</li>
+                <li>Folders inside folders make a tree, which is the hierarchical file system below</li>
+            </ul>
+        <li>Hierarchical file system</li>
+            <ul>
+                <li>The simplest design, a flat (single-level) file system, keeps every file in one directory, so no two files can share a name and finding a file means searching the whole list. It was used on some very early computers, and shows why hierarchies were invented</li>
+                <li>A root indicates where on the storage device the root directory begins</li>
+                <li>The root directory points to the various directories, each of which contains an entry for each of its files</li>
+                <li>File names only need to be unique within a single directory</li>
+                <li>The name of a file is usually formed as the pathname from the root directory to the file</li>
+                <li>Linux has one tree starting at / (root). Windows gives each drive its own tree with a letter, such as C:\</li>
+                <li>Common Linux directories (<a href="https://man7.org/linux/man-pages/man7/hier.7.html">Linux manual page: hier</a>, the official description of the Linux directory layout):</li>
+                <ul>
+                    <li>/home: each user's personal files</li>
+                    <li>/etc: system settings (configuration files)</li>
+                    <li>/var/log: log files</li>
+                    <li>/tmp: temporary files</li>
+                    <li>/dev: devices, such as drives. On Linux, almost everything is treated like a file</li>
+                    <li>/media and /mnt: where USB drives and other storage get attached</li>
+                </ul>
+            </ul>
+        <li>Hierarchical file system example</li>
+            <ul>
+                <li>A tree of directories, with files at the ends of the branches</li>
+            </ul>
+        <li>Pathnames</li>
+            <ul>
+                <li>The working directory is the directory you're "in" right now. On Linux, the pwd command shows it</li>
+                <li>The pathname of a file lists the folders you go through to travel down the tree to the file.</li>
+                <li>The absolute path is the list of folders from the root of the tree to the file</li>
+                <ul>
+                    <li>Linux: /home/sam/Documents/essay.docx</li>
+                    <li>Windows: C:\Users\sam\Documents\essay.docx (note the backslashes)</li>
+                </ul>
+                <li>A relative path starts from the working directory instead of the root</li>
+                <ul>
+                    <li>If you're in /home/sam, the relative path is Documents/essay.docx</li>
+                    <li>. means "this directory" and .. means "the directory above this one"</li>
+                </ul>
+                <li>The absolute path is unique for every file. Two different files can have the same name as long as their paths are different</li>
+            </ul>
+        <li>Links</li>
+            <ul>
+                <li>A link is a directory entry that points to a file or directory somewhere else in the tree</li>
+                <li>Soft link (symbolic link, or symlink) (<a href="https://man7.org/linux/man-pages/man7/symlink.7.html">Linux manual page: symlink</a>)</li>
+                <ul>
+                    <li>A shortcut that stores the path to another file</li>
+                    <li>Breaks if the original file is moved, renamed, or deleted</li>
+                    <li>Can point to directories, and to files on other drives</li>
+                    <li>Linux command: ln -s</li>
+                    <li>Windows shortcuts and macOS aliases work the same way. NTFS and macOS also support real symbolic links</li>
+                </ul>
+                <li>Hard link (<a href="https://man7.org/linux/man-pages/man1/ln.1.html">Linux manual page: ln</a>)</li>
+                <ul>
+                    <li>A second name for the same file. Both names point to the same inode (see Metadata below)</li>
+                    <li>Renaming or moving the other name doesn't break it</li>
+                    <li>The data is only deleted when every hard link to it is deleted</li>
+                    <li>Can't point to a different file system, and usually can't point to directories</li>
+                    <li>Linux command: ln</li>
+                </ul>
+                <li><a href="https://www.redhat.com/en/blog/linking-linux-explained">Red Hat: Hard links and soft links in Linux explained</a></li>
+            </ul>
+        <li>Metadata</li>
+            <ul>
+                <li>Metadata is data about the data: name, size, owner, permissions, timestamps, and where the file's blocks are stored</li>
+                <ul>
+                    <li>Users can't edit it directly. The operating system changes it for you, such as when you rename a file or change its permissions</li>
+                    <li>On Linux, a file's metadata is stored in its inode (<a href="https://man7.org/linux/man-pages/man7/inode.7.html">Linux manual page: inode</a>). The ls -l and stat commands show it</li>
+                    <li>Permissions are metadata too. ls -l shows them in a form like -rw-r-----, which means the owner can read and write, the group can read, and everyone else gets nothing. Permissions are covered in Week 12, Security and Protection</li>
+                </ul>
+                <li>Many file systems create a superblock to store critical information about the whole file system</li>
+                <ul>
+                    <li>A superblock might contain:</li>
+                    <ul>
+                        <li>The file system identifier</li>
+                        <li>The location of the storage device's free blocks</li>
+                    </ul>
+                    <li>To reduce the risk of data loss, most file systems keep extra copies of the superblock across the storage device</li>
+                </ul>
+            </ul>
+        <li>Open Files</li>
+            <ul>
+                <li>The operating system keeps a list of which programs have which files open</li>
+                <ul>
+                    <li>That's why Windows sometimes won't let you delete or rename a file, saying the file is open in another program. Close the program, then try again</li>
+                    <li>Linux usually lets you delete it anyway. The data stays until the program closes the file</li>
+                </ul>
+                <li>On Linux, the lsof command lists open files. lsof means "list open files" (<a href="https://man7.org/linux/man-pages/man8/lsof.8.html">Linux manual page: lsof</a>)</li>
+                <li>Behind the scenes, the operating system gives a program a number for each file it opens (a file descriptor), like a coat check ticket</li>
+            </ul>
+        <li>Partitions and Formatting</li>
+            <ul>
+                <li>A drive can be split into sections called partitions. Each partition acts like its own drive</li>
+                <li>Formatting a partition puts a file system on it, and erases whatever was there</li>
+                <li>When you format a USB drive, you pick a file system, usually FAT32, exFAT, or NTFS</li>
+                <li>The map of where each partition starts and ends is the partition table, covered in the <a href="/OperatingSystems/Storage.html">Storage, I/O, and Backups</a> week</li>
+            </ul>
+        <li>Mounting a File System</li>
+            <ul>
+                <li>Mounting attaches a file system to a directory in the tree, so its files show up there (<a href="https://man7.org/linux/man-pages/man8/mount.8.html">Linux manual page: mount</a>)</li>
+                <li>On Linux, a USB drive usually appears under /media/your-username/</li>
+                <li>The mount command shows what's mounted. The /etc/fstab file lists drives to mount automatically at startup</li>
+                <li>Windows does something similar by giving each drive a letter, such as D:</li>
+            </ul>
+        <li>Meet the File Systems</li>
+            <ul>
+                <li>ext4 (fourth extended file system): the default on Debian and Ubuntu since about 2008. It uses journaling, inodes, and extents (<a href="https://docs.kernel.org/filesystems/ext4/index.html">Linux kernel documentation: ext4</a>)</li>
+                <li>XFS: the default on Red Hat Enterprise Linux, built for very large files and drives (<a href="https://docs.kernel.org/admin-guide/xfs.html">Linux kernel documentation: XFS</a>)</li>
+                <li>Btrfs and ZFS: copy-on-write file systems with built-in snapshots. Btrfs is the default on Fedora, and ZFS is popular on file servers and NAS boxes (<a href="https://btrfs.readthedocs.io/en/latest/">Btrfs documentation</a>, <a href="https://openzfs.github.io/openzfs-docs/">OpenZFS documentation</a>)</li>
+                <li>NTFS (New Technology File System): the Windows default since Windows XP, with journaling, permissions, and the Master File Table. Windows servers can also use ReFS for very large storage (<a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview">Microsoft: NTFS overview</a>)</li>
+                <li>APFS (Apple File System): used on Macs, iPhones, and iPads since 2017. Built for SSDs, with copy-on-write, snapshots, and encryption (<a href="https://support.apple.com/guide/disk-utility/file-system-formats-dsku19ed921c/mac">Apple: File system formats in Disk Utility</a>)</li>
+                <li>FAT32 and exFAT: simple, and work on almost every device, so they're used on USB drives and SD cards</li>
+                <li>F2FS (Flash-Friendly File System): built for flash storage, and used on many Android phones (<a href="https://docs.kernel.org/filesystems/f2fs.html">Linux kernel documentation: F2FS</a>)</li>
+            </ul>
+        <li>File allocation</li>
+            <ul>
+                <li>Storage is split into small fixed-size chunks</li>
+                <ul>
+                    <li>Sector: the drive's smallest piece</li>
+                    <li>Block: the file system's unit, often 4 KB. Windows calls it a cluster</li>
+                    <li>Extent: a run of blocks in a row</li>
+                </ul>
+                <li>Handing out and freeing blocks on storage is a lot like handing out main memory (covered in Week 11, Memory Management)</li>
+                <li>Files tend to grow or shrink over time, and users rarely know in advance how large their files will be</li>
+                <li>Contiguous allocation systems have mostly been replaced by more flexible noncontiguous allocation systems</li>
+            </ul>
+        <li>Contiguous File Allocation</li>
+            <ul>
+                <li>Contiguous allocation</li>
+                <ul>
+                    <li>Place file data in one unbroken run of blocks on the storage device</li>
+                    <li>Advantages</li>
+                    <ul>
+                        <li>Each part of the file sits right next to the next part, so reading it is fast</li>
+                    </ul>
+                    <li>Disadvantages</li>
+                    <ul>
+                        <li>External fragmentation: free space gets broken into small gaps that are too small to use</li>
+                        <li>Poor performance can result if files grow and shrink over time</li>
+                        <li>If a file grows beyond its space and there's no room next to it, the whole file has to be moved somewhere bigger</li>
+                    </ul>
+                    <li>Still used on read-only discs like DVDs, where files never grow</li>
+                </ul>
+            </ul>
+        <li>Linked-List Noncontiguous File Allocation</li>
+            <ul>
+                <li>A directory entry points to the first block of a file</li>
+                <li>Each block holds data plus a pointer to the file's next block, so the blocks form a chain (a linked list)</li>
+                <ul>
+                    <li>Like a scavenger hunt, where each clue tells you where the next one is</li>
+                </ul>
+                <li>To find something, the chain must be followed from the beginning, which can be slow</li>
+                <li>On a hard drive, each jump means physically moving the arm (a seek). SSDs have no moving parts, so scattered blocks slow them down much less</li>
+                <li>Inserting or deleting is done by changing the pointer in the previous block</li>
+                <li>FAT, below, is this same idea with the pointers moved out of the blocks and into one table</li>
+            </ul>
+        <li>Tabular Noncontiguous File Allocation</li>
+            <ul>
+                <li>Moves the "next block" pointers out of the blocks and into one table</li>
+                <li>The directory entry gives a file's first block, and the block allocation table gives each next block. The last block's entry is empty (null)</li>
+                <li>The table can be kept in memory (cached), so the chain of blocks can be followed quickly</li>
+                <li>But finding the end of a big file can mean following many pointers</li>
+                <li>Real example: Microsoft's FAT (File Allocation Table) file system</li>
+            </ul>
+        <li>FAT Today</li>
+            <ul>
+                <li>FAT32 and exFAT are still used on USB drives and SD cards, because almost every device can read them (<a href="https://www.sdcard.org/developers/sd-standard-overview/capacity-sd-sdhc-sdxc-sduc/">SD Association: SD card capacities</a>, which shows SDXC cards use exFAT)</li>
+                <li>FAT32 can't store a file bigger than 4 GB, which is why big video files often need exFAT</li>
+                <li>The small partition your computer starts from (the EFI system partition) uses FAT32 (<a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions">Microsoft: UEFI/GPT-based hard drive partitions</a>)</li>
+            </ul>
+        <li>Indexed noncontiguous file allocation</li>
+            <ul>
+                <li>Each file has an index block or several index blocks</li>
+                <li>Index blocks contain a list of pointers to the file's data blocks, like a table of contents</li>
+                <li>A file's directory entry points to its index block, which may save the last few entries to point to more index blocks, a technique called chaining</li>
+                <li>Advantages over the linked-list method:</li>
+                <ul>
+                    <li>Searching can happen in the index blocks themselves, without reading the data</li>
+                    <li>File systems usually place index blocks near the data blocks they point to, so the data can be read quickly after the index block is loaded</li>
+                </ul>
+                <li>Real examples: ext4 (inodes) and NTFS (the Master File Table)</li>
+            </ul>
+        <li>Index block chaining</li>
+            <ul>
+                <li>Index blocks are called inodes (index nodes) in Unix and Linux</li>
+                <li>The classic Unix inode has direct pointers to data blocks, plus indirect pointers that lead to more pointers, so very large files can be reached</li>
+                <li>ext4 uses extents instead, so one pointer can cover a whole run of neighboring blocks</li>
+            </ul>
+        <li>Windows NTFS File System</li>
+            <ul>
+                <li>New Technology File System, introduced with Windows NT in 1993, and still the default on Windows 11</li>
+                <li>The Master File Table (MFT) has a record for every file, with its name, permissions, and where its data is stored</li>
+                <li>Journaling to recover after a crash, plus permissions, encryption, and compression</li>
+                <li>Macs can read NTFS drives but can't write to them without extra software, which is one reason USB drives usually use exFAT</li>
+            </ul>
+        <li>Tracking Free Space</li>
+            <ul>
+                <li>The file system must always know which blocks are free</li>
+                <li>Free list: a linked list of the free blocks</li>
+                <ul>
+                    <li>Blocks are handed out from the front of the list, and freed blocks are added to the end</li>
+                    <li>Low overhead, but files end up in scattered blocks, which is slower on hard drives</li>
+                </ul>
+                <li>Bitmap: one bit for each block on the storage device. A 1 means used and a 0 means free</li>
+                <ul>
+                    <li>The file system can quickly tell if neighboring blocks are free</li>
+                    <li>But it may need to search the entire bitmap to find a free block</li>
+                    <li>ext4 uses bitmaps to track free blocks and inodes</li>
+                </ul>
+                <li>SSDs need extra help keeping track of free space (TRIM), covered in the <a href="/OperatingSystems/Storage.html">Storage, I/O, and Backups</a> week</li>
+            </ul>
+        <li>Crashing in the Middle of a Save</li>
+            <ul>
+                <li>If the power goes out halfway through saving a file, the data can be left half-written (inconsistent)</li>
+                <li>Atomic transactions: do a group of steps completely or not at all</li>
+                <ul>
+                    <li>Think of a bank transfer: the money must leave one account and arrive in the other, never just one of those</li>
+                    <li>If a transaction can't finish, it is rolled back to how things were before it started</li>
+                </ul>
+                <li>Checkpoints: mark the last point where everything was safely saved to permanent storage</li>
+                <ul>
+                    <li>After a crash, the system only has to check what happened after the checkpoint, instead of everything</li>
+                </ul>
+                <li>Databases rely on these same ideas</li>
+            </ul>
+        <li>How File Systems Survive Crashes</li>
+            <ul>
+                <li>Journaling file systems (<a href="https://docs.kernel.org/filesystems/ext4/journal.html">Linux kernel documentation: the ext4 journal</a>)</li>
+                <ul>
+                    <li>Before changing anything, write a note in the journal about what's going to change</li>
+                    <li>After a crash, the system reads the journal to finish or undo the changes, instead of checking the whole drive</li>
+                    <li>Examples: ext4, XFS, and NTFS</li>
+                </ul>
+                <li>Copy-on-write file systems (<a href="https://btrfs.readthedocs.io/en/latest/Introduction.html">Btrfs documentation: Introduction</a>)</li>
+                <ul>
+                    <li>Never overwrite data in place. Write the new version somewhere free, then switch the pointer to it</li>
+                    <li>This makes snapshots fast and cheap</li>
+                    <li>Examples: Btrfs, ZFS, APFS, and ReFS</li>
+                </ul>
+                <li>Log-structured file systems always write new data at the end, like a diary. F2FS, used on many Android phones, works this way, which suits flash storage (<a href="https://docs.kernel.org/filesystems/f2fs.html">Linux kernel documentation: F2FS</a>)</li>
+            </ul>
+        <li>Multiple File System Types</li>
+            <ul>
+                <li>Each partition has a single file system</li>
+                <li>One computer can use several different file system types at once, such as ext4 for the main drive and exFAT for a USB drive</li>
+                <li>Modern systems handle this with a Virtual File System (VFS) (<a href="https://docs.kernel.org/filesystems/vfs.html">Linux kernel documentation: Overview of the Linux Virtual File System</a>)</li>
+                <li>The VFS gives programs one way to open, read, and save files, no matter what file system or device is underneath</li>
+            </ul>
+        <li>File Servers and Distributed Systems</li>
+            <ul>
+                <li>One approach to sharing files across a network is to send all requests to a file server</li>
+                <ul>
+                    <li>A computer that's dedicated to storing and sharing files</li>
+                    <li>Keeps control in one place</li>
+                    <li>The file server can become a bottleneck, because every client sends every request to it</li>
+                </ul>
+                <li>Common ways to share files today:</li>
+                <ul>
+                    <li>NFS: the Linux and Unix way to share files over a network (<a href="https://ubuntu.com/server/docs/how-to/networking/install-nfs/">Ubuntu Server documentation: NFS</a>)</li>
+                    <li>SMB: the Windows way to share files. Linux uses Samba to talk SMB (<a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview">Microsoft: What is SMB file sharing?</a>)</li>
+                    <li>NAS (network-attached storage): a small file server for a home or office</li>
+                    <li>Cloud storage and sync, such as OneDrive, Google Drive, and Dropbox</li>
+                </ul>
+                <li>A better approach for very large systems is to spread files across many computers that talk to each other directly (more in Week 14, Distributed Systems)</li>
+            </ul>
+    </ul>
+</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:
+    <ul>
+        <li>Activity: look at the properties of a file on your computer. What metadata can you see, and what do you think the file system stores that you can't see?</li>
+        <li>Activity: find out which file system your computer's main drive uses, and which one a USB drive or SD card uses. On Windows, right-click the drive in File Explorer and choose Properties. On macOS, open Disk Utility. On Linux, type df -T in a terminal. Why do you think they're different?</li>
+        <li>Activity: plug in a USB drive and open the Format window (on Windows, right-click the drive in File Explorer and choose Format). Don't click Start! Which file systems can you choose from, and which would you pick for a drive you share between a Windows PC and a Mac?</li>
+        <li>Discussion: a file's name, size, and dates are all metadata. What could someone learn about you from the metadata of your files, even without opening them?</li>
+    </ul>
+</p>
+
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

@@ -1,0 +1,282 @@
+---
+title: Processor Scheduling
+layout: opsys
+---
+<!--Learning Outcomes for this topic-->
+<h1>Processor Scheduling</h1>
+<p>Learning outcomes:
+    <ul>
+        <li>Describe the goals and levels of processor scheduling, and compare preemptive and nonpreemptive scheduling</li>
+        <li>Apply scheduling algorithms such as FIFO, shortest job first, and round-robin to a set of processes, and compare their waiting times</li>
+        <li>Explain how priorities, aging, and multilevel feedback queues keep systems responsive and prevent starvation</li>
+        <li>Describe how real-time scheduling works, and how Linux, Windows, and macOS schedule processes today</li>
+    </ul>
+</p>
+
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+
+<!--Download PowerPoint-->
+<p>
+    <a href="/OperatingSystems/CIS121 Week 5 Processor Scheduling.pptx">Would you like to download my PowerPoint to follow along?</a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<p>
+    <ul>
+        <li>Scheduling Goals</li>
+            <ul>
+                <li>Processor scheduling decides which ready process gets the CPU next, and for how long</li>
+                <li>Common goals:</li>
+                <ul>
+                    <li>Throughput: finish as much work as possible</li>
+                    <li>Low waiting and response times, especially for interactive apps</li>
+                    <li>Fairness, and no process waits forever (no starvation)</li>
+                    <li>Meet deadlines, for real-time work</li>
+                    <li>Keep the CPU busy, with low overhead</li>
+                    <li>Predictability: similar jobs take a similar amount of time</li>
+                </ul>
+                <li>Different systems weigh these differently. A phone cares about responsiveness and battery, and a supercomputer cares about throughput</li>
+            </ul>
+        <li>Types of Schedulers</li>
+            <ul>
+                <li>Long-term: decides which jobs get loaded into memory, which controls the degree of multiprogramming</li>
+                <ul>
+                    <li>On a laptop it barely exists, since every app you open just runs. It lives on in job queues for supercomputers and the cloud, such as Slurm (<a href="https://slurm.schedmd.com/overview.html">Slurm Workload Manager: Overview</a>)</li>
+                </ul>
+                <li>Medium-term: moves processes out of memory and back again (swapping), covered in Week 11</li>
+                <li>Short-term: picks which ready process runs next on the CPU. This is what most of this week is about</li>
+            </ul>
+        <li>Scheduling Levels</li>
+            <ul>
+                <li>Diagram: jobs move from waiting for entry, to waiting for initiation (high-level scheduling), to suspended and active (intermediate-level scheduling), to running (low-level scheduling), and then complete</li>
+            </ul>
+        <li>Process Activities</li>
+            <ul>
+                <li>Every process repeats a cycle:</li>
+                <ul>
+                    <li>Wait in the ready queue for the CPU</li>
+                    <li>Run for its CPU burst, or until its time slice runs out</li>
+                    <li>Wait for I/O, or go back to the ready queue</li>
+                </ul>
+                <li>When it has no more work to do, it ends</li>
+                <li>CPU-bound processes mostly compute, like a video export. I/O-bound processes mostly wait, like a text editor waiting for you to type</li>
+            </ul>
+        <li>Priorities</li>
+            <ul>
+                <li>Some kinds of processes get priority over others, such as system processes over background tasks</li>
+                <li>Static priorities never change: simple and low overhead, but they can't react to what's happening</li>
+                <li>Dynamic priorities change as the system runs: more responsive and smoother, for a little more overhead</li>
+            </ul>
+        <li>Implementing Dynamic Priority</li>
+            <ul>
+                <li>The OS guesses from recent behavior: a process will probably keep doing what it just did</li>
+                <li>Give the CPU to the highest priority process, with a time slice</li>
+                <ul>
+                    <li>If it stops early to wait for I/O, raise its priority. It's probably interactive</li>
+                    <li>If it uses its whole time slice, lower its priority. It's probably CPU-bound</li>
+                </ul>
+                <li>This keeps the apps you're using quick, while long jobs still make progress</li>
+            </ul>
+        <li>Starvation and Aging</li>
+            <ul>
+                <li>Giving some processes priority isn't fair, by design</li>
+                <li>Starvation: a low-priority process waits forever, because higher-priority work keeps arriving</li>
+                <li>Aging: slowly raise a process's priority the longer it waits, until it finally runs</li>
+                <ul>
+                    <li>Selfish round-robin is one example: waiting processes gain priority until they join the active queue</li>
+                </ul>
+            </ul>
+        <li>Preemptive vs. Nonpreemptive Scheduling</li>
+            <ul>
+                <li>Preemptive: the OS can take the CPU away from a running process</li>
+                <ul>
+                    <li>Better response times, and needed for interactive systems</li>
+                </ul>
+                <li>Nonpreemptive: a process runs until it finishes or gives up the CPU</li>
+                <ul>
+                    <li>A long or stuck process can block everything else</li>
+                </ul>
+                <li>Every modern desktop and phone OS is preemptive</li>
+                <li><strong>Historical note:</strong> Windows 3.1 and classic Mac OS used cooperative multitasking, where each app had to give up the CPU on its own, so one frozen app could freeze the whole computer. Still worth knowing because it shows exactly why preemption matters</li>
+            </ul>
+        <li>First-In-First-Out (FIFO) Scheduling</li>
+            <ul>
+                <li>Processes run in the order they arrive</li>
+                <li>Nonpreemptive, and simple to understand</li>
+                <li>Fair in one sense, since everyone waits their turn, but short jobs get stuck behind long ones</li>
+                <li>Rarely used on its own, but it's part of other schedulers</li>
+            </ul>
+        <li>Shortest Job First (SJF)</li>
+            <ul>
+                <li>Also called shortest process first (SPF), or shortest process next</li>
+                <li>Runs the process with the shortest next CPU burst first</li>
+                <li>Gives the lowest average waiting time of any nonpreemptive method</li>
+                <li>But it has to guess run times, and those guesses can be wrong, or even faked</li>
+                <li>Long processes can wait a very long time, so it's a poor fit for interactive systems</li>
+            </ul>
+        <li>Priority Scheduling</li>
+            <ul>
+                <li>Each process gets a priority, and the highest priority ready process runs next</li>
+                <li>Nonpreemptive: a new high-priority process waits for the current one to finish</li>
+                <li>Preemptive: a new high-priority process takes the CPU right away</li>
+                <li>Needs aging, or low-priority processes can starve</li>
+            </ul>
+        <li>Highest-Response-Ratio-Next (HRRN)</li>
+            <ul>
+                <li>An improvement on shortest job first</li>
+                <li>Looks at both how long a process has waited and how long it needs to run</li>
+                <li>The longer a process waits, the higher its priority, so nothing waits forever</li>
+                <li>Still nonpreemptive</li>
+            </ul>
+        <li>Round-Robin (RR) Scheduling</li>
+            <ul>
+                <li>Like FIFO, but each process only runs for a short time slice (quantum), usually a few milliseconds</li>
+                <li>When its slice runs out, it goes to the back of the line. The ready queue works like a circle</li>
+                <li>Preemptive, and built for time-sharing systems</li>
+                <li>Picking the time slice:</li>
+                <ul>
+                    <li>Too long, and it acts just like FIFO</li>
+                    <li>Too short, and the system spends more time context switching (Week 2) than running processes</li>
+                    <li>Just right: long enough for interactive processes to start their next I/O</li>
+                </ul>
+            </ul>
+        <li>Shortest-Remaining-Time (SRT) Scheduling</li>
+            <ul>
+                <li>The preemptive version of shortest job first</li>
+                <li>A new process with a shorter run time takes the CPU from the running one</li>
+                <li>Long processes wait even longer than with shortest job first</li>
+                <li>Lots of switching adds overhead, and a nearly finished process can get bumped</li>
+            </ul>
+        <li>Scheduling Example: The Setup</li>
+            <ul>
+                <li>Four processes arrive at time 0, in this order: P1 needs 8 units of CPU time, P2 needs 4, P3 needs 2, and P4 needs 1</li>
+                <li>Waiting time is how long a process sits in the ready queue before it finishes</li>
+            </ul>
+        <li>Scheduling Example: Three Schedulers</li>
+            <ul>
+                <li>FIFO: P1 runs from 0 to 8, P2 from 8 to 12, P3 from 12 to 14, and P4 from 14 to 15. Waiting times are 0, 8, 12, and 14, so the average wait is 8.5</li>
+                <li>Shortest job first: P4 runs from 0 to 1, P3 from 1 to 3, P2 from 3 to 7, and P1 from 7 to 15. Waiting times are 7, 3, 1, and 0, so the average wait is 2.75</li>
+                <li>Round-robin with a time slice of 2: P1 0 to 2, P2 2 to 4, P3 4 to 6, P4 6 to 7, P1 7 to 9, P2 9 to 11, then P1 11 to 15. Waiting times are P1 7, P2 7, P3 4, and P4 6, so the average wait is 6</li>
+            </ul>
+        <li>What the Example Shows</li>
+            <ul>
+                <li>FIFO: average wait 8.5. Simple, but the short jobs get stuck behind the long one</li>
+                <li>Shortest job first: average wait 2.75, the best average. But it needs to know run times ahead of time, and long jobs can starve</li>
+                <li>Round-robin: average wait 6. Everyone gets a turn quickly, and every process starts within 6 time units</li>
+                <li>Real schedulers mix these ideas, to be both fast and fair</li>
+            </ul>
+        <li>Multilevel Feedback Queues</li>
+            <ul>
+                <li>Quick interactive apps should usually run before long background jobs</li>
+                <li>New processes start in the top queue, with the highest priority</li>
+                <li>Processes that use their whole time slice move down a level</li>
+                <li>So short and I/O-bound processes stay near the top, and long jobs sink to the bottom</li>
+                <li>Each level uses round-robin, and the lower levels run when the levels above are empty</li>
+                <li>The scheduler learns about each process from how it behaves, without being told</li>
+            </ul>
+        <li>Multilevel Feedback Queue Diagram</li>
+            <ul>
+                <li>Diagram: several first-in, first-out queues stacked by priority, with round-robin at the bottom level. A process that is preempted drops to the next queue down</li>
+            </ul>
+        <li>Multi-Queue Scheduling</li>
+            <ul>
+                <li>The ready queue is split into separate queues by type of process, each with its own scheduling method</li>
+                <li>For example: system processes, interactive apps, and background batch jobs</li>
+                <li>Unlike multilevel feedback queues, processes usually stay in their own queue</li>
+            </ul>
+        <li>Fair Share Scheduling</li>
+            <ul>
+                <li>Divides the CPU between groups of users or apps, not just individual processes</li>
+                <li>Stops one group from hogging the system, and passes unused time to the others</li>
+                <li>Today on Linux, cgroups do this. They're how containers and cloud servers limit each customer's share of the CPU (<a href="https://docs.kernel.org/admin-guide/cgroup-v2.html">Linux kernel documentation: Control Group v2</a>)</li>
+            </ul>
+        <li>How Linux Schedules Today</li>
+            <ul>
+                <li><strong>Historical note:</strong> from 2007 to 2023, Linux used the Completely Fair Scheduler (CFS). Still worth knowing because most textbooks and articles still describe it (<a href="https://docs.kernel.org/scheduler/sched-design-CFS.html">Linux kernel documentation: CFS Scheduler</a>)</li>
+                <li>Since 2023, Linux has used EEVDF (earliest eligible virtual deadline first) (<a href="https://docs.kernel.org/scheduler/sched-eevdf.html">Linux kernel documentation: EEVDF Scheduler</a>)</li>
+                <ul>
+                    <li>Each task gets a fair share of the CPU, plus a "deadline" for its next turn</li>
+                    <li>Tasks that need only short bursts, like interactive apps, get quick turns</li>
+                </ul>
+                <li>Since 2024, sched_ext lets custom schedulers be loaded into Linux, for things like gaming and big servers (<a href="https://docs.kernel.org/scheduler/sched-ext.html">Linux kernel documentation: Extensible Scheduler Class</a>)</li>
+            </ul>
+        <li>How Windows and macOS Schedule</li>
+            <ul>
+                <li>Windows: preemptive, with 32 priority levels (<a href="https://learn.microsoft.com/en-us/windows/win32/procthread/scheduling-priorities">Microsoft: Scheduling priorities</a>)</li>
+                <ul>
+                    <li>Gives a priority boost to the app you're using, and to threads that just finished waiting (<a href="https://learn.microsoft.com/en-us/windows/win32/procthread/priority-boosts">Microsoft: Priority boosts</a>)</li>
+                    <li>Task Manager's Efficiency mode lowers an app's priority and can move it to power-saving cores (<a href="https://devblogs.microsoft.com/performance-diagnostics/reduce-process-interference-with-task-manager-efficiency-mode/">Microsoft: Task Manager Efficiency mode</a>)</li>
+                </ul>
+                <li>macOS: apps label their work with a quality of service level, such as user-interactive or background (<a href="https://developer.apple.com/library/archive/documentation/Performance/Conceptual/power_efficiency_guidelines_osx/PrioritizeWorkAtTheTaskLevel.html">Apple: Prioritize work at the task level</a>)</li>
+                <ul>
+                    <li>The system uses that label to pick performance or efficiency cores</li>
+                </ul>
+            </ul>
+        <li>Priorities You Can See</li>
+            <ul>
+                <li>Linux: nice starts a program with a different priority, and renice changes a running one (Week 2) (<a href="https://man7.org/linux/man-pages/man1/nice.1.html">Linux manual page: nice</a>)</li>
+                <ul>
+                    <li>Example: nice -n 10 starts a big job at a lower priority, so it doesn't slow down your desktop</li>
+                </ul>
+                <li>top shows each process's priority (PR) and nice value (NI)</li>
+                <li>Windows: Task Manager, Details tab, right-click a process, then Set priority</li>
+                <li>Setting priorities too high can make the rest of the system sluggish, so most of the time, let the OS decide</li>
+            </ul>
+        <li>Real-Time Systems</li>
+            <ul>
+                <li>A real-time system has to respond within strict time limits</li>
+                <li>It relies on priorities and preemption</li>
+                <li>Examples: a car's airbags and anti-lock brakes, pacemakers, and factory robots</li>
+            </ul>
+        <li>Real-Time Scheduling</li>
+            <ul>
+                <li>Processes have deadlines, and many run on a regular schedule (periodically)</li>
+                <li>Soft real-time: deadlines are usually met. Missing one is annoying, like a stuttering video call</li>
+                <li>Hard real-time: deadlines must always be met. Missing one can be catastrophic, like in air traffic control or airbags</li>
+            </ul>
+        <li>Static Real-Time Scheduling</li>
+            <ul>
+                <li>Priorities don't change. Low overhead, and good when conditions rarely change</li>
+                <ul>
+                    <li>Rate-monotonic: tasks that run more often get higher priority</li>
+                    <li>Deadline rate-monotonic: for tasks whose deadline isn't the same as how often they run</li>
+                </ul>
+            </ul>
+        <li>Dynamic Real-Time Scheduling</li>
+            <ul>
+                <li>Priorities change based on deadlines</li>
+                <ul>
+                    <li>Earliest deadline first (EDF): always run the task whose deadline is soonest</li>
+                    <li>Minimum laxity first: run the task with the least spare time, based on its deadline and how much work it has left</li>
+                </ul>
+                <li>The extra overhead must never cause a missed deadline</li>
+            </ul>
+        <li>Real-Time on Linux</li>
+            <ul>
+                <li>SCHED_DEADLINE lets Linux tasks use earliest deadline first (<a href="https://docs.kernel.org/scheduler/sched-deadline.html">Linux kernel documentation: Deadline Task Scheduling</a>)</li>
+                <li>Since late 2024 (Linux 6.12), real-time support called PREEMPT_RT has been part of the main Linux kernel (<a href="https://docs.kernel.org/core-api/real-time/index.html">Linux kernel documentation: Real-time preemption</a>)</li>
+                <ul>
+                    <li>It keeps delays very short, for things like audio, robotics, and factory machines</li>
+                </ul>
+                <li>Safety-critical systems, like airbags, still use small dedicated real-time operating systems (Week 1)</li>
+            </ul>
+    </ul>
+</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:
+    <ul>
+        <li>Activity: pick 4 processes with different run times, and work out the order they would run under FIFO, round-robin, and shortest job first. Which is fairest? Which is fastest?</li>
+        <li>Activity: redo the worked example with round-robin and a time slice of 4. How does the average waiting time change? What about a time slice of 1?</li>
+        <li>Activity: on a Linux system or virtual machine, run a CPU-heavy command twice at the same time, one normally and one with nice -n 19 in front of it. Watch them in top. Which one gets more CPU time?</li>
+        <li>Activity: on Windows 11, open Task Manager, right-click a background app, and turn on Efficiency mode. What changes in its status? Why might Microsoft have added this?</li>
+        <li>Discussion: Windows 3.1 and classic Mac OS used cooperative multitasking. What would it be like to use a computer today where one frozen app could freeze everything?</li>
+    </ul>
+</p>
+
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

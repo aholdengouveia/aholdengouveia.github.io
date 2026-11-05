@@ -1,0 +1,217 @@
+---
+title: Multiprogramming and Multiprocessor Systems
+layout: opsys
+---
+<!--Learning Outcomes for this topic-->
+<h1>Multiprogramming and Multiprocessor Systems</h1>
+<p>Learning outcomes:
+    <ul>
+        <li>Explain what multiprogramming is, and what an operating system needs to support it</li>
+        <li>Describe multi-core and multiprocessor systems, including sockets, cores, and logical processors</li>
+        <li>Compare multiprocessor organizations and memory designs, such as symmetric multiprocessing and NUMA</li>
+        <li>Explain how multiprocessor scheduling, processor affinity, and load balancing keep every core busy</li>
+    </ul>
+</p>
+
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+
+<!--Download PowerPoint-->
+<p>
+    <a href="/OperatingSystems/CIS121 Week 4 Multiprogramming.pptx">Would you like to download my PowerPoint to follow along?</a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<p>
+    <ul>
+        <li>Multiprogramming</li>
+            <ul>
+                <li>Multiprogramming keeps several processes in memory at the same time</li>
+                <li>While one process uses the CPU, another can use an I/O device, and the rest wait in line</li>
+                <ul>
+                    <li>Device work overlaps with CPU work, so less time is wasted</li>
+                </ul>
+                <li>The number of processes in memory at once is the degree of multiprogramming</li>
+                <ul>
+                    <li>With a degree of 1, only one process is in memory, and the CPU sits idle every time it waits for I/O</li>
+                </ul>
+            </ul>
+        <li>Quick Review from Week 2</li>
+            <ul>
+                <li>A process is a program that's running, or waiting for the CPU or I/O</li>
+                <li>The OS keeps a line (queue) for each service, such as the CPU or a drive</li>
+                <li>A context switch saves one process and loads another</li>
+                <li>The scheduler picks which process runs next (Week 5)</li>
+            </ul>
+        <li>Requirements for Multiprogramming</li>
+            <ul>
+                <li>Keep the CPU and other resources busy as much as possible</li>
+                <li>With one CPU, only one process actually runs at a time. The others wait in the ready queue</li>
+                <li>Processes also need passive resources, such as memory</li>
+            </ul>
+        <li>OS Features Needed for Multiprogramming</li>
+            <ul>
+                <li>I/O routines supplied by the system, such as device drivers</li>
+                <li>Memory management, to keep processes apart (Week 11)</li>
+                <li>CPU scheduling (Week 5)</li>
+                <li>Handing out devices fairly</li>
+            </ul>
+        <li>Model of a System with Multiprogramming</li>
+            <ul>
+                <li>A simple model has one CPU, one I/O device, and three queues:</li>
+                <ul>
+                    <li>Processes waiting for memory</li>
+                    <li>The ready queue, for the CPU</li>
+                    <li>The I/O queue, for the device</li>
+                </ul>
+                <li>The CPU and the device work at the same time, on different processes</li>
+            </ul>
+        <li>Multiprocessor Systems</li>
+            <ul>
+                <li>A computer with more than one processor, or more than one core</li>
+                <li>Benefits: more processing power, and use as many processors as the work needs</li>
+                <li>Extra jobs for the OS:</li>
+                <ul>
+                    <li>Keep all processors busy, with work spread evenly</li>
+                    <li>Make sure every processor sees the same, up-to-date copy of shared data</li>
+                    <li>Keep related processes in step, and stop them from changing shared data at the same time (mutual exclusion)</li>
+                </ul>
+            </ul>
+        <li>Multi-core Is Everywhere</li>
+            <ul>
+                <li>Socket: a physical processor chip. Most laptops and phones have one, and big servers may have two or more</li>
+                <li>Core: a complete processor inside the chip. Phones have 6 to 8, and server chips can have over 100</li>
+                <li>Logical processor: what the OS sees. With hyper-threading, each core shows up as two</li>
+                <li>Check yours: Task Manager, Performance, CPU on Windows, or lscpu and nproc on Linux (<a href="https://man7.org/linux/man-pages/man1/lscpu.1.html">Linux manual page: lscpu</a>)</li>
+            </ul>
+        <li>Flynn's Categories</li>
+            <ul>
+                <li>Flynn's categories sort computers by how many instructions and how much data they handle at once</li>
+                <ul>
+                    <li>SISD: one instruction on one piece of data. A classic single-core processor</li>
+                    <li>SIMD: the same instruction on lots of data at once. Built into every modern CPU, and how GPUs work (<a href="https://www.arm.com/technologies/neon">Arm: Neon</a>)</li>
+                    <li>MISD: several instructions on the same data. Rarely used</li>
+                    <li>MIMD: different instructions on different data. Any multi-core processor</li>
+                </ul>
+                <li><strong>Historical note:</strong> VLIW chips, such as Intel's Itanium, packed several instructions into one. Itanium has been discontinued. Still worth knowing because you may meet the term in older servers and textbooks</li>
+            </ul>
+        <li>Processor Interconnection Schemes</li>
+            <ul>
+                <li>How processors and memory are connected inside a computer</li>
+                <li>The classic designs, pictured below:</li>
+                <ul>
+                    <li>Shared bus: everyone shares one connection, like one hallway</li>
+                    <li>Crossbar switch: a switch for every processor and memory pair, like a grid of doors</li>
+                    <li>Mesh: each node connects to its neighbors, like city blocks</li>
+                    <li>Hypercube: nodes at the corners of cubes, connected corner to corner</li>
+                </ul>
+                <li>Today, the cores in one chip are linked by a fast on-chip network, and AMD builds processors from several small chips (chiplets) in one package</li>
+            </ul>
+        <li>Processor Interconnection Diagrams</li>
+            <ul>
+                <li>Diagrams: a shared bus, a crossbar switch matrix, a 2-D mesh, and 3-D and 4-D hypercubes</li>
+            </ul>
+        <li>Loosely Coupled vs. Tightly Coupled Systems</li>
+            <ul>
+                <li>Tightly coupled: processors share most resources, including memory</li>
+                <ul>
+                    <li>More efficient, and easier for OS programmers</li>
+                </ul>
+                <li>Loosely coupled: each processor has its own memory, and they talk by sending messages</li>
+                <ul>
+                    <li>More flexible, survive failures better, and can grow bigger</li>
+                </ul>
+                <li>A multi-core laptop is tightly coupled. A cluster of servers is loosely coupled (Week 14)</li>
+            </ul>
+        <li>Coupling Diagrams</li>
+            <ul>
+                <li>Diagrams: a tightly coupled system with two processors sharing resources, and a loosely coupled system with two processors, each with its own memory, connected by a communication link</li>
+            </ul>
+        <li>Multiprocessor Operating System Organizations</li>
+            <ul>
+                <li>Primary/secondary: one processor runs the OS, and the others only run user programs</li>
+                <ul>
+                    <li>Simple, but if the primary fails, everything stops</li>
+                    <li>You may hear this called master/slave. We use primary/secondary instead, because the old terms come from slavery and can make people feel unwelcome, and the new terms describe the job just as clearly. The Linux kernel and many other projects have made the same change (<a href="https://docs.kernel.org/process/coding-style.html">Linux kernel coding style: inclusive terminology</a>)</li>
+                </ul>
+                <li>Separate kernels: each processor runs its own copy of the OS. A failure only affects that processor</li>
+                <li>Symmetric: all processors share the OS and the work. The most fault tolerant, but it needs mutual exclusion</li>
+            </ul>
+        <li>Organizations Today</li>
+            <ul>
+                <li>Windows, macOS, and Linux all use the symmetric design, called symmetric multiprocessing (SMP)</li>
+                <li>Phones with performance and efficiency cores still run one symmetric OS, but the scheduler treats the cores differently (later this week)</li>
+                <li><strong>Historical note:</strong> the textbook examples, nCUBE, Tandem, and BBN Butterfly, are 1980s systems. Still worth knowing because the other designs still show up in embedded devices and research systems</li>
+            </ul>
+        <li>Uniform Memory Access (UMA)</li>
+            <ul>
+                <li>All processors share all memory, at about the same speed</li>
+                <li>Usually connected by a shared bus or crossbar switch</li>
+                <li>Also called symmetric multiprocessing (SMP). Works well for a small number of processors</li>
+            </ul>
+        <li>Nonuniform Memory Access (NUMA)</li>
+            <ul>
+                <li>Each node has a few processors and its own local memory</li>
+                <li>Local memory is faster than memory on another node, and NUMA scales to bigger systems than UMA</li>
+                <li>Big servers today are NUMA. On Linux, lscpu or numactl --hardware shows the nodes (<a href="https://docs.kernel.org/mm/numa.html">Linux kernel documentation: What is NUMA?</a>)</li>
+            </ul>
+        <li>Other Memory Designs</li>
+            <ul>
+                <li>COMA (cache-only memory architecture): each node's memory acts like a cache, and data moves to the node that uses it most. Mostly a research design</li>
+                <li>NORMA (no remote memory access): processors don't share memory at all, and talk by sending messages. This is really a distributed system (Week 14)</li>
+            </ul>
+        <li>Multiprocessor Scheduling</li>
+            <ul>
+                <li>Decides which process runs on which processor, and when</li>
+                <li>Two goals that pull against each other:</li>
+                <ul>
+                    <li>Parallelism: run as much at the same time as possible</li>
+                    <li>Processor affinity: keep a process on the same core, because its data is already in that core's cache</li>
+                </ul>
+                <li>Simple approaches use one shared line for all processors. Smarter ones keep related processes together</li>
+                <li>Linux gives each core its own run queue (<a href="https://docs.kernel.org/scheduler/index.html">Linux kernel documentation: Scheduler</a>)</li>
+                <li>You can pin a program to certain cores: Set affinity in Task Manager's Details tab, or taskset on Linux (<a href="https://man7.org/linux/man-pages/man1/taskset.1.html">Linux manual page: taskset</a>)</li>
+            </ul>
+        <li>Scheduling on Mixed Cores</li>
+            <ul>
+                <li>Many chips mix performance cores and efficiency cores (Week 3)</li>
+                <li>The OS sends demanding work to performance cores, and background work to efficiency cores</li>
+                <ul>
+                    <li>Intel's Thread Director gives the OS hints about each thread (<a href="https://www.intel.com/content/www/us/en/gaming/resources/how-hybrid-design-works.html">Intel: How Intel Core processors work</a>)</li>
+                </ul>
+                <li>This saves battery while keeping what you're using fast</li>
+            </ul>
+        <li>Load Balancing</li>
+            <ul>
+                <li>Spread the work evenly, so no processor sits idle while another is overloaded</li>
+                <li>Makes response times more consistent</li>
+                <li>Static: decide where work goes ahead of time. Works when the workload is predictable</li>
+                <li>Dynamic: move work while the system runs. Busy processors can hand work off, or idle ones can ask for more</li>
+                <li>Linux balances automatically. Watch htop while a big job runs, and you'll see the load spread across every core</li>
+            </ul>
+        <li>Multiprocessor Mutual Exclusion: A Preview</li>
+            <ul>
+                <li>When processors share data, two of them can try to change it at the same time</li>
+                <li>Mutual exclusion makes sure only one changes it at a time</li>
+                <li>Some tricks that work on one processor don't work with many, such as turning off interrupts, which only affects one core</li>
+                <li>This comes back in more detail in Week 6, Synchronization, including the locks that make it work</li>
+            </ul>
+    </ul>
+</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:
+    <ul>
+        <li>Discussion: your computer probably has several processor cores. How does the operating system decide which core runs which program?</li>
+        <li>Activity: find out how many cores and logical processors your computer has. On Windows, open Task Manager, choose Performance, then CPU. On Linux, run lscpu or nproc. Does each core show up as one logical processor, or two?</li>
+        <li>Activity: open Task Manager (right-click the CPU graph and choose to show logical processors) or htop on Linux, then start something demanding, like a big game or video export. Does the work spread across every core?</li>
+        <li>Activity: in a Linux virtual machine, run lscpu and look for the NUMA lines. How many NUMA nodes does it have? Why do you think a laptop usually has just one?</li>
+        <li>Discussion: why might a laptop maker add efficiency cores instead of more performance cores?</li>
+    </ul>
+</p>
+
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

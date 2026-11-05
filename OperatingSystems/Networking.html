@@ -1,0 +1,221 @@
+---
+title: Networking
+layout: opsys
+---
+<!--Learning Outcomes for this topic-->
+<h1>Networking</h1>
+<p>Learning outcomes:
+    <ul>
+        <li>Explain how operating systems support networking, including drivers, the network stack, and sockets</li>
+        <li>Describe the basics of networks, including layers, IP addresses, ports, TCP and UDP, DNS, and DHCP</li>
+        <li>Use common network tools such as ping, traceroute, ip or ipconfig, and nslookup to inspect a network</li>
+        <li>Compare operating system choices for phones and cars, and evaluate their effects on updates, security, privacy, and ownership</li>
+    </ul>
+</p>
+
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+
+<!--Download PowerPoint-->
+<p>
+    <a href="/OperatingSystems/CIS121 Week 13 Networking.pptx">Would you like to download my PowerPoint to follow along?</a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<p>
+    <ul>
+        <li>Why the OS Cares About Networking</li>
+            <ul>
+                <li>Almost every app uses the network: messages, streaming, games, updates, and cloud storage</li>
+                <li>The operating system handles the hard parts, so each app doesn't have to:</li>
+                <ul>
+                    <li>Drivers for Wi-Fi, Ethernet, cellular, and Bluetooth hardware</li>
+                    <li>The network stack in the kernel, which packages and delivers data</li>
+                    <li>Sockets, which apps use to send and receive data (Week 2)</li>
+                    <li>The firewall that decides what is allowed in and out (Week 12)</li>
+                </ul>
+            </ul>
+        <li>Network Basics</li>
+            <ul>
+                <li>LAN (local area network): devices close together, like your home or a campus building</li>
+                <li>WAN (wide area network): networks connected over long distances</li>
+                <li>The internet: millions of networks connected together</li>
+                <li>Client/server: your device (the client) asks a server for something, like a web page</li>
+                <li>Peer-to-peer: devices talk to each other directly, like some games and file sharing (Week 14, Distributed Systems)</li>
+            </ul>
+        <li>Network Layers</li>
+            <ul>
+                <li>Networking is split into layers, so each layer has one job, like an assembly line</li>
+                <li>The OSI model has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, and Application</li>
+                <ul>
+                    <li>A memory trick, top to bottom: All People Seem To Need Data Processing</li>
+                </ul>
+                <li>The TCP/IP model, what the internet actually uses, has 4: Link, Internet, Transport, and Application</li>
+                <li>Who does what: hardware and drivers handle the link, the OS kernel handles the internet and transport layers, and apps handle the application layer (<a href="https://www.ietf.org/about/introduction/">IETF: Introduction to the IETF, which sets internet standards</a>)</li>
+            </ul>
+        <li>IP Addresses</li>
+            <ul>
+                <li>Every device on a network needs an address, like a mailing address</li>
+                <li>IPv4: four numbers, like 192.168.1.20. There are only about 4.3 billion, which is not enough for every device</li>
+                <ul>
+                    <li>Home routers use private addresses inside your home and share one public address, using NAT (network address translation) (<a href="https://datatracker.ietf.org/doc/html/rfc1918">IETF RFC 1918: Address allocation for private internets</a>)</li>
+                </ul>
+                <li>IPv6: much longer addresses, like 2001:db8::1, with enough for every device many times over</li>
+                <ul>
+                    <li>Phones and home internet increasingly use IPv6, though IPv4 is still everywhere (<a href="https://www.google.com/intl/en/ipv6/statistics.html">Google: IPv6 statistics</a>)</li>
+                </ul>
+                <li>See yours: ip a on Linux, ipconfig on Windows (<a href="https://man7.org/linux/man-pages/man8/ip.8.html">Linux manual page: ip</a>)</li>
+            </ul>
+        <li>Ports, TCP, and UDP</li>
+            <ul>
+                <li>The IP address finds the device. A port number finds the right app on it, like an apartment number</li>
+                <ul>
+                    <li>443 for secure websites (HTTPS), 22 for SSH, and 53 for DNS (<a href="https://www.iana.org/numbers">IANA: Number resources, including port numbers</a>)</li>
+                </ul>
+                <li>TCP: checks that everything arrives, in order, resending anything lost. Used for web pages, email, and file downloads</li>
+                <li>UDP: sends fast without checking. Used for video calls, online games, and live streams, where late data is useless</li>
+                <ul>
+                    <li>Like certified mail versus shouting across a room</li>
+                </ul>
+            </ul>
+        <li>DNS and DHCP</li>
+            <ul>
+                <li>DNS (Domain Name System): the internet's phone book. It turns a name like aholdengouveia.name into an IP address</li>
+                <ul>
+                    <li>Look one up with nslookup or dig</li>
+                    <li>Weakness: if DNS answers are faked, you can be sent to the wrong site. Encrypted DNS helps</li>
+                </ul>
+                <li>DHCP: when you join a network, your device asks for an address and gets one automatically</li>
+                <ul>
+                    <li>That's why you never have to type in an IP address to use campus Wi-Fi</li>
+                </ul>
+            </ul>
+        <li>Network Hardware</li>
+            <ul>
+                <li>Network interface: the Wi-Fi or Ethernet hardware in your device, run by a driver</li>
+                <li>Switch: connects devices within one network</li>
+                <li>Router: connects different networks, such as your home and the internet</li>
+                <li>Access point: provides Wi-Fi</li>
+                <li>Modem: connects to your internet provider's cable, fiber, or cellular network</li>
+                <li>At home, one box often does all of these at once</li>
+            </ul>
+        <li>How the OS Manages Networking</li>
+            <ul>
+                <li>Linux desktops and many servers use NetworkManager. The nmcli command controls it from the terminal (<a href="https://networkmanager.dev/docs/api/latest/nmcli.html">NetworkManager: nmcli reference</a>)</li>
+                <li>Ubuntu servers often use netplan, and other systems use systemd-networkd</li>
+                <li>Windows: Settings, Network and internet. ipconfig shows details (<a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig">Microsoft: ipconfig</a>)</li>
+                <li>The OS remembers networks, picks the best connection, and switches between them</li>
+                <li>ss (or netstat) shows which programs are using the network right now (<a href="https://man7.org/linux/man-pages/man8/ss.8.html">Linux manual page: ss</a>)</li>
+            </ul>
+        <li>Wi-Fi Today</li>
+            <ul>
+                <li>Newer Wi-Fi versions (Wi-Fi 6, 6E, and 7) are faster and handle crowded places like campuses better (<a href="https://www.wi-fi.org/wi-fi-macphy">Wi-Fi Alliance</a>)</li>
+                <li>The OS moves your device between access points as you walk around (roaming)</li>
+                <li>Private MAC addresses: phones and laptops now use a different hardware address on each network, so you're harder to track (<a href="https://support.apple.com/en-us/102509">Apple: Use private Wi-Fi addresses</a>)</li>
+                <ul>
+                    <li>Android does this too (<a href="https://source.android.com/docs/core/connect/wifi-mac-randomization-behavior">Android: MAC randomization behavior</a>)</li>
+                </ul>
+                <li>Security: use WPA3 where possible (Week 12)</li>
+            </ul>
+        <li>Cellular, Bluetooth, and Nearby Connections</li>
+            <ul>
+                <li>Cellular (4G LTE and 5G): a separate modem chip with its own firmware connects to the carrier. eSIMs replace the plastic SIM card</li>
+                <li>Bluetooth: short range, for headphones, watches, and keyboards. Bluetooth Low Energy saves battery (<a href="https://www.bluetooth.com/learn-about-bluetooth/tech-overview/">Bluetooth SIG: Technology overview</a>)</li>
+                <li>NFC: a few centimeters, for tap to pay and transit cards</li>
+                <li>Smart home: Matter lets devices from different brands work together (Week 1, IoT) (<a href="https://csa-iot.org/all-solutions/matter/">Connectivity Standards Alliance: Matter</a>)</li>
+            </ul>
+        <li>Phones: Networking on the Move</li>
+            <ul>
+                <li>A phone switches between Wi-Fi and cellular without dropping your call or video</li>
+                <li>To save battery, the OS limits what apps can do in the background, and groups network activity together (<a href="https://developer.android.com/develop/connectivity">Android Developers: Connectivity</a>)</li>
+                <li>Apps must ask permission for things like finding devices on your local network</li>
+                <li>Airplane mode turns off the radios, and you can turn Wi-Fi and Bluetooth back on separately</li>
+                <li>Phones can share their connection with other devices (a hotspot)</li>
+            </ul>
+        <li>Phone OS Choices</li>
+            <ul>
+                <li>iOS: made by Apple, for Apple phones only. One company controls the hardware, the OS, and the main app store</li>
+                <li>Android: built on Linux, with open source code. Many companies make Android phones and change it</li>
+                <ul>
+                    <li>How long you get updates depends on the maker. Google promises 7 years for Pixel 8 and later (<a href="https://support.google.com/pixelphone/answer/4457705">Google: Pixel software update timeline</a>)</li>
+                </ul>
+                <li>Other Android-based systems, like GrapheneOS (privacy and security) and LineageOS (keeps older phones updated), need an unlocked bootloader (Week 12) (<a href="https://grapheneos.org/">GrapheneOS</a>)</li>
+                <ul>
+                    <li>Many phones and carriers do not allow unlocking (<a href="https://lineageos.org/">LineageOS</a>)</li>
+                </ul>
+                <li>In the EU, the Digital Markets Act made Apple allow other app stores on iPhones (<a href="https://developer.apple.com/support/alternative-app-marketplace-in-the-eu/">Apple: Alternative app marketplaces in the EU</a>)</li>
+            </ul>
+        <li>Cars Are Networked Computers</li>
+            <ul>
+                <li>A modern car has dozens of small computers (Week 1), talking over internal networks such as the CAN bus</li>
+                <li>The infotainment screen runs a full operating system, and many cars have their own cellular connection</li>
+                <li>Over-the-air updates can fix bugs or add features without a trip to the dealer</li>
+                <li>Cars send data back to the manufacturer: location, speed, braking, and more</li>
+                <li>The more a car is connected, the more ways there are in: a car on the internet can be attacked from anywhere, and there is more data to protect</li>
+            </ul>
+        <li>Car OS Choices</li>
+            <ul>
+                <li>Android Automotive: Android running the car itself, often with Google Maps and Assistant built in</li>
+                <li>Automotive Grade Linux: an open source Linux project used by carmakers such as Toyota (<a href="https://www.automotivelinux.org/about/">Automotive Grade Linux: About</a>)</li>
+                <li>QNX: a real-time OS from BlackBerry, used for safety-critical parts and dashboards in hundreds of millions of cars (<a href="https://qnx.software/en">QNX</a>)</li>
+                <li>Apple CarPlay and Android Auto are not car operating systems. They show your phone's apps on the car's screen</li>
+                <li>In 2023, GM announced it would drop CarPlay and Android Auto from its future electric cars, in favor of built-in Google software (<a href="https://www.cnn.com/2023/04/01/business/gm-apple-play-evs/index.html">CNN: GM plans to phase out Apple CarPlay in EVs</a>)</li>
+                <ul>
+                    <li>Critics noted this also gives the carmaker more of your driving data</li>
+                </ul>
+            </ul>
+        <li>Car Security and Privacy</li>
+            <ul>
+                <li>In 2015, researchers took control of a Jeep Cherokee over the internet through its entertainment system, and could even affect the brakes and engine (<a href="https://www.csmonitor.com/Business/In-Gear/2015/0724/Fiat-Chrysler-recalls-1.4-million-Dodge-Jeep-Ram-vehicles-over-hacking-concerns">Christian Science Monitor: Fiat Chrysler recalls 1.4 million vehicles over hacking concerns</a>)</li>
+                <ul>
+                    <li>Fiat Chrysler recalled about 1.4 million vehicles to fix it</li>
+                </ul>
+                <li>In 2025, the FTC acted against GM for selling drivers' location and driving behavior data, which insurers used to set rates, without clear consent (<a href="https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-takes-action-against-general-motors-sharing-drivers-precise-location-driving-behavior-data">FTC: Action against General Motors for sharing drivers' data</a>)</li>
+                <li>The same questions as Week 12: who controls the software, who gets the data, and can you say no?</li>
+            </ul>
+        <li>Connected Devices Can Be Hacked</li>
+            <ul>
+                <li>Connecting an operating system to a network means it can be attacked from anywhere, not just by someone holding it</li>
+                <li>Cars: the 2015 Jeep hack worked over the cellular connection, without ever touching the car</li>
+                <li>IoT botnets: in 2016, the Mirai malware took over routers, cameras, and video recorders using default passwords, then used them to knock websites offline (<a href="https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets">CISA: Heightened DDoS threat posed by Mirai and other botnets</a>)</li>
+                <li>Smart cameras: hackers took over Ring accounts of about 55,000 US customers, watched their cameras, and used the speakers to harass people (<a href="https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-says-ring-employees-illegally-surveilled-customers-failed-stop-hackers-taking-control-users">FTC: Ring employees illegally surveilled customers and failed to stop hackers</a>)</li>
+                <li>Protect yourself: change default passwords, turn on MFA, install updates, put smart devices on a guest network, and buy devices that promise years of updates</li>
+            </ul>
+        <li>Network Tools to Try</li>
+            <ul>
+                <li>ping: is that device reachable, and how fast does it answer?</li>
+                <li>traceroute (Linux) or tracert (Windows): which routers does your data pass through?</li>
+                <li>ip a (Linux) or ipconfig (Windows): what are my addresses?</li>
+                <li>nslookup or dig: what IP address does a name point to?</li>
+                <li>ss -tuln (Linux) or netstat (Windows): which programs are listening for connections?</li>
+                <li>nmcli (Linux): what networks am I connected to?</li>
+            </ul>
+        <li>Networking in Virtual Machines</li>
+            <ul>
+                <li>A virtual machine gets a virtual network card (Week 14)</li>
+                <li>NAT: the VM shares the host computer's connection. Simple, and the default in most tools (<a href="https://www.virtualbox.org/manual/ch06.html">VirtualBox manual: Virtual networking</a>)</li>
+                <li>Bridged: the VM appears on the network as its own device, with its own address</li>
+                <li>Host-only or internal: the VM can only talk to the host or other VMs, which is useful for safe testing</li>
+            </ul>
+    </ul>
+</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:
+    <ul>
+        <li>Activity: find your own network details. On Windows, run ipconfig. On Linux or a virtual machine, run ip a. What is your IPv4 address? Is it a private address? Do you also have an IPv6 address?</li>
+        <li>Activity: run ping and then traceroute (Linux) or tracert (Windows) to a website you use. How many routers does your data pass through? How long does it take?</li>
+        <li>Activity: use nslookup to look up three websites you use every day. Do any of them have more than one IP address? Why might a big website do that?</li>
+        <li>Activity: check a smart device you or your family own, such as a router, camera, or smart speaker. Is it still using a default password? Does it have updates available, and is it on the same network as your laptop? What would you change?</li>
+        <li>Activity: on your phone, find the Wi-Fi settings for a network you've joined, and check whether it uses a private (random) Wi-Fi address. Why would your phone use a different address on each network?</li>
+        <li>Discussion: if you were buying a phone today, would you choose iOS or Android? How much do update length, app store rules, and the ability to install a different OS matter to you?</li>
+        <li>Discussion: carmakers can update your car over the internet, and many collect your location and driving data. GM was caught selling that data to companies that set insurance rates. What would you want to know before buying a connected car? Should you be able to turn the data collection off?</li>
+        <li>Discussion: GM is replacing CarPlay and Android Auto with its own Google-based system. Who benefits from that choice: drivers, GM, or Google?</li>
+    </ul>
+</p>
+
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

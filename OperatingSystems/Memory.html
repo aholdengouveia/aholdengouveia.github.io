@@ -1,0 +1,294 @@
+---
+title: Memory Management
+layout: opsys
+---
+<!--Learning Outcomes for this topic-->
+<h1>Memory Management</h1>
+<p>Learning outcomes:
+    <ul>
+        <li>Describe the memory hierarchy, and explain contiguous and noncontiguous allocation and fragmentation</li>
+        <li>Explain how virtual memory, paging, and page faults work</li>
+        <li>Apply page replacement strategies such as FIFO, LRU, and Optimal to a sequence of page requests, and compare their page faults</li>
+        <li>Explain thrashing, and describe how modern systems handle low memory and protect each process's memory</li>
+    </ul>
+</p>
+
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+
+<!--Download PowerPoint-->
+<p>
+    <a href="/OperatingSystems/CIS121 Week 11 Memory.pptx">Would you like to download my PowerPoint to follow along?</a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<p>
+    <ul>
+        <li>Memory</li>
+            <ul>
+                <li>Memory comes in tiers</li>
+                <ul>
+                    <li>Main memory (RAM): fast, but expensive and smaller</li>
+                    <li>Secondary storage (SSDs and hard drives): cheap and large, but much slower</li>
+                </ul>
+                <li>The OS has to manage RAM carefully, because there's never quite enough</li>
+                <li>RAM is volatile: it is cleared when the power goes off</li>
+            </ul>
+        <li>Memory Hierarchy</li>
+            <ul>
+                <li>From fastest and smallest to slowest and largest:</li>
+                <ul>
+                    <li>Registers: inside the processor. What's in your hands</li>
+                    <li>Cache (L1, L2, L3): on the processor chip. Your desk</li>
+                    <li>RAM: the bookshelf in your room</li>
+                    <li>SSD or hard drive: the library across campus (Storage, I/O, and Backups week)</li>
+                </ul>
+                <li>Keep what you use most close at hand. Recently used data is likely to be used again soon (temporal locality)</li>
+                <li>Apple silicon and many phones use unified memory: the processor and graphics share the same RAM</li>
+            </ul>
+        <li>Memory Management Strategies</li>
+            <ul>
+                <li>Fetch: when to bring data into RAM, only when asked for (demand) or ahead of time (anticipatory)</li>
+                <li>Placement: where in RAM to put it</li>
+                <li>Replacement: what to remove from RAM to make room</li>
+                <li>The same three questions come back for pages, below</li>
+            </ul>
+        <li>Logical vs Physical Memory</li>
+            <ul>
+                <li>Logical (virtual) memory: how a program sees memory, as one neat, continuous space</li>
+                <li>Physical memory: where the data really is in the RAM chips</li>
+                <li>The OS and hardware translate one into the other on every memory access</li>
+                <li>Like a building directory: you look up "Room 5", and it tells you which floor and door that really is</li>
+            </ul>
+        <li>Contiguous vs. Noncontiguous Allocation</li>
+            <ul>
+                <li>Contiguous: the whole program sits in one unbroken block</li>
+                <ul>
+                    <li>Simple, but a big enough block may not exist</li>
+                </ul>
+                <li>Noncontiguous: the program is split into pieces placed wherever they fit</li>
+                <ul>
+                    <li>More overhead, but many more programs fit in memory at once</li>
+                </ul>
+                <li>The same trade-off as file allocation in the File Systems week</li>
+            </ul>
+        <li>Fixed Partitions</li>
+            <ul>
+                <li>Memory is split into fixed-size blocks, and each process gets one</li>
+                <li>Internal fragmentation: a small process doesn't fill its block, so the rest is wasted</li>
+                <li>Base and limit registers stop a process from touching memory outside its block</li>
+                <li><strong>Historical note:</strong> early systems loaded each program at a fixed address, so it could only run in one partition. Still worth knowing because it shows the problem virtual memory was invented to solve</li>
+            </ul>
+        <li>Variable Partitions</li>
+            <ul>
+                <li>Each process gets exactly as much memory as it needs, so no internal fragmentation</li>
+                <li>But as processes come and go, they leave holes</li>
+                <ul>
+                    <li>External fragmentation: enough free memory in total, but split into holes too small to use</li>
+                </ul>
+                <li>Fixes:</li>
+                <ul>
+                    <li>Coalescing: join neighboring free holes into one</li>
+                    <li>Compaction: move everything together to make one big free block. Works, but slow</li>
+                </ul>
+            </ul>
+        <li>Memory Placement Strategies</li>
+            <ul>
+                <li>Where should a new process go?</li>
+                <ul>
+                    <li>First fit: the first hole big enough. Fast and simple</li>
+                    <li>Best fit: the hole that leaves the least space over. Slower</li>
+                    <li>Worst fit: the biggest hole, so the leftover space is still useful</li>
+                </ul>
+                <li>Like parking: take the first open spot, the tightest spot, or the roomiest spot</li>
+            </ul>
+        <li>Evolution of Memory Organizations</li>
+            <ul>
+                <li>A chart in the PowerPoint shows how memory organization evolved: from single-user systems, to fixed and variable partitions, to virtual memory using paging, segmentation, or both</li>
+            </ul>
+        <li>Virtual Memory</li>
+            <ul>
+                <li>A process can run without all of it being in RAM at once</li>
+                <li>Each process gets its own private, continuous address space, and the OS decides where each piece really lives</li>
+                <ul>
+                    <li>Like every tenant thinking they have the whole building, while the landlord assigns the real rooms</li>
+                </ul>
+                <li>Benefits:</li>
+                <ul>
+                    <li>Programs can be bigger than RAM</li>
+                    <li>More programs can run at once</li>
+                    <li>Programs can't see or change each other's memory</li>
+                </ul>
+            </ul>
+        <li>How Virtual Memory Works</li>
+            <ul>
+                <li>Programs use virtual addresses. RAM uses physical addresses</li>
+                <li>The MMU (memory management unit), part of the processor, translates between them</li>
+                <li>The TLB (translation lookaside buffer) is a small cache of recent translations, so most lookups are instant</li>
+                <li>Memory is split into blocks called pages or segments, and only the ones being used need to be in RAM (<a href="https://docs.kernel.org/admin-guide/mm/concepts.html">Linux kernel documentation: Memory management concepts</a>)</li>
+            </ul>
+        <li>Paging</li>
+            <ul>
+                <li>A page is a fixed-size block of a program's virtual memory, often 4 KB</li>
+                <li>A frame is a block of RAM the same size</li>
+                <li>Any page can go in any free frame, so there is no external fragmentation</li>
+                <li>Only the last page of a process may be partly empty (a little internal fragmentation)</li>
+                <li>A page table records which frame holds each page (<a href="https://docs.kernel.org/mm/page_tables.html">Linux kernel documentation: Page tables</a>)</li>
+            </ul>
+        <li>Segmentation</li>
+            <ul>
+                <li>A segment is a piece of a program that makes sense as a unit, such as its code, its data, or its stack</li>
+                <li>Segments are different sizes, and usually bigger than pages</li>
+                <li>Each segment needs one continuous block of RAM, so external fragmentation comes back</li>
+                <li>Modern systems mostly use paging, sometimes combined with segments</li>
+            </ul>
+        <li>Page Faults</li>
+            <ul>
+                <li>A page fault happens when a program uses a page that isn't in RAM right now</li>
+                <li>The OS pauses the program, loads the page from the drive, and then lets it continue</li>
+                <li>The drive is far slower than RAM, so lots of page faults make everything slow</li>
+                <li>That's why an app you haven't used in a while can take a moment to come back</li>
+                <li>Minor page faults, where the page is already in RAM but not yet mapped, are common and quick</li>
+            </ul>
+        <li>When to Load Pages</li>
+            <ul>
+                <li>Demand paging: load a page only when the program asks for it</li>
+                <ul>
+                    <li>Simple, and only loads what is needed, but the program builds up its pages one fault at a time</li>
+                </ul>
+                <li>Anticipatory paging (prefetching): guess which pages will be needed and load them early</li>
+                <ul>
+                    <li>Faster when the guesses are right, wasteful when they are wrong</li>
+                </ul>
+                <li>Modern systems mostly use demand paging, with some smart prefetching, such as reading ahead in a file</li>
+            </ul>
+        <li>Page Replacement</li>
+            <ul>
+                <li>When RAM is full and a page fault happens, one page has to go</li>
+                <li>If that page was changed, it must be written back to the drive first</li>
+                <li>The goal: pick a page that will not be needed again soon, so there are fewer page faults</li>
+                <li>Each strategy is a different guess about the future, with a different amount of overhead</li>
+            </ul>
+        <li>First-In-First-Out (FIFO) Page Replacement</li>
+            <ul>
+                <li>Throw out the page that has been in RAM the longest</li>
+                <li>Low overhead, but it may throw out a page that is still used all the time</li>
+                <li>Belady's anomaly: with FIFO, giving a process more frames can sometimes cause more page faults, not fewer</li>
+            </ul>
+        <li>Least-Recently-Used (LRU) Page Replacement</li>
+            <ul>
+                <li>Throw out the page that has gone the longest without being used</li>
+                <li>Uses temporal locality: recently used pages are likely to be used again</li>
+                <li>Usually better than FIFO, but tracking every use adds overhead</li>
+                <li>Can do badly when a program loops over more pages than will fit</li>
+            </ul>
+        <li>Clock and Not-Used-Recently</li>
+            <ul>
+                <li>Cheaper ways to get close to LRU</li>
+                <li>Second chance: check the oldest page. If it was used recently, clear its "used" bit and give it another turn</li>
+                <li>Clock: the same idea, with the pages arranged in a circle and a pointer moving around like a clock hand</li>
+                <li>Not used recently (NUR): use each page's "used" and "changed" bits to pick one quickly</li>
+            </ul>
+        <li>Random and Least-Frequently-Used</li>
+            <ul>
+                <li>Random: pick any page. Very low overhead, but it may throw out the page needed next</li>
+                <li>Least frequently used (LFU): throw out the page used the fewest times</li>
+                <ul>
+                    <li>But a page used heavily long ago can hang around, while newer pages get thrown out</li>
+                </ul>
+            </ul>
+        <li>Page Replacement, Worked Out</li>
+            <ul>
+                <li>Pages requested, in order: 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, with 3 frames of RAM</li>
+                <li>FIFO: 10 page faults</li>
+                <li>LRU: 9 page faults</li>
+                <li>Optimal (throw out the page that will not be needed for the longest time): 7 page faults. It needs to know the future, so it is only used to measure the others</li>
+            </ul>
+        <li>Page Size</li>
+            <ul>
+                <li>Small pages: less wasted space inside pages, and less memory needed for what a process is using</li>
+                <li>Large pages: fewer page table entries, each TLB entry covers more memory, and fewer drive reads</li>
+                <li>Many systems support both. Linux's huge pages can be 2 MB instead of 4 KB, which helps big databases and virtual machines (<a href="https://docs.kernel.org/admin-guide/mm/transhuge.html">Linux kernel documentation: Transparent Hugepage Support</a>)</li>
+            </ul>
+        <li>Global vs. Local Page Replacement</li>
+            <ul>
+                <li>Global: choose a page to replace from any process in the system</li>
+                <ul>
+                    <li>Global LRU (gLRU): replace the least recently used page in the whole system</li>
+                    <li>SEQ: use LRU, but switch to most recently used when a process reads through pages in order, like streaming a big file</li>
+                    <li>Simple, but one process can take memory from the others</li>
+                </ul>
+                <li>Local: each process only replaces its own pages</li>
+                <ul>
+                    <li>Lets the OS give more memory to more important processes</li>
+                </ul>
+            </ul>
+        <li>Other Ideas You May See</li>
+            <ul>
+                <li>Static vs dynamic frame allocation: a process gets a fixed number of frames, or a number that changes as it runs</li>
+                <li>Far page replacement: a near-perfect strategy on paper, but too complex to have been used in real systems</li>
+                <li>Voluntary page release: a program tells the OS it no longer needs a page, so the memory can be reused sooner</li>
+            </ul>
+        <li>Thrashing</li>
+            <ul>
+                <li>A process is thrashing when it spends more time swapping pages in and out than doing work</li>
+                <li>Like opening so many browser tabs that everything slows to a crawl and the drive light never stops</li>
+                <li>If the OS sees low CPU use and starts more processes, thrashing gets worse (the Week 3 feedback loop)</li>
+                <li>Fix: give each process enough frames for the pages it is actively using, or run fewer things at once</li>
+            </ul>
+        <li>Running Low on Memory Today</li>
+            <ul>
+                <li>Swap (Linux) and the page file (Windows): space on the drive used as overflow RAM (<a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file">Microsoft: Introduction to the page file</a>)</li>
+                <li>Memory compression: squeeze idle pages in RAM instead of writing them to the drive (<a href="https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac">Apple: View memory usage in Activity Monitor</a>)</li>
+                <ul>
+                    <li>Windows and macOS do this automatically. Linux can use zram (<a href="https://docs.kernel.org/admin-guide/blockdev/zram.html">Linux kernel documentation: zram</a>)</li>
+                </ul>
+                <li>OOM killer: when Linux runs completely out of memory, it ends a process to save the system (<a href="https://man7.org/linux/man-pages/man5/proc_pid_oom_score.5.html">Linux manual page: proc_pid_oom_score</a>)</li>
+                <li>Phones close background apps instead of swapping (Week 2)</li>
+            </ul>
+        <li>See It Yourself</li>
+            <ul>
+                <li>Windows: Task Manager, Performance, Memory. Shows in use, compressed, and committed memory</li>
+                <li>macOS: Activity Monitor, Memory. The Memory Pressure graph turns yellow, then red, as RAM runs low</li>
+                <li>Linux: free -h shows RAM and swap, and vmstat 1 shows swapping as it happens (<a href="https://man7.org/linux/man-pages/man8/vmstat.8.html">Linux manual page: vmstat</a>)</li>
+            </ul>
+        <li>Memory Protection and Security</li>
+            <ul>
+                <li>Each process's memory is kept separate, so one program can't read another's passwords or data</li>
+                <li>ASLR (address space layout randomization): programs are loaded at random addresses, so attackers cannot predict where things are (<a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/overview-of-threat-mitigations-in-windows-10">Microsoft: Threat mitigations in Windows (ASLR and DEP)</a>)</li>
+                <li>No-execute memory: data areas cannot be run as code (Windows calls this DEP)</li>
+                <li>Memory-safe languages like Rust prevent many memory bugs (Week 1)</li>
+                <li>More in Week 12, Security and Protection</li>
+            </ul>
+        <li>Case Study: Linux Page Replacement</li>
+            <ul>
+                <li><strong>Historical note:</strong> for many years Linux used a clock-style approach with two lists. Still worth knowing because many textbooks and articles describe it</li>
+                <ul>
+                    <li>Active list: pages in use, with the most recently used near the front</li>
+                    <li>Inactive list: pages not used lately. Only these get replaced</li>
+                </ul>
+                <li>Newer kernels can use the multi-generational LRU, which sorts pages into several age groups and works better when memory is tight (<a href="https://docs.kernel.org/admin-guide/mm/multigen_lru.html">Linux kernel documentation: Multi-Gen LRU</a>)</li>
+            </ul>
+        <li>Linux Page Replacement Diagram</li>
+            <ul>
+                <li>Diagram: new pages go into the inactive list. Pages used while inactive move to the active list. Pages not used move from the active list back to the inactive list, and pages at the end of the inactive list are freed</li>
+            </ul>
+    </ul>
+</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:
+    <ul>
+        <li>Activity: check how much memory your computer has, and how much is in use with your usual programs open. What happens when you open many more?</li>
+        <li>Activity: redo the page replacement example with 4 frames instead of 3, using FIFO and LRU. Then try FIFO on the requests 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 with 3 frames and then 4 frames. Did adding a frame help? You've just found Belady's anomaly</li>
+        <li>Activity: open browser tabs one at a time while watching memory. On Windows, use Task Manager, Performance, Memory. On a Mac, watch the Memory Pressure graph in Activity Monitor. On Linux, run vmstat 1. When does the system start compressing or swapping? Does anything slow down?</li>
+        <li>Activity: on a Linux system or virtual machine, run free -h and swapon --show. How much swap do you have? Is any of it in use? Is it a swap file, a swap partition, or zram?</li>
+        <li>Discussion: phones close background apps instead of swapping to storage. Why might phone makers choose that? What are the trade-offs for you as a user?</li>
+    </ul>
+</p>
+
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

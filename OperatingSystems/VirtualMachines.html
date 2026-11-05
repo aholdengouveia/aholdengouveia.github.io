@@ -1,0 +1,244 @@
+---
+title: Virtual Machines, Cloud, and Distributed Systems
+layout: opsys
+---
+<!--Learning Outcomes for this topic-->
+<h1>Virtual Machines, Cloud, and Distributed Systems</h1>
+<p>Learning outcomes:
+    <ul>
+        <li>Explain how virtual machines and hypervisors work, and compare virtual machines with containers</li>
+        <li>Describe cloud service models (IaaS, PaaS, SaaS), and evaluate the weaknesses of relying on the cloud</li>
+        <li>Compare how operating systems differ for personal computers, phones, servers, NAS devices, and data centers</li>
+        <li>Explain what distributed systems are, why they are hard, and how clusters, peer-to-peer systems, and distributed file systems work</li>
+    </ul>
+</p>
+
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+
+<!--Download PowerPoint-->
+<p>
+    <a href="/OperatingSystems/CIS121 Week 14 Virtual Machines Cloud and Distributed Systems.pptx">Would you like to download my PowerPoint to follow along?</a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<p>
+    <ul>
+        <li>Virtual Machines</li>
+            <ul>
+                <li>A virtual machine (VM) is a software version of a whole computer</li>
+                <li>A guest OS runs inside the VM, on top of the real computer, the host</li>
+                <ul>
+                    <li>Like an apartment inside a building: each one has its own rooms and lock, but they share the same foundation and plumbing</li>
+                </ul>
+                <li>The guest thinks it has its own processor, memory, drive, and network card (Week 13)</li>
+                <li>The software that runs VMs is called a hypervisor</li>
+            </ul>
+        <li>Hypervisors</li>
+            <ul>
+                <li>Type 1 (bare metal): the hypervisor is the operating system on the real hardware. Used in servers and data centers</li>
+                <ul>
+                    <li>KVM, built into Linux, and Proxmox, which is built on it (<a href="https://docs.kernel.org/virt/kvm/index.html">Linux kernel documentation: KVM</a>)</li>
+                    <li>Microsoft Hyper-V and VMware ESXi (<a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/overview">Microsoft: Hyper-V virtualization</a>)</li>
+                </ul>
+                <li>Type 2 (hosted): an app running on your normal OS. Used on laptops and desktops</li>
+                <ul>
+                    <li>VirtualBox and VMware Workstation, and Parallels or UTM on Macs (<a href="https://www.virtualbox.org/">VirtualBox</a>)</li>
+                </ul>
+                <li>Modern processors have built-in support (Intel VT-x and AMD-V), so VMs run nearly as fast as the real hardware</li>
+            </ul>
+        <li>What VMs Are Used For</li>
+            <ul>
+                <li>Running another OS, like the Linux VMs used for labs in this course</li>
+                <li>Testing software or risky files safely, then throwing the VM away</li>
+                <li>Running many servers on one physical machine, which saves money and power</li>
+                <li>Keeping old software running on a newer computer</li>
+                <li>WSL2 runs a real Linux kernel in a lightweight VM on Windows (<a href="https://learn.microsoft.com/en-us/windows/wsl/about">Microsoft: What is Windows Subsystem for Linux</a>)</li>
+                <li><strong>Historical note:</strong> Windows 7 included "XP Mode", a Windows XP VM for old programs, and Microsoft Virtual PC has been retired. Still worth knowing because the same idea, a VM for old software, is still common</li>
+            </ul>
+        <li>Virtual Machine Requirements</li>
+            <ul>
+                <li>Fidelity: programs run the same in a VM as on a real computer</li>
+                <li>Performance: programs run at close to full speed</li>
+                <li>Safety: a program in one VM can't affect the host or other VMs</li>
+                <li>To do this, the hypervisor catches anything the guest OS tries to do directly to the hardware, and handles it safely</li>
+                <li>Special guest drivers (VirtualBox Guest Additions, for example) make the virtual disk, network, and screen faster</li>
+            </ul>
+        <li>Snapshots, Shared Folders, and Networking</li>
+            <ul>
+                <li>Snapshots save a VM at a moment in time, so you can roll back after a mistake (Week 10)</li>
+                <li>Shared folders let the guest and host share files</li>
+                <ul>
+                    <li>Turning them off keeps the guest more isolated, which is safer for testing risky files</li>
+                </ul>
+                <li>Networking: NAT, bridged, or host-only (Week 13)</li>
+                <li>A whole VM is just a few files, so it's easy to copy, back up, or move to another computer</li>
+            </ul>
+        <li>Weaknesses of Virtual Machines</li>
+            <ul>
+                <li>Each VM needs its own memory, drive space, and a full OS to update</li>
+                <li>Too many VMs on one host can slow everything down</li>
+                <li>VM escape: a rare but serious bug that lets a program break out of the guest into the host</li>
+                <li>Licensing can change overnight: after Broadcom bought VMware, it ended perpetual licenses and moved to subscriptions, raising costs for many companies (<a href="https://arstechnica.com/information-technology/2023/12/broadcom-ends-vmware-perpetual-license-sales-testing-customers-and-partners/">Ars Technica: Broadcom ends VMware perpetual license sales</a>)</li>
+                <ul>
+                    <li>Many moved to alternatives like Proxmox and Hyper-V (<a href="https://www.proxmox.com/en/products/proxmox-virtual-environment/overview">Proxmox Virtual Environment</a>)</li>
+                </ul>
+            </ul>
+        <li>Containers vs. Virtual Machines</li>
+            <ul>
+                <li>A VM includes a whole guest OS. A container shares the host's kernel, and just packages the app and what it needs (Week 2) (<a href="https://www.redhat.com/en/topics/containers/containers-vs-vms">Red Hat: Containers vs. VMs</a>)</li>
+                <ul>
+                    <li>Containers start in seconds and use little memory</li>
+                    <li>VMs give stronger isolation, and can run a different OS than the host</li>
+                </ul>
+                <li>Docker builds and runs containers. Kubernetes runs large numbers of them across many servers (<a href="https://docs.docker.com/get-started/docker-overview/">Docker: What is Docker?</a>)</li>
+                <ul>
+                    <li>Like shipping containers: the same box fits on any ship or truck (<a href="https://kubernetes.io/docs/concepts/overview/">Kubernetes: Overview</a>)</li>
+                </ul>
+                <li>In the cloud, containers often run inside VMs, to get the benefits of both</li>
+            </ul>
+        <li>The Cloud</li>
+            <ul>
+                <li>Cloud computing means renting computers you don't own, over the internet, and paying for what you use, like electricity (<a href="https://csrc.nist.gov/pubs/sp/800/145/final">NIST SP 800-145: The NIST Definition of Cloud Computing</a>)</li>
+                <li>Underneath, it's huge data centers running hypervisors and containers</li>
+                <li>The biggest providers are Amazon Web Services, Microsoft Azure, and Google Cloud</li>
+                <li>Most cloud servers run Linux</li>
+            </ul>
+        <li>Cloud Service Models</li>
+            <ul>
+                <li>IaaS (infrastructure as a service): rent a virtual server and manage the OS yourself</li>
+                <li>PaaS (platform as a service): upload your app, and the provider runs the OS and servers</li>
+                <li>SaaS (software as a service): just use the app, like Google Docs, Microsoft 365, or your school's learning system</li>
+                <li>Serverless: upload a small function that runs only when needed. There are still servers, you just never see them</li>
+                <li>Like housing: IaaS is renting an empty apartment, PaaS is a furnished one, and SaaS is a hotel</li>
+            </ul>
+        <li>Weaknesses of the Cloud</li>
+            <ul>
+                <li>Outages can take down many companies at once</li>
+                <ul>
+                    <li>In October 2025, an AWS bug left DynamoDB with an empty DNS record in its busiest region, and apps such as Snapchat and Slack went down for hours (<a href="https://aws.amazon.com/message/101925/">AWS: Summary of the DynamoDB service disruption</a>)</li>
+                </ul>
+                <li>Costs can grow quickly, and moving away from one provider is hard (lock-in)</li>
+                <li>You share hardware with strangers, and you depend on the provider's security</li>
+                <li>Your data may be stored in another country, under different laws</li>
+            </ul>
+        <li>Data Centers and Energy</li>
+            <ul>
+                <li>Data centers used about 1.5% of the world's electricity in 2024 (<a href="https://www.iea.org/reports/energy-and-ai/executive-summary">IEA: Energy and AI</a>)</li>
+                <li>The IEA expects that to more than double by 2030, driven mostly by AI</li>
+                <li>Operating systems help by putting idle cores to sleep, packing VMs and containers onto fewer servers, and turning off unused machines</li>
+                <li>Edge computing: process data close to where it's made, in phones, cars, and IoT devices, instead of sending everything to a data center (Week 13) (<a href="https://www.ibm.com/think/topics/edge-computing">IBM: What is edge computing?</a>)</li>
+            </ul>
+        <li>Different Jobs, Different Operating Systems</li>
+            <ul>
+                <li>Personal computers and phones: a GUI, one main user, frequent updates, and battery life matters</li>
+                <li>Servers: often no screen at all, managed remotely over the network, serving thousands of users, and expected to run for months or years without rebooting</li>
+                <li>NAS boxes: a stripped-down OS whose main job is storing and sharing files (Week 10)</li>
+                <li>Data center hosts: a hypervisor or minimal container OS, managed by software rather than people</li>
+                <li>Embedded, phones, and cars: built for one device, with the maker controlling updates (Weeks 1 and 13)</li>
+            </ul>
+        <li>Server Operating Systems</li>
+            <ul>
+                <li>Servers favor stability over new features, so they use long-term support releases</li>
+                <ul>
+                    <li>Red Hat Enterprise Linux: 10 years of support for each major version (<a href="https://access.redhat.com/support/policy/updates/errata">Red Hat: RHEL life cycle</a>)</li>
+                    <li>Ubuntu LTS: a new long-term release every 2 years, with 5 years of standard security updates (<a href="https://ubuntu.com/about/release-cycle">Ubuntu: Release cycle</a>)</li>
+                    <li>Windows Server LTSC: 5 years of mainstream and 5 of extended support (<a href="https://learn.microsoft.com/en-us/windows-server/get-started/servicing-channels-comparison">Microsoft: Windows Server servicing channels</a>)</li>
+                </ul>
+                <li>Usually installed without a GUI, and managed with the command line and automation tools</li>
+                <li>IBM mainframes still run z/OS and Linux for banks and airlines (Week 1) (<a href="https://www.ibm.com/products/z">IBM Z</a>)</li>
+            </ul>
+        <li>NAS and Data Center Operating Systems</li>
+            <ul>
+                <li>NAS operating systems are managed through a web page, and focus on storage, RAID, snapshots, and sharing</li>
+                <ul>
+                    <li>TrueNAS, built around the ZFS file system (Week 9) (<a href="https://www.truenas.com/truenas-community-edition/">TrueNAS Community Edition</a>)</li>
+                    <li>Synology's DiskStation Manager, which is Linux-based (<a href="https://www.synology.com/en-us/dsm">Synology: DiskStation Manager</a>)</li>
+                </ul>
+                <li>Container-focused operating systems are tiny and update themselves as a whole, so there is less to attack (<a href="https://fedoraproject.org/coreos/">Fedora CoreOS</a>)</li>
+                <ul>
+                    <li>Fedora CoreOS, and Amazon's Bottlerocket (<a href="https://aws.amazon.com/bottlerocket/">AWS: Bottlerocket</a>)</li>
+                </ul>
+                <li>Hypervisor hosts run Proxmox, Hyper-V, VMware ESXi, or KVM on Linux</li>
+            </ul>
+        <li>Distributed Systems</li>
+            <ul>
+                <li>Many computers working together over a network, so that users feel like they are using one machine (<a href="https://www.ibm.com/think/topics/distributed-systems">IBM: What are distributed systems?</a>)</li>
+                <li>Computing and storage are spread across many machines</li>
+                <li>Examples you use every day: search engines, streaming services, online games, and cloud storage</li>
+                <li>Goals: performance, scalability, reliability, and working even when some machines fail</li>
+            </ul>
+        <li>Why Distributed Systems Are Hard</li>
+            <ul>
+                <li>No shared memory: computers coordinate only by sending messages over the network (Week 2)</li>
+                <li>No shared clock: each computer's clock is slightly different, so "what happened first" is tricky</li>
+                <li>Mutual exclusion has to be done with messages instead of shared locks (Week 6)</li>
+                <li>Parts can fail, or the network can split, at any moment</li>
+                <li>The system must keep working anyway, and agree on what the data is</li>
+            </ul>
+        <li>Consistency Trade-offs</li>
+            <ul>
+                <li>When data is copied to many servers around the world, the copies can briefly disagree</li>
+                <ul>
+                    <li>Like the number of likes on a post showing differently on your phone and your laptop for a few seconds</li>
+                </ul>
+                <li>The CAP theorem: when the network splits, a system has to choose between staying fully consistent and staying available (<a href="https://www.ibm.com/think/topics/cap-theorem">IBM: What is the CAP theorem?</a>)</li>
+                <ul>
+                    <li>A bank picks consistency. A social media feed picks availability</li>
+                </ul>
+            </ul>
+        <li>Distributed File Systems</li>
+            <ul>
+                <li>Share files across many computers, as if they were on one drive</li>
+                <li>NFS mounts a folder from another computer (Weeks 9 and 13) (<a href="https://docs.kernel.org/filesystems/nfs/index.html">Linux kernel documentation: NFS</a>)</li>
+                <li>Large systems spread files across many servers, and keep copies in case one fails</li>
+                <li>Cloud storage like OneDrive and Google Drive is a distributed file system you use every day</li>
+            </ul>
+        <li>Clusters</li>
+            <ul>
+                <li>A cluster is a group of computers that work together as one system (<a href="https://www.ibm.com/think/topics/hpc">IBM: What is high-performance computing?</a>)</li>
+                <li>High-performance: every computer works on one big job, like supercomputers (Week 1)</li>
+                <li>High-availability: backup computers take over if one fails</li>
+                <li>A head node hands out the work, and worker nodes do it. The diagram in the PowerPoint uses the older term "slave nodes"</li>
+                <ul>
+                    <li>You may hear these called master and slave nodes. We use head and worker instead, because the old terms come from slavery and can make people feel unwelcome, and the new terms describe the job just as clearly</li>
+                </ul>
+            </ul>
+        <li>Peer-to-Peer</li>
+            <ul>
+                <li>Every computer (peer) is both a client and a server</li>
+                <li>Centralized: a server helps peers find each other, then they connect directly</li>
+                <li>Pure: no server at all. Peers find each other by asking around, which can be slow</li>
+                <li>Examples: BitTorrent, some game updates, and video calls that connect directly (<a href="https://www.bittorrent.org/beps/bep_0003.html">BitTorrent: Protocol specification</a>)</li>
+            </ul>
+        <li>Grid and Volunteer Computing</li>
+            <ul>
+                <li>A grid connects computers in different places, often owned by different groups, to work on one big problem</li>
+                <li>Volunteer computing: people donate their computer's spare time</li>
+                <ul>
+                    <li>Folding@home studies how proteins fold, to understand diseases (<a href="https://foldingathome.org/">Folding@home</a>)</li>
+                    <li>BOINC runs many science projects this way (<a href="https://boinc.berkeley.edu/">BOINC</a>)</li>
+                </ul>
+                <li><strong>Historical note:</strong> many earlier projects, like Docking@Home, have finished. Still worth knowing because the same idea powers research today</li>
+            </ul>
+    </ul>
+</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:
+    <ul>
+        <li>Activity: install VirtualBox or use the virtual machine from this course. Take a snapshot, make a change (like deleting a file), then roll back to the snapshot. What happened to your change?</li>
+        <li>Activity: compare a VM and a container. If you can, install Docker, run docker run hello-world, and time how long it takes to start. Compare that to starting your VM. Why is there such a difference?</li>
+        <li>Activity: for three services you use (for example email, a game, and your school's learning system), decide whether each is IaaS, PaaS, or SaaS from your point of view, and explain why</li>
+        <li>Activity: look up when your own operating system and one server OS (such as Ubuntu LTS or Red Hat Enterprise Linux) stop getting updates, using endoflife.date. Why do servers get longer support than phones and laptops?</li>
+        <li>Discussion: a single cloud outage in October 2025 took down apps for millions of people. Should companies spread their services across several cloud providers? What would that cost them?</li>
+        <li>Discussion: data centers are using more and more electricity, mostly for AI. Who should be responsible for that energy use: the cloud companies, the people building AI, or the people using it?</li>
+        <li>Discussion: when you post something, your friends may see different like counts for a few seconds. When is that kind of inconsistency fine, and when would it be a serious problem?</li>
+    </ul>
+</p>
+
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>
