@@ -30,17 +30,50 @@ layout: infosec1
                 <li><a href="https://informationisbeautiful.net/visualizations/worlds-biggest-data-breaches-hacks/">World's Biggest Data Breaches & Hacks</a></li>
                 <li>Recent breaches (2026)</li>
                 <ul>
-                    <li>Canvas (Instructure): data on over 30 million students and staff stolen after voice phishing</li>
-                    <li>DentaQuest: health data of 15 million people, the largest known breach of 2026</li>
+                    <li><a href="https://www.insidehighered.com/news/tech-innovation/administrative-tech/2026/05/11/instructure-pays-ransom-canvas-hackers">Canvas (Instructure), May 2026</a>: hackers reached data on about 275 million users at more than 8,800 schools, and Instructure paid them to return it. <a href="https://www.staysafeonline.org/articles/canvas-data-breach">National Cybersecurity Alliance: what students, parents, and faculty need to know</a></li>
+                    <li>DentaQuest, May 2026: health data of 15 million people, the largest health breach reported to the <a href="https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf">HHS breach portal</a> so far in 2026</li>
                     <li><a href="https://techcrunch.com/2026/09/15/the-worst-hacks-and-breaches-of-2026-so-far/">TechCrunch: the worst hacks and breaches of 2026</a></li>
                 </ul>
+                <li>Schools are targets too</li>
+                <ul>
+                    <li>PowerSchool, December 2024: hackers used one stolen login to get into a student records system used by thousands of K-12 schools. Records included grades and attendance, and for some people, Social Security numbers and health data</li>
+                    <li><a href="https://techcrunch.com/2025/05/08/powerschool-paid-a-hackers-ransom-but-now-schools-say-they-are-being-extorted/">PowerSchool paid the hackers, but some school districts were still sent ransom demands using the same stolen data</a></li>
+                    <li>Instructure also paid the Canvas hackers. Paying is no guarantee the data is gone</li>
+                </ul>
+                <li>Why you should care</li>
+                <ul>
+                    <li><a href="https://www.ic3.gov/PSA/2024/PSA240412">A text says you owe a toll and links to a page to pay</a>. The page steals your card details</li>
+                    <li><a href="https://discord.com/safety/securing-your-discord-account">A Discord message offers free Nitro if you scan a QR code</a>. Scanning it can log the scammer into your account, skipping your password and 2FA</li>
+                    <li><a href="https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes">A call sounds just like a family member in trouble</a>. AI can clone a voice from a short clip posted online. Hang up and call them back on a number you know</li>
+                    <li><a href="https://www.fcc.gov/cell-phone-fraud">SIM swap</a>: someone talks your phone company into moving your number to their phone, then gets your text codes. Ask your phone company about locking your number</li>
+                </ul>
+                <li>The threat landscape today</li>
+                <ul>
+                    <li>AI makes scams faster and more convincing. The FBI logged 22,364 complaints about AI-enabled crime in 2025, with about $893 million in losses (<a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">FBI IC3 2025 report</a>)</li>
+                    <li>Example: <a href="https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk">a finance worker paid out about $25 million after a video call with deepfakes of coworkers</a></li>
+                    <li>Most attacks still start with a person: a phishing link, a reused password, or an approved login prompt</li>
+                </ul>
                 <li><a href="https://krebsonsecurity.com/password-dos-and-donts/">Password Do's and Don'ts</a></li>
+                <li>Password advice today, from <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B</a></li>
+                <ul>
+                    <li>Length matters most: at least 15 characters when a password is the only factor</li>
+                    <li>No forced mixes of symbols and numbers, and no forced changes every few months</li>
+                    <li>Sites should check new passwords against lists of common and breached ones</li>
+                    <li>Use a password manager, so every account gets its own long password</li>
+                </ul>
             </ul>
         <li>Personal vs Corporate Security</li>
         <li>Authentication</li>
             <ul>
                 <li>Factors of authentication</li>
                 <li><a href="https://csrc.nist.gov/glossary/term/multi_factor_authentication#:~:text=under%20Multifactor%20Authentication-,Authentication%20using%20two%20or%20more%20factors%20to%20achieve%20authentication.,are%20(e.g.%2C%20biometric).">Multifactor authentication</a></li>
+                <li>Not all second factors are equal, from weakest to strongest</li>
+                <ul>
+                    <li>Text message codes: better than nothing, but a SIM swap scam can steal your number</li>
+                    <li>Authenticator apps and push approvals</li>
+                    <li>Security keys and <a href="https://fidoalliance.org/passkeys/">passkeys</a>: built to resist phishing</li>
+                    <li>MFA fatigue: in 2022, an attacker kept sending login approvals to an Uber contractor until one was accepted (<a href="https://www.uber.com/newsroom/security-update/">Uber security update</a>)</li>
+                </ul>
             </ul>
         <li><a href="https://web.archive.org/web/20230829155158/https://www.nccoe.nist.gov/publication/1800-25/VolA/index.html">CIA triad</a> plus non-repudiation</li>
             <ul>
@@ -54,6 +87,12 @@ layout: infosec1
             <ul>
                 <li>DOS</li>
                 <li>DDOS</li>
+                <li>DDoS then and now</li>
+                <ul>
+                    <li>Dyn and the Mirai botnet, October 21, 2016: hacked cameras, DVRs, and routers that still had default passwords flooded Dyn, a company that helps browsers find websites. <a href="https://www.npr.org/sections/thetwo-way/2016/10/21/498861897/whats-up-with-the-internet-today-websites-lag-dont-load-for-many-in-u-s">Twitter, Reddit, Netflix, and Spotify went down for many people in the US</a> (<a href="https://krebsonsecurity.com/2016/10/hacked-cameras-dvrs-powered-todays-massive-internet-outage/">KrebsOnSecurity: hacked cameras, DVRs powered the outage</a>, and the <a href="https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets">CISA alert on Mirai</a>). Famous because it was the first time many people saw cheap smart devices take down big parts of the internet</li>
+                    <li>Aisuru-Kimwolf botnet, December 2025: Cloudflare blocked <a href="https://blog.cloudflare.com/ddos-threat-report-2025-q4/">the biggest attack reported at the time</a>, from 1 to 4 million hacked devices, mostly Android TVs. It sent 31.4 terabits per second of junk traffic, about as much as 31,400 fast home internet connections (1 gigabit each) all running flat out at once. It lasted just 35 seconds, and Cloudflare blocked it automatically</li>
+                    <li>Your own devices can be part of an attack without you knowing. Update them, change default passwords, and replace devices that no longer get updates</li>
+                </ul>
             </ul>
         <li>Security Policy vs Security Mechanism</li>
             <ul>
@@ -81,6 +120,14 @@ layout: infosec1
                 <li>How long to keep it</li>
                 <li>Electronic vs IRL data</li>
                 <li>Data integrity</li>
+                <li>Classifying data, since not all data needs the same protection</li>
+                <ul>
+                    <li>Public: anyone can see it, like a course catalog</li>
+                    <li>Internal: for people inside the organization, like a staff directory</li>
+                    <li>Confidential: could cause harm if leaked, like grades or medical notes</li>
+                    <li>Restricted: the most sensitive, like Social Security numbers or passwords</li>
+                    <li>Keep only what you need, for only as long as you need it. Data you never collected can't be stolen</li>
+                </ul>
                 <li>Backups, which need ALL the same questions asked and answered</li>
                 <li><a href="https://www.nist.gov/itl/smallbusinesscyber/guidance-topic/securing-data-devices-1">Example: Securing Data and Devices for a Small Business </a></li>
             </ul>
@@ -89,7 +136,7 @@ layout: infosec1
                 <li>PII</li>
                     <ul>
                         <li>Personal information - a combination of a name along with a Social Security number, bank account number, or credit card number</li>
-                        <li>Example of PII laws for Massachusetts <a href="http://www.mass.gov/ago/doing-business-in-massachusetts/privacy-and-data-security/standards-for-the-protection-of-personal.html">http://www.mass.gov/ago/doing-business-in-massachusetts/privacy-and-data-security/standards-for-the-protection-of-personal.html</a></li>
+                        <li>Example of PII laws for Massachusetts <a href="https://www.mass.gov/regulations/201-CMR-1700-standards-for-the-protection-of-personal-information-of-residents-of-the-commonwealth">201 CMR 17.00: Standards for the protection of personal information of residents of the Commonwealth</a></li>
                     </ul>
                 <li>Examples of Data that has value</li>
                     <ul>
@@ -99,8 +146,23 @@ layout: infosec1
                         <li>Physical addresses</li>
                         <li>Social media accounts</li>
                         <li>Bank Accounts</li>
-                        <li>Example of what that data can be worth: <a href="https://www.trendmicro.com/vinfo/us/security/special-report/cybercriminal-underground-economy-series/global-black-market-for-stolen-data/">data calculation on black market</a>Disclaimer: This is a large company that makes money on protecting data/companies</li>
                     </ul>
+                <li>Cybercrime by the numbers
+                    <table class="table">
+                        <caption>Cybercrime figures from the most recent reports</caption>
+                        <thead><tr><th scope="col">What</th><th scope="col">Number</th><th scope="col">Source</th></tr></thead>
+                        <tbody>
+                            <tr><td>Losses reported to the FBI, 2025</td><td>$20.9 billion, up 26% from 2024</td><td><a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">FBI IC3 2025 report</a></td></tr>
+                            <tr><td>Complaints to the FBI, 2025</td><td>1,008,597 (average loss $20,699)</td><td><a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">FBI IC3 2025 report</a></td></tr>
+                            <tr><td>Biggest loss category, 2025</td><td>Investment fraud: $8.6 billion</td><td><a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">FBI IC3 2025 report</a></td></tr>
+                            <tr><td>Fraud losses reported to the FTC, 2025</td><td>$15.9 billion from 3 million reports</td><td><a href="https://www.ftc.gov/news-events/news/press-releases/2026/03/ftc-testifies-joint-economic-committee-agencys-efforts-combat-fraud">FTC, March 2026</a></td></tr>
+                            <tr><td>Average cost of a data breach, 2026</td><td>$4.99 million (worldwide)</td><td><a href="https://www.ibm.com/reports/data-breach">IBM Cost of a Data Breach 2026</a></td></tr>
+                            <tr><td>AI-enabled breaches</td><td>1 in 4 malicious breaches, averaging $6 million</td><td><a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average">IBM press release, July 2026</a></td></tr>
+                        </tbody>
+                    </table>
+                    <ul>
+                        <li><strong>Historical note:</strong> this section used to link a list of black market prices for stolen data. It was removed because the prices were over ten years old. Still worth knowing because stolen data is still bought and sold, and the reports above show what it costs the people and companies affected.</li>
+                    </ul></li>
                 <li>Examples of Risks for data</li>
                     <ul>
                         <li>Hackers</li>
@@ -109,11 +171,16 @@ layout: infosec1
                         <li>Apathy from consumers</li>
                         <li>Government infrastructure or lack thereof</li>
                             <ul>
+                                <li><a href="https://www.cnn.com/2024/12/30/investing/china-hackers-treasury-workstations/index.html">US Treasury (2024)</a>: state-backed hackers got in through a remote support vendor</li>
+                                <li><a href="https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html">Change Healthcare (2024)</a>: ransomware exposed data on about 192.7 million people</li>
+                                <li><strong>Historical note:</strong> older examples, still worth knowing because they show the same risks, and many people still live with the effects of those leaks:
+                                <ul>
                                 <li><a href="https://archive.epic.org/privacy/data-breach/equifax/">Equifax</a></li>
                                 <li><a href="https://www.npr.org/2022/09/04/1121061081/irs-data-mistake-public-congress">IRS</a></li>
-                                <li><a href="https://dhs.georgia.gov/press-releases/2020-10-09/dhs-notifies-customers-about-breach-confidential-information">Georgia secretary of state office</a></li>
+                                <li><a href="https://dhs.georgia.gov/press-releases/2020-10-09/dhs-notifies-customers-about-breach-confidential-information">Georgia Department of Human Services (2020)</a>: hackers got into staff email accounts holding Child Protective Services case information</li>
                                 <li><a href="https://oversight.house.gov/report/opm-data-breach-government-jeopardized-national-security-generation/">Office of Personnel Management (OPM)</a></li>
                                 <li><a href="https://krebsonsecurity.com/2018/11/usps-site-exposed-data-on-60-million-users/">USPS</a></li>
+                                </ul></li>
                             </ul>
                         <li>Insider theft</li>    
                         <li>Data Leaks(<a href="https://www.theatlantic.com/ideas/archive/2023/06/edward-snowden-nsa-mass-surveillance/674315/">Edward Snowden)</a></li>
@@ -128,7 +195,9 @@ layout: infosec1
     <ul>
         <li>This activity is going to be checking to see if you have potentially compromised accounts.  Go to <a href="https://haveibeenpwned.com/">https://haveibeenpwned.com</a> and see if you are listed under any or all of your accounts.  If you are, take the steps recommended to fix and secure your accounts. </li>
         <li>Download <a href="/InfoSec/labs/VM1.pdf">this PDF</a> (<a href="/InfoSec/labs/VM1.html">accessible HTML version</a>) and set up the two virtual machines.  Both Mint and Kali Linux are useful for information security work. Linux can have a steep learning curve, so it's important to get comfortable with it sooner rather than later. This course won't go too far into it, but it's good to have some familiarity.</li>
+        <li>Lock one thing down (about 10 minutes): pick one account you actually use, like your school email, a game, Discord, social media, or your bank. <a href="https://www.cisa.gov/secure-our-world/turn-mfa">Turn on MFA</a>, using an authenticator app or a passkey if it offers one. Or set up a password manager. Many are free, and most phones and browsers have one built in.</li>
         <li>Try out <a href="https://www.phishingbox.com/phishing-test">this phishing test online for free</a> and see what your score is. Can you correctly identify all the phishing emails?</li>
+        <li>Try <a href="https://phishingquiz.withgoogle.com/">Google's phishing quiz</a> too. Did you do better or worse than on the first test? What gave the fakes away?</li>
     </ul>
 </p>
 

@@ -30,8 +30,16 @@ layout: infosec1
                 <li>Injections: SQL, HTML, and JavaScript</li>
                 <li>Leaking data</li>
                 <li>Defacing</li>
-                <li><a href="https://www.youtube.com/watch?v=PB7hWlqTSqs&t=568s">SQL injection video</a></li>
-                <li><a href="https://owasp.org/www-project-top-ten/">The OWASP Top 10 web application security risks</a></li>
+                <li>SQL injection video: <a href="https://www.youtube.com/watch?v=ciNHn38EyRc">Running an SQL Injection Attack (Computerphile)</a></li>
+                <li><a href="https://top10.owasp.org/2025/">The OWASP Top 10:2025 web application security risks</a>. Broken access control is still number 1, injection is number 5, and software supply chain failures are new at number 3</li>
+                <li>SQL injection still works, MOVEit (2023): the Clop ransomware gang found a SQL injection bug in MOVEit Transfer, software companies use to send files, before anyone else did (a zero day). They stole data from more than 2,600 organizations, affecting almost 84 million people (<a href="https://techcrunch.com/2023/12/27/moveit-capita-citrixbleed-biggest-data-breaches-2023/">TechCrunch</a>, <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a">CISA</a>)</li>
+            </ul>
+        <li>Prompt injection: hacking the AI</li>
+            <ul>
+                <li>Injection again, but aimed at AI instead of a database</li>
+                <li>Someone hides instructions in a web page, email, or document. When an AI reads it, the AI may follow those instructions instead of yours</li>
+                <li>Google found real examples on the web: hidden text trying to make AI recommend one business over others, and attempts to delete files. Detections went up 32% from November 2025 to February 2026 (<a href="https://blog.google/security/prompt-injections-web/">Google</a>)</li>
+                <li>It is number 1 on <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP's list of risks for AI apps</a></li>
             </ul>
         <li>Protecting a website</li>
             <ul>
@@ -50,34 +58,44 @@ layout: infosec1
         <li>Client side defense</li>
             <ul>
                 <li>Browser settings and privacy mode</li>
+                <li>Incognito isn't invisible
+                    <ul>
+                        <li>Incognito (Chrome) and Private Browsing (Safari, Firefox, Edge) only hide what you do from other people using the same device. When you close the window, it forgets your history, cookies, and anything you typed into forms</li>
+                        <li>It does not hide what you do from the websites you visit, especially if you log in, or from whoever runs the network: your school, your job, or your internet provider (<a href="https://support.google.com/chrome/answer/95464">Google Chrome Help</a>)</li>
+                        <li>Files you download and bookmarks you save stay on the device</li>
+                        <li>2024: Google agreed to <a href="https://www.npr.org/2024/04/01/1242019127/google-incognito-mode-settlement-search-history">delete billions of records it had collected from people browsing in Incognito</a></li>
+                    </ul>
+                </li>
                 <li><a href="https://www.torproject.org/">Tor</a></li>
                 <li>HTTPS always</li>
                 <li>Blocking cookies and JavaScript</li>
             </ul>
-        <li><a href="https://en.wikipedia.org/wiki/HTTPS">HTTPS and certificates</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/HTTPS">HTTPS and certificates</a></li>
             <ul>
                 <li>What is HTTPS?</li>
                 <li>What is a certificate?</li>
                 <li>Certificate authorities</li>
                     <ul>
-                        <li>For profit, and non-profit such as <a href="https://letsencrypt.org/">Let's Encrypt</a></li>
+                        <li>For profit, and non-profit such as <a href="https://letsencrypt.org/how-it-works/">Let's Encrypt</a></li>
                         <li>Authenticating users</li>
                         <li>Trusted certificates</li>
                         <li>When it goes wrong: <a href="https://en.wikipedia.org/wiki/DigiNotar">DigiNotar</a> and Comodo</li>
+                        <li><strong>Historical note:</strong> DigiNotar and Comodo were both hacked in 2011, and attackers made fake certificates for sites like Google. DigiNotar went out of business. Still worth knowing because they show what happens when a certificate authority is hacked.</li>
                         <li>Revocation</li>
                         <li>Entrust (2024): Chrome stopped trusting its certificates after years of compliance failures (<a href="https://security.googleblog.com/2024/06/sustaining-digital-certificate-security.html">Google Security Blog</a>)</li>
                         <li>Shorter certificate lifetimes: 200 days from March 2026, and 47 days by 2029, so renewals have to be automated (<a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/">CA/Browser Forum</a>)</li>
                     </ul>
             </ul>
-        <li><a href="https://en.wikipedia.org/wiki/Single_sign-on">Single sign-on</a></li>
+        <li><a href="https://csrc.nist.gov/glossary/term/single_sign_on">Single sign-on</a></li>
             <ul>
                 <li>Reduces password fatigue</li>
                 <li>Reduces IT costs and time spent on authentication</li>
                 <li>"Keys to the castle": one stolen login opens everything</li>
                 <li>Should include two factor authentication</li>
                 <li>Censorship in some countries can block the third party</li>
+                <li>Keys to the castle, Microsoft (2023): China-backed hackers stole a Microsoft signing key, the master key used to prove logins are real. With it, they could make their own logins, and read the email of more than 500 people, including senior US officials. A US review board blamed "a cascade of security failures" at Microsoft (<a href="https://www.cnn.com/2024/04/02/tech/us-government-microsoft-hack/index.html">CNN</a>, <a href="https://www.cisa.gov/sites/default/files/2025-03/CSRBReviewOfTheSummer2023MEOIntrusion508.pdf">Cyber Safety Review Board report</a>)</li>
             </ul>
-        <li><a href="https://en.wikipedia.org/wiki/Virtual_private_network">VPN</a></li>
+        <li><a href="https://csrc.nist.gov/glossary/term/virtual_private_network">VPN</a></li>
             <ul>
                 <li>What is a VPN?</li>
                 <li>Why would a business want one?</li>
@@ -90,6 +108,7 @@ layout: infosec1
 <!--Discussions and activities for the topic-->
 <p>Suggested Activities and Discussion Topics:
     <ul>
+        <li>In class activity: Trick Gandalf. <a href="https://play.lakera.ai/gandalf">Gandalf</a> is a free game where an AI guards a secret password, and your job is to trick it into telling you. Each level, the AI gets better at saying no. Work alone or in pairs: how far can you get in 15 minutes? Afterward, talk about what tricks worked, and what that means for AI tools that read your email and web pages for you.</li>
         <li>Discussion: would you use single sign-on for everything? Why or why not?</li>
         <li>Activity: click the padlock in your browser on a site you use often, and look at its certificate. Who issued it, and when does it expire?</li>
         <li>Follow the instructions on <a href="/InfoSec/labs/websecurity.pdf">this PDF</a> (<a href="/InfoSec/labs/websecurity.html">accessible HTML version</a>)</li>

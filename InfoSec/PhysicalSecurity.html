@@ -49,13 +49,13 @@ layout: infosec1
                 <li>Operating systems</li>
                     <ul>
                         <li>Fake updates that trick users, and watering hole attacks</li>
-                        <li>Secure boot and locking the BIOS</li>
+                        <li>Secure boot and locking the BIOS. For the weaknesses of secure boot, see the <a href="/OperatingSystems/Security.html">Security week of my Operating Systems course</a></li>
                         <li>Remote and forced updates</li>
                         <li>Getting users to update</li>
                     </ul>
                 <li>Applications</li>
                     <ul>
-                        <li>Flash, retired in 2020, a classic example of a risky plugin</li>
+                        <li><strong>Historical note:</strong> Flash, retired in 2020, was a classic example of a risky plugin. Still worth knowing because browser plugins and extensions are still a way in.</li>
                         <li>Who to trust, and websites that want your trust</li>
                         <li>Signed updates</li>
                     </ul>
@@ -73,12 +73,54 @@ layout: infosec1
                 <li>Printers, routers, copiers, and fax machines</li>
                 <li>USB devices</li>
                 <li>Phones and tablets</li>
-                <li>What happens to them after use?</li>
+                <li>What happens to them after use? Morgan Stanley hired a moving company with no data destruction experience to get rid of old servers and hard drives. They were resold online with customer data still on them, and the SEC fined the bank $35 million in 2022 (<a href="https://www.sec.gov/newsroom/press-releases/2022-168">SEC</a>, <a href="https://www.cnn.com/2022/09/20/business/morgan-stanley-fine-customer-data/index.html">CNN</a>)</li>
+                <li>Free USB drives in the mail: the FIN7 gang mailed USB drives to US companies, made to look like gifts from Amazon or the US health department, sometimes with a teddy bear. Plugging one in could let the attackers in to install ransomware. Don't plug in a USB device you didn't buy yourself (<a href="https://www.cnn.com/2022/01/07/politics/fbi-usb-hackers-warning/index.html">CNN</a>, <a href="https://www.bleepingcomputer.com/news/security/fbi-hackers-sending-malicious-usb-drives-and-teddy-bears-via-usps/">BleepingComputer</a>)</li>
             </ul>
         <li>IoT: a new threat</li>
             <ul>
                 <li>Smart home devices</li>
                 <li>Business issues, for example vending machines on Wi-Fi</li>
+                <li>Why smart appliances are so insecure
+                    <ul>
+                        <li>People keep a fridge, stove, or car for many years, but the software inside may stop getting updates much sooner</li>
+                        <li>2024: the FTC checked 184 smart products, and <a href="https://www.ftc.gov/news-events/news/press-releases/2024/11/smart-products-surveyed-fail-provide-consumers-information-how-long-companies-will-provide-software">89% didn't say how long they would get updates</a></li>
+                        <li>Many have no screen or app to show an update is waiting, so owners never know</li>
+                        <li>Default passwords, cheap parts, and always-on internet connections add up</li>
+                    </ul>
+                </li>
+                <li>Cheap gadgets, hidden malware, BADBOX 2.0: in 2025, the FBI warned that off-brand TV streaming boxes, projectors, picture frames, and car screens came with malware already on them, or picked it up during setup. More than 10 million devices were infected and used to hide criminals' internet traffic. Warning signs: boxes sold as "unlocked" or able to get free content, brands you have never heard of, and being told to turn off Google Play Protect (<a href="https://www.fbi.gov/investigate/cyber/alerts/2025/home-internet-connected-devices-facilitate-criminal-activity">FBI</a>, <a href="https://www.bleepingcomputer.com/news/security/google-sues-to-disrupt-badbox-20-botnet-infecting-10-million-devices/">BleepingComputer</a>)</li>
+                <li>Cars are computers on wheels
+                    <ul>
+                        <li>2024: researchers found they could unlock, start, and track millions of Kias using just the license plate, through a Kia dealer website. Kia fixed it before anyone misused it (<a href="https://www.bleepingcomputer.com/news/security/kia-dealer-portal-flaw-could-let-attackers-hack-millions-of-cars/">BleepingComputer</a>)</li>
+                        <li>GM sold drivers' locations and driving habits, like hard braking, late-night driving, and speeding, to companies that made reports for car insurers. Many drivers didn't know. The FTC banned GM from doing it for 5 years (<a href="https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-takes-action-against-general-motors-sharing-drivers-precise-location-driving-behavior-data">FTC</a>, <a href="https://techcrunch.com/2026/01/14/the-ftcs-data-sharing-order-against-gm-is-finally-settled/">TechCrunch</a>)</li>
+                        <li>A car can be on the road for well over a decade. Will it get security updates that long? More on cars in my <a href="/OperatingSystems/Networking.html">Operating Systems course</a></li>
+                    </ul>
+                </li>
+                <li>Ads in your appliances
+                    <ul>
+                        <li>Some devices cost less because ads and data pay part of the bill. A Kindle with lock screen ads costs less, and Amazon charges a fee to remove the ads later (<a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=200671290">Amazon</a>)</li>
+                        <li>Smart TVs: in 2017, Vizio paid $2.2 million to settle FTC charges that it tracked what 11 million TVs were showing, second by second, and sold that to advertisers (<a href="https://www.ftc.gov/news-events/news/press-releases/2017/02/vizio-pay-22-million-ftc-state-new-jersey-settle-charges-it-collected-viewing-histories-11-million">FTC</a>)</li>
+                        <li>2025: Samsung started showing ads on the screens of some of its smart fridges. Owners can turn them off in settings (<a href="https://news.samsung.com/us/?p=81470">Samsung</a>)</li>
+                    </ul>
+                </li>
+                <li>Do you really own it?
+                    <ul>
+                        <li>October 2025: Google cut off app control and security updates for its first- and second-generation Nest thermostats. They still heat and cool, but can't be controlled from a phone anymore (<a href="https://support.google.com/googlehome/answer/16233096">Google</a>)</li>
+                        <li>John Deere: farmers couldn't fully repair their own tractors, because only dealers had the repair software. The FTC sued in 2025, and a 2026 settlement makes Deere share its repair tools for 10 years (<a href="https://www.npr.org/2025/01/15/nx-s1-5260895/john-deere-ftc-lawsuit-right-to-repair-tractors">NPR</a>, <a href="https://www.ftc.gov/news-events/news/press-releases/2026/07/ftc-states-secure-settlement-deere-company-advancing-farmers-right-repair">FTC</a>)</li>
+                        <li>With smart devices, the company can change what your device does after you buy it</li>
+                    </ul>
+                </li>
+                <li>Who's watching your camera? The FTC found that one Ring employee watched thousands of videos from customers' bedrooms and bathrooms, and hackers took over about 55,000 customers' cameras and used the speakers to harass people, including children. In 2023, Ring paid $5.8 million, and now has to use MFA for employees and customers (<a href="https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-says-ring-employees-illegally-surveilled-customers-failed-stop-hackers-taking-control-users">FTC</a>)</li>
+                <li>Your camera, their footage
+                    <ul>
+                        <li>2022: Ring gave police video from people's cameras 11 times without a warrant or the owner's permission, under its emergency policy (<a href="https://www.npr.org/2022/07/23/1113166744/amazon-says-its-given-information-from-ring-cameras-to-police-without-owners-con">NPR</a>)</li>
+                        <li>Ring stopped letting police request video in its app in 2024 (<a href="https://www.npr.org/2024/01/25/1226942087/ring-will-no-longer-allow-police-to-request-users-doorbell-camera-footage">NPR</a>), then brought requests back in 2025 through Axon, a police technology company (<a href="https://www.eff.org/deeplinks/2025/07/amazon-ring-cashes-techno-authoritarianism-and-mass-surveillance">EFF</a>)</li>
+                        <li>Ring planned to partner with Flock, whose cameras are used by police, federal agencies, and ICE (<a href="https://techcrunch.com/2025/10/16/amazons-ring-to-partner-with-flock-a-network-of-ai-cameras-used-by-ice-feds-and-police/">TechCrunch</a>). It canceled in 2026 amid privacy concerns (<a href="https://www.cnn.com/2026/02/13/tech/amazon-ring-flock-partnership-ice">CNN</a>)</li>
+                        <li>Smart speakers: courts have ordered Amazon to hand over Echo recordings in murder cases (<a href="https://techcrunch.com/2018/11/14/amazon-echo-recordings-judge-murder-case/">TechCrunch</a>)</li>
+                        <li>Anything a device records and uploads can end up with someone you didn't expect</li>
+                    </ul>
+                </li>
+                <li>Making devices safer by law: in April 2024, the UK became the first country to ban default passwords on smart devices, and makers have to say how long they will provide security updates (<a href="https://www.ncsc.gov.uk/blog-post/smart-devices-law">UK NCSC</a>). The US has a voluntary label instead, the <a href="https://www.fcc.gov/CyberTrustMark">Cyber Trust Mark</a>, which is still being set up in 2026. Should this be the law in the US?</li>
             </ul>
     </ul>
 </p>
@@ -88,6 +130,8 @@ layout: infosec1
         <li>Activity: walk around a building you use often. List 3 physical security weaknesses you notice, without testing them.</li>
         <li>Discussion: what should happen to a company printer or copier when it's replaced? Why?</li>
         <li>Discussion: is lock sport ethical? Where is the line?</li>
+        <li>Activity: pick a smart device you own. Does it still get updates, and does the maker say for how long?</li>
+        <li>Discussion: would you buy a cheaper device that shows you ads or collects your data?</li>
         <li>Follow the instructions on <a href="/InfoSec/labs/physicalsecurity.pdf">this PDF</a> (<a href="/InfoSec/labs/physicalsecurity.html">accessible HTML version</a>)</li>
     </ul>
 </p>

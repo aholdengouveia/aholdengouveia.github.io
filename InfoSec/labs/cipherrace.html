@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cipher Crack Race</title>
+    <link href="../../css/accessible-lab.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header role="banner">
+        <h1>Cipher Crack Race</h1>
+        <div class="author">
+            <p>Adrianna Holden-Gouveia</p>
+            <p>Website: <a href="https://aholdengouveia.name">https://aholdengouveia.name</a></p>
+            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile">aholdengouveia</a></p>
+        </div>
+    </header>
+
+    <main role="main" id="main-content">
+        <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
+            <h2 id="pdf-version-notice">PDF Version Available</h2>
+            <p>This document is also available in PDF format: <a href="cipherrace.pdf">cipherrace.pdf</a></p>
+            <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
+        </section>
+
+        <nav role="navigation" aria-label="Table of Contents" class="toc">
+            <h2>On this page:</h2>
+            <ul>
+                <li><a href="#accessibility-notice">Accessibility Notice</a></li>
+                <li><a href="#learning-outcomes">Learning Outcomes</a></li>
+                <li><a href="#instructions">Instructions</a></li>
+                <li><a href="#the-message">The Message</a></li>
+                <li><a href="#your-work">Your Work</a></li>
+                <li><a href="#after-the-race">After the Race</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+        </nav>
+
+<section role="region" aria-labelledby="accessibility-notice">
+<h2 id="accessibility-notice">Accessibility Notice</h2>
+<p>This document is also available in HTML format at:</p>
+
+<p>Link: <a href="https://aholdengouveia.name/InfoSec/labs/cipherrace.html"><strong>https://aholdengouveia.name/InfoSec/labs/cipherrace.html</strong></a></p>
+
+<p>The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.</p>
+
+</section>
+
+<section role="region" aria-labelledby="learning-outcomes">
+<h2 id="learning-outcomes">Learning Outcomes</h2>
+<p>By the end of this activity, you will be able to:</p>
+
+<ul>
+<li>Explain how a substitution cipher works</li>
+<li>Use frequency analysis to break a simple cipher</li>
+<li>Explain why modern encryption can't be broken this way</li>
+</ul>
+
+</section>
+
+<section role="region" aria-labelledby="instructions">
+<h2 id="instructions">Instructions</h2>
+<p>Work in teams of 3 or 4. The first team to decode the whole message wins. You have about 20 minutes.</p>
+
+<p>The message below was encrypted with a substitution cipher. Every letter was swapped for a different letter, and the same swap was used every time. For example, if E became I once, every E in the message became I. Spaces and punctuation were not changed.</p>
+
+</section>
+
+<section role="region" aria-labelledby="tips">
+<h2 id="tips">Tips</h2>
+<ol>
+<li>Count how many times each letter shows up in the message, and fill in the count table.</li>
+<li>Compare your counts with the most common letters in English, listed below. The letter that shows up the most in the message is probably E.</li>
+<li>Look at short words. One-letter words are almost always A or I. The most common three-letter words are THE and AND.</li>
+<li>Look for double letters, such as LL, SS, EE, and OO.</li>
+<li>Each time you figure out a letter, write it in the decoding table, then fill it in everywhere in the message. Every letter you solve makes the next one easier.</li>
+</ol>
+
+<p><strong>Most common letters in English, from most to least common:</strong> E, T, A, O, I, N, S, H, R, D, L, C, U, M, W, F, G, Y, P, B, V, K, J, X, Q, Z. About 1 in every 8 letters in English is an E.</p>
+
+</section>
+
+<section role="region" aria-labelledby="the-message">
+<h2 id="the-message">The Message</h2>
+<p>ASI FIXA HTXXZMYB OX WMRP TRB ITXQ AM YILILFIY, FNA STYB AM PNIXX. T XOLHWI VOHSIY WOJI ASOX MRI VTR FI FYMJIR ZOAS T HIRVOW TRB XMLI HTAOIRVI, FIVTNXI ASI LMXA VMLLMR WIAAIYX OR IRPWOXS XSMZ NH TPTOR TRB TPTOR. ASTA OX ZSQ YITW IRVYQHAOMR NXIX LTAS ASTA ZMNWB ATJI T VMLHNAIY LOWWOMRX MC QITYX AM FYITJ. OC QMN VTR YITB ASOX, YTOXI QMNY STRBX. QMNY AITL ZORX. VMRPYTANWTAOMRX, VMBIFYITJIYX!</p>
+
+</section>
+
+<section role="region" aria-labelledby="your-work">
+<h2 id="your-work">Your Work</h2>
+<p>Count how many times each letter shows up in the message.</p>
+
+<div class="table-container">
+<table>
+<caption id="count-table-first-half">Count table, first half</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Letter</strong></th>
+<th scope="col"><strong>A</strong></th>
+<th scope="col"><strong>B</strong></th>
+<th scope="col"><strong>C</strong></th>
+<th scope="col"><strong>D</strong></th>
+<th scope="col"><strong>E</strong></th>
+<th scope="col"><strong>F</strong></th>
+<th scope="col"><strong>G</strong></th>
+<th scope="col"><strong>H</strong></th>
+<th scope="col"><strong>I</strong></th>
+<th scope="col"><strong>J</strong></th>
+<th scope="col"><strong>K</strong></th>
+<th scope="col"><strong>L</strong></th>
+<th scope="col"><strong>M</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Count</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>Keep counting with the rest of the alphabet.</p>
+
+<div class="table-container">
+<table>
+<caption id="count-table-second-half">Count table, second half</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Letter</strong></th>
+<th scope="col"><strong>N</strong></th>
+<th scope="col"><strong>O</strong></th>
+<th scope="col"><strong>P</strong></th>
+<th scope="col"><strong>Q</strong></th>
+<th scope="col"><strong>R</strong></th>
+<th scope="col"><strong>S</strong></th>
+<th scope="col"><strong>T</strong></th>
+<th scope="col"><strong>U</strong></th>
+<th scope="col"><strong>V</strong></th>
+<th scope="col"><strong>W</strong></th>
+<th scope="col"><strong>X</strong></th>
+<th scope="col"><strong>Y</strong></th>
+<th scope="col"><strong>Z</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Count</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>As you solve each code letter, write the real letter under it.</p>
+
+<div class="table-container">
+<table>
+<caption id="decoding-table-first-half">Decoding table, first half</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Code letter</strong></th>
+<th scope="col"><strong>A</strong></th>
+<th scope="col"><strong>B</strong></th>
+<th scope="col"><strong>C</strong></th>
+<th scope="col"><strong>D</strong></th>
+<th scope="col"><strong>E</strong></th>
+<th scope="col"><strong>F</strong></th>
+<th scope="col"><strong>G</strong></th>
+<th scope="col"><strong>H</strong></th>
+<th scope="col"><strong>I</strong></th>
+<th scope="col"><strong>J</strong></th>
+<th scope="col"><strong>K</strong></th>
+<th scope="col"><strong>L</strong></th>
+<th scope="col"><strong>M</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Real letter</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>Keep going with the rest of the code letters.</p>
+
+<div class="table-container">
+<table>
+<caption id="decoding-table-second-half">Decoding table, second half</caption>
+<thead>
+<tr>
+<th scope="col"><strong>Code letter</strong></th>
+<th scope="col"><strong>N</strong></th>
+<th scope="col"><strong>O</strong></th>
+<th scope="col"><strong>P</strong></th>
+<th scope="col"><strong>Q</strong></th>
+<th scope="col"><strong>R</strong></th>
+<th scope="col"><strong>S</strong></th>
+<th scope="col"><strong>T</strong></th>
+<th scope="col"><strong>U</strong></th>
+<th scope="col"><strong>V</strong></th>
+<th scope="col"><strong>W</strong></th>
+<th scope="col"><strong>X</strong></th>
+<th scope="col"><strong>Y</strong></th>
+<th scope="col"><strong>Z</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Real letter</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>Write the decoded message here, with your team's names:</p>
+
+</section>
+
+<section role="region" aria-labelledby="after-the-race">
+<h2 id="after-the-race">After the Race</h2>
+<p>Talk about these as a class:</p>
+
+<ul>
+<li>Which letters were easiest to find? Which were hardest, and why?</li>
+<li>How long did it take? How long would it take a computer?</li>
+<li>Why can't you break AES the same way?</li>
+</ul>
+
+</section>
+
+<section role="region" aria-labelledby="resources">
+<h2 id="resources">Resources</h2>
+<p>References, a video, a PowerPoint and some notes are available at my website Link: <a href="https://www.aholdengouveia.name/InfoSec/Cryptography.html"><strong>https://www.aholdengouveia.name/InfoSec/Cryptography.html</strong></a></p>
+
+<p>Letter frequency in English, from Wikipedia Link: <a href="https://en.wikipedia.org/wiki/Letter_frequency"><strong>https://en.wikipedia.org/wiki/Letter_frequency</strong></a></p>
+
+</section>
+
+    </main>
+</body>
+</html>

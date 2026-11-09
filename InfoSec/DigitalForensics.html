@@ -50,7 +50,7 @@ layout: infosec1
                 <li>Disk drives and secondary storage</li>
                 <li>Cell phones</li>
                 <li>Other: printers, game systems, security alarms, and IoT</li>
-                <li>Volatile data, which is lost when the power goes off</li>
+                <li>Volatile data, which is lost when the power goes off. Order of volatility: collect the evidence that disappears fastest first. Memory first, then temporary files, then disk, then logs kept somewhere else, then backups and archives (<a href="https://www.rfc-editor.org/rfc/rfc3227">RFC 3227</a>)</li>
             </ul>
         <li>Steps of an investigation</li>
             <ul>
@@ -58,10 +58,25 @@ layout: infosec1
                 <li>Evidence analysis</li>
                 <li>Reporting and testimony</li>
             </ul>
+        <li>If it happens at work: first steps</li>
+            <ul>
+                <li>Don't turn it off. Unplug the network cable instead. Turning it off wipes evidence in memory, and CISA says to power down only if you can't disconnect it (<a href="https://www.cisa.gov/stopransomware/ransomware-guide">CISA #StopRansomware guide</a>)</li>
+                <li>Don't poke around or open files. That changes the evidence</li>
+                <li>Write down what you saw and what you did, with times</li>
+                <li>Tell your manager or incident response team, and don't delete anything</li>
+            </ul>
+        <li><a href="https://csrc.nist.gov/glossary/term/chain_of_custody">Chain of custody</a></li>
+            <ul>
+                <li>A record of who had the evidence, when, and what they did with it</li>
+                <li>Every hand-off gets written down, from the moment it is collected until court</li>
+                <li>Without it, the other side can argue the evidence was changed, and it may not hold up in court</li>
+                <li>Hashes help prove a copy hasn't changed. Chain of custody proves who handled it</li>
+            </ul>
         <li>Duplication and authentication</li>
             <ul>
-                <li>A forensically correct copy: a drive image, bit stream image, or ISO image</li>
-                <li>Write blockers, and special software and hardware for duplication</li>
+                <li>A forensically correct copy: a drive image or bit stream image. The forensic image formats used today are <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000408.shtml">E01 (Expert Witness Format)</a>, which stores the image along with case details and hashes, or a raw bit-for-bit (<a href="https://man7.org/linux/man-pages/man1/dd.1.html">dd</a>) image</li>
+                <li><strong>Historical note:</strong> older guides used ISO images for disk copies. ISO images were made for CDs and DVDs, and aren't used for forensic copies today.</li>
+                <li><a href="https://csrc.nist.gov/glossary/term/write_blocker">Write blockers</a>, and special software and hardware for duplication</li>
                 <li>Forensically wiped drives</li>
                 <li>Hashes to prove the copy matches the original</li>
             </ul>
@@ -70,6 +85,13 @@ layout: infosec1
                 <li>Dealing with an incident</li>
                 <li>Team members, including stakeholders and the C-suite</li>
                 <li>Prioritizing: shut it all down, or work around it?</li>
+                <li>NIST updated its incident response guide in April 2025. The new version ties incident response to the whole security program (<a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3</a>)</li>
+            </ul>
+        <li>Evidence in the cloud: logs</li>
+            <ul>
+                <li>In the cloud, a lot of the evidence is logs: who logged in, from where, and what they touched</li>
+                <li>Logs only help if they were turned on, and kept long enough</li>
+                <li>The 2023 Microsoft email hack (<a href="/InfoSec/WebSecurity.html">Week 9</a>) was first caught by the US State Department, using logs only premium customers had. Afterward, Microsoft gave every customer more logs for free, and kept them for 180 days instead of 90 (<a href="https://www.microsoft.com/en-us/security/blog/2023/07/19/expanding-cloud-logging-to-give-customers-deeper-security-visibility/">Microsoft</a>, <a href="https://www.cisa.gov/news-events/news/cisa-and-microsoft-partnership-expands-access-logging-capabilities-broadly">CISA</a>)</li>
             </ul>
         <li>After an incident</li>
             <ul>

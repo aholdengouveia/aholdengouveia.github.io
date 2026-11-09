@@ -39,13 +39,13 @@ layout: infosec1
                 <li>Sensors and location</li>
                 <li>Supercookies</li>
                 <li>Sound and video</li>
-                <li>Wi-Fi broadcasting</li>
+                <li>Wi-Fi broadcasting. Phones now use a private, random Wi-Fi address by default (<a href="https://support.apple.com/guide/security/wi-fi-privacy-with-apple-devices-sec31e483abf/web">iPhone</a> since iOS 14, <a href="https://source.android.com/docs/core/connect/wifi-mac-randomization-behavior">Android</a> since version 10). That makes tracking harder, but does not stop it</li>
                 <li>Terms of service and EULAs</li>
             </ul>
         <li>What does Google know?</li>
             <ul>
                 <li>Search history</li>
-                <li>Email contents</li>
+                <li>Email contents: Gmail scans your email with AI to power features like <a href="https://blog.google/products/gmail/one-stop-purchase-tracking-in-gmail/">package tracking cards</a>, and a Purchases list built from your receipts, including Amazon orders. That list <a href="https://www.cnbc.com/2019/07/05/google-gmail-purchase-history-cant-be-deleted.html">stayed even after one reporter deleted every email</a>. Gemini can now <a href="https://techcrunch.com/2026/01/14/geminis-new-beta-feature-provides-proactive-responses-based-on-your-photos-emails-and-more/">use your Gmail to answer questions</a> too. Google <a href="https://www.npr.org/sections/thetwo-way/2017/06/26/534451513/google-says-it-will-no-longer-read-users-emails-to-sell-targeted-ads">stopped using email contents to target ads in 2017</a>, but it still reads them. Amazon now leaves product names out of many order emails, saying it is for privacy</li>
                 <li>Purchases</li>
                 <li>Associations</li>
                 <li><a href="https://techcrunch.com/2026/07/06/if-you-use-google-youre-training-its-ai-heres-how-to-opt-out/">How to opt out of Google's AI training</a></li>
@@ -66,9 +66,45 @@ layout: infosec1
                 <li>Microsoft Recall: screenshots your screen every few seconds. After privacy experts raised alarms, Microsoft made it opt-in, and apps like Signal now block it (<a href="https://www.cnn.com/2024/05/22/tech/microsoft-ai-tool-privacy-recall/index.html">CNN</a>)</li>
                 <li>Hidden or confusing opt-outs are a dark pattern, a design meant to push you into a choice</li>
             </ul>
+        <li>Data brokers</li>
+            <ul>
+                <li>Companies that buy and sell information about you, from apps, public records, and other brokers</li>
+                <li>2024: the FTC <a href="https://www.ftc.gov/news-events/news/press-releases/2024/01/ftc-order-prohibits-data-broker-x-mode-social-outlogic-selling-sensitive-location-data">banned the data broker X-Mode from selling location data</a> that could show visits to medical clinics, places of worship, and domestic abuse shelters</li>
+                <li>California's <a href="https://privacy.ca.gov/drop/">DROP</a> (2026): one request asks over 600 data brokers to delete your data. <a href="https://privacy.ca.gov/2026/08/half-a-million-californians-have-signed-up-for-drop-to-delete-their-personal-information-from-data-brokers/">More than 500,000 Californians signed up</a>. Only California residents can use it. Should everyone get this?</li>
+            </ul>
+        <li>Your data can outlive the company: 23andMe</li>
+            <ul>
+                <li>23andMe sold DNA tests, and kept genetic data on 15 million customers. It went bankrupt in March 2025, and that data was up for sale (<a href="https://www.npr.org/2025/03/24/nx-s1-5338622/23andme-bankruptcy-genetic-data-privacy">NPR</a>)</li>
+                <li>1.9 million people, about 15%, asked for their data to be deleted (<a href="https://techcrunch.com/2025/06/11/23andme-says-15-of-customers-asked-to-delete-their-genetic-data-since-bankruptcy/">TechCrunch</a>). The co-founder's nonprofit bought the company for $305 million</li>
+                <li>You can change a password. You can't change your DNA</li>
+            </ul>
         <li>What your "likes" say about you</li>
             <ul>
                 <li><a href="https://www.ted.com/talks/jennifer_golbeck_the_curly_fry_conundrum_why_social_media_likes_say_more_than_you_might_think">The curly fry conundrum, a TED talk by Jennifer Golbeck</a></li>
+            </ul>
+        <li>Threat modeling</li>
+            <ul>
+                <li>A plan for what you need to protect, and from whom. Companies do this for their systems too</li>
+                <li><a href="https://ssd.eff.org/module/your-security-plan">EFF's six questions</a>:
+                    <ul>
+                        <li>What do I want to protect?</li>
+                        <li>Who do I want to protect it from?</li>
+                        <li>How bad are the consequences if I fail?</li>
+                        <li>How likely is it that I will need to protect it?</li>
+                        <li>How much trouble am I willing to go through to try to prevent it?</li>
+                        <li>Who are my allies?</li>
+                    </ul>
+                </li>
+                <li>No plan protects everything. Start with the risks that matter most</li>
+                <li>Example, your phone:
+                    <ul>
+                        <li>Protect: photos, messages, banking and school accounts</li>
+                        <li>From: a thief, a nosy roommate or ex, a scammer</li>
+                        <li>How bad, how likely: losing your phone is likely. Someone stalking you through it is less likely, but much worse</li>
+                        <li>Protections, and how much trouble they are: a passcode and fingerprint or face unlock (a few seconds each time), Find My on iPhone or <a href="https://techcrunch.com/2025/05/13/googles-find-my-device-becomes-find-hub-amid-expansion/">Find Hub</a> on Android (one setting), and backups (if the phone is gone, your photos aren't)</li>
+                        <li>Allies: your phone company (ask about locking your number, from <a href="/InfoSec/InfoSecWk1.html">Week 1</a>), and people you trust</li>
+                    </ul>
+                </li>
             </ul>
         <li>Protecting yourself</li>
             <ul>

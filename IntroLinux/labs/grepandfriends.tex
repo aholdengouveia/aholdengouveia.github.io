@@ -82,7 +82,7 @@ Basic form: \\
   \verb|grep -n pattern file|  
 
 
-Use man (or the textbook) to see what switches are available.
+Use man (for example, \verb|man grep|) to see what switches are available. The Resources section at the end of this lab has more references.
 
 
 \subsection*{Problems to solve}
@@ -99,9 +99,9 @@ Use man (or the textbook) to see what switches are available.
         \item  Display the last 10 lines
         \item  Display the last 20
         \item  Use both more and less to display /etc/passwd
-        \item  Use od /etc/passwd | more (to display only one page)
-        \item  Use the redirect to send the first 10 lines of the /etc/passwd file to a file called file1
-        \item  Append the last ten lines of /etc/passwd to file1, then show the contents of file1
+        \item  Use od to show the start of /etc/passwd as an octal dump, piped to head so only the first 10 lines show: \verb!od -c /etc/passwd | head! (the -c switch shows the characters, so you can still spot the text from the file)
+        \item  Use head and redirect to send the first 10 lines of /etc/passwd to a new file called file1. Your screenshot must show the command, including the redirect.
+        \item  Use tail and append to add the last 10 lines of /etc/passwd to the end of file1. Your screenshot must show the command, including the append.
     \end{enumerate}
 
 
@@ -113,6 +113,17 @@ Link: \href{https://www.aholdengouveia.name/IntroLinux/grepandfriends.html}{\tex
 
 My FAQ Linux playlist on YouTube, with demos of many of the commands and scripts in this class
 Link: \href{https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo}{\textbf{\nolinkurl{https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo}}}
+
+Manual pages for grep and od, from the Linux man-pages project
+Link: \href{https://man7.org/linux/man-pages/man1/grep.1.html}{\textbf{\nolinkurl{https://man7.org/linux/man-pages/man1/grep.1.html}}}
+
+Link: \href{https://man7.org/linux/man-pages/man1/od.1.html}{\textbf{\nolinkurl{https://man7.org/linux/man-pages/man1/od.1.html}}}
+
+GNU grep manual, with examples
+Link: \href{https://www.gnu.org/software/grep/manual/grep.html}{\textbf{\nolinkurl{https://www.gnu.org/software/grep/manual/grep.html}}}
+
+LinuxCommand.org, Learning the Shell, Lesson 7: I/O Redirection, which explains redirecting and appending
+Link: \href{https://linuxcommand.org/lc3_lts0070.php}{\textbf{\nolinkurl{https://linuxcommand.org/lc3_lts0070.php}}}
 
 My video with more examples of what you can do with grep, Grep: re-GREPable, ohh so re-GREPable...
 Link: \href{https://www.youtube.com/watch?v=Iif-DjWYoWY}{\textbf{\nolinkurl{https://www.youtube.com/watch?v=Iif-DjWYoWY}}}

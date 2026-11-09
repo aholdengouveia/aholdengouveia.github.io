@@ -1,0 +1,159 @@
+\documentclass[12pt]{article}
+
+\usepackage{fontawesome}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{array}
+\usepackage[margin=1in]{geometry}
+\usepackage[tagged, highstructure]{accessibility}
+\usepackage{bookmark}
+\usepackage{enumitem}
+
+\hypersetup{
+    colorlinks=false,
+    pdfborder={0 0 0},
+    pdftitle={Cipher Crack Race},
+    pdfauthor={Adrianna Holden-Gouveia},
+    pdfsubject={Information Security - In Class Activity},
+    pdflang={en-US},
+    pdfkeywords={cryptography, substitution cipher, frequency analysis, in class activity}
+}
+
+% Configure PDF bookmarks for navigation
+\bookmarksetup{
+    numbered,
+    open,
+}
+
+% Configure list spacing for better accessibility
+\setlist{nosep}
+
+
+\title{Cipher Crack Race}
+\author{
+        Adrianna Holden-Gouveia \\
+        Website: \href{https://aholdengouveia.name}{aholdengouveia.name}\\ 
+        \date{\vspace{-5ex}}
+        \faGithub {: aholdengouveia} \\
+        }
+
+
+\begin{document}    
+
+\maketitle
+
+\section*{Accessibility Notice}
+This document is also available in HTML format at:
+
+Link: \href{https://aholdengouveia.name/InfoSec/labs/cipherrace.html}{\textbf{\nolinkurl{https://aholdengouveia.name/InfoSec/labs/cipherrace.html}}}
+
+The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.
+
+\section*{Learning Outcomes}
+By the end of this activity, you will be able to:
+\begin{itemize}
+    \item Explain how a substitution cipher works
+    \item Use frequency analysis to break a simple cipher
+    \item Explain why modern encryption can't be broken this way
+\end{itemize}
+
+\section*{Instructions}
+Work in teams of 3 or 4. The first team to decode the whole message wins. You have about 20 minutes.
+
+The message below was encrypted with a substitution cipher. Every letter was swapped for a different letter, and the same swap was used every time. For example, if E became I once, every E in the message became I. Spaces and punctuation were not changed.
+
+\subsection*{Tips}
+\begin{enumerate}
+    \item Count how many times each letter shows up in the message, and fill in the count table.
+    \item Compare your counts with the most common letters in English, listed below. The letter that shows up the most in the message is probably E.
+    \item Look at short words. One-letter words are almost always A or I. The most common three-letter words are THE and AND.
+    \item Look for double letters, such as LL, SS, EE, and OO.
+    \item Each time you figure out a letter, write it in the decoding table, then fill it in everywhere in the message. Every letter you solve makes the next one easier.
+\end{enumerate}
+
+\textbf{Most common letters in English, from most to least common:} E, T, A, O, I, N, S, H, R, D, L, C, U, M, W, F, G, Y, P, B, V, K, J, X, Q, Z. About 1 in every 8 letters in English is an E.
+
+\section*{The Message}
+\begin{quote}
+\large\ttfamily
+ASI FIXA HTXXZMYB OX WMRP TRB ITXQ AM YILILFIY, FNA STYB AM PNIXX. T XOLHWI VOHSIY WOJI ASOX MRI VTR FI FYMJIR ZOAS T HIRVOW TRB XMLI HTAOIRVI, FIVTNXI ASI LMXA VMLLMR WIAAIYX OR IRPWOXS XSMZ NH TPTOR TRB TPTOR. ASTA OX ZSQ YITW IRVYQHAOMR NXIX LTAS ASTA ZMNWB ATJI T VMLHNAIY LOWWOMRX MC QITYX AM FYITJ. OC QMN VTR YITB ASOX, YTOXI QMNY STRBX. QMNY AITL ZORX. VMRPYTANWTAOMRX, VMBIFYITJIYX!
+\end{quote}
+
+\section*{Your Work}
+Count how many times each letter shows up in the message.
+
+\begin{table}[H]
+\caption{Count table, first half}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Letter} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F} & \textbf{G} & \textbf{H} & \textbf{I} & \textbf{J} & \textbf{K} & \textbf{L} & \textbf{M} \\
+\hline
+Count \rule{0pt}{20pt} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+\hline
+\multicolumn{14}{c}{}
+\end{tabular}
+\end{table}
+
+Keep counting with the rest of the alphabet.
+
+\begin{table}[H]
+\caption{Count table, second half}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Letter} & \textbf{N} & \textbf{O} & \textbf{P} & \textbf{Q} & \textbf{R} & \textbf{S} & \textbf{T} & \textbf{U} & \textbf{V} & \textbf{W} & \textbf{X} & \textbf{Y} & \textbf{Z} \\
+\hline
+Count \rule{0pt}{20pt} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+\hline
+\multicolumn{14}{c}{}
+\end{tabular}
+\end{table}
+
+As you solve each code letter, write the real letter under it.
+
+\begin{table}[H]
+\caption{Decoding table, first half}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Code letter} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F} & \textbf{G} & \textbf{H} & \textbf{I} & \textbf{J} & \textbf{K} & \textbf{L} & \textbf{M} \\
+\hline
+Real letter \rule{0pt}{20pt} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+\hline
+\multicolumn{14}{c}{}
+\end{tabular}
+\end{table}
+
+Keep going with the rest of the code letters.
+
+\begin{table}[H]
+\caption{Decoding table, second half}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Code letter} & \textbf{N} & \textbf{O} & \textbf{P} & \textbf{Q} & \textbf{R} & \textbf{S} & \textbf{T} & \textbf{U} & \textbf{V} & \textbf{W} & \textbf{X} & \textbf{Y} & \textbf{Z} \\
+\hline
+Real letter \rule{0pt}{20pt} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+\hline
+\multicolumn{14}{c}{}
+\end{tabular}
+\end{table}
+
+Write the decoded message here, with your team's names:
+
+\vspace{6cm}
+
+\section*{After the Race}
+Talk about these as a class:
+\begin{itemize}
+    \item Which letters were easiest to find? Which were hardest, and why?
+    \item How long did it take? How long would it take a computer?
+    \item Why can't you break AES the same way?
+\end{itemize}
+
+\section*{Resources}
+References, a video, a PowerPoint and some notes are available at my website
+Link: \href{https://www.aholdengouveia.name/InfoSec/Cryptography.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/InfoSec/Cryptography.html}}}
+
+Letter frequency in English, from Wikipedia
+Link: \href{https://en.wikipedia.org/wiki/Letter_frequency}{\textbf{\nolinkurl{https://en.wikipedia.org/wiki/Letter_frequency}}}
+
+\end{document}
