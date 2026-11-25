@@ -27,8 +27,10 @@ layout: AdvSec
         <li>What is enumeration</li>
             <ul>
                 <li>This is where we use the info gathered during the Recon process</li>
-                <li>Enumeration is capturing and tracking info on to help us make the battle plan</li>
+                <li>Enumeration is capturing and tracking info to help us make the battle plan</li>
                 <li>The data that is gathered is used during the next phase of the process, exploitation</li>
+                <li><strong>Safety reminder:</strong> enumeration is active. It touches the target's systems, so it is only allowed with written permission and within the rules of engagement. Only use the tools on the list you were given (see <a href="/AdvInfoSec/Recon.html">Reconnaissance</a> and the permission and law sections on the <a href="/AdvInfoSec/Ethics.html">Ethics</a> page).</li>
+                <li>Defenders track this activity too: MITRE ATT&amp;CK lists it as <a href="https://attack.mitre.org/techniques/T1595/">Active Scanning</a> and <a href="https://attack.mitre.org/techniques/T1046/">Network Service Discovery</a></li>
             </ul>
         <li>Choosing Targets</li> 
         <ul>
@@ -47,7 +49,7 @@ layout: AdvSec
         <li>Layers of a battle plan</li> 
         <ul>
             <li>We don't want to put all our "eggs" in one basket</li>
-            <li>Prioritize based on liklihood of detection and work from least likely to be detected</li>
+            <li>Prioritize based on likelihood of detection and work from least likely to be detected</li>
             <li>Including time in your plan</li>
             <li>The deeper we go into the systems the more info is gathered</li>
             <li>It's important to look at what we're going after, how we're going after it, and how we cover our tracks along the way</li>
@@ -64,11 +66,16 @@ layout: AdvSec
                     <li>Mumble attack (mumble and hope they give extra info)</li>
                     <li>Technical Jargon to convince you're ok</li>
                 </ul>
+            <li>AI makes phishing and vishing easier. The FBI warns that "criminals exploit generative artificial intelligence (AI) to commit fraud on a larger scale which increases the believability of their schemes," including AI-written spear phishing and "AI-generated audio clips" that copy a person's voice (<a href="https://www.ic3.gov/PSA/2024/PSA241203">FBI Internet Crime Complaint Center, December 3, 2024</a>)</li>
             <li>Social media</li>
                 <ul>
-                    <li>People are unlikely to expect  attacks on their personal social media</li>
+                    <li>People are unlikely to expect attacks on their personal social media</li>
                     <li>It's easy to overshare on social media</li>
-                    <li>Attack surface mapper and Social Attacker by Jacob Wilkin (Written in Python)</li>
+                    <li><a href="https://github.com/superhedgy/AttackSurfaceMapper">Attack surface mapper</a> and <a href="https://github.com/Greenwolf/social_mapper">Social Mapper</a> by Jacob Wilkin (Written in Python)
+                        <ul>
+                            <li><strong>Historical note:</strong> Social Mapper "correlates profiles via facial recognition." Its page says "This tool is no longer actively maintained." Attack Surface Mapper, which Jacob Wilkin wrote with Andreas Georgiou, was last updated in April 2024. Still worth knowing because they show how much can be pieced together from public profiles, and facial recognition raises the same ethics questions covered on the <a href="/AdvInfoSec/Ethics.html">Ethics</a> page.</li>
+                        </ul>
+                    </li>
                 </ul>
         </ul>
         <li>Hardware/Software Targets</li> 
@@ -76,33 +83,54 @@ layout: AdvSec
             <li>Servers</li>
                 <ul>
                     <li>Mapping</li>
-                    <li>Ping and open ports (nmap and zenmap</li>
+                    <li>Ping and open ports (<a href="https://nmap.org/">nmap</a> and <a href="https://nmap.org/zenmap/">zenmap</a>, "the official Nmap Security Scanner GUI")</li>
                 </ul>
             <li>Operating Systems</li>
                 <ul>
                     <li>Name and version of systems</li>
                     <li>Think beyond desktops, routers, printers, IoT, etc</li>
-                    <li>Banners - info about system, services and open ports.</li>  <li>Version of application and OS that's being run</li>
+                    <li>Banners - info about system, services and open ports. <a href="https://www.kali.org/tools/netcat/">netcat</a> (nc) can grab a banner by connecting to a port.</li>  <li>Version of application and OS that's being run</li>
                     <li>Commonly open ports (such as 80, 21, 22, 25, etc)</li>
                 </ul>
             <li>Location of hardware</li>   
             <li>Network structure vs desktop vulnerabilities</li> 
             <li>Forgotten hardware (Printers, fax, unauthorized workarounds)</li>
+            <li>Web servers: <a href="https://cirt.net/Nikto2">Nikto</a> checks web servers for known problems, and <a href="https://wpscan.com/">WPScan</a> checks WordPress sites. Both are loud and easy to detect.</li>
+        </ul>
+        <li>Common services to enumerate</li>
+        <ul>
+            <li>File sharing (SMB/Samba): <a href="https://www.kali.org/tools/enum4linux/">enum4linux</a> "Enumerates info from Windows and Samba systems," such as users and shared folders. Check for shares anyone can open without a password.</li>
+            <li>SNMP, used to monitor network devices: <a href="https://www.kali.org/tools/snmpcheck/">snmp-check</a> lists what an SNMP device reports. Devices left on default community strings, which work like a shared password, can give away a lot.</li>
+            <li>Other services that often give away information: FTP, email (SMTP), directory services (LDAP), and databases left reachable from the network</li>
+            <li><strong>Safety reminder:</strong> these tools log in to or query the target's services. Only run them on systems you have written permission to test.</li>
         </ul>
         <li>Avoiding detection</li> 
         <ul>
             <li>Stealth mode and idle scanning</li>
                 <ul>
-                    <li>Nmap is LOUD has stealth options</li>
-                    <li>Syn/ack vs fin packets</li>
+                    <li>Nmap is LOUD has stealth options (<a href="https://nmap.org/book/man-bypass-firewalls-ids.html">Nmap: Firewall/IDS Evasion and Spoofing</a>)</li>
+                    <li>Syn/ack vs fin packets (<a href="https://nmap.org/book/man-port-scanning-techniques.html">Nmap: Port Scanning Techniques</a>)</li>
                 </ul>
-            <li>Spoofing and Zombies</li>
+            <li>Spoofing and Zombies: an idle scan bounces the scan off a "zombie host," so "Intrusion detection system (IDS) reports will finger the innocent zombie as the attacker" (<a href="https://nmap.org/book/idlescan.html">Nmap: TCP Idle Scan</a>)</li>
             <li>Forged packets</li>
             <li>Decoys and distractions</li>
             <li>Volume attacks</li>
             <li>Identify systems, triggers, and traps</li>
+            <li><a href="https://www.kali.org/tools/p0f/">p0f</a> identifies operating systems "without sending any data," by watching traffic
+                <ul>
+                    <li><strong>Historical note:</strong> p0f's code was last updated in July 2019 (<a href="https://github.com/p0f/p0f">p0f on GitHub</a>). Still worth knowing because passive fingerprinting is how you learn about a system without being seen.</li>
+                </ul>
+            </li>
         </ul>
-    </ul>   
+        <li>Recording what you find</li>
+        <ul>
+            <li>Record everything as you go: what you ran, when, against what, and what it showed. Add it to your report in <a href="https://dradisframework.com/ce/documentation/">Dradis</a> (see <a href="/AdvInfoSec/Recon.html">Reconnaissance</a>) instead of trying to remember it later.</li>
+            <li>Save raw tool output, such as Nmap's saved scan files, so you can show your work and compare scans later</li>
+            <li>Baselines: a baseline is a record of what normal looks like. NIST defines a baseline configuration as "A set of specifications for a system, or Configuration Item (CI) within a system, that has been formally reviewed and agreed on at a given point in time, and which can be changed only through change control procedures." (<a href="https://csrc.nist.gov/glossary/term/baseline_configuration">NIST glossary: baseline configuration</a>)</li>
+            <li>For attackers, a first scan is a baseline to compare later scans against, so new open ports or services stand out</li>
+            <li>For defenders, a baseline of normal traffic and open ports is how they notice enumeration: a burst of connection attempts to many ports does not look normal</li>
+        </ul>
+</ul>   
 <!--Discussions and activities for the topic-->
 <p>Suggested Activities and Discussion Topics:
     <ul>

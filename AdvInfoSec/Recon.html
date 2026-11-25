@@ -28,8 +28,8 @@ layout: AdvSec
             <ul>
                 <li>Work from non-invasive (OSINT) up to more invasive tools (PING)</li>
                 <li>What sources are useful?</li>
-                <li>Cached pages and web archived information</li>
-                <li>Keywords, site specific and file specific (passwords, RSA token, *PDF etc.)</li>
+                <li>Cached pages and web archived information, for example the <a href="https://web.archive.org/">Wayback Machine</a></li>
+                <li>Keywords, site specific and file specific (passwords, RSA token, *PDF etc.). The <a href="https://www.exploit-db.com/google-hacking-database">Google Hacking Database</a> collects search queries like these.</li>
                 <li>Think about not just your Google-Fu but also what's shared on social media from company and employees</li>
                 <li>What pieces of data are we looking for?</li>
                 <li>Think high level before you deep dive</li>
@@ -38,7 +38,7 @@ layout: AdvSec
             <ul>
                 <li>DNS Nameservers</li>
                 <li>IP Ranges</li>
-                <li>Banners</li>
+                <li>Banners (<a href="https://www.shodan.io/">Shodan</a> is a search engine for the banners of devices connected to the internet)</li>
                 <li>Operating Systems</li>
                 <li>IDS/IPS and other security systems</li>
                 <li>Network Devices</li>
@@ -46,7 +46,7 @@ layout: AdvSec
                 <li>Job postings (New and old!)</li>
                 <li>Mobile Opportunities</li>
                 <li>Social Media</li>
-                <li>Forgotten devices, or even old listserves can be treasure troves of info</li>
+                <li>Forgotten devices, or even old listservs can be treasure troves of info</li>
                 <li>Unsecured buckets of data</li>
             </ul>
         <li>What are we looking for?</li> 
@@ -60,10 +60,11 @@ layout: AdvSec
             </ul>
         <li>*CAUTION*More invasive options *CAUTION*</li> 
             <ul>
+                <li>Only use these with written permission that covers them. Without it, active scanning can be unauthorized access under federal and Massachusetts law (see the <a href="/AdvInfoSec/Ethics.html">Ethics</a> page).</li>
                 <li>DNS</li>
                 <li>Servers</li>
                 <li>Automated Collections of data and web scraping</li>
-                <li>Metadata</li>
+                <li>Metadata (<a href="https://exiftool.org/">ExifTool</a> reads metadata from documents and photos)</li>
                     <ul>
                         <li>Documents Posted? Who wrote them</li>
                         <li>Pictures posted? Who took them and where?</li>
@@ -73,34 +74,63 @@ layout: AdvSec
         <li>DNS</li>
             <ul>
                 <li>Dig - domain information groper</li>
-                <li>fierce - Brute force approach</li>
+                <li><a href="https://www.kali.org/tools/fierce/">fierce</a> - Brute force approach</li>
                 <li>Nslookup - less info, but almost always available</li>
                 <li>Nameservers</li>
                 <li>wildcard sub-domains, word lists for sub-domains</li>
                 <li>Alternate Nameservers</li>
-                <li>What DNSSEC might there be? What does DNSSEC cover? what doesn't it cover?</li>
+                <li>What DNSSEC might there be? What does DNSSEC cover? what doesn't it cover? (<a href="https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-05-en">ICANN: DNSSEC, what is it and why is it important?</a>)</li>
+                <li>Other DNS tools: <a href="https://www.kali.org/tools/dnsrecon/">dnsrecon</a> and <a href="https://www.kali.org/tools/dnsenum/">dnsenum</a></li>
+            </ul>
+        <li>Low-touch active vs passive</li>
+            <ul>
+                <li>Low-touch active: dig, nslookup, fierce, dnsrecon, and dnsenum send queries to the target's own DNS servers, and some try zone transfers or guess subdomains. They are quiet, but the target can see them.</li>
+                <li>Passive: these never touch the target's systems.
+                    <ul>
+                        <li>whois, which looks up registration records</li>
+                        <li><a href="https://crt.sh/">crt.sh</a>, which searches public certificate logs and can show subdomains</li>
+                        <li><a href="https://www.shodan.io/">Shodan</a>, which has already scanned the internet so you search its records instead</li>
+                        <li>The <a href="https://web.archive.org/">Wayback Machine</a> and search engines, including the <a href="https://www.exploit-db.com/google-hacking-database">Google Hacking Database</a></li>
+                        <li><a href="https://www.kali.org/tools/theharvester/">theHarvester</a>, which gathers emails and subdomains "from public sources" such as search engines</li>
+                    </ul>
+                </li>
+                <li>More passive tools to try:
+                    <ul>
+                        <li><a href="https://github.com/projectdiscovery/subfinder">subfinder</a>: "Fast passive subdomain enumeration tool"</li>
+                        <li><a href="https://dnsdumpster.com/">DNSDumpster</a>: a website that can "discover hosts related to a domain"</li>
+                        <li><a href="https://github.com/opsdisk/metagoofil">Metagoofil</a>: "Search Google and download specific file types," so you can read their metadata with ExifTool</li>
+                        <li><a href="https://github.com/lanmaster53/recon-ng">Recon-ng</a>: an "Open Source Intelligence gathering tool aimed at reducing the time spent harvesting information from open sources"</li>
+                        <li><a href="https://github.com/smicallef/spiderfoot">SpiderFoot</a>: "automates OSINT for threat intelligence and mapping your attack surface." Some of its modules are active, so check which ones are turned on before you run it.</li>
+                        <li><a href="https://github.com/trufflesecurity/trufflehog">TruffleHog</a> and <a href="https://github.com/gitleaks/gitleaks">Gitleaks</a> look for passwords and keys accidentally published in code. TruffleHog's page describes it as a tool to "Find, verify, and analyze leaked credentials." <strong>Safety reminder:</strong> only scan code that is in scope, and never log in with a password you find. Report it instead.</li>
+                    </ul>
+                </li>
+                <li><a href="https://www.kali.org/tools/amass/">Amass</a> can do both: Kali describes it as using "open source information gathering and active reconnaissance techniques"</li>
+                <li>Only use the tools on the list your instructor or rules of engagement allow.</li>
             </ul>
         <li>Traps</li>
         <ul>
-            <li>Honey traps (Older term was HoneyPot, can offend people)</li>
+            <li>Honey traps</li>
                 <ul>
+                    <li>You may hear this called a honeypot. You will see that word in job postings, and it is the term in the NIST glossary, which defines a honeypot as "A system (e.g., a web server) or system resource (e.g., a file on a server) that is designed to be attractive to potential crackers and intruders, like honey is attractive to bears." (<a href="https://csrc.nist.gov/glossary/term/honeypot">NIST glossary: honeypot</a>). NIST has no entry for honey trap and doesn't say how the two differ, so you might see either one. It's important to recognize both: honeypot is the common term in industry, and it can be offensive. There is no better term in industry yet, even though its origin is misogynistic. In espionage, a honey trap means using a romantic or sexual relationship to get information from a target (<a href="https://en.wikipedia.org/wiki/Honey_trapping">Wikipedia: Honey trapping</a>).</li>
+                    <li>In the news: in November 2026, CNBC reported that "Nvidia is investigating whether CEO Jensen Huang had an affair with a woman intelligence agencies believe is a Chinese spy." That is the espionage meaning of the term (<a href="https://www.cnbc.com/2026/11/09/megaspeed-nvidia-jensen-huang-alice-huang.html">CNBC, November 9, 2026</a>).</li>
                     <li>Example: Email only seen by scraper can be monitored to detect activity</li>
                     <li>Fake Social Media Accounts for "Employees"</li>
+                    <li>A free, current version of this idea: <a href="https://canarytokens.org/">Canarytokens</a> lets you make fake files, links, and email addresses that alert you when someone uses them</li>
                 </ul>
             <li>Junk info to detect scraping</li>
             <ul>
                 <li>White text on white background</li>
-                <li>Small text hidden in places humans are unlikly to look</li>
+                <li>Small text hidden in places humans are unlikely to look</li>
                 <li>Be careful of Accessibility!  Screenreaders and bots can look similar</li>
             </ul>
             <li>How to defeat scrapers</li>
                 <ul>
                     <li>Jane@doe.com vs Jane at doe dot com</li>
                     <li>Limit how many searches can be done on employee lists</li>
-                    <li>Have anonymous emails for postions like CEO at Acme dot com or HR at Acme dot com</li>
+                    <li>Have anonymous emails for positions like CEO at Acme dot com or HR at Acme dot com</li>
                     <li>Web scrapers are bots, they have regular activity and timing</li>
                     <li>Limit requests from single IP address, or have wait times</li>
-                    <li>Work with user agent detection (mobile vs Desktop vs headless browsers</li>
+                    <li>Work with user agent detection (mobile vs Desktop vs headless browsers)</li>
                 </ul>
         </ul>
         <li>Reporting</li> 
@@ -111,12 +141,13 @@ layout: AdvSec
             <li>Magic Tree</li>
                 <ul>
                     <li>Uses a tree structure for organizing data</li>
+                    <li><strong>Historical note:</strong> MagicTree's download page offered version 1.3 in December 2014 (<a href="https://web.archive.org/web/20141209182353/http://www.gremwell.com:80/download">archived copy</a>) and still offers version 1.3 today (<a href="https://www.gremwell.com/download">Gremwell</a>), and Kali Linux lists Dradis but not MagicTree. Still worth knowing because the tree structure is a good way to organize what you find.</li>
                 </ul>
-            <li>Dradis</li>
+            <li><a href="https://dradisframework.com/ce/documentation/">Dradis</a> (Community Edition is free)</li>
                 <ul>
                     <li>Uses Nodes (in place of folders for organization)</li>
                     <li>Issues are the vulnerabilities that were found</li>
-                    <li>Methodoloties means checklists and time lines, think of project management</li>
+                    <li>Methodologies means checklists and time lines, think of project management</li>
                     <li>Uses an IP address or website so it's easier to share with a whole team</li>
                 </ul>
         </ul>
@@ -128,6 +159,7 @@ layout: AdvSec
         <li>In pairs start working on a mind map for the footprint of a well known company.  <strong>OSINT ONLY</strong> Make sure you're thinking about what is valuable data and what you can do beyond just Googling the company</li>
         <li>Activity: check your own email address on <a href="https://haveibeenpwned.com/">Have I Been Pwned</a>. Which breaches is it in, and what information was exposed? What could an attacker do with that during recon?</li>
         <li>Activity: read the <a href="/AdvInfoSec/Examples/ReconJobPosting.html">example job posting</a>. List every technology, product and internal detail it gives away, and explain how an attacker could use each one.</li>
+        <li>Discussion: AI tools can search, collect, and summarize public information about a company or a person. How does that change OSINT for attackers and for defenders? Do the tips for defeating scrapers still work against AI crawlers?</li>
         <li>Discussion: where is the line between OSINT and stalking? Does it change depending on whether the target is a company or a person?</li>
     </ul>
 </p>

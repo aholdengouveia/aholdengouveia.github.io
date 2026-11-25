@@ -31,15 +31,37 @@ layout: AdvSec
         <li>Why do we talk about Ethics in Computer Security?</li> 
         <ul>
             <li>Ethics is not the law</li>
-            <li><a href="https://www.cnet.com/news/politics/some-senators-in-congress-capitol-hill-just-dont-get-facebook-and-mark-zuckerberg/ ">Most people that make the laws, seriously lack technical expertise</a></li>
+            <li><a href="https://www.cnet.com/news/politics/some-senators-in-congress-capitol-hill-just-dont-get-facebook-and-mark-zuckerberg/">Most people that make the laws, seriously lack technical expertise</a>
+                <ul>
+                    <li><strong>Historical note:</strong> that article is from the 2018 Senate hearings with Facebook's Mark Zuckerberg. Still worth knowing because laws about technology are still written by people who are not experts in it, which is why security professionals are often asked to explain technology to lawmakers.</li>
+                </ul>
+            </li>
             <li>Technology and cybersecurity are a huge part of our everyday lives now. Technology was created by humans, and therefore will have a bias, technology isn't neutral.</li>
             <li>A select few can have a huge impact on many people, if people don't design and protect systems with ethics in mind we widen already unfair social arrangements. </li>
         </ul>
         <li>Selection of Common Ethical Challenges in Computer Security</li> 
         <ul>
-            <li>Who can test for safety? If you are creating a medical device, say an insulin pump, what testing should happen? Who should do that testing? Is it required? How much money is "too much" for testing? <a href="https://www.sciencedirect.com/science/article/pii/S2468067222001201">An open source Insulin pump</a></li>
-            <li>Equifax, why your credit score matters and who is in charge of it. What your credit score is used for whether you know it or not.  Private companies vs Governments, and how security breaches can happen to very sensative data, and what the consequences are <a href="https://www.chicagotribune.com/business/ct-biz-equifax-data-breach-20180907-story.html">Spoiler: More profits for the company</a></li>
+            <li>Who can test for safety? If you are creating a medical device, say an insulin pump, what testing should happen? Who should do that testing? Is it required? How much money is "too much" for testing? <a href="https://www.sciencedirect.com/science/article/pii/S2468067222001201">An open source Insulin pump</a>
+                <ul>
+                    <li>Real example: in June 2019 the FDA warned that "an unauthorized person" could "connect wirelessly to a nearby MiniMed insulin pump" and "change the pump's settings to either over-deliver insulin to a patient" or "stop insulin delivery." Medtronic could not update the affected pumps, so they were recalled and patients were told to switch to other models (<a href="https://web.archive.org/web/20210101070518/https://www.fda.gov/medical-devices/safety-communications/certain-medtronic-minimed-insulin-pumps-have-potential-cybersecurity-risks-fda-safety-communication">FDA safety communication, June 27, 2019, archived copy</a>)</li>
+                </ul>
+            </li>
+            <li>Equifax, why your credit score matters and who is in charge of it. What your credit score is used for whether you know it or not.  Private companies vs Governments, and how security breaches can happen to very sensitive data, and what the consequences are <a href="https://www.chicagotribune.com/business/ct-biz-equifax-data-breach-20180907-story.html">Spoiler: More profits for the company</a>. See also the <a href="https://www.ftc.gov/enforcement/refunds/equifax-data-breach-settlement">FTC's Equifax data breach settlement</a></li>
             <li>Data disclosure, If you work in IT you're likely to see sensitive data such as emails, proprietary information, and personal devices. <a href="https://www.cnbc.com/2019/11/04/edward-snowden-warns-about-data-collection-surveillance-at-web-summit.html">Think about Edward Snowden and the situation he was in.</a> </li>
+            <li>Right to repair: who gets to fix the devices and machines people own? In January 2025 the FTC and several states sued John Deere, saying its repair restrictions "deprive farmers of the use of their own repair labor" (<a href="https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-states-sue-deere-company-protect-farmers-unfair-corporate-tactics-high-repair-costs">FTC, January 15, 2025</a>). In July 2026 they announced a settlement requiring Deere, for 10 years, to give farmers and independent repair shops the same repair resources, including software, that it gives its dealers (<a href="https://www.ftc.gov/news-events/news/press-releases/2026/07/ftc-states-secure-settlement-deere-company-advancing-farmers-right-repair">FTC, July 8, 2026</a>)</li>
+            <li>Device data: development versions of iRobot's Roomba J7 robot vacuum took photos inside homes, including a woman on the toilet. The photos were sent to a company that labels data to train AI, and gig workers posted some of them in online groups (<a href="https://www.technologyreview.com/2022/12/19/1065306/roomba-irobot-robot-vacuums-artificial-intelligence-training-data-privacy/">MIT Technology Review, December 19, 2022</a>)</li>
+        </ul>
+        <li>Ethics for Penetration Testers and Security Professionals</li>
+        <ul>
+            <li>Permission is what separates a penetration test from a crime, and it has to come from someone who actually has authority over what is being tested.
+                <ul>
+                    <li>Real example: in September 2019, two Coalfire penetration testers hired by Iowa's judicial branch were arrested while testing the Dallas County courthouse. The county sheriff said, "The state had no authority to authorize a break-in of this building" (<a href="https://www.theregister.com/2020/08/05/coalfire_pentest_iowa_black_hat/">The Register, August 2020</a>). They were charged with burglary, and a judge dismissed the charges in January 2020 (<a href="https://www.theregister.com/2020/01/31/dumb_charges_dropped_in_iowa/">The Register, January 31, 2020</a>; <a href="https://www.cbsnews.com/colorado/news/coalfire-gary-demercurio-justin-wynn-tom-mcandrew-cybersecurity-charges/">CBS Colorado, October 30, 2019</a>). More on getting permission right is in <a href="/AdvInfoSec/IntroThreats.html">Intro to Pen Testing</a>.</li>
+                </ul>
+            </li>
+            <li>The law: the federal Computer Fraud and Abuse Act (CFAA) makes unauthorized access to computers a crime. In 2022 the Department of Justice changed its policy so that "good-faith security research should not be charged" (<a href="https://www.justice.gov/opa/pr/department-justice-announces-new-policy-charging-cases-under-computer-fraud-and-abuse-act">US Department of Justice, May 19, 2022</a>). That is a federal prosecutors' policy, not a law, and it does not cover state charges.</li>
+            <li>Massachusetts has its own law: "Whoever, without authorization, knowingly accesses a computer system by any means" can face up to 30 days in jail, a fine of up to $1,000, or both. It also says "The requirement of a password or other authentication to gain access shall constitute notice that access is limited to authorized users" (<a href="https://malegislature.gov/Laws/GeneralLaws/PartIV/TitleI/Chapter266/Section120F">M.G.L. c. 266, &sect; 120F</a>)</li>
+            <li>Copyright law: getting around copy protection is normally illegal, but the Copyright Office allows it for "good-faith security research" on devices you own or systems you have permission to test. The rule warns that this "is not a safe harbor from, or defense to, liability under other applicable laws," including the CFAA (<a href="https://www.law.cornell.edu/cfr/text/37/201.40">37 CFR &sect; 201.40(b)(18)</a>)</li>
+            <li>Bug bounty and vulnerability disclosure programs set the rules for testing a company's systems. Read the scope and the safe harbor terms before you start. <a href="https://disclose.io/">disclose.io</a> publishes standard terms and tools for vulnerability disclosure.</li>
         </ul>
         <li>Best Practices</li> 
         <ul>
@@ -58,15 +80,24 @@ layout: AdvSec
         <li>Vulnerability disclosure, how and when should researchers disclose vulnerabilities to companies? 
             <ul>
                 <li>Should governments be forced to disclose vulnerabilities they've found?</li>
-                <li> What responsibilities should the companies have after the disclose has been made?</li>
+                <li> What responsibilities should the companies have after the disclosure has been made?</li>
                 <li>On a similar note, should researchers be forced to disclose their names and locations when they send in bugs? or is there any reasonable expectation of anonymity?</li>
             </ul>
         <li>Resource allocation: if a non-profit can afford to make a medical device (pacemaker, insulin pump) but they don't have budget for a security professional should they still make the device?  What if they are sharing it with low income people who couldn't afford one otherwise but they want wi-fi included?</li>
-        <li>Automated vulnerability testing: should researchers be allowed to do automated vulnerability testing? Does it make a difference if it's more or less invasive? What about when the system isn't reasonably security (small business, hospital, education etc)? What precautions should be taken to make this better?</li>
-        <li>CISO and personal risk: should CISOs (Chief Information Security Officers) take personal responsibility for companies that are breeched or hacked? As in, should a CISO go to jail for security negligence? Should they be fired if a breech/hack happens? How does corporate organizational deficiencies (Not following the outlined procedures, not documenting, not following best practices, etc) affect this?</li>
+        <li>Automated vulnerability testing: should researchers be allowed to do automated vulnerability testing? Does it make a difference if it's more or less invasive? What about when the system isn't reasonably secure (small business, hospital, education etc)? What precautions should be taken to make this better?</li>
+        <li>CISO and personal risk: should CISOs (Chief Information Security Officers) take personal responsibility for companies that are breached or hacked? As in, should a CISO go to jail for security negligence? Should they be fired if a breach/hack happens? How does corporate organizational deficiencies (Not following the outlined procedures, not documenting, not following best practices, etc) affect this?</li>
         <li>Voting:  should we have Electronic voting? Vote by app? Vote by mail? Electronic booths you have to go to in person?  How are each of those secured and taken care of (updates and also watched when it's not voting time?)</li>
-        <li>Farming: Should farmers be able to service their own tractors? If they break them are they still under warrantee? What obligations does a company have to make the products easy to service vs secure? What is the line between company profits and ethics?</li>
+        <li>Farming: Should farmers be able to service their own tractors? If they break them are they still under warranty? What obligations does a company have to make the products easy to service vs secure? What is the line between company profits and ethics?</li>
         <li>Device data: Many things have Wi-Fi and cameras now such as dolls and vacuums, at what point should we be worried about recordings or pictures being taken? What is considered "private" now? What expectations of privacy do you have in your home?</li>
+        <li>AI in penetration testing: should you paste a client's code, logs, or scan results into an AI tool to help analyze them? Who could see that data? Should the rules of engagement say whether AI tools are allowed, and which ones? If an AI tool suggests an attack, who is responsible if it causes damage?</li>
+        <li>Activity: who can say yes? For each situation below, decide whether that person can actually give you permission to test, who else would need to sign off, and what written permission you would need before you start.
+            <ul>
+                <li>A landlord asks you to test the building's Wi-Fi, which the tenants use.</li>
+                <li>The IT manager at a branch office asks you to test the parent company's cloud systems.</li>
+                <li>A school principal asks you to test the district's student records system.</li>
+                <li>A friend asks you to test the website of the company they work for.</li>
+            </ul>
+        </li>
         <li>Activity: read two of the codes of ethics in the Resources section below. Then write your own code of ethics for working as a penetration tester, with 5 to 8 points. Which points did you take from the published codes, and which did you add yourself?</li>
     </ul>
 </p>
@@ -79,7 +110,7 @@ layout: AdvSec
     <h2>Resources</h2>
         <ul>
             <li><a href="https://www.acm.org/code-of-ethics">ACM Code of Ethics and Professional Conduct</a></li>
-            <li> <a href="https://www.issa.org/issa-code-of-ethics/">ISSA Code of Ethics</a></li>
+            <li> <a href="https://www.issa.org/code-of-ethics/">ISSA Code of Ethics</a></li>
             <li> <a href="https://www.ieee.org/content/dam/ieee-org/ieee/web/org/about/corporate/ieee-code-of-ethics.pdf">IEEE Code of Ethics</a></li>
             <li><a href="https://www.eccouncil.org/code-of-ethics/">EC Council Code of Ethics</a></li>
             <li><a href="https://web.archive.org/web/20221205150456/https://securityintelligence.com/articles/cybersecurity-ethics-establishing-a-code-of-conduct-for-soc/">How to create your own Code of Ethics</a></li>
