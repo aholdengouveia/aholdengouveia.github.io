@@ -30,6 +30,7 @@ layout: AdvSec
                 <li>Security audits go through the current policies and procedures and see if there are holes or things that need updating</li>
                 <li>They need internal access to the company.</li>
                 <li>Everyone should have a security policy, the audit goes through that policy with a fine tooth comb</li>
+                <li>NIST's definition, quoted directly: "Independent review and examination of records and activities to assess the adequacy of system controls, to ensure compliance with established policies and operational procedures, and to recommend necessary changes in controls, policies, or procedures." (<a href="https://csrc.nist.gov/glossary/term/security_audit">NIST glossary: security audit</a>)</li>
             </ul>
         <li>Audit vs Pen Test</li> 
         <ul>
@@ -41,10 +42,10 @@ layout: AdvSec
             <li>Audits are what's on the inside. </li>
                 <ul>
                     <li>From the internals of the company are there any holes or vulnerabilities that might be concerning.</li>
-                    <li>You need cooperation form the company so that you can see what they are doing, and help them make it better</li>
+                    <li>You need cooperation from the company so that you can see what they are doing, and help them make it better</li>
                 </ul>
         </ul>
-        <li>Physical Enviornment</li> 
+        <li>Physical Environment</li> 
         <ul>
             <li>Part of an audit is a walkthrough of the company</li>
             <li>How's the heat? Humidity? Location</li>
@@ -60,8 +61,9 @@ layout: AdvSec
             <li>What are the password policies and how are they enforced. Are people getting around them?</li>
                 <ul>
                     <li>Ex. New password every 90 days? Summer2019-->Fall2019 -->spring2020 or password22 --> password23--> password24</li>
+                    <li>NIST now agrees forced changes backfire. Quoted directly: "Verifiers and CSPs SHALL NOT require subscribers to change passwords periodically. However, verifiers SHALL force a change if there is evidence that the authenticator has been compromised." (<a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B</a>)</li>
                 </ul>
-            <li>Does the company use knowledge based answers? Common information like hometown, pets's names etc?</li>
+            <li>Does the company use knowledge based answers? Common information like hometown, pets' names etc?</li>
             <li>What about Multi Factor Authentication.(MFA)</li>
             <li>How are you protecting data?</li>
                 <ul>
@@ -85,8 +87,8 @@ layout: AdvSec
             <li>Are there different policies for different areas of the company? Such as dev has one set of policies and one for sales?</li>
             <li>What's the firewall setup?</li>
                 <ul>
-                    <li>Blocked or Allowed list? (Formally known as whitelists and blacklists)</li>
-                    <li>Baysean filtering?</li>
+                    <li>Blocked or Allowed list? You may hear these called whitelists and blacklists. We use allowlist and blocklist because they say what the list does. NIST's glossary notes an allowlist "has historically been known as a whitelist." (<a href="https://csrc.nist.gov/glossary/term/allowlist">NIST glossary: allowlist</a>)</li>
+                    <li>Bayesian filtering?</li>
                 </ul>
         </ul>
         <li>Types of Audits</li> 
@@ -95,6 +97,26 @@ layout: AdvSec
             <li>Hiring an outside consultant?</li>
             <li>Who are you talking to about compliance? Just management? Workers? Are you observing what people actually do or what they say they do?</li>
             <li>Is this audit for compliance or laws? Or just because the company thinks it's useful</li>
+            <li>What are you auditing against? Common standards:
+                <ul>
+                    <li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a></li>
+                    <li><a href="https://www.cisecurity.org/controls">CIS Controls</a>, which CIS describes as, quoted directly, "a prescriptive, prioritized, and simplified set of best practices that you can use to strengthen your cybersecurity posture"</li>
+                    <li><a href="https://www.pcisecuritystandards.org/">PCI DSS</a> for any business that takes card payments</li>
+                    <li><a href="https://www.hhs.gov/hipaa/for-professionals/security/index.html">HIPAA Security Rule</a> for health information</li>
+                    <li><a href="https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2">SOC 2</a> reports, which service companies often have to show their customers</li>
+                </ul>
+            </li>
+        </ul>
+        <li>How an audit is run</li>
+        <ul>
+            <li>NIST names three assessment methods: Examine, Interview, and Test (<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf#page=37">NIST SP 800-53A Rev. 5</a>)
+                <ul>
+                    <li>Examine: read the policies, documents, configurations, and logs</li>
+                    <li>Interview: talk to the people, to learn what they say they do</li>
+                    <li>Test: check what actually happens, which is not always what people say</li>
+                </ul>
+            </li>
+            <li>Basic steps: agree on the scope, gather the evidence, compare it to the standard, report findings ranked by risk, then follow up to make sure they get fixed</li>
         </ul>
         <li>Antivirus</li> 
         <ul>
@@ -108,7 +130,7 @@ layout: AdvSec
             <li>Do you do something different for desktops vs other hardware? Again, don't forget remote workers!</li>
             <li>What's the log management policy</li>
             <li>Copies? Archives? What's automated?</li>
-            <li>Who's in charge of whatand who's the alternate</li>
+            <li>Who's in charge of what and who's the alternate</li>
             <li>What's the red flag policy? What sets off red flags? Who checks? What records them?</li>
             <li>Who is checking to see if your policies are being followed?</li>
             <li>If they aren't being followed, what are you doing about it?</li>

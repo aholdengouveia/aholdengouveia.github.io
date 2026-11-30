@@ -35,6 +35,7 @@ layout: AdvSec
                 <li>Default passwords, default accounts, unneeded services</li>
                 <li>Vendors aim for "easy to set up", not "secure"</li>
                 <li>Example: IoT devices with default admin logins</li>
+                <li>Some countries now ban this. Quoted directly from the <a href="https://www.gov.uk/government/publications/the-uk-product-security-and-telecommunications-infrastructure-product-security-regime">UK government's product security regime page</a>: "The UK’s consumer connectable product security regime came into effect on 29 April 2024." and "Passwords must be unique per product; or capable of being defined by the user of the product."</li>
             </ul>
         <li>Disabling Unnecessary Services</li>
             <ul>
@@ -42,6 +43,11 @@ layout: AdvSec
                 <li>If you don't know what it does, research it before turning it off</li>
                 <li>Remove software you don't use</li>
                 <li><a href="https://csrc.nist.gov/pubs/sp/800/123/final">NIST's Guide to General Server Security covers these basics in more depth</a></li>
+                <li>AI is now built into many tools, such as search engines, office software and operating systems. Each one is another service that can have its own vulnerabilities.</li>
+                <li>Built-in AI can be attacked like any other software. Example: CVE-2025-32711 in Microsoft 365 Copilot, described by NIST's <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32711">National Vulnerability Database</a> as: "Ai command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network." (quoted directly)</li>
+                <li>When you can't remove it, harden around it: turn off what settings allow, block it with filters or policies, limit what data it can reach, and keep it patched.</li>
+                <li>Example: Google and schools (2026). Quoted directly from <a href="https://www.npr.org/2026/11/29/nx-s1-6055693/lausd-becomes-the-largest-school-district-to-join-the-fight-against-google-ai">NPR</a>: "The company announced earlier this month that schools that want to ban AI would no longer be able to use Google's search engine." and "LA kept Google as the default search engine on school devices but are now using a third-party app to block the AI Overviews."</li>
+                <li><a href="https://genai.owasp.org/llm-top-10/">The OWASP Top 10 for LLM Applications lists the main ways AI tools can be attacked</a></li>
             </ul>
         <li>Accounts and Least Privilege</li>
             <ul>
@@ -52,13 +58,18 @@ layout: AdvSec
         <li>Password and Account Policies</li>
             <ul>
                 <li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">Length beats complexity</a></li>
+                    <ul>
+                        <li>Quoted directly from <a href="https://pages.nist.gov/800-63-4/sp800-63b.html#passwordver">NIST SP 800-63B-4, Password Verifiers</a>: "Verifiers and CSPs SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters in length."</li>
+                        <li>Quoted directly from the same section: "Verifiers and CSPs SHALL NOT impose other composition rules (e.g., requiring mixtures of different character types) for passwords."</li>
+                        <li>Quoted directly from the same section: "Verifiers and CSPs SHALL NOT require subscribers to change passwords periodically. However, verifiers SHALL force a change if there is evidence that the authenticator has been compromised."</li>
+                    </ul>
                 <li>Lockout policies and MFA</li>
                 <li>Balancing security with usability: too strict and people write passwords on sticky notes</li>
             </ul>
         <li>Industry Benchmarks</li>
             <ul>
                 <li>A benchmark is an expert-agreed checklist of secure settings for a specific system</li>
-                <li>Common sources: CIS Benchmarks, CIS Controls, DISA STIGs, and vendor baselines such as Microsoft's</li>
+                <li>Common sources: CIS (the Center for Internet Security, a nonprofit) Benchmarks and CIS Controls, DISA STIGs, and vendor baselines such as Microsoft's</li>
                 <li>Why use a standard instead of making it up yourself</li>
                     <ul>
                         <li>Built and reviewed by experts across the industry</li>
@@ -82,7 +93,7 @@ layout: AdvSec
                     </ul>
                 <li><a href="https://public.cyber.mil/stigs/">DISA STIGs</a></li>
                     <ul>
-                        <li>Required for US Department of Defense systems and contractors</li>
+                        <li>Required for US Department of Defense IT systems. Quoted directly from <a href="https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/850001_2014.pdf#page=24">DoD Instruction 8500.01 (page 24)</a>: "Ensure that all DoD IT under their purview complies with applicable STIGs, security configuration guides, and SRGs with any exceptions documented and approved by the responsible AO."</li>
                         <li>Findings are rated from Category I (most severe) to Category III</li>
                     </ul>
             </ul>
@@ -94,9 +105,10 @@ layout: AdvSec
             </ul>
         <li>Patch Management</li>
             <ul>
-                <li>Most attacks use known, already patched vulnerabilities, see <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA's Known Exploited Vulnerabilities Catalog</a></li>
+                <li>Attackers commonly use known, already patched vulnerabilities, see <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA's Known Exploited Vulnerabilities Catalog</a></li>
                 <li><a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">Test, prioritize and schedule patches</a></li>
                 <li>Plan for systems that can't be patched</li>
+                <li><a href="https://essentialguide.docs.cisecurity.org/en/latest/bp/patching_vuln_management.html">CIS guide to patching and vulnerability management</a></li>
             </ul>
         <li>Configuration Baselines and Drift</li>
             <ul>

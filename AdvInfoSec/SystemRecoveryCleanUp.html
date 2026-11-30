@@ -20,7 +20,7 @@ layout: AdvSec
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/AdvInfoSec/CIS215  Week 12 - Recovery and Clean up after Incident.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/AdvInfoSec/CIS215 Week 12 - Recovery and Clean up after Incident.pptx">Would you like to download my PowerPoint to follow along?</a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -62,7 +62,8 @@ layout: AdvSec
                 <li>Cleaning: faster, but you can't be sure it worked</li>
                 <li>Rebuilding: slower, but you know the result is clean</li>
                 <li>Industry rule of thumb: if in doubt, rebuild</li>
-                <li>Rootkits and firmware infections mean rebuild</li>
+                <li>Rootkits mean rebuild. Firmware infections can survive a rebuild, so the firmware has to be re-flashed or the hardware replaced</li>
+                <li>Quoted directly from ESET's write-up on <a href="https://www.welivesecurity.com/2018/09/27/lojax-first-uefi-rootkit-found-wild-courtesy-sednit-group/">LoJax, the first UEFI rootkit found in the wild (2018)</a>: "This persistence method is particularly invasive as it will not only survive an OS reinstall, but also a hard disk replacement. Moreover, cleaning a system’s UEFI firmware means re-flashing it, an operation not commonly done and certainly not by the typical computer owner."</li>
             </ul>
         <li>Rebuilding from a Known Good Image</li>
             <ul>
@@ -91,6 +92,7 @@ layout: AdvSec
                 <li>How did they get in, and how do we stop it next time?</li>
                 <li><a href="https://sre.google/sre-book/postmortem-culture/">Blameless reviews: focus on fixing the process</a></li>
                 <li>Update the plan and the training</li>
+                <li>Real example: Change Healthcare (2024). Quoted directly from the CEO's <a href="https://www.finance.senate.gov/imo/media/doc/0501_witty_testimony.pdf#page=3">written testimony to the Senate Finance Committee (page 3)</a>: "On February 12, criminals used compromised credentials to remotely access a Change Healthcare Citrix portal, an application used to enable remote access to desktops. The portal did not have multi-factor authentication."</li>
             </ul>
     </ul>   
 <!--Discussions and activities for the topic-->
@@ -105,6 +107,10 @@ layout: AdvSec
         <li>Activity: use the <a href="/AdvInfoSec/Examples/RecoveryChecklists.html#industry">example industry checklist</a> to work through Scenario 1. Which steps can the company do right away? What would you add to the checklist?</li>
         <li>Activity: start from the <a href="/AdvInfoSec/Examples/RecoveryChecklists.html#personal">example personal checklist</a> and make your own version for your devices and accounts. Where are your backups? Which account would you secure first?</li>
         <li>Discussion: should a company ever pay a ransom? Does your answer change if it's a hospital and patient care is affected?</li>
+            <ul>
+                <li>Quoted directly from the <a href="https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams/ransomware">FBI's ransomware page</a>: "The FBI does not support paying a ransom in response to a ransomware attack. Paying a ransom doesn’t guarantee you or your organization will get any data back. It also encourages perpetrators to target more victims and offers an incentive for others to get involved in this type of illegal activity."</li>
+                <li>Change Healthcare, which processes health insurance claims, paid. Quoted directly from the CEO's <a href="https://www.finance.senate.gov/imo/media/doc/0501_witty_testimony.pdf#page=3">Senate testimony (page 3)</a>: "As chief executive officer, the decision to pay a ransom was mine. This was one of the hardest decisions I’ve ever had to make. And I wouldn’t wish it on anyone."</li>
+            </ul>
     </ul>
 </p>
 
