@@ -63,7 +63,7 @@ layout: AdvData
                 <li>For right now we're just using basic SQL standard</li>
                 <li>Each table in our database will have fields, each record will have a row and column. We need to know what we want to look at to form our query properly</li>
                 <li>Each SQL query is going to start and include commands such as SELECT, UPDATE, INSERT and DELETE</li>
-                <li>You want to figure out what you want first, and then try and translate it into a query. For example if you want to look at all the books in our sample database you might say "SELECT * FROM books;"</li>
+                <li>You want to figure out what you want first, and then try and translate it into a query. For example if you want to look at all the books in the example book data you might say <code>SELECT * FROM books;</code></li>
                     <ul>
                         <li>SELECT is saying what you want</li>
                         <li>The * indicates you want everything</li>
@@ -78,7 +78,7 @@ layout: AdvData
                 <li>Asking the database to give results in any order or organizational pattern we want without changing the data can give us the ability to play with the data in more ways</li>
                 <li>SQL has the options of Ascending or Descending</li>
                 <li>These are denoted by ASC and DESC keywords, These are used by saying ORDER BY</li>
-                <li>In SQL this might look like <pre>SELECT title, rating FROM books ORDER BY rating DESC;</pre> In our sample data, Harry Potter and the Deathly Hallows (4.62) comes out on top</li>
+                <li>In SQL this might look like <pre class="code-block">SELECT title, rating FROM books ORDER BY rating DESC;</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase.sqlite">BooksDatabase.sqlite</a>)</em> In the example book data, Harry Potter and the Deathly Hallows (4.62) comes out on top</li>
                 <li><a href="https://web.archive.org/web/20231210163900/https://learnsql.com/cookbook/how-to-sort-in-sql/">How to Sort in SQL</a></li>
             </ul>
             <li>SQL filters</li> 
@@ -86,12 +86,12 @@ layout: AdvData
                 <li>We can also use filters or groupings to get data out of the database</li>
                 <li>WHERE filters which rows you get back</li>
                 <li>FILTER is a more advanced add-on for counts and totals: <a href="https://docs.data.world/documentation/sql/concepts/intermediate/GROUP_BY.html">An introduction to the GROUP BY clause and FILTER modifier</a> with samples to try right in your browser</li>
-                <li>One example of filtering data is using the following symbols: = != &lt; &gt;</li>
+                <li>One example of filtering data is using the following symbols: <code>=</code> <code>!=</code> <code>&lt;</code> <code>&gt;</code></li>
                 <li>Not equal can be written two ways. Quoted directly from the <a href="https://www.sqlite.org/lang_expr.html">SQLite documentation</a>: "The not-equal operator can be either != or &lt;&gt; ."</li>
                 <li>For example you could see all Fantasy books, all books that aren't Fantasy, or all books rated over 4.4</li>
                 <li>An example of how this might look in a SQL command would be :
-                <pre>SELECT * FROM books WHERE genre = 'Fantasy';</pre>
-                 <pre>SELECT * FROM books WHERE rating &gt; 4.4;</pre>
+                <pre class="code-block">SELECT * FROM books WHERE genre = 'Fantasy';</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase.sqlite">BooksDatabase.sqlite</a>)</em>
+                 <pre class="code-block">SELECT * FROM books WHERE rating &gt; 4.4;</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase.sqlite">BooksDatabase.sqlite</a>)</em>
                 </li>
             </ul>
             <li>Adding in multiple options</li> 
@@ -100,7 +100,7 @@ layout: AdvData
                 <li><a href="https://web.archive.org/web/20231110091106/https://www.techonthenet.com/sql/and_or.php">AND condition and the OR condition explained with examples</a></li>
                 <li>For example, if you wanted to look at books that are Fantasy AND rated over 4.4</li>
                 <li>An example of how this might look in a SQL command would be 
-                    <pre>SELECT * FROM books WHERE genre = 'Fantasy' AND rating &gt; 4.4;</pre> In our sample data this gives 6 books
+                    <pre class="code-block">SELECT * FROM books WHERE genre = 'Fantasy' AND rating &gt; 4.4;</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase.sqlite">BooksDatabase.sqlite</a>)</em> In the example book data this gives 6 books
                 </li>
             </ul>
         <li>SQL distinct</li> 
@@ -110,7 +110,7 @@ layout: AdvData
                 <li><a href="https://web.archive.org/web/20231021161427/https://www.sqlshack.com/common-use-cases-of-sql-select-distinct/">Common use cases of SQL SELECT Distinct</a></li>
                 <li>Example 1: If we wanted to make sure we have unique library patrons, we could look for addresses to make sure we are only seeing unique addresses and no duplicates</li>
                 <li>Example 2: Looking at books we might want to make sure we are looking at a distinct or unique catalog of books, without duplication so we can take accurate inventory of what we might be missing</li>
-                <li>Example 3: <code>SELECT DISTINCT genre FROM books;</code> lists each genre once. Our sample data has 10</li>
+                <li>Example 3: <code>SELECT DISTINCT genre FROM books;</code> lists each genre once. The example book data has 10</li>
             </ul>
             <li>Other functions with SQL</li> 
             <ul>
@@ -137,7 +137,7 @@ layout: AdvData
                 <li>Quoted directly from the <a href="https://www.sqlite.org/lang_comment.html">SQLite documentation</a>: "SQL comments begin with two consecutive "-" characters" and "C-style comments begin with "/*" and extend up to and including the next "*/" character pair."</li>
                 <li>What to write: the business question, what the query returns, and who wrote it and when</li>
                 <li>Example, from the <a href="/AdvData/labs/SampleQueryDocumentation.txt">sample query documentation</a>:
-<pre>-- Request:        Q1
+<pre class="code-block">-- Request:        Q1
 -- Business question: Which of our books have the highest ratings?
 -- Requested by:   Store manager
 -- Justification:  The manager wants to build a "Staff Picks" display,
@@ -149,7 +149,7 @@ SELECT title, rating, pages
 FROM books
 WHERE rating &gt; 4.4
 ORDER BY rating DESC
-LIMIT 5;</pre>
+LIMIT 5;</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase.sqlite">BooksDatabase.sqlite</a>)</em>
                 </li>
             </ul>
             <li><a href="https://web.archive.org/web/20231004072344/https://www.techopedia.com/definition/5547/primary-key">Primary Keys</a></li>
@@ -183,12 +183,12 @@ LIMIT 5;</pre>
     <ul>
         <li>Beginner Activity: Go to <a href="https://www.w3schools.com/sql/sql_syntax.asp">The W3 Schools and try their basic SQL syntax, make sure to go through at least a couple pages so you can see several examples</a></li>
         <li>Intermediate Activity: Go to either the <a href="https://sql-island.informatik.uni-kl.de/">Island Adventure</a> or the <a href="https://sqlpd.com/">Crime Solving Adventure</a> sites and try some of the puzzles</li>
-        <li>Activity: break down this query from our sample books data. For each part (SELECT, FROM, WHERE, ORDER BY, DESC, LIMIT), write what it does. Then predict how many rows you'll get back.
-<pre>SELECT title, rating, pages
+        <li>Activity: break down this query from the example book data. For each part (SELECT, FROM, WHERE, ORDER BY, DESC, LIMIT), write what it does. Then predict how many rows you'll get back.
+<pre class="code-block">SELECT title, rating, pages
 FROM books
 WHERE rating &gt; 4.4
 ORDER BY rating DESC
-LIMIT 5;</pre>
+LIMIT 5;</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase.sqlite">BooksDatabase.sqlite</a>)</em>
         </li>
         <li>Complete <a href="/AdvData/labs/week2.pdf">This PDF</a> (<a href="/AdvData/labs/week2.html">accessible HTML version</a>)</li>
 

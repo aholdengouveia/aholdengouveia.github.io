@@ -229,6 +229,15 @@ code {
   word-wrap: break-word;
 }
 
+/*Code blocks that match the inline code style (used on AdvData SQL pages)*/
+pre.code-block {
+  color: rgb(0, 0, 0);
+  background-color: #dbd9e0;
+  border-radius: 15px;
+  padding: 0.75rem 1rem;
+  font-size: 105%;
+}
+
 /*Change the text on section headers to stand out more*/
 h3 {
   text-align: center;

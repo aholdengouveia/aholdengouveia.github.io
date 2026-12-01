@@ -1,0 +1,364 @@
+SAMPLE DATA DICTIONARY (RELATIONSHIPS VERSION)
+==============================================
+This shows the FORMAT to follow, using my book data as the EXAMPLE ONLY.
+Your data dictionary must be about YOUR own data set, and include every
+column in every table.
+
+This is version 2.0 of my sample dictionary. It goes with
+BooksDatabase-Relationships.sqlite. Version 1.0 (SampleDataDictionary.txt)
+goes with BooksDatabase.sqlite. Compare the two to see how a dictionary
+changes when the database changes.
+
+A data dictionary tells anyone using the database what each column
+means, what it holds, and what to watch out for. A new analyst should be
+able to read it and know exactly how to use each column without asking.
+
+For each column, give:
+  Column          the column name, exactly as it is in the database
+  Data type       the type it SHOULD be, and the type it's stored as if
+                  that's different
+  Required?       Yes if it can never be empty, No if it can be missing
+  Key             Primary key, Foreign key (and what it points to), or none
+  Allowed values  the range or list of values that make sense
+  Description     what it means, in plain words
+  Example         one real value from the data
+  Notes           anything the next person needs to know
+
+
+Database:  Bookstore inventory (BooksDatabase-Relationships.sqlite)
+Source:    Best Books Ever data set, Zenodo record 4265096 (see my data card)
+Version:   2.0, 2026-12-01
+
+
+WHAT CHANGED SINCE VERSION 1.0
+------------------------------------------------------------------
+- The keys are now set in the database itself. book_id is the PRIMARY
+  KEY of books, and books.author_id is a FOREIGN KEY that points to
+  authors.author_id. In version 1.0 the dictionary said they were keys,
+  but the database didn't enforce it. (BooksDatabase-NoKeys.sqlite is
+  the old version with no keys, if you want to compare.)
+- Added 4 tables to show each kind of table relationship:
+    covers          one-to-one with books
+    settings        many-to-many with books, through book_settings
+    book_settings   the linking table for books and settings
+    series_books    self-referencing (a row points to another row in
+                    the same table)
+  All 4 were built from columns that are already in the books table
+  (coverImg, setting, and series). Nothing new was added from outside.
+- The books and authors tables have the same data as version 1.0.
+
+
+TABLE: books
+One row per book. 99 rows.
+------------------------------------------------------------------
+Column:          book_id
+Data type:       Whole number (integer)
+Required?        Yes
+Key:             Primary key
+Allowed values:  Unique, no duplicates
+Description:     The ID number for each book
+Example:         44767458
+Notes:           Comes from the Goodreads book ID, so the numbers aren't
+                 in order and have gaps. That's fine for an ID.
+                 Now set as the PRIMARY KEY in the database. Queries with
+                 no ORDER BY now come back in book_id order.
+
+Column:          title
+Data type:       Text
+Required?        Yes
+Key:             None
+Allowed values:  Any text
+Description:     The book's title
+Example:         Dune
+Notes:           Some titles contain a single quote, like Ender's Game.
+                 In SQL, type it as two single quotes: 'Ender''s Game'
+
+Column:          author_id
+Data type:       Whole number (integer)
+Required?        Yes
+Key:             Foreign key, points to authors.author_id
+Allowed values:  Must match an author_id in the authors table
+Description:     Who wrote the book
+Example:         63 (Frank Herbert)
+Notes:           Join to the authors table to get the author's name.
+                 Now set as a FOREIGN KEY in the database. SQLite only
+                 enforces it after you run PRAGMA foreign_keys = ON;
+
+Column:          rating
+Data type:       Decimal number. Stored as TEXT.
+Required?        Yes
+Key:             None
+Allowed values:  0 to 5 (this data has 3.60 to 4.62)
+Description:     Average Goodreads reader rating
+Example:         4.23
+Notes:           Use CAST(rating AS REAL) when comparing or sorting by
+                 number, or the results can be wrong with no error.
+
+Column:          pages
+Data type:       Whole number. Stored as TEXT.
+Required?        Yes
+Key:             None
+Allowed values:  Greater than 0
+Description:     Number of pages
+Example:         661
+Notes:           Use CAST(pages AS INTEGER) when comparing. Without it,
+                 '1168' > '500' is false, because text is compared one
+                 character at a time.
+
+Column:          bookFormat
+Data type:       Text
+Required?        Yes
+Key:             Foreign key, points to formats.format_name
+Allowed values:  Paperback, Hardcover, Mass Market Paperback,
+                 Kindle Edition, ebook, Audiobook
+Description:     The format of this edition
+Example:         Hardcover
+Notes:           6 books are digital formats with no match in the formats
+                 table (see query Q4 in my query documentation). This key
+                 is NOT set in the database, because the formats table is
+                 made in the query documentation, not stored here.
+
+Column:          genre
+Data type:       Text
+Required?        Yes
+Key:             None
+Allowed values:  One main genre per book
+Description:     The book's main genre
+Example:         Science Fiction
+Notes:           The original data set lists several genres per book.
+                 This database has one main genre per book, so a book
+                 that's both Fantasy and Young Adult only shows one.
+
+Column:          price
+Data type:       Decimal number (US dollars). Stored as TEXT.
+Required?        No
+Key:             None
+Allowed values:  Greater than 0, or empty
+Description:     List price when the data was collected in 2020
+Example:         29.34
+Notes:           31 of 99 books have no price. Empty means unknown, NOT
+                 free. Leave these out of any price calculations.
+
+Column:          publishDate
+Data type:       Date. Stored as TEXT in MM/DD/YY format.
+Required?        No
+Key:             None
+Allowed values:  A valid date
+Description:     When this edition was published
+Example:         10/01/19
+Notes:           Two-digit years, so 09/14/08 could be 1908 or 2008.
+                 Check before sorting or filtering by year.
+
+Column:          isbn
+Data type:       Text (13 digits)
+Required?        Yes
+Key:             None
+Allowed values:  13 digits
+Description:     The book's ISBN, the standard ID used by publishers
+Example:         9780593099322
+Notes:           24 books have 9999999999999, which is a placeholder
+                 meaning the ISBN is unknown. Treat it as missing. Keep
+                 it as text, since a number would drop leading zeros.
+
+(The books table has more columns. A real data dictionary lists every
+one. I've only shown some here to keep the example short.)
+
+
+TABLE: authors
+One row per author. 96 rows.
+------------------------------------------------------------------
+Column:          author_id
+Data type:       Whole number (integer)
+Required?        Yes
+Key:             Primary key
+Allowed values:  Unique, no duplicates
+Description:     The ID number for each author
+Example:         63
+Notes:           None
+
+Column:          name
+Data type:       Text
+Required?        Yes
+Key:             None
+Allowed values:  Any text
+Description:     The author's name as shown on the book
+Example:         Frank Herbert
+Notes:           None
+
+
+TABLE: covers
+One row per book. 99 rows. One-to-one with books: every book has exactly
+one cover, and every cover belongs to exactly one book.
+------------------------------------------------------------------
+Column:          book_id
+Data type:       Whole number (integer)
+Required?        Yes
+Key:             Primary key, and Foreign key, points to books.book_id
+Allowed values:  Must match a book_id in the books table, no duplicates
+Description:     Which book this cover belongs to
+Example:         44767458 (Dune)
+Notes:           Because book_id is both the primary key here and a
+                 foreign key to books, each book can only have one cover.
+                 That's what makes it one-to-one.
+
+Column:          coverImg
+Data type:       Text (a web address)
+Required?        Yes
+Key:             None
+Allowed values:  A link to an image
+Description:     Link to the book's cover image on Goodreads
+Example:         https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1555447414l/44767458.jpg
+Notes:           Copied from books.coverImg. Long, rarely used columns
+                 like this are often moved to their own one-to-one table
+                 so the main table stays small.
+
+
+TABLE: settings
+One row per place where a book is set. 146 rows.
+------------------------------------------------------------------
+Column:          setting_id
+Data type:       Whole number (integer)
+Required?        Yes
+Key:             Primary key
+Allowed values:  Unique, no duplicates (1 to 146)
+Description:     The ID number for each setting
+Example:         2
+Notes:           Numbered in the order each setting first appears in the
+                 books data.
+
+Column:          name
+Data type:       Text
+Required?        Yes
+Key:             None (but marked UNIQUE, so no setting is listed twice)
+Allowed values:  Any text
+Description:     The name of the place
+Example:         London, England
+Notes:           Spelled exactly as in the original data, so the same
+                 place can show up in more than one way. England,
+                 London, England, and United Kingdom are 3 different
+                 settings.
+
+
+TABLE: book_settings
+One row for each book and setting that go together. 205 rows. This is a
+linking table: it makes the many-to-many relationship between books and
+settings work.
+------------------------------------------------------------------
+Column:          book_id
+Data type:       Whole number (integer)
+Required?        Yes
+Key:             Part of the primary key, and Foreign key, points to
+                 books.book_id
+Allowed values:  Must match a book_id in the books table
+Description:     The book
+Example:         44767458 (Dune)
+Notes:           One book can have many rows. Dune has 6 settings.
+                 Frankenstein: The 1818 Text has the most, with 11.
+
+Column:          setting_id
+Data type:       Whole number (integer)
+Required?        Yes
+Key:             Part of the primary key, and Foreign key, points to
+                 settings.setting_id
+Allowed values:  Must match a setting_id in the settings table
+Description:     The setting
+Example:         2 (London, England)
+Notes:           One setting can have many rows. London, England is a
+                 setting in 11 books. The primary key is book_id and
+                 setting_id together, so the same pair can't be listed
+                 twice.
+
+(14 books have no settings listed, so they have no rows here. Use a LEFT
+JOIN from books to find them.)
+
+
+TABLE: series_books
+One row per Harry Potter book in this data. 4 rows. Self-referencing:
+previous_book_id points to another row in this same table.
+------------------------------------------------------------------
+Column:          book_id
+Data type:       Whole number (integer)
+Required?        Yes
+Key:             Primary key, and Foreign key, points to books.book_id
+Allowed values:  Must match a book_id in the books table, no duplicates
+Description:     The book
+Example:         5
+Notes:           None
+
+Column:          title
+Data type:       Text
+Required?        Yes
+Key:             None
+Allowed values:  Any text
+Description:     The book's title, copied from books.title
+Example:         Harry Potter and the Prisoner of Azkaban
+Notes:           Copied here so a self-join is easier to read. In a real
+                 database you'd usually get it by joining to books.
+
+Column:          series_name
+Data type:       Text
+Required?        Yes
+Key:             None
+Allowed values:  Harry Potter
+Description:     The name of the series
+Example:         Harry Potter
+Notes:           Only Harry Potter has more than 2 books in this data, so
+                 it's the only series here.
+
+Column:          series_number
+Data type:       Whole number (integer)
+Required?        Yes
+Key:             None
+Allowed values:  1 to 7
+Description:     The book's number in the series
+Example:         3
+Notes:           This data only has books 1, 3, 5, and 7.
+
+Column:          previous_book_id
+Data type:       Whole number (integer)
+Required?        No
+Key:             Foreign key, points to series_books.book_id (this same
+                 table)
+Allowed values:  Must match a book_id in series_books, or empty
+Description:     The previous book in the series that's in this data
+Example:         3 (Harry Potter and the Sorcerer's Stone)
+Notes:           Empty for the first book. Books 2, 4, and 6 aren't in
+                 the data, so book 3 points back to book 1, and so on.
+                 Join the table to itself to see each book with the one
+                 before it.
+
+
+TABLE: formats
+The lookup table from my query documentation. One row per format. 3 rows.
+Not stored in this database. You make it with the CREATE TABLE in the
+query documentation.
+------------------------------------------------------------------
+Column:          format_name
+Data type:       Text
+Required?        Yes
+Key:             Primary key
+Allowed values:  Unique, no duplicates
+Description:     A book format sold in the store
+Example:         Paperback
+Notes:           Digital formats aren't in this table, because the store
+                 only shelves print books.
+
+Column:          shelf_section
+Data type:       Text
+Required?        Yes
+Key:             None
+Allowed values:  Main fiction shelves, New and notable table, Spinner racks
+Description:     Where books in this format go in the store
+Example:         Spinner racks
+Notes:           None
+
+
+TIPS
+- Write the Notes for someone who has never seen the data. If something
+  surprised you while working with it, it goes in the Notes.
+- Use the quality notes from your data card. Missing values,
+  placeholders, and odd formats all belong here.
+- If a column is stored as one type but should be another, say both.
+- Update the version and date every time you change the dictionary.
+- When the database changes, keep the old dictionary and write a new
+  version, so people can see what changed.

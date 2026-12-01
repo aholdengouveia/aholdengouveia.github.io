@@ -9,6 +9,10 @@ header comment like the ones below, so anyone can tell what it's for,
 who asked, and what to watch out for. In SQL, lines starting with --
 are comments.
 
+All of these queries run on BooksDatabase.sqlite. They also work on
+BooksDatabase-Relationships.sqlite, which has the same books and authors
+tables plus a few extra tables.
+
 
 ------------------------------------------------------------------
 -- Request:        Q1
@@ -29,6 +33,13 @@ LIMIT 5;
 -- Result summary: Harry Potter and the Deathly Hallows (4.62) is the
 -- highest rated. 3 of the top 5 are Harry Potter books, so the display
 -- may need more variety.
+-- Note on ties: Harry Potter and the Sorcerer's Stone and The Help are
+-- both rated 4.47, so either one can come back 5th. When ORDER BY has
+-- no tie-breaker, tied rows can come back in any order, and the order
+-- can change if the database changes (for example, after keys are
+-- added). You may see 3 or 4 Harry Potter books in the top 5. To get
+-- the same order every time, add a second column to ORDER BY, like:
+-- ORDER BY rating DESC, title
 
 
 ------------------------------------------------------------------
@@ -62,6 +73,10 @@ ORDER BY CAST(pages AS INTEGER) DESC;
 -- that tells staff which shelf section each format goes in.
 -- format_name is the primary key. In the books table, bookFormat
 -- acts as the foreign key that points to it.
+-- If you opened the database read-only (like in the class examples),
+-- CREATE TABLE gives "attempt to write a readonly database". Use
+-- CREATE TEMP TABLE formats instead. A TEMP table goes away when you
+-- close the database, so the file doesn't change.
 ------------------------------------------------------------------
 CREATE TABLE formats (
     format_name   TEXT PRIMARY KEY,

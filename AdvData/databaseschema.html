@@ -21,7 +21,7 @@ layout: AdvData
 
 <!--Download PowerPoint-->
 <p>
-    <a href="CIS 210 Week 4 Database Schema.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/AdvData/CIS 210 Week 4 Database Schema.pptx">Would you like to download my PowerPoint to follow along?</a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -52,10 +52,37 @@ layout: AdvData
                 </ul>
             <li>Schemas tend to include pictures and graphical representations to illustrate all of this</li>
         </ul>
+        <li>Drawing a Schema (ER Diagrams)</li>
+        <ul>
+            <li>An ER (entity relationship) diagram shows each table as a box, with its columns, keys, and lines for the relationships</li>
+            <li>The symbols on the ends of the lines show how many rows can match. This is called crow's foot notation. Quoted directly from the <a href="https://www.drawio.com/docs/tutorials/crows-foot-notation/">diagrams.net crow's foot guide</a>:
+                <ul>
+                    <li>"circle = zero"</li>
+                    <li>"line = one"</li>
+                    <li>"crow's foot = many or infinite"</li>
+                </ul>
+            </li>
+            <li>Combined, from the same guide (quoted directly):
+                <ul>
+                    <li>"circle + line = zero to a maximum of one"</li>
+                    <li>"line + line = one and only one (mandatory)"</li>
+                    <li>"circle + crow's foot = zero to many"</li>
+                    <li>"line + crow's foot = a minimum of one to many"</li>
+                </ul>
+            </li>
+            <li><a href="https://app.diagrams.net/">diagrams.net</a> is free and runs in your browser. It has an Entity Relation shape library with these symbols built in</li>
+            <li>Example: my example schema for the book data. Each author, publisher and genre can have many books, so the line has a crow's foot at the BOOK end and "one and only one" at the other end
+                <br><img src="/AdvData/labs/cis210schemaexampleV3.png" alt="Example ER diagram with four tables. BOOK has book_id as its primary key, title, and foreign keys author_id, publisher_id and genre_id. AUTHOR, PUBLISHER and GENRE each have their own primary key. Each line from BOOK to another table has a crow's foot with a bar at the BOOK end, meaning one to many, and two bars at the other end, meaning one and only one. A legend says green is the primary key and purple is the foreign key." style="max-width:100%;">
+            </li>
+            <li>You can also see the keys a database already has. In the SQLite command line, <code>.schema</code> shows how a table was made, including its keys
+                <pre class="code-block">.schema book_settings</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase-Relationships.sqlite">BooksDatabase-Relationships.sqlite</a>)</em>
+                This shows <code>book_id</code> and <code>setting_id</code> each point to (REFERENCES) another table, and the two together are the PRIMARY KEY. Your system may look different. Other tools show keys in their own way
+            </li>
+        </ul>
         <li>Advantages of having schema</li> 
         <ul>
             <li>Design Consistency - records of how the database was put together are useful for you and anyone that has to interact with it</li>
-            <li>Scalability - Well organized data and databases are easier to grow then if they were not well put together</li>
+            <li>Scalability - Well organized data and databases are easier to grow than if they were not well put together</li>
             <li>Optimization - Knowing how the database is organized can help queries run faster</li>
             <li>Maintenance -  It's easier to fix and maintain a well-organized well documented database</li>
             <li>Security - Having a plan of how you're storing and protecting your sensitive data means it's more likely to be followed by everyone</li>
@@ -103,8 +130,8 @@ layout: AdvData
                         </ul>
                     <li>Network model schema</li>
                         <ul>
-                            <li>Similar to the hierarchal schema</li>
-                            <li>This allows many-to-many relationships to be illustrated, whereas networking only allows one-to-many</li>
+                            <li>Similar to the hierarchical schema</li>
+                            <li>This allows many-to-many relationships to be illustrated, whereas hierarchical only allows one-to-many</li>
                             <li>Network model schema means you can include workflows and paths to the data</li>
                             <li>Example use case might be a restaurant  chain where you need to keep track of inventory and employees but you also want to model workflows for cash and food delivery</li>
                         </ul>
@@ -112,7 +139,7 @@ layout: AdvData
                         <ul>
                             <li>Mostly used in relational databases</li>
                             <li>Used to keep track of the table and relationships</li>
-                            <li>Some say it's better for object-oriented design</li>
+                            <li>Object-oriented programs usually need a translation layer to work with relational tables</li>
                             <li>Example use case in a school we have classes, faculty and students, departments and divisions, or other data that is related</li>
                         </ul>
                     <li>Star model schema</li>
@@ -130,6 +157,40 @@ layout: AdvData
                             <li><a href="https://web.archive.org/web/20230330143349/https://www.geeksforgeeks.org/snowflake-schema-in-data-warehouse-model/">Also used frequently for data marts and data warehouses</a></li>
                             <li>Same example as star model, but used when more data is needed, such as  breaking out a location table for customers, or departments for employees</li>
                         </ul>
+        <li>Mapping Columns and Writing Rules</li>
+        <ul>
+            <li>Before you build, list every column in your data and decide which table it goes in. This is a column map</li>
+            <li>Examples from the book data:</li>
+                <ul>
+                    <li><code>title</code> goes in the books table</li>
+                    <li>The author becomes its own authors table, and books keeps <code>author_id</code> as a foreign key</li>
+                    <li><code>setting</code> holds a list of places in one cell, so it becomes a settings table plus a book_settings table to link them</li>
+                </ul>
+            <li>Then write rules for what the data is allowed to be. Examples from my <a href="/AdvData/labs/SampleDataDictionary.txt">sample data dictionary</a>:</li>
+                <ul>
+                    <li>title can't be missing (none of the 99 books are missing one)</li>
+                    <li>price can be missing, and blank means unknown, not free (31 of the 99 books have no price)</li>
+                    <li>rating must be between 0 and 5 (the book data has 3.60 to 4.62)</li>
+                    <li>isbn 9999999999999 is a placeholder that means unknown (24 books have it)</li>
+                </ul>
+        </ul>
+        <li>Reducing Repeated Data (Normalization)</li>
+        <ul>
+            <li>Quoted directly from <a href="https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/access/database-normalization-description">Microsoft's guide to database normalization</a>: "Normalization is the process of organizing data in a database. It includes creating tables and establishing relationships between those tables according to rules designed both to protect the data and to make the database more flexible by eliminating redundancy and inconsistent dependency."</li>
+            <li>The usual steps, each quoted directly from the same guide:</li>
+                <ul>
+                    <li>First normal form: "Eliminate repeating groups in individual tables." In plain words: one value per cell, and no lists</li>
+                    <li>Second normal form: "Create separate tables for sets of values that apply to multiple records." In plain words: if the same information shows up on many rows, give it its own table</li>
+                    <li>Third normal form: "Eliminate fields that don't depend on the key." In plain words: every column should be about the thing the table's key identifies</li>
+                </ul>
+            <li>Functional dependency (FD), from the SQL Review week: if knowing one value tells you another, the second one depends on the first. If you know the author_id, you know the author's name, so the name belongs in the authors table with author_id as its key</li>
+            <li>Example from the book data: the setting column stores a list in one cell, which breaks first normal form
+                <pre class="code-block">SELECT title, setting FROM books WHERE book_id = 2;
+SELECT * FROM book_settings WHERE book_id = 2;</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase-Relationships.sqlite">BooksDatabase-Relationships.sqlite</a>)</em>
+                The first query shows Harry Potter and the Order of the Phoenix with both settings in one cell. The second shows the same two settings as two separate rows in book_settings, one value per cell
+            </li>
+            <li>Another example: in one flat table with the author's name on every row, J.K. Rowling's name would repeat on all 3 of her books. With an authors table, it's stored once</li>
+        </ul>
     </ul>   
 <!--Discussions and activities for the topic-->
 <p>Suggested Activities and Discussion Topics:
