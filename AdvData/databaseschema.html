@@ -74,9 +74,9 @@ layout: AdvData
             <li>Example: my example schema for the book data. Each author, publisher and genre can have many books, so the line has a crow's foot at the BOOK end and "one and only one" at the other end
                 <br><img src="/AdvData/labs/cis210schemaexampleV3.png" alt="Example ER diagram with four tables. BOOK has book_id as its primary key, title, and foreign keys author_id, publisher_id and genre_id. AUTHOR, PUBLISHER and GENRE each have their own primary key. Each line from BOOK to another table has a crow's foot with a bar at the BOOK end, meaning one to many, and two bars at the other end, meaning one and only one. A legend says green is the primary key and purple is the foreign key." style="max-width:100%;">
             </li>
-            <li>You can also see the keys a database already has. In the SQLite command line, <code>.schema</code> shows how a table was made, including its keys
-                <pre class="code-block">.schema book_settings</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase-Relationships.sqlite">BooksDatabase-Relationships.sqlite</a>)</em>
-                This shows <code>book_id</code> and <code>setting_id</code> each point to (REFERENCES) another table, and the two together are the PRIMARY KEY. Your system may look different. Other tools show keys in their own way
+            <li>Want to see what keys a table has? Ask the database! In SQLite, this lists every foreign key in a table: the column it starts from, the table it points to, and the column it lands on
+                <pre class="code-block">SELECT "from", "table", "to" FROM pragma_foreign_key_list('book_settings');</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase-Relationships.sqlite">BooksDatabase-Relationships.sqlite</a>)</em>
+                The result has two rows: <code>book_id</code> points to books, and <code>setting_id</code> points to settings. Those two links are what make the many-to-many work. Your system may look different. Other tools show keys in their own way
             </li>
         </ul>
         <li>Advantages of having schema</li> 
@@ -111,6 +111,9 @@ layout: AdvData
             <li>There are a lot of potential design options for schema</li>
             <li>They are chosen based on what makes the most sense for the data and application</li>
         </ul>
+        <ul>
+            <li>Links marked "Vendor example" show how a real product uses a design. Vendor documentation can be specific to one product, so use the other links for the general idea</li>
+        </ul>
             <li>Examples of database schema design options:</li>
                 <ul>
                     <li>Flat model schema</li>
@@ -131,6 +134,7 @@ layout: AdvData
                     <li>Network model schema</li>
                         <ul>
                             <li>Similar to the hierarchical schema</li>
+                            <li>Vendor example: <a href="https://ftpdocs.broadcom.com/cadocs/0/CA%20IDMS%2018%205%20User%20Bookshelf-ENU/Bookshelf_Files/HTML/IDMS_TOTAL_Transparency_ENU/1339787.html">Broadcom CA IDMS, a network model database, on how one-to-many "sets" link owner and member records</a></li>
                             <li>This allows many-to-many relationships to be illustrated, whereas hierarchical only allows one-to-many</li>
                             <li>Network model schema means you can include workflows and paths to the data</li>
                             <li>Example use case might be a restaurant  chain where you need to keep track of inventory and employees but you also want to model workflows for cash and food delivery</li>
@@ -140,6 +144,7 @@ layout: AdvData
                             <li>Mostly used in relational databases</li>
                             <li>Used to keep track of the table and relationships</li>
                             <li>Object-oriented programs usually need a translation layer to work with relational tables</li>
+                            <li>Vendor example: <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/introduction-to-oracle-database.html">Oracle's introduction to Oracle Database, including the relational model</a></li>
                             <li>Example use case in a school we have classes, faculty and students, departments and divisions, or other data that is related</li>
                         </ul>
                     <li>Star model schema</li>
@@ -148,6 +153,8 @@ layout: AdvData
                             <li><a href="https://web.archive.org/web/20240914002743/https://www.geeksforgeeks.org/star-schema-in-data-warehouse-modeling/">Used frequently for data marts and data warehouses</a></li>
                             <li>Has the general appearance of a star, where there is a central table called the fact table, and connected to that are the dimension tables that describe other important info</li>
                             <li>The relationships are described using foreign key relationships</li>
+                            <li>Vendor example: <a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema">Microsoft Power BI: understand star schema</a></li>
+                            <li>Vendor example: <a href="https://docs.oracle.com/en/database/oracle/oracle-database/21/dwhsg/data-warehouse-logical-design.html">Oracle Data Warehousing Guide: logical design, including star schemas</a></li>
                         </ul>
                     <li>Snowflake model schema</li>
                         <ul>
@@ -155,7 +162,17 @@ layout: AdvData
                             <li>Like the star style, there is a central table that stores datapoints and references to dimensional tables</li>
                             <li>However it expands on star by allowing multiple dimensional tables to include even more information</li>
                             <li><a href="https://web.archive.org/web/20230330143349/https://www.geeksforgeeks.org/snowflake-schema-in-data-warehouse-model/">Also used frequently for data marts and data warehouses</a></li>
+                            <li>Vendor example: <a href="https://docs.oracle.com/en/database/oracle/oracle-database/21/dwhsg/data-warehouse-logical-design.html">Oracle Data Warehousing Guide: logical design, including snowflake schemas</a></li>
                             <li>Same example as star model, but used when more data is needed, such as  breaking out a location table for customers, or departments for employees</li>
+                        </ul>
+                    <li>Schema Designs with the Example Book Data, from worst to best</li>
+                        <ul>
+                            <li><strong>Hierarchical: Nope!</strong> Too many issues, books can have lots of options and this only allows for one parent. What about multiple authors? Multiple artists? Some of our author entries are really an author plus an illustrator or narrator, and lots of books are set in more than one place.</li>
+                            <li><strong>Star: Only with new data!</strong> A star needs a fact table in the middle, which is a list of things that happened, like each sale with its date, book and price. Our book data only describes the books (title, author, rating, price). Nothing happens in it, so there's nothing to put in the middle of the star.</li>
+                            <li><strong>Snowflake: Only with new data!</strong> Same problem as star: no events, so no fact table. If we started tracking sales, the book info could branch out, like book to author, or book to setting.</li>
+                            <li><strong>Network: Meh!</strong> It can link a book to all its settings, and a setting to all its books, so it technically works. But you have to follow the links record by record to get anything out. It's old school, and relational does the same job with SQL.</li>
+                            <li><strong>Flat: Meh!</strong> Basically the original spreadsheet. The same author's name gets typed on every one of their books, and setting and characters cram a whole list into one cell, so it's hard to search or fix.</li>
+                            <li><strong>Relational: Winner Winner!</strong> Books, authors, settings and book_settings, all linked with keys. Each author is stored once, and each book and setting pair gets its own row. It's the <a href="/AdvData/labs/BooksDatabase-Relationships.sqlite">BooksDatabase-Relationships.sqlite</a> we've been using all along.</li>
                         </ul>
         <li>Mapping Columns and Writing Rules</li>
         <ul>
@@ -187,7 +204,7 @@ layout: AdvData
             <li>Example from the book data: the setting column stores a list in one cell, which breaks first normal form
                 <pre class="code-block">SELECT title, setting FROM books WHERE book_id = 2;
 SELECT * FROM book_settings WHERE book_id = 2;</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase-Relationships.sqlite">BooksDatabase-Relationships.sqlite</a>)</em>
-                The first query shows Harry Potter and the Order of the Phoenix with both settings in one cell. The second shows the same two settings as two separate rows in book_settings, one value per cell
+                See that setting column? Order of the Phoenix has two places crammed into one cell. That breaks first normal form (one value per cell!). book_settings fixes it: same two settings, but now each one gets its own row
             </li>
             <li>Another example: in one flat table with the author's name on every row, J.K. Rowling's name would repeat on all 3 of her books. With an authors table, it's stored once</li>
         </ul>

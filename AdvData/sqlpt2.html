@@ -172,12 +172,12 @@ WHERE bs.book_id IS NULL;</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabas
         </ul>
         <li>Using LEFT JOIN to Find Data Problems</li>
         <ul>
-            <li>An INNER JOIN quietly drops rows that don't match. A LEFT JOIN shows them, so you can find gaps in your data</li>
+            <li>INNER JOIN quietly throws away anything that doesn't match. LEFT JOIN tattles on it, so you can find gaps in your data</li>
             <li>Example from the <a href="/AdvData/labs/SampleQueryDocumentation.txt">sample query documentation</a>: INNER JOIN books to formats gives 93 books. LEFT JOIN gives all 99</li>
             <li>Query Q4 finds the 6 missing books: 3 Kindle Edition, 2 ebook, and 1 Audiobook. These are digital formats, so they'd never get a shelf section</li>
             <li>If your numbers look too small after a join, try a LEFT JOIN and look for NULLs</li>
         </ul>
-        <li>Watch Out: Numbers Stored as Text</li>
+        <li>Watch Out! Riddle me this: When is 9 bigger than 29? (Numbers stored as text)</li>
         <ul>
             <li>These examples run on <a href="/AdvData/labs/BooksDatabase-Relationships.sqlite">BooksDatabase-Relationships.sqlite</a>. In the books table of the example book data, every column is stored as text, including price, pages and rating. <code>SELECT typeof(price) FROM books;</code> says text for all 99</li>
             <li>Text is compared one character at a time, so '9.04' comes after '29.34' because 9 is bigger than 2</li>

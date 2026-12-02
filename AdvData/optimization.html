@@ -40,7 +40,7 @@ layout: AdvData
             <li>Query optimization is really only useful for much more complex queries and large sets of data</li>
             <li>When we look at performance, and simple queries, there isn't much to be done, they are what they are</li>
             <li>You can change the queries slightly to improve time, but database tuning might not be enough</li>
-            <li>Some databases come with build in optimizers, however!  do not trust them blindly! Make sure it actually works and does what it says on the tin</li>
+            <li>Some databases come with built-in optimizers, however! Do not trust them blindly! Make sure it actually works and does what it says on the tin</li>
         </ul>
         <li>Why we need optimization</li> 
         <ul>
@@ -71,13 +71,14 @@ layout: AdvData
             <li>There is also a concept of a partial index or filtered index, where you can include part of the rows as well</li>
                 <ul>
                     <li>For example, a partial index could be used when you need to track a shipment that is in the warehouse, but not ordered or shipped or delivered so you can focus your queries more</li>
+                    <li>Book data example: an index on just the digital books (Kindle Edition, ebook, Audiobook), so searches for digital titles only look through that small list</li>
                 </ul>
             <li><a href="https://use-the-index-luke.com/">Use The Index, Luke: A guide to database performance for developers</a></li>    
         </ul>
         <li>What kind of changes and improvements can we expect?</li> 
         <ul>
-            <li>Index creation time is dependent on the size of the table, this could be a few seconds or several</li>
-            <li>If your query is using the index, there is a direct relationship between how long it takes for the index to be created and how much time you can save using them</li>
+            <li>Index creation time is dependent on the size of the table, this could be a few seconds or several hours</li>
+            <li>The bigger the table, the longer the index takes to build, and the more time it can save on searches</li>
             <li>Indexes can take a lot of space</li>
             <li> Moves a sequential search to a tree search</li>
                 <ul>
@@ -85,10 +86,46 @@ layout: AdvData
                     <li><a href="https://web.archive.org/web/20240925174929/http://watson.latech.edu/WatsonRebootTest/ch05s3p2.html">Binary search</a></li>
                 </ul>
         </ul>
+        <li>Example: When an Index Helps</li>
+        <ul>
+            <li>Same Penguin Books search from the lab, but on <a href="/AdvData/labs/BooksDatabase-Big.sqlite">BooksDatabase-Big.sqlite</a>: the same 99 books copied over and over (5,000 times) into a table called big_books, so 495,000 rows. It's not new or real data, just the same books repeated with #1, #2 and so on added to each title, made only for a speed demo. It has no indexes, so you can add your own</li>
+            <li>Heads up: BooksDatabase-Big.sqlite is too big for SandboxSQL, so you'll need another tool. One free option is a virtual machine with the SQLite command line installed:</li>
+                <ul>
+                    <li>Set up VirtualBox and Linux Mint by following the first half of my <a href="/InfoSec/labs/VM1.html">virtual machine setup lab</a> (the Kali part isn't needed for this class). Everything in it is free</li>
+                    <li>In Linux Mint, open a terminal and install SQLite with <code>sudo apt install sqlite3</code></li>
+                    <li>Then open your copy of the database with <code>sqlite3 BooksDatabase-Big.sqlite</code></li>
+                    <li>This is one option, not the only one. If you already have another database tool that can open a large .sqlite file, that's fine too</li>
+                </ul>
+            <li>Creating an index changes the database, so open a copy of the file (not read-only). In the SQLite command line, <code>.timer on</code> shows how long each query takes
+<pre class="code-block">SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Books';
+CREATE INDEX idx_big_publisher ON big_books(publisher);
+SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Books';</pre> <em>(Runs on a copy of <a href="/AdvData/labs/BooksDatabase-Big.sqlite">BooksDatabase-Big.sqlite</a>)</em>
+            </li>
+            <li>Before the index: 0.02 seconds. After: 0.0009 seconds. About 20x faster, and the same 25,000 books both times. Your times will be different, since they depend on your computer</li>
+            <li>0.02 seconds doesn't sound like much. Now run it thousands of times a day, on millions of rows, while a customer waits</li>
+            <li>That's why we care: slow searches cost time, money, and patience. An index is often the cheapest fix</li>
+            <li>How do you know it's using the index? Put EXPLAIN QUERY PLAN in front of the query. The database tells you how it plans to find the rows, without actually running the query. Quoted directly from the <a href="https://www.sqlite.org/eqp.html">SQLite documentation</a>: "Most significantly, EXPLAIN QUERY PLAN reports on the way in which the query uses database indices."
+                <ul>
+                    <li>Step 1, before the index:
+<pre class="code-block">EXPLAIN QUERY PLAN SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Books';</pre> <em>(Runs on a copy of <a href="/AdvData/labs/BooksDatabase-Big.sqlite">BooksDatabase-Big.sqlite</a>)</em>
+                        The plan says <code>SCAN big_books</code>. SCAN means it reads every single row</li>
+                    <li>Step 2, add the index and check again:
+<pre class="code-block">CREATE INDEX idx_big_publisher ON big_books(publisher);
+EXPLAIN QUERY PLAN SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Books';</pre> <em>(Runs on a copy of <a href="/AdvData/labs/BooksDatabase-Big.sqlite">BooksDatabase-Big.sqlite</a>)</em>
+                        Now it says <code>SEARCH big_books USING COVERING INDEX idx_big_publisher (publisher=?)</code>. SEARCH means it takes the shortcut. COVERING means everything this query needs is already in the index, so it never has to look at the table at all (the library card has the info, you don't need the book!)</li>
+                    <li>Step 3, if it doesn't help, undo it:
+<pre class="code-block">DROP INDEX idx_big_publisher;</pre> <em>(Runs on a copy of <a href="/AdvData/labs/BooksDatabase-Big.sqlite">BooksDatabase-Big.sqlite</a>)</em>
+                        Run the plan again and it's back to <code>SCAN big_books</code></li>
+                    <li>Screenshot the plan before and after. That's your evidence</li>
+                    <li>Other database systems have their own version of this, like EXPLAIN in MySQL and PostgreSQL, and the wording looks different. If you're using something else, check that system's documentation</li>
+                </ul>
+            </li>
+            <li>Here's an option for even moar data: the <a href="https://zenodo.org/records/4265096">Best Books Ever data set on Zenodo</a>, where the example book data came from. It's 52,478 real books in one CSV file (about 74 MB), so you'll need to import it into your database tool first</li>
+        </ul>
         <li>Warning: <a href="https://web.archive.org/web/20240519191830/https://www.pgmustard.com/blog/2019/05/20/multi-column-indexes">Multi-column indexes</a></li> 
         <ul>
-            <li>If you need a multi-column index, you should consider revising your schema instead</li>
-            <li>Multi-column indexes can increase the time it takes to add new rows to the database</li>
+            <li>Multi-column indexes are fine, but order matters. Cards sorted by author, then title, won't help you find a book by title alone. Quoted directly from <a href="https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys">Use The Index, Luke</a>: "The ordering of a two-column index is therefore like the ordering of a telephone directory: it is first sorted by surname, then by first name."</li>
+            <li>Every index (multi-column or not) makes adding new rows a little slower</li>
             <li>If there isn't a lot of changes or writing happening to the database this might not be an issue</li>
             <li>If we continue the library index card example, this would be the cards sorted by author, and once we got the author, it was then sorted by title</li>
         </ul>
@@ -98,7 +135,7 @@ layout: AdvData
             <li>Different types of indexes will use different data structures  internally</li>
             <li>Mostly the databases will make this choice for you, you don't have to pick which one is used</li>
             <li>Some examples of types include clustered index, hash index, bitmap index and filtered index</li>
-            <li>There are a lot more types, some are only available on some systems or in some databases (such as bitmap only available on Oracle)</li>
+            <li>There are a lot more types, some are only available on some systems or in some databases (such as bitmap indexes, which <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/indexes-and-index-organized-tables.html">Oracle has</a> and SQLite doesn't)</li>
             <li><a href="https://web.archive.org/web/20240419041740/https://vertabelo.com/blog/database-index-types/">What Are the Types of Indexes in a Relational Database?</a></li>
         </ul>
         <li>Index implementation</li> 
@@ -106,7 +143,7 @@ layout: AdvData
             <li>Indexes will use data structures, the different databases will likely have different names for each data structure</li>
             <li> Some popular ways to implement indexes are hashes and trees (self-balanced binary search trees and B+ trees specifically)</li>
             <li>Most databases will create an index based on a primary key</li>
-            <li>Some databases might also create an index for foreign keys</li>
+            <li>Some databases might also create an index for foreign keys. SQLite doesn't. Quoted directly from the <a href="https://www.sqlite.org/foreignkeys.html">SQLite documentation</a>: "Indices are not required for child key columns but they are almost always beneficial."</li>
             <li>There is a concept of a covering index, where what you need is actually in the index and you don't need to go find the record (The library card has the info, you don't need the book)</li>
             <li>There are no standards for how indexes are created</li>
         </ul>
@@ -121,12 +158,24 @@ layout: AdvData
             <li>How long the query takes to run can be variable enough it may not be the best indicator of improvements</li>
             <li>Consider other metrics to also look for such as CPU use, or I/O</li>
             <li>Another metric you could consider is how understandable your query and plan is to future people</li>
+            <li>Writing it up for your boss? Follow the <a href="/AdvData/labs/SamplePerformanceTicket.txt">sample performance ticket</a>. It covers:
+                <ul>
+                    <li>What was slow, and who reported it</li>
+                    <li>The query involved</li>
+                    <li>What you checked: your EXPLAIN QUERY PLAN before the change (screenshot)</li>
+                    <li>What you changed: the exact CREATE INDEX command</li>
+                    <li>Evidence it worked: your EXPLAIN QUERY PLAN after the change, and proof the query still returns the same results (screenshots)</li>
+                    <li>Trade-offs: indexes take space and make adding or changing rows a little slower</li>
+                    <li>How to undo it: the DROP INDEX command</li>
+                    <li>Your recommendation</li>
+                </ul>
+            </li>
         </ul>
         <li>Other considerations</li> 
         <ul>
-            <li>One thing to consider is the amount of time saved by what you're doing, is this a onetime cost to save a lot of time later, or is the a large cost upfront for a thing you don't do very often</li>
+            <li>One thing to consider is the amount of time saved by what you're doing, is this a onetime cost to save a lot of time later, or is this a large cost upfront for a thing you don't do very often</li>
             <li>Another thing to think about is "what is reasonable" Is this query actually possible to run in the requested time, or is this request not in the bounds of reality</li>
-            <li>Is the slowness of the query something outside of your control? Is there another option? Such as running reports off hours, or creating less reports because they are being sent to the cabinet of no return anyway?</li>
+            <li>Is the slowness of the query something outside of your control? Is there another option? Such as running reports off hours, or creating fewer reports because they are being sent to the cabinet of no return anyway?</li>
         </ul>
 
     </ul>   
