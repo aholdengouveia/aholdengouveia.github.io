@@ -1,0 +1,27 @@
+---
+title: Glossary
+layout: default
+---
+<!-- Built from _data/glossary.yml. Each term is its own heading, so screen
+     reader users can jump between terms, and each heading's id is the anchor
+     the in-page definitions link to. -->
+<div class="container glossary-page">
+    <h1>Glossary</h1>
+    <p>Terms used across the courses on this site, in plain language, with where each definition comes from.</p>
+
+    {% assign ids = site.data.glossary | sort %}
+    {% for pair in ids %}
+    {% assign id = pair[0] %}
+    {% assign g = pair[1] %}
+    <section class="glossary-entry" aria-labelledby="{{ id }}">
+        <h2 id="{{ id }}">{{ g.term }}</h2>
+        <p>{{ g.definition }}</p>
+        {% if g.quote %}
+        <p>From <a href="{{ g.source_url }}">{{ g.source_title }}</a> (quoted directly):</p>
+        <blockquote><p>{{ g.quote }}</p></blockquote>
+        {% else %}
+        <p>Source: <a href="{{ g.source_url }}">{{ g.source_title }}</a></p>
+        {% endif %}
+    </section>
+    {% endfor %}
+</div>

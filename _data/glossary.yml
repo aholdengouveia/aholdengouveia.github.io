@@ -1,0 +1,127 @@
+# Site-wide glossary. One entry per term, keyed by a short id used in links
+# ({% include term.html id="kernel" %}) and as the anchor on /glossary.html.
+#
+#   term:          the word as it should appear in the glossary heading
+#   definition:    plain-language definition (approved by Adrianna before use)
+#   quote:         optional, copied exactly from the source
+#   source_title:  where the definition or quote comes from
+#   source_url:    primary or official source where possible
+#
+# Keep entries in alphabetical order by id. Quotes are word for word,
+# including the source's own punctuation (curly apostrophes, "--").
+
+configuration-file:
+  term: configuration file
+  definition: >-
+    A file full of settings that tells a program how to behave. Change the
+    file, change how the program acts. Most system-wide ones live in /etc.
+  quote: >-
+    A "configuration file" is a local file used to control the operation of a
+    program; it must be static and cannot be an executable binary.
+  source_title: "Filesystem Hierarchy Standard 3.0, 3.7 /etc"
+  source_url: "https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch03s07.html"
+
+device:
+  term: device
+  definition: >-
+    A piece of hardware connected to the computer, like a disk, USB drive or
+    keyboard. On Linux, each one also shows up as a special file in /dev, so
+    programs can talk to it like any other file.
+  quote: >-
+    The /dev directory is the location of special or device files.
+  source_title: "Filesystem Hierarchy Standard 3.0, 3.6 /dev"
+  source_url: "https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch03s06.html"
+
+device-driver:
+  term: device driver
+  definition: >-
+    The translator between your operating system and a piece of hardware, like
+    a printer or Wi-Fi card. No driver, no working hardware.
+  quote: >-
+    A driver is a software component that lets the operating system and a
+    device communicate.
+  source_title: "What is a driver?, Microsoft Learn"
+  source_url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/what-is-a-driver-"
+
+distribution:
+  term: distribution
+  definition: >-
+    A version of Linux someone has bundled up and made ready to go: the kernel
+    plus all the programs, tools and settings around it. Ubuntu, Fedora and
+    Debian are all distributions. You'll also hear distro or flavor.
+  quote: >-
+    Debian GNU/Linux is a particular distribution of the Linux operating
+    system, and numerous packages that run on it.
+  source_title: "The Debian GNU/Linux FAQ, Chapter 1: Definitions and overview"
+  source_url: "https://www.debian.org/doc/manuals/debian-faq/basic-defs.en.html"
+
+kernel:
+  term: kernel
+  definition: >-
+    The core of the operating system. It decides which program gets the
+    processor, memory and hardware, and when. Technically, Linux is just the
+    kernel.
+  quote: >-
+    Linux is the kernel: the program in the system that allocates the
+    machine's resources to the other programs that you run. The kernel is an
+    essential part of an operating system, but useless by itself; it can only
+    function in the context of a complete operating system.
+  source_title: "Linux and the GNU System, GNU Project"
+  source_url: "https://www.gnu.org/gnu/linux-and-gnu.html"
+
+license:
+  term: license
+  definition: >-
+    The rules for what you're allowed to do with software: copy it, change it,
+    share it, or none of the above. Linux uses the GNU General Public License
+    version 2 (GPL).
+  quote: >-
+    By contrast, the GNU General Public License is intended to guarantee your
+    freedom to share and change free software--to make sure the software is
+    free for all its users.
+  source_title: "GNU General Public License, version 2, Preamble"
+  source_url: "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+
+log:
+  term: log
+  definition: >-
+    A running record of what happened on a system, like who logged in, what
+    went wrong, and when. When something breaks, the logs are usually the
+    first place to look. Most live in /var/log.
+  quote: >-
+    A record of the events occurring within an organization’s systems and
+    networks.
+  source_title: "log, NIST Computer Security Resource Center glossary (from NIST SP 800-92)"
+  source_url: "https://csrc.nist.gov/glossary/term/log"
+
+open-source:
+  term: open source
+  definition: >-
+    Software where the code is out in the open. Anyone can read it, change it
+    and share it, as long as they follow the license.
+  quote: >-
+    Open source doesn’t just mean access to the source code.
+  source_title: "The Open Source Definition, Open Source Initiative"
+  source_url: "https://opensource.org/osd"
+
+operating-system:
+  term: operating system
+  definition: >-
+    The software that runs the whole show. It talks to the hardware so the rest
+    of your programs don't have to. Windows, macOS, Android and Linux are all
+    operating systems.
+  quote: >-
+    An operating system is the set of basic programs and utilities that make
+    your computer run.
+  source_title: "About Debian, Debian Project"
+  source_url: "https://www.debian.org/intro/about"
+
+server:
+  term: server
+  definition: >-
+    A computer whose job is to do things for other computers over a network,
+    like hosting a website, storing files or running a database.
+  quote: >-
+    A computer or device on a network that manages network resources.
+  source_title: "server, NIST Computer Security Resource Center glossary"
+  source_url: "https://csrc.nist.gov/glossary/term/server"

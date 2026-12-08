@@ -1,5 +1,5 @@
 body {
-    padding-top: 3rem;
+    padding-top: 4.25rem;   /* the fixed menu is 63px tall (44px targets + accent line); 3rem left the top of each page under it */
     padding-bottom: 4.5rem;
     color: #000000;
     background-color: #e7e6ef;
@@ -19,14 +19,14 @@ body {
   }
   /* mouse over link */
   a:hover {
-    color: #4e4068;
+    color: #382e4b;   /* 7.41:1 on the #c5c6ca hover background (WCAG AAA), was #4e4068 (5.45:1) */
     background-color: #c5c6ca;
     border-radius: 10px;
     padding: 8px;
   }
   /* selected link */
   a:active {
-    color: #545e41;
+    color: #2f3524;   /* 7.43:1 on #c5c6ca and 10.25:1 on #e7e6ef (WCAG AAA), was #545e41 (5.55:1) */
     text-decoration: underline
   }
 
@@ -285,10 +285,13 @@ h4 {
 
 /* HowTo pages: add side padding so content doesn't run to the edges,
    then pull jumbotrons back to full-width with negative margins */
+.page-main,
 main[role="main"] {
     padding-left: 2rem;
     padding-right: 2rem;
 }
+.page-main .jumbotron,
+.page-main section.jumbotron,
 main[role="main"] .jumbotron,
 main[role="main"] section.jumbotron {
     margin-left: -2rem;
@@ -322,7 +325,7 @@ main[role="main"] section.jumbotron {
 
 }
 .dk-image-overlay{
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.75);   /* was 0.5: white text could drop to 3.95:1 over light parts of a picture; 0.75 keeps it at 10.37:1 or more. The picture itself is unchanged. */
   padding: 10px; 
   border-radius: 25px;
 
@@ -479,11 +482,14 @@ nav.navbar {
 
 /* Navbar link contrast — Bootstrap navbar-dark uses rgba(255,255,255,.5) which blends to
    ~4.2:1 on #2c365e (fails WCAG AA). Override to fully opaque white = 11.7:1 (AAA). */
+.navbar-dark .navbar-nav .nav-link,
 .navbar-dark .nav-link,
 .navbar-dark .navbar-brand {
-    color: #ffffff;
+    color: #ffffff;   /* .navbar-nav added: Bootstrap's 3-class rule was winning (50% white, 4.19:1) */
 }
 
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus,
 .navbar-dark .nav-link:hover,
 .navbar-dark .nav-link:focus {
     color: #ffffff;
@@ -530,4 +536,137 @@ nav.navbar {
 .activity-time {
   font-weight: normal;
   font-style: italic;
+}
+
+/* Glossary words inside a sentence (_includes/term.html + js/glossary.js).
+   A button that looks like a word with a dotted underline and a small book
+   icon; opening it shows the definition in a box under the line. Colours
+   meet WCAG AAA on the page background. */
+.glossary-toggle {
+  display: inline;
+  -webkit-appearance: none;   /* no browser button look: just a word */
+  -moz-appearance: none;
+  appearance: none;
+  vertical-align: baseline;
+  box-shadow: none;
+  border-radius: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  color: #1a3a6b;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.glossary-toggle::after {
+  content: " \1F4D6";            /* open book, so the word looks openable */
+  content: " \1F4D6" / "";       /* same icon, hidden from screen readers where supported */
+  font-size: 0.85em;
+}
+.glossary-toggle:focus-visible {
+  outline: 3px solid #1a3a6b;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.glossary-term-wrap > .glossary-def {
+  display: block;
+  margin: 0.4rem 0 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid #1a3a6b;
+  background-color: #eef2f8;
+  color: #000000;
+}
+.glossary-term-wrap > .glossary-def[hidden] {
+  display: none;
+}
+/* Without JavaScript the word is a plain link to its glossary entry. */
+a.glossary-term {
+  text-decoration-style: dotted;
+}
+.glossary-page .glossary-entry {
+  margin-bottom: 1.5rem;
+}
+.glossary-page blockquote {
+  border-left: 4px solid #1a3a6b;
+  padding-left: 0.75rem;
+  margin-left: 0.5rem;
+}
+
+/* Top menu (2026-12-08) -------------------------------------------------- */
+
+/* Accent line along the bottom of the navy bar, in a soft lavender-purple
+   between the navy bar and the lavender page. Decorative only. */
+nav.navbar {
+  border-bottom: 3px solid #8f86b8;
+}
+
+/* Bigger click/tap targets: at least 44 by 44 pixels (WCAG 2.5.5, AAA). */
+.navbar-dark .navbar-nav .nav-link,
+.navbar .dropdown-item,
+.navbar-toggler {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.navbar-toggler {
+  min-width: 44px;
+  justify-content: center;
+}
+.navbar-dark .navbar-nav .nav-link {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+/* The section you are in: a bar in the page's own lavender under the menu
+   item (9.44:1 on the navy bar). The link also carries aria-current, so
+   screen readers announce it too. */
+.navbar-dark .navbar-nav .nav-link[aria-current] {
+  box-shadow: inset 0 -4px 0 #e7e6ef;
+}
+
+/* Links that jump to a spot on a page (skip link, glossary, table of
+   contents) stop below the fixed menu instead of hiding under it. */
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* Short screens: the menu is fixed to the top, so a long dropdown (How to has
+   11 items) or the opened phone menu could run past the bottom of the screen
+   with no way to reach the rest. Cap them at the space below the menu bar and
+   let them scroll. */
+.navbar .dropdown-menu {
+  max-height: calc(100vh - 5rem);
+  overflow-y: auto;
+}
+/* Only the stacked phone/tablet menu (below Bootstrap's lg breakpoint) may
+   scroll as a whole. On wide screens the menu is a single row and the
+   dropdowns float over the page, so a scrolling bar there traps them. */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+}
+
+/* Grey "muted" text (Bootstrap's .text-muted, used on the card lists and
+   intro lines) was #6c757d: 4.69:1 on white, 3.79:1 on the page. #444 is
+   9.74:1 on white and 7.87:1 on the page (WCAG AAA). */
+.text-muted {
+  color: #444 !important;
+}
+
+/* Table captions (Bootstrap makes them #6c757d, 3.79:1 on the page). */
+caption {
+  color: #444;
+}
+
+/* Links inside the grey highlight boxes (.two, #c4c1cc): the site link
+   purple is only 5.25:1 there. #2f2640 is 8.05:1. */
+.two a:link,
+.two a:visited {
+  color: #2f2640;
 }

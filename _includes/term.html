@@ -1,0 +1,13 @@
+{%- comment -%}
+  A glossary word inside a sentence that opens its definition in place.
+
+  Usage:  {% include term.html id="kernel" %}
+          {% include term.html id="kernel" text="kernels" %}   (different wording on the page)
+
+  Output is a plain link to the entry on /glossary.html, so it works without
+  JavaScript. /js/glossary.js (loaded by the default layout) turns it into a
+  button that opens the definition right under the sentence. The file has no
+  trailing newline on purpose: one would put a space before punctuation.
+{%- endcomment -%}
+{%- assign g = site.data.glossary[include.id] -%}
+<a class="glossary-term" href="/glossary.html#{{ include.id }}" data-term="{{ g.term | escape }}" data-definition="{{ g.definition | escape }}">{{ include.text | default: g.term }}</a>

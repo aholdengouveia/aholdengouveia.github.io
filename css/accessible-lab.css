@@ -95,7 +95,7 @@ figure {
 figcaption {
     margin-top: 0.5em;
     font-style: italic;
-    color: #666;
+    color: #444;   /* 9.74:1 on white (WCAG AAA), was #666 (5.74:1) */
 }
 
 /* Tables */
@@ -232,7 +232,7 @@ pre code {
 .breadcrumb li + li::before {
     content: "›";
     padding: 0 0.5em;
-    color: #666;
+    color: #444;
 }
 
 .breadcrumb a {
@@ -246,7 +246,7 @@ pre code {
 }
 
 .breadcrumb li[aria-current="page"] {
-    color: #666;
+    color: #444;   /* 9.74:1 on white (WCAG AAA), was #666 (5.74:1) */
     font-weight: normal;
 }
 
@@ -358,7 +358,7 @@ pre code {
     }
 
     figcaption {
-        color: #999;
+        color: #d4d4d4;   /* 11.74:1 on #1a1a1a (WCAG AAA), was #999 (6.11:1) */
     }
 
     table {
@@ -419,11 +419,11 @@ pre code {
     }
 
     .breadcrumb li + li::before {
-        color: #999;
+        color: #d4d4d4;
     }
 
     .breadcrumb li[aria-current="page"] {
-        color: #aaaaaa;  /* #999 gives 6.1:1 on #1a1a1a; #aaa gives 7.5:1 */
+        color: #d4d4d4;  /* 11.74:1 on #1a1a1a; #aaa (7.5:1) passed but was hard to read */
     }
 }
 

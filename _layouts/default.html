@@ -48,6 +48,21 @@
 
 
 <!--Nav bar area at the top of the page -->
+{%- comment -%}
+  Which top-menu section this page is in, so that item can be marked with
+  aria-current (screen readers say "current page" or "current") and a bar
+  under it. Course pages are every course folder plus the course overview
+  pages.
+{%- endcomment -%}
+{%- assign u = page.url | downcase -%}
+{%- assign section = "" -%}
+{%- if u == "/socials.html" -%}{%- assign section = "socials" -%}
+{%- elsif u == "/howto.html" or u contains "/howtos/" -%}{%- assign section = "howto" -%}
+{%- elsif u contains "/smarthome/" -%}{%- assign section = "smarthome" -%}
+{%- elsif u == "/cv.html" -%}{%- assign section = "about" -%}
+{%- elsif u == "/classes.html" or u == "/introlinux.html" or u == "/introdata.html" or u == "/introinfosec.html" or u == "/operatingsystems.html" or u == "/advsec.html" or u == "/advdata.html" or u == "/advdataoverview.html" or u == "/advlinux.html" or u == "/introit.html" or u == "/intropython.html" -%}{%- assign section = "classes" -%}
+{%- elsif u contains "/introlinux/" or u contains "/introdata/" or u contains "/infosec/" or u contains "/operatingsystems/" or u contains "/advinfosec/" or u contains "/advdata/" or u contains "/linuxadmin/" or u contains "/introit/" or u contains "/python/" -%}{%- assign section = "classes" -%}
+{%- endif -%}
     
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
@@ -59,10 +74,12 @@
          <ul class="navbar-nav mr-auto">
 <!--Social Media Menu section of NavBar-->
       <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/socials.html" id="navSocialsDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/socials.html" id="navSocialsDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"{% if section == "socials" %} aria-current="true"{% endif %}>
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
          <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
          <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
@@ -75,10 +92,12 @@
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"{% if section == "classes" %} aria-current="true"{% endif %}>
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
@@ -94,10 +113,12 @@
 
      <!--How to Section of NavBar-->
 <li class="nav-item dropdown">
-      <a class="nav-link dropdown-toggle" href="/HowTo.html" id="navHowtoDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      <a class="nav-link dropdown-toggle" href="/HowTo.html" id="navHowtoDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"{% if section == "howto" %} aria-current="true"{% endif %}>
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -123,14 +144,14 @@
     </li> -->
 
 <!--Home Automation Section of NavBar-->
-  <li class="nav-item{% if page.url == '/SmartHome/smarthomewelcome.html' %} active{% endif %}">
-    <a class="nav-link" href="/SmartHome/smarthomewelcome.html">Smart Home Project{% if page.url == '/SmartHome/smarthomewelcome.html' %} <span class="sr-only">(current)</span>{% endif %}</a>
+  <li class="nav-item">
+    <a class="nav-link" href="/SmartHome/smarthomewelcome.html"{% if page.url == '/SmartHome/smarthomewelcome.html' %} aria-current="page"{% elsif section == "smarthome" %} aria-current="true"{% endif %}>Smart Home Project</a>
   </li>
 
 
 <!--About Me Section of NavBar-->
-    <li class="nav-item{% if page.url == '/cv.html' %} active{% endif %}">
-      <a class="nav-link" href="/cv.html">About Me{% if page.url == '/cv.html' %} <span class="sr-only">(current)</span>{% endif %}</a>
+    <li class="nav-item">
+      <a class="nav-link" href="/cv.html"{% if section == "about" %} aria-current="page"{% endif %}>About Me</a>
     </li>
 <!--Search Bar Section of NavBar-->
          </ul>
@@ -187,6 +208,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>
