@@ -101,6 +101,15 @@ configuration-file:
   source_title: "Filesystem Hierarchy Standard 3.0, 3.7 /etc"
   source_url: "https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch03s07.html"
 
+data:
+  term: data
+  definition: >-
+    Facts and values that can be collected, like a price or a temperature.
+  quote: >-
+    Data is defined as a collection of individual facts or statistics.
+  source_title: "Data vs Information: What’s the Difference? (Bloomfire, archived 2023)"
+  source_url: "https://web.archive.org/web/20230609024132/https://bloomfire.com/blog/data-vs-information/"
+
 debugging:
   term: debugging
   definition: >-
@@ -195,6 +204,17 @@ group:
     may be implementation-defined.
   source_title: "POSIX.1-2024, 3.142 File Group Class"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_142"
+
+information:
+  term: information
+  definition: >-
+    What you get out of data: why a fact is important, or what you can do with
+    a value.
+  quote: >-
+    Essentially, information is the result of analyzing and interpreting pieces
+    of data.
+  source_title: "Data vs Information: What’s the Difference? (Bloomfire, archived 2023)"
+  source_url: "https://web.archive.org/web/20230609024132/https://bloomfire.com/blog/data-vs-information/"
 
 ip-address:
   term: IP address
