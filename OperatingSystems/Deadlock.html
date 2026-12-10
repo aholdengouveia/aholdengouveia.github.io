@@ -21,7 +21,7 @@ layout: opsys
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/OperatingSystems/CIS121 Week 7 Deadlock.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/OperatingSystems/CIS121 Week 7 Deadlock.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -67,9 +67,9 @@ layout: opsys
                 <li>Number the chopsticks 1 to 5, and every philosopher picks up the lower-numbered chopstick first</li>
                 <li>Then nobody can be waiting in a full circle, so deadlock is impossible</li>
                 <li>This is called resource ordering. It breaks the circular wait condition (below), and real systems use it too</li>
-                <li>Several earlier attempts didn't work. They led to deadlock, to everyone trying and failing over and over (livelock), or to only one person eating at a time (<a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD310.html">E.W. Dijkstra: Hierarchical ordering of sequential processes (EWD 310), where the problem first appeared</a>)</li>
+                <li>Several earlier attempts didn't work. They led to deadlock, to everyone trying and failing over and over (livelock), or to only one person eating at a time (<a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD310.html" target="_blank" rel="noopener noreferrer">E.W. Dijkstra: Hierarchical ordering of sequential processes (EWD 310), where the problem first appeared<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
-                    <li>Curious about those attempts and how the solutions improved? See Dijkstra's original paper above, or this overview (<a href="https://en.wikipedia.org/wiki/Dining_philosophers_problem">Wikipedia: Dining philosophers problem</a>)</li>
+                    <li>Curious about those attempts and how the solutions improved? See Dijkstra's original paper above, or this overview (<a href="https://en.wikipedia.org/wiki/Dining_philosophers_problem" target="_blank" rel="noopener noreferrer">Wikipedia: Dining philosophers problem<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
             </ul>
         <li>Starvation and Livelock</li>
@@ -120,7 +120,7 @@ layout: opsys
                 <li>Avoidance: before granting a request, check whether it could lead to deadlock later. If it could, make the process wait</li>
                 <li>Safe state: the OS can guarantee every process will be able to finish</li>
                 <li>Unsafe state: not deadlocked yet, but the OS can't guarantee everyone finishes</li>
-                <li>Dijkstra's Banker's algorithm only grants requests that keep the system in a safe state (<a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD623.html">E.W. Dijkstra: The mathematics behind the Banker's Algorithm (EWD 623)</a>)</li>
+                <li>Dijkstra's Banker's algorithm only grants requests that keep the system in a safe state (<a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD623.html" target="_blank" rel="noopener noreferrer">E.W. Dijkstra: The mathematics behind the Banker's Algorithm (EWD 623)<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Like a bank that only lends money if it can still cover every customer's maximum loan</li>
                 </ul>
@@ -177,10 +177,10 @@ layout: opsys
                 <ul>
                     <li>If an app freezes this way, you force quit it (Week 2)</li>
                 </ul>
-                <li>Inside the kernel, Linux uses a tool called lockdep to catch locks taken in the wrong order before they cause a deadlock (<a href="https://docs.kernel.org/locking/lockdep-design.html">Linux kernel documentation: Runtime locking correctness validator (lockdep)</a>)</li>
-                <li>Databases detect deadlocks and cancel one of the transactions involved (<a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL: Explicit locking and deadlocks</a>)</li>
+                <li>Inside the kernel, Linux uses a tool called lockdep to catch locks taken in the wrong order before they cause a deadlock (<a href="https://docs.kernel.org/locking/lockdep-design.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Runtime locking correctness validator (lockdep)<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Databases detect deadlocks and cancel one of the transactions involved (<a href="https://www.postgresql.org/docs/current/explicit-locking.html" target="_blank" rel="noopener noreferrer">PostgreSQL: Explicit locking and deadlocks<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
-                    <li>That's why an app sometimes says "something went wrong, please try again" (<a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide">Microsoft: SQL Server deadlocks guide</a>)</li>
+                    <li>That's why an app sometimes says "something went wrong, please try again" (<a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide" target="_blank" rel="noopener noreferrer">Microsoft: SQL Server deadlocks guide<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
             </ul>
     </ul>

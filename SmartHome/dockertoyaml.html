@@ -52,7 +52,7 @@ layout: smarthome
 <div class="container">
     <h2>What is YAML</h2>
     <p>
-        The <a href="https://yaml.org/">Official YAML website</a> says that YAML Ain't Markup Language.  Which, while true, is not likely to help you much right now.  YAML is a way to be able to write information so that it's easier for a person to understand, but also the computer is able to understand what you want.  It's really commonly used in configuration files, it's used to setup Kubernetes Containers.
+        The <a href="https://yaml.org/" target="_blank" rel="noopener noreferrer">Official YAML website<span class="sr-only">, opens in a new tab</span></a> says that YAML Ain't Markup Language.  Which, while true, is not likely to help you much right now.  YAML is a way to be able to write information so that it's easier for a person to understand, but also the computer is able to understand what you want.  It's really commonly used in configuration files, it's used to setup Kubernetes Containers.
     </p>
     <h2>Why YAML is good to learn</h2>
     <p>
@@ -83,11 +83,11 @@ layout: smarthome
     <p>
         Both of these images are of the same YAML file in two different programs.  Any reasonable text editor or IDE should be able to help you edit your YAML files.  The Text editor I'm using is called gedit, but almost anything should be fine.  However, I do recommend you use one of the many free but not always pre-installed options. There are some features that will make your life considerably easier. For example, the regular text editor in Windows, Notepad, is not likely to work great for this.  We're going to want an editor that at the very least can help us with colour coding words and line numbers.  You can get fancier and use and IDE which can help with code formatting, auto-filling and things like that.
         <ul>
-            <li> Windows only: <a href="https://notepad-plus-plus.org/downloads/">Notepad++</a></li>
-            <li>MAC only: <a href="https://www.barebones.com/products/bbedit/comparison.html">BBedit Free Mode</a></li>
-            <li>Open Source: <a href="https://code.visualstudio.com/">VSCode</a></li>
-            <li>Open Source: <a href="https://wiki.gnome.org/Apps/Gedit">Gedit</a></li>
-            <li>NOT FREE: <a href="https://www.sublimetext.com/">Sublime</a></li>
+            <li> Windows only: <a href="https://notepad-plus-plus.org/downloads/" target="_blank" rel="noopener noreferrer">Notepad++<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>MAC only: <a href="https://www.barebones.com/products/bbedit/comparison.html" target="_blank" rel="noopener noreferrer">BBedit Free Mode<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Open Source: <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">VSCode<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Open Source: <a href="https://wiki.gnome.org/Apps/Gedit" target="_blank" rel="noopener noreferrer">Gedit<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>NOT FREE: <a href="https://www.sublimetext.com/" target="_blank" rel="noopener noreferrer">Sublime<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
     </p>
 </div>
@@ -104,7 +104,7 @@ layout: smarthome
         Next we have something called, key-value pairs. For example, if we see, "kind: Deployment" <p><img src="/SmartHome/smarthomeimages/kinddeploymentkeyvaluepairHAyamlfile.png" class="img-fluid" alt ="key-value pair example"></p> That means we have the key "kind" which matches to the value "Deployment".  Most of our file is going to be made up of these key-value pairings.
     </p>
     <p>
-        Key-value pairs can also have sub key-value pairs, also referred to as inner and outer keys and values. We can also use the dictionary data structure (<a href="https://en.wikibooks.org/wiki/A-level_Computing/AQA/Paper_1/Fundamentals_of_data_structures/Dictionaries">Fundamentals of Data Structure from Wiki Books</a> Open books for an Open world).  This gives us the ability to store more information in a single key, this can be done inline, or nested. 
+        Key-value pairs can also have sub key-value pairs, also referred to as inner and outer keys and values. We can also use the dictionary data structure (<a href="https://en.wikibooks.org/wiki/A-level_Computing/AQA/Paper_1/Fundamentals_of_data_structures/Dictionaries" target="_blank" rel="noopener noreferrer">Fundamentals of Data Structure from Wiki Books<span class="sr-only">, opens in a new tab</span></a> Open books for an Open world).  This gives us the ability to store more information in a single key, this can be done inline, or nested. 
         <p><img src="/SmartHome/smarthomeimages/metadatasectionofHAyamlfile.png" class="img-fluid" alt ="metadata section of the HA YAML file"></p>
         For example, we can see in the above YAML file, we have a category called "metadata" (metadata is often referred to as data about other data).  This doesn't have a paired value like we saw before, because the whole category (or dictionary) is called "metadata", and instead we want to use whitespace to indicate which key-value pairs belong with the "metadata" category.  We can see the key-value pair "name: home-assistant", so we know that in the metadata section, we want to name our container with the key "name" which then has the value "home-assistant".  So that's the first place we can see the label for what this container will be called, we can change the value if we want to, but not the key.  Knowing this, can you guess what the next thing you see means? "namespace: smart-home"
     </p>

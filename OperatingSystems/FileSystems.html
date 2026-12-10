@@ -21,14 +21,14 @@ layout: opsys
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/OperatingSystems/CIS121 Week 9 File Systems.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/OperatingSystems/CIS121 Week 9 File Systems.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
     <ul>
         <li>Files</li>
             <ul>
-                <li>A file is a named collection of data that is handled as a unit, such as a photo, a song, an essay, or a program (<a href="https://en.wikipedia.org/wiki/File_system">Wikipedia: File system</a>)</li>
+                <li>A file is a named collection of data that is handled as a unit, such as a photo, a song, an essay, or a program (<a href="https://en.wikipedia.org/wiki/File_system" target="_blank" rel="noopener noreferrer">Wikipedia: File system<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Files live on secondary storage, which keeps data when the power is off (more in the <a href="/OperatingSystems/Storage.html">Storage, I/O, and Backups</a> week)</li>
                 <li>Operating systems give you an interface to find and organize your files, such as File Explorer, Finder, or the Linux command line</li>
                 <ul>
@@ -43,9 +43,9 @@ layout: opsys
                 <li>Character: a byte or group of bytes that stands for a letter, number, symbol, or emoji</li>
                 <ul>
                     <li>Unicode is the standard today. It covers almost every writing system in the world, plus emoji</li>
-                    <li>UTF-8 is the most common way to store Unicode. About 99% of websites use it (<a href="https://w3techs.com/technologies/overview/character_encoding">W3Techs: character encodings</a>)</li>
+                    <li>UTF-8 is the most common way to store Unicode. About 99% of websites use it (<a href="https://w3techs.com/technologies/overview/character_encoding" target="_blank" rel="noopener noreferrer">W3Techs: character encodings<span class="sr-only">, opens in a new tab</span></a>)</li>
                     <li>ASCII is the original 128 English characters. UTF-8 was designed so that plain ASCII text is also valid UTF-8</li>
-                    <li><strong>Historical note:</strong> EBCDIC is an older character set made by IBM. Still worth knowing because IBM mainframes in banks and government still use it, and data moved off them has to be converted (<a href="https://www.ibm.com/docs/en/zos-basic-skills?topic=mainframe-ebcdic-character-set">IBM: The EBCDIC character set</a>)</li>
+                    <li><strong>Historical note:</strong> EBCDIC is an older character set made by IBM. Still worth knowing because IBM mainframes in banks and government still use it, and data moved off them has to be converted (<a href="https://www.ibm.com/docs/en/zos-basic-skills?topic=mainframe-ebcdic-character-set" target="_blank" rel="noopener noreferrer">IBM: The EBCDIC character set<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>A file is a sequence of bytes</li>
                 <ul>
@@ -81,7 +81,7 @@ layout: opsys
                 <li>File names only need to be unique within a single directory</li>
                 <li>The name of a file is usually formed as the pathname from the root directory to the file</li>
                 <li>Linux has one tree starting at / (root). Windows gives each drive its own tree with a letter, such as C:\</li>
-                <li>Common Linux directories (<a href="https://man7.org/linux/man-pages/man7/hier.7.html">Linux manual page: hier</a>, the official description of the Linux directory layout):</li>
+                <li>Common Linux directories (<a href="https://man7.org/linux/man-pages/man7/hier.7.html" target="_blank" rel="noopener noreferrer">Linux manual page: hier<span class="sr-only">, opens in a new tab</span></a>, the official description of the Linux directory layout):</li>
                 <ul>
                     <li>/home: each user's personal files</li>
                     <li>/etc: system settings (configuration files)</li>
@@ -114,7 +114,7 @@ layout: opsys
         <li>Links</li>
             <ul>
                 <li>A link is a directory entry that points to a file or directory somewhere else in the tree</li>
-                <li>Soft link (symbolic link, or symlink) (<a href="https://man7.org/linux/man-pages/man7/symlink.7.html">Linux manual page: symlink</a>)</li>
+                <li>Soft link (symbolic link, or symlink) (<a href="https://man7.org/linux/man-pages/man7/symlink.7.html" target="_blank" rel="noopener noreferrer">Linux manual page: symlink<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>A shortcut that stores the path to another file</li>
                     <li>Breaks if the original file is moved, renamed, or deleted</li>
@@ -122,7 +122,7 @@ layout: opsys
                     <li>Linux command: ln -s</li>
                     <li>Windows shortcuts and macOS aliases work the same way. NTFS and macOS also support real symbolic links</li>
                 </ul>
-                <li>Hard link (<a href="https://man7.org/linux/man-pages/man1/ln.1.html">Linux manual page: ln</a>)</li>
+                <li>Hard link (<a href="https://man7.org/linux/man-pages/man1/ln.1.html" target="_blank" rel="noopener noreferrer">Linux manual page: ln<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>A second name for the same file. Both names point to the same inode (see Metadata below)</li>
                     <li>Renaming or moving the other name doesn't break it</li>
@@ -130,14 +130,14 @@ layout: opsys
                     <li>Can't point to a different file system, and usually can't point to directories</li>
                     <li>Linux command: ln</li>
                 </ul>
-                <li><a href="https://www.redhat.com/en/blog/linking-linux-explained">Red Hat: Hard links and soft links in Linux explained</a></li>
+                <li><a href="https://www.redhat.com/en/blog/linking-linux-explained" target="_blank" rel="noopener noreferrer">Red Hat: Hard links and soft links in Linux explained<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>Metadata</li>
             <ul>
                 <li>Metadata is data about the data: name, size, owner, permissions, timestamps, and where the file's blocks are stored</li>
                 <ul>
                     <li>Users can't edit it directly. The operating system changes it for you, such as when you rename a file or change its permissions</li>
-                    <li>On Linux, a file's metadata is stored in its inode (<a href="https://man7.org/linux/man-pages/man7/inode.7.html">Linux manual page: inode</a>). The ls -l and stat commands show it</li>
+                    <li>On Linux, a file's metadata is stored in its inode (<a href="https://man7.org/linux/man-pages/man7/inode.7.html" target="_blank" rel="noopener noreferrer">Linux manual page: inode<span class="sr-only">, opens in a new tab</span></a>). The ls -l and stat commands show it</li>
                     <li>Permissions are metadata too. ls -l shows them in a form like -rw-r-----, which means the owner can read and write, the group can read, and everyone else gets nothing. Permissions are covered in Week 12, Security and Protection</li>
                 </ul>
                 <li>Many file systems create a superblock to store critical information about the whole file system</li>
@@ -157,7 +157,7 @@ layout: opsys
                     <li>That's why Windows sometimes won't let you delete or rename a file, saying the file is open in another program. Close the program, then try again</li>
                     <li>Linux usually lets you delete it anyway. The data stays until the program closes the file</li>
                 </ul>
-                <li>On Linux, the lsof command lists open files. lsof means "list open files" (<a href="https://man7.org/linux/man-pages/man8/lsof.8.html">Linux manual page: lsof</a>)</li>
+                <li>On Linux, the lsof command lists open files. lsof means "list open files" (<a href="https://man7.org/linux/man-pages/man8/lsof.8.html" target="_blank" rel="noopener noreferrer">Linux manual page: lsof<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Behind the scenes, the operating system gives a program a number for each file it opens (a file descriptor), like a coat check ticket</li>
             </ul>
         <li>Partitions and Formatting</li>
@@ -169,20 +169,20 @@ layout: opsys
             </ul>
         <li>Mounting a File System</li>
             <ul>
-                <li>Mounting attaches a file system to a directory in the tree, so its files show up there (<a href="https://man7.org/linux/man-pages/man8/mount.8.html">Linux manual page: mount</a>)</li>
+                <li>Mounting attaches a file system to a directory in the tree, so its files show up there (<a href="https://man7.org/linux/man-pages/man8/mount.8.html" target="_blank" rel="noopener noreferrer">Linux manual page: mount<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>On Linux, a USB drive usually appears under /media/your-username/</li>
                 <li>The mount command shows what's mounted. The /etc/fstab file lists drives to mount automatically at startup</li>
                 <li>Windows does something similar by giving each drive a letter, such as D:</li>
             </ul>
         <li>Meet the File Systems</li>
             <ul>
-                <li>ext4 (fourth extended file system): the default on Debian and Ubuntu since about 2008. It uses journaling, inodes, and extents (<a href="https://docs.kernel.org/filesystems/ext4/index.html">Linux kernel documentation: ext4</a>)</li>
-                <li>XFS: the default on Red Hat Enterprise Linux, built for very large files and drives (<a href="https://docs.kernel.org/admin-guide/xfs.html">Linux kernel documentation: XFS</a>)</li>
-                <li>Btrfs and ZFS: copy-on-write file systems with built-in snapshots. Btrfs is the default on Fedora, and ZFS is popular on file servers and NAS boxes (<a href="https://btrfs.readthedocs.io/en/latest/">Btrfs documentation</a>, <a href="https://openzfs.github.io/openzfs-docs/">OpenZFS documentation</a>)</li>
-                <li>NTFS (New Technology File System): the Windows default since Windows XP, with journaling, permissions, and the Master File Table. Windows servers can also use ReFS for very large storage (<a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview">Microsoft: NTFS overview</a>)</li>
-                <li>APFS (Apple File System): used on Macs, iPhones, and iPads since 2017. Built for SSDs, with copy-on-write, snapshots, and encryption (<a href="https://support.apple.com/guide/disk-utility/file-system-formats-dsku19ed921c/mac">Apple: File system formats in Disk Utility</a>)</li>
+                <li>ext4 (fourth extended file system): the default on Debian and Ubuntu since about 2008. It uses journaling, inodes, and extents (<a href="https://docs.kernel.org/filesystems/ext4/index.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: ext4<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>XFS: the default on Red Hat Enterprise Linux, built for very large files and drives (<a href="https://docs.kernel.org/admin-guide/xfs.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: XFS<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Btrfs and ZFS: copy-on-write file systems with built-in snapshots. Btrfs is the default on Fedora, and ZFS is popular on file servers and NAS boxes (<a href="https://btrfs.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Btrfs documentation<span class="sr-only">, opens in a new tab</span></a>, <a href="https://openzfs.github.io/openzfs-docs/" target="_blank" rel="noopener noreferrer">OpenZFS documentation<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>NTFS (New Technology File System): the Windows default since Windows XP, with journaling, permissions, and the Master File Table. Windows servers can also use ReFS for very large storage (<a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview" target="_blank" rel="noopener noreferrer">Microsoft: NTFS overview<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>APFS (Apple File System): used on Macs, iPhones, and iPads since 2017. Built for SSDs, with copy-on-write, snapshots, and encryption (<a href="https://support.apple.com/guide/disk-utility/file-system-formats-dsku19ed921c/mac" target="_blank" rel="noopener noreferrer">Apple: File system formats in Disk Utility<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>FAT32 and exFAT: simple, and work on almost every device, so they're used on USB drives and SD cards</li>
-                <li>F2FS (Flash-Friendly File System): built for flash storage, and used on many Android phones (<a href="https://docs.kernel.org/filesystems/f2fs.html">Linux kernel documentation: F2FS</a>)</li>
+                <li>F2FS (Flash-Friendly File System): built for flash storage, and used on many Android phones (<a href="https://docs.kernel.org/filesystems/f2fs.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: F2FS<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>File allocation</li>
             <ul>
@@ -236,9 +236,9 @@ layout: opsys
             </ul>
         <li>FAT Today</li>
             <ul>
-                <li>FAT32 and exFAT are still used on USB drives and SD cards, because almost every device can read them (<a href="https://www.sdcard.org/developers/sd-standard-overview/capacity-sd-sdhc-sdxc-sduc/">SD Association: SD card capacities</a>, which shows SDXC cards use exFAT)</li>
+                <li>FAT32 and exFAT are still used on USB drives and SD cards, because almost every device can read them (<a href="https://www.sdcard.org/developers/sd-standard-overview/capacity-sd-sdhc-sdxc-sduc/" target="_blank" rel="noopener noreferrer">SD Association: SD card capacities<span class="sr-only">, opens in a new tab</span></a>, which shows SDXC cards use exFAT)</li>
                 <li>FAT32 can't store a file bigger than 4 GB, which is why big video files often need exFAT</li>
-                <li>The small partition your computer starts from (the EFI system partition) uses FAT32 (<a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions">Microsoft: UEFI/GPT-based hard drive partitions</a>)</li>
+                <li>The small partition your computer starts from (the EFI system partition) uses FAT32 (<a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions" target="_blank" rel="noopener noreferrer">Microsoft: UEFI/GPT-based hard drive partitions<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Indexed noncontiguous file allocation</li>
             <ul>
@@ -297,25 +297,25 @@ layout: opsys
             </ul>
         <li>How File Systems Survive Crashes</li>
             <ul>
-                <li>Journaling file systems (<a href="https://docs.kernel.org/filesystems/ext4/journal.html">Linux kernel documentation: the ext4 journal</a>)</li>
+                <li>Journaling file systems (<a href="https://docs.kernel.org/filesystems/ext4/journal.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: the ext4 journal<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Before changing anything, write a note in the journal about what's going to change</li>
                     <li>After a crash, the system reads the journal to finish or undo the changes, instead of checking the whole drive</li>
                     <li>Examples: ext4, XFS, and NTFS</li>
                 </ul>
-                <li>Copy-on-write file systems (<a href="https://btrfs.readthedocs.io/en/latest/Introduction.html">Btrfs documentation: Introduction</a>)</li>
+                <li>Copy-on-write file systems (<a href="https://btrfs.readthedocs.io/en/latest/Introduction.html" target="_blank" rel="noopener noreferrer">Btrfs documentation: Introduction<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Never overwrite data in place. Write the new version somewhere free, then switch the pointer to it</li>
                     <li>This makes snapshots fast and cheap</li>
                     <li>Examples: Btrfs, ZFS, APFS, and ReFS</li>
                 </ul>
-                <li>Log-structured file systems always write new data at the end, like a diary. F2FS, used on many Android phones, works this way, which suits flash storage (<a href="https://docs.kernel.org/filesystems/f2fs.html">Linux kernel documentation: F2FS</a>)</li>
+                <li>Log-structured file systems always write new data at the end, like a diary. F2FS, used on many Android phones, works this way, which suits flash storage (<a href="https://docs.kernel.org/filesystems/f2fs.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: F2FS<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Multiple File System Types</li>
             <ul>
                 <li>Each partition has a single file system</li>
                 <li>One computer can use several different file system types at once, such as ext4 for the main drive and exFAT for a USB drive</li>
-                <li>Modern systems handle this with a Virtual File System (VFS) (<a href="https://docs.kernel.org/filesystems/vfs.html">Linux kernel documentation: Overview of the Linux Virtual File System</a>)</li>
+                <li>Modern systems handle this with a Virtual File System (VFS) (<a href="https://docs.kernel.org/filesystems/vfs.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Overview of the Linux Virtual File System<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>The VFS gives programs one way to open, read, and save files, no matter what file system or device is underneath</li>
             </ul>
         <li>File Servers and Distributed Systems</li>
@@ -328,8 +328,8 @@ layout: opsys
                 </ul>
                 <li>Common ways to share files today:</li>
                 <ul>
-                    <li>NFS: the Linux and Unix way to share files over a network (<a href="https://ubuntu.com/server/docs/how-to/networking/install-nfs/">Ubuntu Server documentation: NFS</a>)</li>
-                    <li>SMB: the Windows way to share files. Linux uses Samba to talk SMB (<a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview">Microsoft: What is SMB file sharing?</a>)</li>
+                    <li>NFS: the Linux and Unix way to share files over a network (<a href="https://ubuntu.com/server/docs/how-to/networking/install-nfs/" target="_blank" rel="noopener noreferrer">Ubuntu Server documentation: NFS<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>SMB: the Windows way to share files. Linux uses Samba to talk SMB (<a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview" target="_blank" rel="noopener noreferrer">Microsoft: What is SMB file sharing?<span class="sr-only">, opens in a new tab</span></a>)</li>
                     <li>NAS (network-attached storage): a small file server for a home or office</li>
                     <li>Cloud storage and sync, such as OneDrive, Google Drive, and Dropbox</li>
                 </ul>

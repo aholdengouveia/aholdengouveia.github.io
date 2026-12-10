@@ -191,6 +191,11 @@ body {
   padding: 20px;
 }
 
+/* Highlight background (moved from inline styles so dark mode can change it) */
+.highlight-bg {
+  background-color: #dbd9e0;
+}
+
 /*add in ratings class to make project ratings easier to see*/
 .ratings {
   padding:15px; 
@@ -213,8 +218,12 @@ pre {
   white-space: pre-wrap;
   word-wrap: break-word;
 }
+/* Code inside a code box shows as one block. It used to be inline with
+   3rem of padding on top, so each line's background covered the lines
+   above it. */
 pre > code {
-  padding-top: 3rem;
+  display: block;
+  padding: 0.75rem 1rem;
   word-wrap: break-word;
 }
 
@@ -669,4 +678,80 @@ caption {
 .two a:link,
 .two a:visited {
   color: #2f2640;
+}
+
+/* Dark mode (2026-12-09) -------------------------------------------------
+   Only for visitors whose device or browser is set to dark. Everyone else
+   sees the light site above, unchanged. Colours match the lab pages'
+   dark mode (css/accessible-lab.css) so the whole site feels the same.
+   Contrast (WCAG AAA 7:1 for text, 3:1 for borders):
+     text #e0e0e0 on #1a1a1a 13.18:1, on #2a2a2a 10.87:1, on #242424 11.76:1
+     links #82baff on #1a1a1a 8.63:1, on #2a2a2a 7.12:1, on #242424 7.70:1
+     visited #c9b8ff on #1a1a1a 9.77:1, on #2a2a2a 8.05:1
+     hover #8fb9ff on #242424 7.80:1; muted #d4d4d4 on #2a2a2a 9.68:1
+     footer #ffffff on #3d453f 9.90:1; borders #8f86b8 on #1a1a1a 5.20:1
+   The navy menu bar, buttons, and dark photo overlays stay as they are. */
+@media (prefers-color-scheme: dark) {
+  body { color: #e0e0e0; background-color: #1a1a1a; }
+
+  /* Banners without a photo (Bootstrap makes them light grey) */
+  .jumbotron { background-color: #2a2a2a; color: #e0e0e0; }
+
+  /* Code blocks: Bootstrap sets pre text to near-black */
+  pre { color: #e0e0e0; }
+
+  a:link { color: #82baff; }
+  a:visited { color: #c9b8ff; }
+  a:hover { color: #8fb9ff; background-color: #242424; }
+  a:active { color: #8fb9ff; }
+
+  /* Cards, sidebars, and boxes */
+  .card, .email-example, .dropdown-menu, .breadcrumb, .alert, .form-control {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    border-color: #444444;
+  }
+  .one, .two, .three, .highlight-bg, .ratings, code, pre.code-block {
+    background-color: #242424;
+    color: #e0e0e0;
+  }
+  .ratings { border-color: #8f86b8; }
+  .two a:link, .two a:visited { color: #82baff; }
+  #wrapper, #sidebar-wrapper { background: #2a2a2a; }
+  .sidebar-nav li a, .sidebar-nav > .sidebar-brand a { color: #e0e0e0; }
+  .sidebar-nav li a:hover { color: #ffffff; background: #242424; }
+
+  /* Menu dropdowns */
+  .navbar .dropdown-item { color: #e0e0e0; }
+  .navbar .dropdown-item:hover, .navbar .dropdown-item:focus { color: #ffffff; background-color: #242424; }
+  .dropdown-divider { border-top-color: #444444; }
+
+  /* Banners: the see-through white panel behind headings turns dark */
+  .lt-image-overlay, .image-overlay { background: rgba(26, 26, 26, 0.85); }
+
+  /* Grey text and captions */
+  .text-muted { color: #d4d4d4 !important; }
+  caption, figcaption { color: #d4d4d4; }
+
+  /* Tables */
+  table { border-color: #444444; }
+  th, td { border-color: #444444; }
+  hr { border-top-color: #444444; }
+
+  /* Footer: darker sage */
+  .footer { background-color: #3d453f; }
+  .footer a, .footer a:link, .footer a:visited { color: #ffffff; }
+  .footer .text-muted { color: #ffffff !important; }
+
+  .activity-title { text-decoration-color: #8f86b8; }
+
+  /* Glossary words and boxes */
+  .glossary-toggle { color: #8fb9ff; }
+  .glossary-toggle:focus-visible { outline-color: #8fb9ff; }
+  .glossary-term-wrap > .glossary-def {
+    background-color: #242424;
+    color: #e0e0e0;
+    border-left-color: #82baff;
+  }
+  .glossary-page blockquote { border-left-color: #82baff; }
 }

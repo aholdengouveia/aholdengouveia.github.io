@@ -21,7 +21,7 @@ layout: opsys
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/OperatingSystems/CIS121 Week 11 Memory.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/OperatingSystems/CIS121 Week 11 Memory.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -127,7 +127,7 @@ layout: opsys
                 <li>Programs use virtual addresses. RAM uses physical addresses</li>
                 <li>The MMU (memory management unit), part of the processor, translates between them</li>
                 <li>The TLB (translation lookaside buffer) is a small cache of recent translations, so most lookups are instant</li>
-                <li>Memory is split into blocks called pages or segments, and only the ones being used need to be in RAM (<a href="https://docs.kernel.org/admin-guide/mm/concepts.html">Linux kernel documentation: Memory management concepts</a>)</li>
+                <li>Memory is split into blocks called pages or segments, and only the ones being used need to be in RAM (<a href="https://docs.kernel.org/admin-guide/mm/concepts.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Memory management concepts<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Paging</li>
             <ul>
@@ -135,7 +135,7 @@ layout: opsys
                 <li>A frame is a block of RAM the same size</li>
                 <li>Any page can go in any free frame, so there is no external fragmentation</li>
                 <li>Only the last page of a process may be partly empty (a little internal fragmentation)</li>
-                <li>A page table records which frame holds each page (<a href="https://docs.kernel.org/mm/page_tables.html">Linux kernel documentation: Page tables</a>)</li>
+                <li>A page table records which frame holds each page (<a href="https://docs.kernel.org/mm/page_tables.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Page tables<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Segmentation</li>
             <ul>
@@ -210,7 +210,7 @@ layout: opsys
             <ul>
                 <li>Small pages: less wasted space inside pages, and less memory needed for what a process is using</li>
                 <li>Large pages: fewer page table entries, each TLB entry covers more memory, and fewer drive reads</li>
-                <li>Many systems support both. Linux's huge pages can be 2 MB instead of 4 KB, which helps big databases and virtual machines (<a href="https://docs.kernel.org/admin-guide/mm/transhuge.html">Linux kernel documentation: Transparent Hugepage Support</a>)</li>
+                <li>Many systems support both. Linux's huge pages can be 2 MB instead of 4 KB, which helps big databases and virtual machines (<a href="https://docs.kernel.org/admin-guide/mm/transhuge.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Transparent Hugepage Support<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Global vs. Local Page Replacement</li>
             <ul>
@@ -240,24 +240,24 @@ layout: opsys
             </ul>
         <li>Running Low on Memory Today</li>
             <ul>
-                <li>Swap (Linux) and the page file (Windows): space on the drive used as overflow RAM (<a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file">Microsoft: Introduction to the page file</a>)</li>
-                <li>Memory compression: squeeze idle pages in RAM instead of writing them to the drive (<a href="https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac">Apple: View memory usage in Activity Monitor</a>)</li>
+                <li>Swap (Linux) and the page file (Windows): space on the drive used as overflow RAM (<a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file" target="_blank" rel="noopener noreferrer">Microsoft: Introduction to the page file<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Memory compression: squeeze idle pages in RAM instead of writing them to the drive (<a href="https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac" target="_blank" rel="noopener noreferrer">Apple: View memory usage in Activity Monitor<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
-                    <li>Windows and macOS do this automatically. Linux can use zram (<a href="https://docs.kernel.org/admin-guide/blockdev/zram.html">Linux kernel documentation: zram</a>)</li>
+                    <li>Windows and macOS do this automatically. Linux can use zram (<a href="https://docs.kernel.org/admin-guide/blockdev/zram.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: zram<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
-                <li>OOM killer: when Linux runs completely out of memory, it ends a process to save the system (<a href="https://man7.org/linux/man-pages/man5/proc_pid_oom_score.5.html">Linux manual page: proc_pid_oom_score</a>)</li>
+                <li>OOM killer: when Linux runs completely out of memory, it ends a process to save the system (<a href="https://man7.org/linux/man-pages/man5/proc_pid_oom_score.5.html" target="_blank" rel="noopener noreferrer">Linux manual page: proc_pid_oom_score<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Phones close background apps instead of swapping (Week 2)</li>
             </ul>
         <li>See It Yourself</li>
             <ul>
                 <li>Windows: Task Manager, Performance, Memory. Shows in use, compressed, and committed memory</li>
                 <li>macOS: Activity Monitor, Memory. The Memory Pressure graph turns yellow, then red, as RAM runs low</li>
-                <li>Linux: free -h shows RAM and swap, and vmstat 1 shows swapping as it happens (<a href="https://man7.org/linux/man-pages/man8/vmstat.8.html">Linux manual page: vmstat</a>)</li>
+                <li>Linux: free -h shows RAM and swap, and vmstat 1 shows swapping as it happens (<a href="https://man7.org/linux/man-pages/man8/vmstat.8.html" target="_blank" rel="noopener noreferrer">Linux manual page: vmstat<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Memory Protection and Security</li>
             <ul>
                 <li>Each process's memory is kept separate, so one program can't read another's passwords or data</li>
-                <li>ASLR (address space layout randomization): programs are loaded at random addresses, so attackers cannot predict where things are (<a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/overview-of-threat-mitigations-in-windows-10">Microsoft: Threat mitigations in Windows (ASLR and DEP)</a>)</li>
+                <li>ASLR (address space layout randomization): programs are loaded at random addresses, so attackers cannot predict where things are (<a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/overview-of-threat-mitigations-in-windows-10" target="_blank" rel="noopener noreferrer">Microsoft: Threat mitigations in Windows (ASLR and DEP)<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>No-execute memory: data areas cannot be run as code (Windows calls this DEP)</li>
                 <li>Memory-safe languages like Rust prevent many memory bugs (Week 1)</li>
                 <li>More in Week 12, Security and Protection</li>
@@ -269,7 +269,7 @@ layout: opsys
                     <li>Active list: pages in use, with the most recently used near the front</li>
                     <li>Inactive list: pages not used lately. Only these get replaced</li>
                 </ul>
-                <li>Newer kernels can use the multi-generational LRU, which sorts pages into several age groups and works better when memory is tight (<a href="https://docs.kernel.org/admin-guide/mm/multigen_lru.html">Linux kernel documentation: Multi-Gen LRU</a>)</li>
+                <li>Newer kernels can use the multi-generational LRU, which sorts pages into several age groups and works better when memory is tight (<a href="https://docs.kernel.org/admin-guide/mm/multigen_lru.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Multi-Gen LRU<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Linux Page Replacement Diagram</li>
             <ul>

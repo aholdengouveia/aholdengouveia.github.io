@@ -21,7 +21,7 @@ layout: opsys
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/OperatingSystems/CIS121 Week 6 Synchronization.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/OperatingSystems/CIS121 Week 6 Synchronization.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -119,7 +119,7 @@ layout: opsys
                     <li>It took several broken tries to get right, which shows how hard this is</li>
                 </ul>
                 <li>Peterson's algorithm: a simpler version of the same idea</li>
-                <li>Lamport's bakery algorithm: works for any number of threads (<a href="https://lamport.azurewebsites.net/pubs/pubs.html">Leslie Lamport: The Writings of Leslie Lamport</a>)</li>
+                <li>Lamport's bakery algorithm: works for any number of threads (<a href="https://lamport.azurewebsites.net/pubs/pubs.html" target="_blank" rel="noopener noreferrer">Leslie Lamport: The Writings of Leslie Lamport<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Like a deli counter: take a numbered ticket, and the lowest number goes next</li>
                 </ul>
@@ -142,7 +142,7 @@ layout: opsys
                     <li>Like checking that a seat is empty and sitting down in one move, so no one can slip in between</li>
                 </ul>
                 <li>Test-and-set: read a lock's value, and set it to "taken" at the same time</li>
-                <li>Today's processors offer compare-and-swap, and Linux builds its locks on it (<a href="https://docs.kernel.org/locking/mutex-design.html">Linux kernel documentation: Generic Mutex Subsystem</a>)</li>
+                <li>Today's processors offer compare-and-swap, and Linux builds its locks on it (<a href="https://docs.kernel.org/locking/mutex-design.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Generic Mutex Subsystem<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>The software still has to use these instructions correctly</li>
             </ul>
         <li>Semaphores</li>
@@ -153,8 +153,8 @@ layout: opsys
                     <li>Wait (P): if the count is above 0, subtract 1 and go. If it's 0, wait in line</li>
                     <li>Signal (V): add 1, and let the next waiting process go</li>
                 </ul>
-                <li>P and V come from Dutch words chosen by Edsger Dijkstra, who invented semaphores (<a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html">E.W. Dijkstra: Cooperating sequential processes (EWD 123)</a>)</li>
-                <li>The OS provides semaphores, so programs don't have to build their own (<a href="https://man7.org/linux/man-pages/man7/sem_overview.7.html">Linux manual page: sem_overview</a>)</li>
+                <li>P and V come from Dutch words chosen by Edsger Dijkstra, who invented semaphores (<a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html" target="_blank" rel="noopener noreferrer">E.W. Dijkstra: Cooperating sequential processes (EWD 123)<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>The OS provides semaphores, so programs don't have to build their own (<a href="https://man7.org/linux/man-pages/man7/sem_overview.7.html" target="_blank" rel="noopener noreferrer">Linux manual page: sem_overview<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Binary and Counting Semaphores</li>
             <ul>
@@ -227,14 +227,14 @@ layout: opsys
                     <li>Exclusive (write) mode: one writer holds it, and nobody else</li>
                 </ul>
                 <li>Like a museum painting: crowds can look at it together, but a restorer works on it alone, with the room closed</li>
-                <li>Linux uses read/write locks inside the kernel (<a href="https://docs.kernel.org/locking/locktypes.html">Linux kernel documentation: Lock types and their rules</a>)</li>
+                <li>Linux uses read/write locks inside the kernel (<a href="https://docs.kernel.org/locking/locktypes.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Lock types and their rules<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Locks on Multiprocessors</li>
             <ul>
                 <li>Spin lock: keep checking until the lock is free</li>
                 <ul>
                     <li>Like standing at the bathroom door and trying the handle over and over</li>
-                    <li>Wastes CPU time, but reacts the instant the lock is released. Good for very short waits (<a href="https://docs.kernel.org/locking/spinlocks.html">Linux kernel documentation: Locking lessons</a>)</li>
+                    <li>Wastes CPU time, but reacts the instant the lock is released. Good for very short waits (<a href="https://docs.kernel.org/locking/spinlocks.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Locking lessons<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>Sleep/wakeup lock: waiting processes sleep, and the lock holder wakes the next one when it's done</li>
                 <ul>
@@ -250,7 +250,7 @@ layout: opsys
                 </ul>
                 <li>The rest go back to sleep, after wasting time and CPU</li>
                 <li>Sleep/wakeup locks avoid this by waking just the next process in line</li>
-                <li>Linux's futexes let programs lock and unlock without calling the kernel at all, unless they actually have to wait (<a href="https://man7.org/linux/man-pages/man2/futex.2.html">Linux manual page: futex</a>)</li>
+                <li>Linux's futexes let programs lock and unlock without calling the kernel at all, unless they actually have to wait (<a href="https://man7.org/linux/man-pages/man2/futex.2.html" target="_blank" rel="noopener noreferrer">Linux manual page: futex<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Dining Philosophers</li>
             <ul>
@@ -282,10 +282,10 @@ layout: opsys
         <li>Synchronization You've Seen</li>
             <ul>
                 <li>Print queues: many computers share one printer, one job at a time</li>
-                <li>Google Docs: several people type at once, and the system merges the changes so no one's work disappears (<a href="https://drive.googleblog.com/2010/09/whats-different-about-new-google-docs_22.html">Google: What's different about the new Google Docs: Conflict resolution</a>)</li>
+                <li>Google Docs: several people type at once, and the system merges the changes so no one's work disappears (<a href="https://drive.googleblog.com/2010/09/whats-different-about-new-google-docs_22.html" target="_blank" rel="noopener noreferrer">Google: What's different about the new Google Docs: Conflict resolution<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Ticket and shopping sites: the last ticket or last item can only be sold once</li>
                 <li>Databases lock records, so two cashiers can't sell the same item at the same time</li>
-                <li>Your own computer: the OS uses locks thousands of times every second (<a href="https://docs.kernel.org/locking/index.html">Linux kernel documentation: Locking</a>)</li>
+                <li>Your own computer: the OS uses locks thousands of times every second (<a href="https://docs.kernel.org/locking/index.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Locking<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
     </ul>
 </p>

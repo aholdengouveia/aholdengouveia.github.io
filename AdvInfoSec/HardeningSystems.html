@@ -20,7 +20,7 @@ layout: AdvSec
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/AdvInfoSec/CIS215 Week 13 - Hardening Systems.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/AdvInfoSec/CIS215 Week 13 - Hardening Systems.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -35,19 +35,19 @@ layout: AdvSec
                 <li>Default passwords, default accounts, unneeded services</li>
                 <li>Vendors aim for "easy to set up", not "secure"</li>
                 <li>Example: IoT devices with default admin logins</li>
-                <li>Some countries now ban this. Quoted directly from the <a href="https://www.gov.uk/government/publications/the-uk-product-security-and-telecommunications-infrastructure-product-security-regime">UK government's product security regime page</a>: "The UK’s consumer connectable product security regime came into effect on 29 April 2024." and "Passwords must be unique per product; or capable of being defined by the user of the product."</li>
+                <li>Some countries now ban this. Quoted directly from the <a href="https://www.gov.uk/government/publications/the-uk-product-security-and-telecommunications-infrastructure-product-security-regime" target="_blank" rel="noopener noreferrer">UK government's product security regime page<span class="sr-only">, opens in a new tab</span></a>: "The UK’s consumer connectable product security regime came into effect on 29 April 2024." and "Passwords must be unique per product; or capable of being defined by the user of the product."</li>
             </ul>
         <li>Disabling Unnecessary Services</li>
             <ul>
                 <li>How to find what's running (netstat, ss, services.msc)</li>
                 <li>If you don't know what it does, research it before turning it off</li>
                 <li>Remove software you don't use</li>
-                <li><a href="https://csrc.nist.gov/pubs/sp/800/123/final">NIST's Guide to General Server Security covers these basics in more depth</a></li>
+                <li><a href="https://csrc.nist.gov/pubs/sp/800/123/final" target="_blank" rel="noopener noreferrer">NIST's Guide to General Server Security covers these basics in more depth<span class="sr-only">, opens in a new tab</span></a></li>
                 <li>AI is now built into many tools, such as search engines, office software and operating systems. Each one is another service that can have its own vulnerabilities.</li>
-                <li>Built-in AI can be attacked like any other software. Example: CVE-2025-32711 in Microsoft 365 Copilot, described by NIST's <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32711">National Vulnerability Database</a> as: "Ai command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network." (quoted directly)</li>
+                <li>Built-in AI can be attacked like any other software. Example: CVE-2025-32711 in Microsoft 365 Copilot, described by NIST's <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32711" target="_blank" rel="noopener noreferrer">National Vulnerability Database<span class="sr-only">, opens in a new tab</span></a> as: "Ai command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network." (quoted directly)</li>
                 <li>When you can't remove it, harden around it: turn off what settings allow, block it with filters or policies, limit what data it can reach, and keep it patched.</li>
-                <li>Example: Google and schools (2026). Quoted directly from <a href="https://www.npr.org/2026/11/29/nx-s1-6055693/lausd-becomes-the-largest-school-district-to-join-the-fight-against-google-ai">NPR</a>: "The company announced earlier this month that schools that want to ban AI would no longer be able to use Google's search engine." and "LA kept Google as the default search engine on school devices but are now using a third-party app to block the AI Overviews."</li>
-                <li><a href="https://genai.owasp.org/llm-top-10/">The OWASP Top 10 for LLM Applications lists the main ways AI tools can be attacked</a></li>
+                <li>Example: Google and schools (2026). Quoted directly from <a href="https://www.npr.org/2026/11/29/nx-s1-6055693/lausd-becomes-the-largest-school-district-to-join-the-fight-against-google-ai" target="_blank" rel="noopener noreferrer">NPR<span class="sr-only">, opens in a new tab</span></a>: "The company announced earlier this month that schools that want to ban AI would no longer be able to use Google's search engine." and "LA kept Google as the default search engine on school devices but are now using a third-party app to block the AI Overviews."</li>
+                <li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">The OWASP Top 10 for LLM Applications lists the main ways AI tools can be attacked<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>Accounts and Least Privilege</li>
             <ul>
@@ -57,9 +57,9 @@ layout: AdvSec
             </ul>
         <li>Password and Account Policies</li>
             <ul>
-                <li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">Length beats complexity</a></li>
+                <li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener noreferrer">Length beats complexity<span class="sr-only">, opens in a new tab</span></a></li>
                     <ul>
-                        <li>Quoted directly from <a href="https://pages.nist.gov/800-63-4/sp800-63b.html#passwordver">NIST SP 800-63B-4, Password Verifiers</a>: "Verifiers and CSPs SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters in length."</li>
+                        <li>Quoted directly from <a href="https://pages.nist.gov/800-63-4/sp800-63b.html#passwordver" target="_blank" rel="noopener noreferrer">NIST SP 800-63B-4, Password Verifiers<span class="sr-only">, opens in a new tab</span></a>: "Verifiers and CSPs SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters in length."</li>
                         <li>Quoted directly from the same section: "Verifiers and CSPs SHALL NOT impose other composition rules (e.g., requiring mixtures of different character types) for passwords."</li>
                         <li>Quoted directly from the same section: "Verifiers and CSPs SHALL NOT require subscribers to change passwords periodically. However, verifiers SHALL force a change if there is evidence that the authenticator has been compromised."</li>
                     </ul>
@@ -80,35 +80,35 @@ layout: AdvSec
             </ul>
         <li>Industry Benchmarks in Detail</li>
             <ul>
-                <li><a href="https://www.cisecurity.org/cis-benchmarks">CIS Benchmarks</a></li>
+                <li><a href="https://www.cisecurity.org/cis-benchmarks" target="_blank" rel="noopener noreferrer">CIS Benchmarks<span class="sr-only">, opens in a new tab</span></a></li>
                     <ul>
                         <li>Free guides for Windows, Linux, macOS, cloud platforms, browsers and more</li>
                         <li>Level 1: basic settings with little impact. Level 2: stricter, for high-security systems</li>
                         <li>Each item explains the reason, how to check it, and how to fix it</li>
                     </ul>
-                <li><a href="https://www.cisecurity.org/controls">CIS Controls</a></li>
+                <li><a href="https://www.cisecurity.org/controls" target="_blank" rel="noopener noreferrer">CIS Controls<span class="sr-only">, opens in a new tab</span></a></li>
                     <ul>
                         <li>18 prioritized practices for the whole organization, not just one system</li>
                         <li>Implementation Group 1 is the starting point for small organizations</li>
                     </ul>
-                <li><a href="https://public.cyber.mil/stigs/">DISA STIGs</a></li>
+                <li><a href="https://public.cyber.mil/stigs/" target="_blank" rel="noopener noreferrer">DISA STIGs<span class="sr-only">, opens in a new tab</span></a></li>
                     <ul>
-                        <li>Required for US Department of Defense IT systems. Quoted directly from <a href="https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/850001_2014.pdf#page=24">DoD Instruction 8500.01 (page 24)</a>: "Ensure that all DoD IT under their purview complies with applicable STIGs, security configuration guides, and SRGs with any exceptions documented and approved by the responsible AO."</li>
+                        <li>Required for US Department of Defense IT systems. Quoted directly from <a href="https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/850001_2014.pdf#page=24" target="_blank" rel="noopener noreferrer">DoD Instruction 8500.01 (page 24)<span class="sr-only">, opens in a new tab</span></a>: "Ensure that all DoD IT under their purview complies with applicable STIGs, security configuration guides, and SRGs with any exceptions documented and approved by the responsible AO."</li>
                         <li>Findings are rated from Category I (most severe) to Category III</li>
                     </ul>
             </ul>
         <li>Hardening Tools</li>
             <ul>
                 <li>CIS-CAT, Lynis, Microsoft Security Compliance Toolkit</li>
-                <li>Activity: run <a href="https://cisofy.com/lynis/">Lynis</a> on a Linux system and review the results</li>
-                <li><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10">Microsoft Security Compliance Toolkit for Windows baselines</a></li>
+                <li>Activity: run <a href="https://cisofy.com/lynis/" target="_blank" rel="noopener noreferrer">Lynis<span class="sr-only">, opens in a new tab</span></a> on a Linux system and review the results</li>
+                <li><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10" target="_blank" rel="noopener noreferrer">Microsoft Security Compliance Toolkit for Windows baselines<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>Patch Management</li>
             <ul>
-                <li>Attackers commonly use known, already patched vulnerabilities, see <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA's Known Exploited Vulnerabilities Catalog</a></li>
-                <li><a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">Test, prioritize and schedule patches</a></li>
+                <li>Attackers commonly use known, already patched vulnerabilities, see <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA's Known Exploited Vulnerabilities Catalog<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final" target="_blank" rel="noopener noreferrer">Test, prioritize and schedule patches<span class="sr-only">, opens in a new tab</span></a></li>
                 <li>Plan for systems that can't be patched</li>
-                <li><a href="https://essentialguide.docs.cisecurity.org/en/latest/bp/patching_vuln_management.html">CIS guide to patching and vulnerability management</a></li>
+                <li><a href="https://essentialguide.docs.cisecurity.org/en/latest/bp/patching_vuln_management.html" target="_blank" rel="noopener noreferrer">CIS guide to patching and vulnerability management<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>Configuration Baselines and Drift</li>
             <ul>
@@ -119,7 +119,7 @@ layout: AdvSec
         <li>Hardening Your Personal Devices</li>
             <ul>
                 <li>Turn on automatic updates</li>
-                <li><a href="https://media.defense.gov/2023/Feb/22/2003165170/-1/-1/0/CSI_BEST_PRACTICES_FOR_SECURING_YOUR_HOME_NETWORK.PDF">Change router default passwords and update router firmware</a></li>
+                <li><a href="https://media.defense.gov/2023/Feb/22/2003165170/-1/-1/0/CSI_BEST_PRACTICES_FOR_SECURING_YOUR_HOME_NETWORK.PDF" target="_blank" rel="noopener noreferrer">Change router default passwords and update router firmware<span class="sr-only">, opens in a new tab</span></a></li>
                 <li>Review app permissions on your phone</li>
                 <li>Turn on device encryption and a screen lock</li>
             </ul>

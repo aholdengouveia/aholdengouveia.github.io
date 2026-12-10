@@ -20,7 +20,7 @@ layout: infosec1
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/InfoSec/CIS 115 Week 8.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/InfoSec/CIS 115 Week 8.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -32,8 +32,8 @@ layout: infosec1
             </ul>
         <li>Symmetric and asymmetric encryption</li>
             <ul>
-                <li><a href="https://en.wikipedia.org/wiki/Symmetric-key_algorithm">Symmetric: one shared key</a></li>
-                <li><a href="https://csrc.nist.gov/glossary/term/public_key">Asymmetric: a public key and a private key</a></li>
+                <li><a href="https://en.wikipedia.org/wiki/Symmetric-key_algorithm" target="_blank" rel="noopener noreferrer">Symmetric: one shared key<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://csrc.nist.gov/glossary/term/public_key" target="_blank" rel="noopener noreferrer">Asymmetric: a public key and a private key<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>Computer encryption history</li>
             <ul>
@@ -43,9 +43,9 @@ layout: infosec1
                         <li>Released 1977</li>
                         <li>Triple DES</li>
                         <li>Publicly broken in 1999</li>
-                        <li><strong>Historical note:</strong> NIST retired Triple DES for encrypting new data at the end of 2023 (<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf">NIST SP 800-131A</a>). Still worth knowing because older systems still use it, and it shows how standards get replaced as computers get faster.</li>
+                        <li><strong>Historical note:</strong> NIST retired Triple DES for encrypting new data at the end of 2023 (<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf" target="_blank" rel="noopener noreferrer">NIST SP 800-131A<span class="sr-only">, opens in a new tab</span></a>). Still worth knowing because older systems still use it, and it shows how standards get replaced as computers get faster.</li>
                     </ul>
-                <li><a href="https://csrc.nist.gov/pubs/fips/197/final">AES (Advanced Encryption Standard)</a></li>
+                <li><a href="https://csrc.nist.gov/pubs/fips/197/final" target="_blank" rel="noopener noreferrer">AES (Advanced Encryption Standard)<span class="sr-only">, opens in a new tab</span></a></li>
                     <ul>
                         <li>Published 2001</li>
                         <li>Approved for NSA classified data in 2003</li>
@@ -55,8 +55,8 @@ layout: infosec1
         <li>Post-quantum encryption</li>
             <ul>
                 <li>Quantum computers could someday break the public key encryption we use today</li>
-                <li>Harvest now, decrypt later: attackers can save encrypted data today, and wait until they can break it (<a href="https://www.nist.gov/cybersecurity/what-post-quantum-cryptography">NIST: What is post-quantum cryptography?</a>)</li>
-                <li>August 2024: NIST released the <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">first three encryption standards built to resist quantum computers</a></li>
+                <li>Harvest now, decrypt later: attackers can save encrypted data today, and wait until they can break it (<a href="https://www.nist.gov/cybersecurity/what-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">NIST: What is post-quantum cryptography?<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>August 2024: NIST released the <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards" target="_blank" rel="noopener noreferrer">first three encryption standards built to resist quantum computers<span class="sr-only">, opens in a new tab</span></a></li>
                 <li>Companies are switching now, before quantum computers get big enough</li>
             </ul>
         <li>Cryptanalysis</li>
@@ -68,9 +68,9 @@ layout: infosec1
             <ul>
                 <li>Public and private keys: what happens if the private key is lost?</li>
                 <li>Digital signatures</li>
-                <li><a href="https://csrc.nist.gov/glossary/term/hash_function">One way functions and hash functions</a></li>
-                <li>Passkeys are Alice and Bob in real life: a <a href="https://fidoalliance.org/passkeys/">passkey</a> is a private key kept on your phone or computer, and the website only ever gets your public key (Week 1)</li>
-                <li><a href="https://xkcd.com/177/">xkcd: Alice and Bob</a></li>
+                <li><a href="https://csrc.nist.gov/glossary/term/hash_function" target="_blank" rel="noopener noreferrer">One way functions and hash functions<span class="sr-only">, opens in a new tab</span></a></li>
+                <li>Passkeys are Alice and Bob in real life: a <a href="https://fidoalliance.org/passkeys/" target="_blank" rel="noopener noreferrer">passkey<span class="sr-only">, opens in a new tab</span></a> is a private key kept on your phone or computer, and the website only ever gets your public key (Week 1)</li>
+                <li><a href="https://xkcd.com/177/" target="_blank" rel="noopener noreferrer">xkcd: Alice and Bob<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>Encrypting stored data</li>
             <ul>
@@ -84,11 +84,11 @@ layout: infosec1
                 <li>Email</li>
                 <li>Chat</li>
                 <li>Timed encryptions</li>
-                <li>After Salt Typhoon (<a href="/InfoSec/Malware.html">Week 3</a>) got into US phone companies, CISA and the FBI told people to use end-to-end encrypted apps like Signal (<a href="https://techcrunch.com/2024/12/04/fbi-recommends-encrypted-messaging-apps-combat-chinese-hackers/">TechCrunch</a>, <a href="https://www.cisa.gov/news-events/alerts/2024/12/18/cisa-releases-best-practice-guidance-mobile-communications">CISA</a>)</li>
+                <li>After Salt Typhoon (<a href="/InfoSec/Malware.html">Week 3</a>) got into US phone companies, CISA and the FBI told people to use end-to-end encrypted apps like Signal (<a href="https://techcrunch.com/2024/12/04/fbi-recommends-encrypted-messaging-apps-combat-chinese-hackers/" target="_blank" rel="noopener noreferrer">TechCrunch<span class="sr-only">, opens in a new tab</span></a>, <a href="https://www.cisa.gov/news-events/alerts/2024/12/18/cisa-releases-best-practice-guidance-mobile-communications" target="_blank" rel="noopener noreferrer">CISA<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Regular text messages (SMS) are not end-to-end encrypted</li>
-                <li>May 2026: texts between iPhone and Android started getting end-to-end encryption, shown by a lock icon. It only works when everyone's phone carrier supports it (<a href="https://www.apple.com/newsroom/2026/05/end-to-end-encrypted-rcs-messaging-begins-rolling-out-today-in-beta/">Apple</a>, <a href="https://blog.google/products-and-platforms/platforms/android/android-ios-end-to-end-encrypted-rcs-messaging/">Google</a>)</li>
+                <li>May 2026: texts between iPhone and Android started getting end-to-end encryption, shown by a lock icon. It only works when everyone's phone carrier supports it (<a href="https://www.apple.com/newsroom/2026/05/end-to-end-encrypted-rcs-messaging-begins-rolling-out-today-in-beta/" target="_blank" rel="noopener noreferrer">Apple<span class="sr-only">, opens in a new tab</span></a>, <a href="https://blog.google/products-and-platforms/platforms/android/android-ios-end-to-end-encrypted-rcs-messaging/" target="_blank" rel="noopener noreferrer">Google<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
-        <li><a href="https://csrc.nist.gov/pubs/ir/8202/final">Blockchain</a></li>
+        <li><a href="https://csrc.nist.gov/pubs/ir/8202/final" target="_blank" rel="noopener noreferrer">Blockchain<span class="sr-only">, opens in a new tab</span></a></li>
             <ul>
                 <li>A continuously growing list of records</li>
                 <li>Blocks linked and secured using cryptography</li>
@@ -98,22 +98,22 @@ layout: infosec1
             <ul>
                 <li>Backdoors and golden keys</li>
                 <li>The US used to treat encryption as a weapon for export, under the International Traffic in Arms Regulations</li>
-                <li>Key disclosure laws, such as <a href="https://en.wikipedia.org/wiki/In_re_Boucher">In re Boucher</a></li>
-                <li>Backdoors in real life: in 2025, the UK government secretly ordered Apple to build a way into encrypted iCloud backups, for users anywhere in the world. Instead of building a backdoor, Apple turned off its Advanced Data Protection feature for UK users. iMessage and FaceTime stayed end-to-end encrypted (<a href="https://techcrunch.com/2025/02/21/apple-pulls-icloud-end-to-end-encryption-feature-for-uk-users-after-government-demanded-backdoor/">TechCrunch</a>, <a href="https://www.cnn.com/2025/02/25/tech/apple-advanced-data-protection-uk-encryption/index.html">CNN</a>)</li>
+                <li>Key disclosure laws, such as <a href="https://en.wikipedia.org/wiki/In_re_Boucher" target="_blank" rel="noopener noreferrer">In re Boucher<span class="sr-only">, opens in a new tab</span></a></li>
+                <li>Backdoors in real life: in 2025, the UK government secretly ordered Apple to build a way into encrypted iCloud backups, for users anywhere in the world. Instead of building a backdoor, Apple turned off its Advanced Data Protection feature for UK users. iMessage and FaceTime stayed end-to-end encrypted (<a href="https://techcrunch.com/2025/02/21/apple-pulls-icloud-end-to-end-encryption-feature-for-uk-users-after-government-demanded-backdoor/" target="_blank" rel="noopener noreferrer">TechCrunch<span class="sr-only">, opens in a new tab</span></a>, <a href="https://www.cnn.com/2025/02/25/tech/apple-advanced-data-protection-uk-encryption/index.html" target="_blank" rel="noopener noreferrer">CNN<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
     </ul>
 </p>
 <!--Discussions and activities for the topic-->
 <p>Suggested Activities and Discussion Topics:
     <ul>
-        <li>In class activity: Cipher Crack Race. In teams of 3 or 4, decode a message that was encrypted with a substitution cipher, using letter counts, short words, and double letters. The first team to decode the whole message wins. Handout: <a href="/InfoSec/labs/cipherrace.pdf">PDF</a> (<a href="/InfoSec/labs/cipherrace.html">accessible HTML version</a>)</li>
-        <li>Try at home: use <a href="https://www.veracrypt.fr/">VeraCrypt</a> to create a 20 MB encrypted container, mount it, add some files, and dismount it. What does the container look like in your file manager when it's dismounted?</li>
+        <li>In class activity: Cipher Crack Race. In teams of 3 or 4, decode a message that was encrypted with a substitution cipher, using letter counts, short words, and double letters. The first team to decode the whole message wins. Handout: <a href="/InfoSec/labs/cipherrace.pdf" target="_blank" rel="noopener noreferrer">PDF<span class="sr-only">, opens in a new tab</span></a> (<a href="/InfoSec/labs/cipherrace.html">accessible HTML version</a>)</li>
+        <li>Try at home: use <a href="https://www.veracrypt.fr/" target="_blank" rel="noopener noreferrer">VeraCrypt<span class="sr-only">, opens in a new tab</span></a> to create a 20 MB encrypted container, mount it, add some files, and dismount it. What does the container look like in your file manager when it's dismounted?</li>
         <li>Discussion: can you build a backdoor that only the good guys can use?</li>
         <li>Discussion: should governments have a backdoor into encryption? Who benefits, and who is put at risk?</li>
-        <li>Hands-on practice: try the free TryHackMe rooms <a href="https://tryhackme.com/room/cryptographyfordummies">Cryptography for Dummies</a> and <a href="https://tryhackme.com/room/crackthehash">Crack the Hash</a>. They run in safe practice environments built for learning, with a free account.</li>
-        <li>Hands-on practice: try the Cryptography and General Skills challenges in picoCTF, a free practice platform from Carnegie Mellon University, now part of the <a href="https://cylabacademy.org/">CyLab Security Academy</a>.</li>
-        <li>Password cracking: follow the instructions on <a href="/InfoSec/labs/passwordcracking.pdf">this PDF</a> (<a href="/InfoSec/labs/passwordcracking.html">accessible HTML version</a>)</li>
-        <li>Security video review: follow the instructions on <a href="/InfoSec/labs/securityvideo.pdf">this PDF</a> (<a href="/InfoSec/labs/securityvideo.html">accessible HTML version</a>)</li>
+        <li>Hands-on practice: try the free TryHackMe rooms <a href="https://tryhackme.com/room/cryptographyfordummies" target="_blank" rel="noopener noreferrer">Cryptography for Dummies<span class="sr-only">, opens in a new tab</span></a> and <a href="https://tryhackme.com/room/crackthehash" target="_blank" rel="noopener noreferrer">Crack the Hash<span class="sr-only">, opens in a new tab</span></a>. They run in safe practice environments built for learning, with a free account.</li>
+        <li>Hands-on practice: try the Cryptography and General Skills challenges in picoCTF, a free practice platform from Carnegie Mellon University, now part of the <a href="https://cylabacademy.org/" target="_blank" rel="noopener noreferrer">CyLab Security Academy<span class="sr-only">, opens in a new tab</span></a>.</li>
+        <li>Password cracking: follow the instructions on <a href="/InfoSec/labs/passwordcracking.pdf" target="_blank" rel="noopener noreferrer">this PDF<span class="sr-only">, opens in a new tab</span></a> (<a href="/InfoSec/labs/passwordcracking.html">accessible HTML version</a>)</li>
+        <li>Security video review: follow the instructions on <a href="/InfoSec/labs/securityvideo.pdf" target="_blank" rel="noopener noreferrer">this PDF<span class="sr-only">, opens in a new tab</span></a> (<a href="/InfoSec/labs/securityvideo.html">accessible HTML version</a>)</li>
     </ul>
 </p>
 

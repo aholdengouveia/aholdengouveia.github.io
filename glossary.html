@@ -15,10 +15,17 @@ layout: default
     {% assign g = pair[1] %}
     <section class="glossary-entry" aria-labelledby="{{ id }}">
         <h2 id="{{ id }}">{{ g.term }}</h2>
-        <p>{{ g.definition }}</p>
+        <p>{{ g.definition | escape }}</p>
+        {% if g.example %}<p><strong>Example:</strong> {{ g.example | escape }}</p>{% endif %}
+        {% if g.example_links %}
+        <ul>
+            {% for item in g.example_links %}<li>{{ item.label | escape }} {% for l in item.links %}<a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.title | escape }}<span class="sr-only">, opens in a new tab</span></a>{% unless forloop.last %} and {% endunless %}{% endfor %}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
         {% if g.quote %}
         <p>From <a href="{{ g.source_url }}">{{ g.source_title }}</a> (quoted directly):</p>
-        <blockquote><p>{{ g.quote }}</p></blockquote>
+        <blockquote><p>{{ g.quote | escape }}</p></blockquote>
         {% else %}
         <p>Source: <a href="{{ g.source_url }}">{{ g.source_title }}</a></p>
         {% endif %}

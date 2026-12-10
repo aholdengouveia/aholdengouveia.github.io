@@ -19,8 +19,8 @@ layout: smarthome
     <p>The references I found most helpful:
         <ul>
             <li><a href="https://dongknows.com/power-over-ethernet-poe-explained/
-                ">Power over Ethernet (PoE) Explained Why It's Your Wi-Fi's Best Friend</a></li>
-                <li><a href="https://stevessmarthomeguide.com/power-over-ethernet/">Power Over Ethernet (POE)- (Beginners Guide) </a></li>
+                " target="_blank" rel="noopener noreferrer">Power over Ethernet (PoE) Explained Why It's Your Wi-Fi's Best Friend<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://stevessmarthomeguide.com/power-over-ethernet/" target="_blank" rel="noopener noreferrer">Power Over Ethernet (POE)- (Beginners Guide) <span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
              
 
@@ -81,7 +81,7 @@ layout: smarthome
     <p>
         <h3>Active</h3>
         <p>
-            Active PoE ends up performing a power check so it basically says to the device "hey, do you have the ability to get power?"", NOTE: there are some different standards for active PoE and if you go down the route of using active PoE then you now not only have to pay attention to is this PoE capable but does this match the standard that I have. So for example if you wanted to buy an IP camera and you wanted active PoE, you would have to look for an IP camera that is PoE capable and matches the standard that you're using whether that's af, at, or bt. The different standards are from the IEEE and that ends up getting into a more complicated thing that you would have to look for which you are obviously more than welcome to do but that does make it a little bit more complex of a setup. If you do use active PoE you will need to match the PoE standards to the device and all equipment of that standard of any vendor should work and that device should be fine. For example if your camera uses IEEE 802.3af you need to make sure your switch supports standard IEE 802.3af.  You don't have to know exactly what that standard means, but you do need to match standards between the PoE enabled device and the PoE switch/injector.  The standards are in relation to the amount of power, a handy chart can be found <a href="https://web.archive.org/web/20210417222933/https://www.servethehome.com/key-differences-of-poe-vs-poe-vs-poe-switches/handy-sth-power-over-ethernet-poe-type-reference-chart/">Here</a> if you would like to learn more.</p>
+            Active PoE ends up performing a power check so it basically says to the device "hey, do you have the ability to get power?"", NOTE: there are some different standards for active PoE and if you go down the route of using active PoE then you now not only have to pay attention to is this PoE capable but does this match the standard that I have. So for example if you wanted to buy an IP camera and you wanted active PoE, you would have to look for an IP camera that is PoE capable and matches the standard that you're using whether that's af, at, or bt. The different standards are from the IEEE and that ends up getting into a more complicated thing that you would have to look for which you are obviously more than welcome to do but that does make it a little bit more complex of a setup. If you do use active PoE you will need to match the PoE standards to the device and all equipment of that standard of any vendor should work and that device should be fine. For example if your camera uses IEEE 802.3af you need to make sure your switch supports standard IEE 802.3af.  You don't have to know exactly what that standard means, but you do need to match standards between the PoE enabled device and the PoE switch/injector.  The standards are in relation to the amount of power, a handy chart can be found <a href="https://web.archive.org/web/20210417222933/https://www.servethehome.com/key-differences-of-poe-vs-poe-vs-poe-switches/handy-sth-power-over-ethernet-poe-type-reference-chart/" target="_blank" rel="noopener noreferrer">Here<span class="sr-only">, opens in a new tab</span></a> if you would like to learn more.</p>
         <h3>Passive</h3>
         <p>
             Passive PoE means that it does not use one of the standards but it is going to send electricity to the devices, now one thing to keep in mind is passive PoE can use injectors in the switch, which means you do have to pay attention to how much voltage is actually going. So let's say for example you have passive PoE, that means that every single device that you plug into your switch must be PoE capable or it will burn out the device. It also tends to use a lower amount of power getting sent out, now this means you do need to pay a little bit of attention to what you're plugging in, however only a little bit because most of the devices that you are likely to want to plug in should be just fine with the amount of power that you're getting, so if you are let's say wanting to wire an entire set of IP cameras then it would make sense to use passive because you don't need a lot of power for all of those cameras and it's always going to be sending it and you can just make sure that you buy cameras that are PoE capable. The other bonus to passive PoE is it does tend to be cheaper than active, so you can get a passive PoE switch for under $100 but if you get an active PoE switch then you're probably going to need to spend more money to make sure that it's actually good hardware and software on the switch so that you don't accidentally burn out all of your devices because it got confused on the amount of power that can get sent.
@@ -129,7 +129,7 @@ layout: smarthome
         Now the next bit of good news about PoE is that it is incredibly easy to set up once you've bought your hardware. 
         </p>
         <p>
-            So for example I bought <a href="https://a.co/d/iTQeqKj">this switch</a>, it is an active unmanaged PoE switch. I chose an active unmanaged PoE switch because I know that I'm going to be putting quite a few IoT devices in my home, and in fact at least five of those ports are going to go to cameras anyway because I have to have one camera for each of my dogs and then I would like to have some cameras for the wildlife outside.  I wanted unmanaged because this is an additional switch in my home, not my only switch, and this switch will only be used for PoE IoT devices, I don't need to be able to control the data flow since it won't matter if the cameras can see the data from other cameras since they are are all on a protected area of my network anyway.  I bought an active one because it was on sale for around the same price as passive, I don't have to worry about the power calculation because I know both my devices and the switch use the same standard, and now that I have it all future devices can be bought to match that standard as well. 
+            So for example I bought <a href="https://a.co/d/iTQeqKj" target="_blank" rel="noopener noreferrer">this switch<span class="sr-only">, opens in a new tab</span></a>, it is an active unmanaged PoE switch. I chose an active unmanaged PoE switch because I know that I'm going to be putting quite a few IoT devices in my home, and in fact at least five of those ports are going to go to cameras anyway because I have to have one camera for each of my dogs and then I would like to have some cameras for the wildlife outside.  I wanted unmanaged because this is an additional switch in my home, not my only switch, and this switch will only be used for PoE IoT devices, I don't need to be able to control the data flow since it won't matter if the cameras can see the data from other cameras since they are are all on a protected area of my network anyway.  I bought an active one because it was on sale for around the same price as passive, I don't have to worry about the power calculation because I know both my devices and the switch use the same standard, and now that I have it all future devices can be bought to match that standard as well. 
         </p> 
         <p>
             Now after we have our PoE switch and we have our cables, you literally just have to plug them into each other, so you plug the switch into the wall, make sure that it's getting power, and it has an Ethernet cable coming in. Then you plug your ethernet cable from your modem or other switch style device into this switch and then you're done. It is very easy once you have decided on what you're going to be getting, it's the picking of what you want that's the most challenging part. Now, there's a lot more complications that you can absolutely add to this if you would like to, you can start going to look at active managed PoE switches, you can get very fancy with your home networking setup if you want to have more of it around the house. You can start with having PoE injectors in different places if you can't wire your house, or you have a couple weird places that you would like to put things, or you know you don't want a whole switch with lots of ports.  It's really up to you and what's best for your situation. 
@@ -146,14 +146,14 @@ layout: smarthome
         <ul>
             <li>Make your own Cables!</li>
                 <ul>
-                    <li><a href="https://matt.might.net/articles/how-to-make-your-own-cat-5-ethernet-cable/">How to make your own cables</a></li>
-                    <li><a href="https://www.youtube.com/watch?v=UFlqNQsjYCs">Video: How to make a Cat5</a></li>
+                    <li><a href="https://matt.might.net/articles/how-to-make-your-own-cat-5-ethernet-cable/" target="_blank" rel="noopener noreferrer">How to make your own cables<span class="sr-only">, opens in a new tab</span></a></li>
+                    <li><a href="https://www.youtube.com/watch?v=UFlqNQsjYCs" target="_blank" rel="noopener noreferrer">Video: How to make a Cat5<span class="sr-only">, opens in a new tab</span></a></li>
                     
                 </ul>
             <li>Run your own wires</li>
             <ul>
-                <li><a href="https://lifehacker.com/how-to-wire-your-house-with-cat5-or-cat6-ethernet-cable-480020760">How to run your own wires in your home</a></li>
-                <li><a href="https://lazyadmin.nl/home-network/home-ethernet-wiring/">How to setup a home Network</a></li>
+                <li><a href="https://lifehacker.com/how-to-wire-your-house-with-cat5-or-cat6-ethernet-cable-480020760" target="_blank" rel="noopener noreferrer">How to run your own wires in your home<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://lazyadmin.nl/home-network/home-ethernet-wiring/" target="_blank" rel="noopener noreferrer">How to setup a home Network<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         </ul>
     </p>
@@ -175,22 +175,22 @@ layout: smarthome
       <tr>
         <td>PoE Switch</td>
         <td>$90</td>
-        <td><a href="https://a.co/d/iTQeqKj">https://a.co/d/iTQeqKj</a></td>
+        <td><a href="https://a.co/d/iTQeqKj" target="_blank" rel="noopener noreferrer">https://a.co/d/iTQeqKj<span class="sr-only">, opens in a new tab</span></a></td>
       </tr>
       <tr>
         <td>Box of Cable</td>
         <td>$70</td>
-        <td><a href="https://a.co/d/bozp9ZI">https://a.co/d/bozp9ZIv</a></td>
+        <td><a href="https://a.co/d/bozp9ZI" target="_blank" rel="noopener noreferrer">https://a.co/d/bozp9ZIv<span class="sr-only">, opens in a new tab</span></a></td>
       </tr>
       <tr>
         <td>Pack of 100 RJ-45 connectors</td>
         <td>$14</td>
-        <td><a href="https://a.co/d/6ddtrKQ">https://a.co/d/6ddtrKQ</a></td>
+        <td><a href="https://a.co/d/6ddtrKQ" target="_blank" rel="noopener noreferrer">https://a.co/d/6ddtrKQ<span class="sr-only">, opens in a new tab</span></a></td>
       </tr>
       <tr>
         <td>Crimper</td>
         <td>$24</td>
-        <td><a href="https://a.co/d/4GgXfEh">https://a.co/d/4GgXfEh</a></td>
+        <td><a href="https://a.co/d/4GgXfEh" target="_blank" rel="noopener noreferrer">https://a.co/d/4GgXfEh<span class="sr-only">, opens in a new tab</span></a></td>
       </tr>
       <tr>
         <td>Total (there will be a LOT of extra cabling supplies!)</td>

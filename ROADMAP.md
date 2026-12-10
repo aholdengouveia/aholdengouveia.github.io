@@ -10,19 +10,14 @@ Accessibility-specific notes and fixes live in `WCAG_TODO.md`.
 
 ### Website-wide
 
-- [ ] **Dark mode for the whole site.** Follow the visitor's device setting, and recheck every colour for AAA in both modes. (The lab pages already have their own dark mode.)
-- [ ] **Brightspace export script.** Its own standalone script. It can sit in the AccessibilityTools folder but doesn't get folded into the other scripts. It takes the site's HTML pages and gets them ready to paste into Brightspace:
-  - every short link turned into a full aholdengouveia.name link (PowerPoints, labs, podcasts, study guides, glossary)
-  - a note at the top saying why the page is there, with a link to the page on my actual website
-  - the lab assignment line taken out, so students don't get confused about where the lab is
-  - glossary words as plain links to the glossary page
-  - only the page content, no menu or scripts
-
-  The site itself keeps short links.
-- [ ] **Links open in a new tab.** Update the HTML so links open in a new tab and say so for screen readers ("opens in a new tab").
-- [ ] **Tools section on the site.** One place for the tools we've built, like the CSV to Database converter, the Database Explorer, and the firewall simulator.
-- [ ] **Absolute vs relative paths tool.** It makes a simple file tree, asks for an absolute path and a relative path, and checks whether the answer is right. It goes in the tools section and becomes part of an Intro to Linux lab.
+- [ ] **Update the VPAT for dark mode.** It describes the light colours only (#000000 on #e7e6ef). Add a line that the site follows the device's dark mode setting, with the dark colours.
+- [ ] **Study notes page heading.** `Howtos/Study/Howtotakenotes.html` starts with an h3 where pa11y wants an h1.
+- [ ] **Intro to Linux "File compression and archives" page.** Week 7 is the exam, but this page is still linked in the Intro Linux menu and is a blank template (placeholder bullets, no video or PowerPoint). The lab is written and tested. Decide: finish the page, or take it out of the menu.
+- [ ] **Linux Admin review (after the term).** Notes so far: Week 8 slide 13 says "acces" (should be "access").
+- [ ] **Link the LMS pages from each class home page.** Once a course is fully updated and its LMS pages are made, add a link to that course's folder in `LMS files` on GitHub to the class home page (like `introlinux.html`), with a one-sentence description, next to the sample syllabus link. Intro to Linux is first, after Week 13.
+- [ ] **Add new tools to the Tools page** as they get built.
 - [ ] **Glossary.** Add terms as each week gets reviewed.
+- [ ] **Grading notes.** After a class is finished, update its grading notes in Documents to match the current labs.
 - [ ] **Recheck `WCAG_TODO.md`.** It's from the April 2026 audit and needs a fresh pass and a cleanup. Re-run the full pa11y scan once everything below is sorted.
 - [ ] **Lab PDFs fail PDF/UA.** Every lab built with the LaTeX accessibility package fails it. The HTML versions pass. A real fix needs newer TeX tagging. Security Part 1 and 2 also drop the last list item before Resources, and page 4 doesn't show in Chrome on phones.
 
@@ -46,6 +41,7 @@ Accessibility-specific notes and fixes live in `WCAG_TODO.md`.
 12. **Gender-neutral language.** they/their, everyone or folks. Quotes and memes get checked.
 13. **Language check.** Inclusive, and vocab fits the course level. 
 14. **Accessibility check.** pa11y at WCAG AAA on the topic page and lab. New colours need 7:1 for text and 3:1 for borders and focus outlines.
+15. **Scripting labs (Intro to Linux Weeks 8 to 11).** The same "How to turn in your scripts" rules every week: code pasted as text (no screenshots of code), a screenshot of each test run, and comments on every line. A fill-in template made that week (optional for students, no tables, no repeated instructions). I approve each lab one at a time.
 
 ---
 
@@ -68,3 +64,18 @@ Accessibility-specific notes and fixes live in `WCAG_TODO.md`.
 - About Me rewritten to sound more like me. The YouTube widget is now a plain link.
 - Intro to Linux Week 1 fully reviewed (page, deck, lab, 7 glossary terms).
 - Intro to Linux Week 2 fully reviewed (page, deck, lab, 3 glossary terms).
+- Intro to Linux Week 3 fully reviewed (page, deck, lab, 6 glossary terms). All Intro to Linux labs now use the same screenshot rule, with my two real example screenshots.
+- Intro to Linux Week 4 fully reviewed (page, deck, lab, 6 glossary terms). The lab now has a sleep and kill problem, and the page walks through it.
+- Intro to Linux Week 5 fully reviewed (page, deck, lab, 4 glossary terms). The lab now uses jokes for the vi text, has a delete step, moves the file with a file transfer program, and has the environment variable questions back.
+- Intro to Linux Week 6 fully reviewed (page, deck, lab, 6 glossary terms). Page renamed Networking and File Permissions, octal chmod added, ip a comes first, and the lab now asks for each chmod command plus an ls -l of all 5 files.
+- New Tools page, linked from the bottom of the Classes page. The menu and footer didn't change.
+- New Absolute and Relative Paths Practice tool. Week 3 lab: solve 1 challenge. Week 4 lab: solve 2. Each needs a screenshot with a name and term note.
+- Brightspace export script (`~/AccessibilityTools/brightspace-export.py`), its own standalone script. Run it from the site folder after a build, like `python3 ~/AccessibilityTools/brightspace-export.py IntroLinux/linuxhistory.html`. The copy lands in the `LMS files` folder in this repo (on GitHub for anyone teaching the course in Brightspace, but not built into the website or linked) with full links, the week's sentence and note at the top, the lab line and teacher-only bits taken out, and "Study Ideas" in place of Suggested Activities.
+- Intro to Linux Week 13 (Power Up Your Prompt) fully reviewed (page, deck, lab). Title now matches the menu, .bash_history fixed, PS1 described as a variable, .bashrc vs .bash_profile wording that's true on any system, and the lab rebuilt into three parts (aliases, the .bash files, your prompt).
+- Intro to Linux Week 12 (Loops) fully reviewed (page, deck, lab, 1 glossary term). Slide 4 redrawn with $((i+1)), code pictures now have the full code as alt text, the lab adds a "what didn't work" comment and clearer wording, and there's an optional template.
+- Intro to Linux Week 11 (Conditionals) fully reviewed (page, deck, lab, 3 glossary terms). Fixed the if/then/else example, curly quotes, elif, and the -s test; added a nested if example; the lab story now has 2 to 4 choices, the joke has 3 test runs, each finished script has a "what didn't work" comment, and there's an optional template.
+- Intro to Linux Week 10 (Grep and Friends) fully reviewed (page, deck, lab, 2 glossary terms). Title now matches the menu, od wording fixed, and the lab is now Part 1 grep on /etc/passwd plus Part 2 head, tail, redirect, append, and diff with their Introduction file, with an optional template. License glossary entry updated to GPLv3 with comparison links.
+- Intro to Linux Week 9 fully reviewed (page, deck, lab, 2 glossary terms). Variable naming rules and good habits, fixed example script and $* / $# wording, xkcd credits, a date-without-spaces hint in the lab, and the optional template. Glossary entries now show examples on their own line.
+- Intro to Linux Week 8 fully reviewed (page, deck, lab, 4 glossary terms). Backticks and $(command), sh vs bash, chmod 744, Brightspace on the slides, and a new optional fill-in template with the same turn-in rules.
+- Dark mode for the whole site, using the same colours as the lab pages. It only shows for visitors whose device is set to dark; light mode is unchanged. All 192 site pages checked at AAA in dark mode (the only flags are the usual see-through banner false alarms).
+- Links to other websites and files now open in a new tab and tell screen readers. Links to my own pages stay in the same tab. Lab pages pick this up as they're rebuilt.

@@ -16,7 +16,7 @@ layout: smarthome
     <br><br>
 <!--Tutorial Link to the original Builder of the project-->    
 <div class="container">
-    <p>For this project, we are using something called <a href="https://zoneminder.com/">ZoneMinder</a>, it runs on a server, and is totally open source, and a mature project that is used all over the world in both home and corporate settings.   We'll be setting it up and connecting the cameras. This project can be done using Docker or Kubernetes, which ever one you choose from <a href="/SmartHome/Virtualizationsetup.html">the Virtualization guide</a> should be fine and I'll go through the setup steps for both options. 
+    <p>For this project, we are using something called <a href="https://zoneminder.com/" target="_blank" rel="noopener noreferrer">ZoneMinder<span class="sr-only">, opens in a new tab</span></a>, it runs on a server, and is totally open source, and a mature project that is used all over the world in both home and corporate settings.   We'll be setting it up and connecting the cameras. This project can be done using Docker or Kubernetes, which ever one you choose from <a href="/SmartHome/Virtualizationsetup.html">the Virtualization guide</a> should be fine and I'll go through the setup steps for both options. 
 
     </p>
 </div>  
@@ -41,14 +41,14 @@ layout: smarthome
             <li>Either <a href="/SmartHome/Virtualizationsetup.html#Docker">Docker</a> or <a href="/SmartHome/Virtualizationsetup.html#Kubernetes">Kubernetes</a> on your Server</li>
             <li>Ability to use the command prompt</li>
         </ul>  
-        <p> NOTE: <a href="https://youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo">Need a refresh? Check out my YouTube playlist on how to use the Command Prompt</a> </p>
+        <p> NOTE: <a href="https://youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo" target="_blank" rel="noopener noreferrer">Need a refresh? Check out my YouTube playlist on how to use the Command Prompt<span class="sr-only">, opens in a new tab</span></a> </p>
 </div>
 
 <!--Supplies and Cost of the project-->
 <div class="container">
     <h2>Supplies and costs </h2>
         <ul style="list-style-type:disc;">
-            <li><a href="https://wiki.zoneminder.com/Hardware_Compatibility_List">IP Camera from this list</a>(Compatible with ZoneMinder)</li>
+            <li><a href="https://wiki.zoneminder.com/Hardware_Compatibility_List" target="_blank" rel="noopener noreferrer">IP Camera from this list<span class="sr-only">, opens in a new tab</span></a>(Compatible with ZoneMinder)</li>
             <li>Power Supply for the camera (or a PoE setup)</li>
             <li>Cat5 cable</li>
         </ul>  
@@ -57,7 +57,7 @@ layout: smarthome
 <!--How the project went and what I thought about as I was working on it-->
 <div class="container">
     <p><h2>How to set up ZoneMinder using Docker </h2>
-        The ZoneMinder documentation is written for Docker, so we can follow that.  However the documentation on the website does go to some deprecated repos and dead links. So we want to go to the ZoneMinder repository directly, which lives <a href="https://github.com/ZoneMinder/zmdockerfiles">Here</a> to find what we need. Once you go to the repository, you'll notice the docker image says “zoneminderhq/zoneminder:latest-ubuntu18.04” And this can look concerning since you are unlikely to be running Ubuntu 18, however because we are using docker, that should be ok.  Docker can run a previous version of the OS without you needing to do anything. 
+        The ZoneMinder documentation is written for Docker, so we can follow that.  However the documentation on the website does go to some deprecated repos and dead links. So we want to go to the ZoneMinder repository directly, which lives <a href="https://github.com/ZoneMinder/zmdockerfiles" target="_blank" rel="noopener noreferrer">Here<span class="sr-only">, opens in a new tab</span></a> to find what we need. Once you go to the repository, you'll notice the docker image says “zoneminderhq/zoneminder:latest-ubuntu18.04” And this can look concerning since you are unlikely to be running Ubuntu 18, however because we are using docker, that should be ok.  Docker can run a previous version of the OS without you needing to do anything. 
     </p>
     <p>
         A repository is a way for us to share and save code more easily.  It can also be a place where we can share instructions with others on how to complete projects.  If we think back to <a href="/SmartHome/Virtualizationsetup.html">the Virtualization Guide</a> we can remember about containers.  A container is a way to both share projects and keep them contained. I used the analogy of boxes.  We can think of the ZoneMinder repository as a place to see and share the recipe for how to make our box.  
@@ -142,7 +142,7 @@ layout: smarthome
         <p><img src="/SmartHome/smarthomeimages/hikvisionvideoconfigs.png" class="img-fluid" alt ="image on the audio/video configs for the hikvision camera"></p>
     </p>    
     <p>  
-        By default the cameras I bought use the same IP address, so if you have multiple cameras you're going to want to go in and give them all different default addresses. If you log into your camera page, by going to the original default IP address of 192.168.1.64, and then you go into network, and then basic settings, there is a section for ipv4 addresses and you're going to want to update this to have a different static address and make sure that is in your network diagram you've written down what the static address is of each of your cameras.  I recommend picking addresses that won't interfere with other things on your network.  For example, if you have a 192.168.X.X network, consider making a block just for cameras, so you would have 192.168.1.100 until 192.168.1.110 all just cameras. You need to make sure you're sticking to addresses that are <a href="https://whatismyipaddress.com/private-ip">private on your network</a>, you can't just pick numbers at random. 
+        By default the cameras I bought use the same IP address, so if you have multiple cameras you're going to want to go in and give them all different default addresses. If you log into your camera page, by going to the original default IP address of 192.168.1.64, and then you go into network, and then basic settings, there is a section for ipv4 addresses and you're going to want to update this to have a different static address and make sure that is in your network diagram you've written down what the static address is of each of your cameras.  I recommend picking addresses that won't interfere with other things on your network.  For example, if you have a 192.168.X.X network, consider making a block just for cameras, so you would have 192.168.1.100 until 192.168.1.110 all just cameras. You need to make sure you're sticking to addresses that are <a href="https://whatismyipaddress.com/private-ip" target="_blank" rel="noopener noreferrer">private on your network<span class="sr-only">, opens in a new tab</span></a>, you can't just pick numbers at random. 
         
     </p>
     <p>
@@ -165,7 +165,7 @@ layout: smarthome
 
         <h2>Recommended Upgrades</h2>
         <ul>
-            <li>Secure your ZoneMinder by making it require a login and use https, there are <a href="https://github.com/freenas/iocage-plugin-zoneminder">several guides</a> you <a href="http://www.overworkeditguy.com/2017/07/basic-security-with-zoneminder.html">can use</a> to do this. </li>
+            <li>Secure your ZoneMinder by making it require a login and use https, there are <a href="https://github.com/freenas/iocage-plugin-zoneminder" target="_blank" rel="noopener noreferrer">several guides<span class="sr-only">, opens in a new tab</span></a> you <a href="http://www.overworkeditguy.com/2017/07/basic-security-with-zoneminder.html" target="_blank" rel="noopener noreferrer">can use<span class="sr-only">, opens in a new tab</span></a> to do this. </li>
             <li>Add a VPN to your server so that you can access your zoneminder dashboard securely while you're away from home</li>
             <li>Consider changing the motion detection options on your cameras so that it's not all motion, just sustained motion so you don't fill up your hard disk</li>
         </ul>
@@ -174,7 +174,7 @@ layout: smarthome
             <li>Consider buying used CCTV cameras from a company or reputable reseller</li>
             <li>Buy in bulk, if you know you want 5-10 cameras buy a bunch so you can get the bulk discounts</li>
             <li>Consider going to sites that sell over stock, older cameras, or resell from companies like ebay or buy direct from the manufacturer</li>
-            <li>Make your own cables, don't buy them pre-made. A huge box of wire, RJ45s and a crimper can be bought for $200, so if you're going to be needing a lot of cables for projects it's worth considering making them. You can learn how during <a href="https://necc.smartcatalogiq.com/2022-2023/catalog/courses/ctn-computer-technology-networking/200/ctn201">Networks 1</a> if you want to take a beginner course on networking.</li>
+            <li>Make your own cables, don't buy them pre-made. A huge box of wire, RJ45s and a crimper can be bought for $200, so if you're going to be needing a lot of cables for projects it's worth considering making them. You can learn how during <a href="https://necc.smartcatalogiq.com/2022-2023/catalog/courses/ctn-computer-technology-networking/200/ctn201" target="_blank" rel="noopener noreferrer">Networks 1<span class="sr-only">, opens in a new tab</span></a> if you want to take a beginner course on networking.</li>
             <li>Set up Power over Ethernet (PoE) in your house so that you can run the cameras off PoE instead of needing the power blocks for each camera</li>
             <li>Consider buying older cameras, the ones I used in this project are models from 10 years ago because the camera quality was enough for my needs, think about your use cases instead of buying the most expensive cameras you can find because of advertising.  Even much higher quality cameras can be found for as little as $50-$75 per camera</li>
         </ul>
@@ -197,17 +197,17 @@ layout: smarthome
       <tr>
         <td>HIKVISION DS-2CD2012-I 4MM Network Camera, IR Mini Bullet, Day/Night</td>
         <td>$35</td>
-        <td><a href="https://a.co/d/hbciywI">https://a.co/d/hbciywI</a></td>
+        <td><a href="https://a.co/d/hbciywI" target="_blank" rel="noopener noreferrer">https://a.co/d/hbciywI<span class="sr-only">, opens in a new tab</span></a></td>
       </tr>
       <tr>
         <td>12V 1A Power Supply to match your camera</td>
         <td>$5</td>
-        <td><a href="https://a.co/d/cuVhpov">https://a.co/d/cuVhpov</a></td>
+        <td><a href="https://a.co/d/cuVhpov" target="_blank" rel="noopener noreferrer">https://a.co/d/cuVhpov<span class="sr-only">, opens in a new tab</span></a></td>
       </tr>
       <tr>
         <td>Cat 6 Ethernet Cable long enough to go from your router (or wall port) to your camera</td>
         <td>$10</td>
-        <td><a href="https://a.co/d/cT0GcZb">https://a.co/d/cT0GcZb</a></td>
+        <td><a href="https://a.co/d/cT0GcZb" target="_blank" rel="noopener noreferrer">https://a.co/d/cT0GcZb<span class="sr-only">, opens in a new tab</span></a></td>
       </tr>
       <tr>
         <td>Total</td>

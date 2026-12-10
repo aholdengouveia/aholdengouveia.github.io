@@ -20,7 +20,7 @@ layout: AdvSec
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/AdvInfoSec/CIS215 Week 9 - Disaster Recovery.pptx"> Would you like to download my PowerPoint to follow along?</a>
+    <a href="/AdvInfoSec/CIS215 Week 9 - Disaster Recovery.pptx" target="_blank" rel="noopener noreferrer"> Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -32,8 +32,8 @@ layout: AdvSec
                 <li>Assume nothing will work, you can't rely on your current system, communication, phone or anything
                 </li>    
                 <li>Think about natural disasters such as snow storms, hurricanes and what the plan is if your company is in the path of that</li>
-                <li>A disaster can also be a bad software update. In July 2024, a faulty CrowdStrike security update crashed Windows computers around the world. In Microsoft's words, quoted directly: "We currently estimate that CrowdStrike’s update affected 8.5 million Windows devices, or less than one percent of all Windows machines." (<a href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">Microsoft, July 20, 2024</a>)</li>
-                <li>Or a cloud service you depend on. On November 12 and 13, 2026, Outlook went down and parts of Teams and other Microsoft 365 services were disrupted around the world, hitting businesses, governments, courts, and police departments. Microsoft's explanation, quoted directly: "The incident was introduced by an issue during an earlier network capacity upgrade that surfaced following a recent network change." Recovery was slow because of the load. Microsoft said, quoted directly: "Given the scale of demand, we restored services gradually, validating stability at each stage." During recovery Microsoft also said, quoted directly, "capacity has not yet fully returned to baseline." (<a href="https://www.nbcnews.com/tech/tech-news/live-blog/microsoft-outage-outlook-teams-updates-fix-rcna609118">NBC News</a>; <a href="https://www.cnn.com/2026/11/12/business/live-news/microsoft-global-outage-intl-hnk">CNN</a>)
+                <li>A disaster can also be a bad software update. In July 2024, a faulty CrowdStrike security update crashed Windows computers around the world. In Microsoft's words, quoted directly: "We currently estimate that CrowdStrike’s update affected 8.5 million Windows devices, or less than one percent of all Windows machines." (<a href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/" target="_blank" rel="noopener noreferrer">Microsoft, July 20, 2024<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Or a cloud service you depend on. On November 12 and 13, 2026, Outlook went down and parts of Teams and other Microsoft 365 services were disrupted around the world, hitting businesses, governments, courts, and police departments. Microsoft's explanation, quoted directly: "The incident was introduced by an issue during an earlier network capacity upgrade that surfaced following a recent network change." Recovery was slow because of the load. Microsoft said, quoted directly: "Given the scale of demand, we restored services gradually, validating stability at each stage." During recovery Microsoft also said, quoted directly, "capacity has not yet fully returned to baseline." (<a href="https://www.nbcnews.com/tech/tech-news/live-blog/microsoft-outage-outlook-teams-updates-fix-rcna609118" target="_blank" rel="noopener noreferrer">NBC News<span class="sr-only">, opens in a new tab</span></a>; <a href="https://www.cnn.com/2026/11/12/business/live-news/microsoft-global-outage-intl-hnk" target="_blank" rel="noopener noreferrer">CNN<span class="sr-only">, opens in a new tab</span></a>)
                     <ul>
                         <li>What this means for your plan: a disaster recovery plan needs to cover capacity, not just backups. If your main system fails, can your backup systems handle the full load? And when service comes back, can it handle everyone reconnecting at once?</li>
                         <li>If you rely on one cloud provider for email and chat, you need a backup way to communicate (see the backup communication plan in <a href="/AdvInfoSec/cert.html">CERT/CSIRT</a>)</li>
@@ -74,7 +74,7 @@ layout: AdvSec
                     <li>How long does that medium last?</li>
                     <li>How long do you need to keep your backup?</li>
                     <li>How is it protected/encrypted?
-                        <ul><li>CISA, quoted directly: "Maintain offline, encrypted backups of critical data, and regularly test the availability and integrity of backups in a disaster recovery scenario." CISA explains why, quoted directly: "It is important that backups are maintained offline, as many ransomware variants attempt to find and subsequently delete or encrypt accessible backups to make restoration impossible unless the ransom is paid." (<a href="https://www.cisa.gov/stopransomware/ransomware-guide">CISA #StopRansomware Guide</a>)</li></ul>
+                        <ul><li>CISA, quoted directly: "Maintain offline, encrypted backups of critical data, and regularly test the availability and integrity of backups in a disaster recovery scenario." CISA explains why, quoted directly: "It is important that backups are maintained offline, as many ransomware variants attempt to find and subsequently delete or encrypt accessible backups to make restoration impossible unless the ransom is paid." (<a href="https://www.cisa.gov/stopransomware/ransomware-guide" target="_blank" rel="noopener noreferrer">CISA #StopRansomware Guide<span class="sr-only">, opens in a new tab</span></a>)</li></ul>
                     </li>
                     <li>Who has access?</li>
                     <li>How is it verified and tested?</li>
@@ -88,11 +88,11 @@ layout: AdvSec
         </ul>
         <li>Prioritizing: which systems come back first?</li>
         <ul>
-            <li>Business impact analysis (BIA), NIST's definition quoted directly: "Process of analyzing operational functions and the effect that a disruption might have on them" (<a href="https://csrc.nist.gov/glossary/term/business_impact_analysis">NIST glossary</a>)</li>
-            <li>Recovery time objective (RTO), NIST's definition quoted directly: "The overall length of time an information system’s components can be in the recovery phase before negatively impacting the organization’s mission or mission/business processes." In plain words: how long can this system be down? (<a href="https://csrc.nist.gov/glossary/term/recovery_time_objective">NIST glossary</a>)</li>
-            <li>Recovery point objective (RPO), NIST's definition quoted directly: "The point in time to which data must be recovered after an outage." In plain words: how much work can you afford to lose? This is the same idea as backing up as often as you're willing to redo work. (<a href="https://csrc.nist.gov/glossary/term/recovery_point_objective">NIST glossary</a>)</li>
+            <li>Business impact analysis (BIA), NIST's definition quoted directly: "Process of analyzing operational functions and the effect that a disruption might have on them" (<a href="https://csrc.nist.gov/glossary/term/business_impact_analysis" target="_blank" rel="noopener noreferrer">NIST glossary<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>Recovery time objective (RTO), NIST's definition quoted directly: "The overall length of time an information system’s components can be in the recovery phase before negatively impacting the organization’s mission or mission/business processes." In plain words: how long can this system be down? (<a href="https://csrc.nist.gov/glossary/term/recovery_time_objective" target="_blank" rel="noopener noreferrer">NIST glossary<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>Recovery point objective (RPO), NIST's definition quoted directly: "The point in time to which data must be recovered after an outage." In plain words: how much work can you afford to lose? This is the same idea as backing up as often as you're willing to redo work. (<a href="https://csrc.nist.gov/glossary/term/recovery_point_objective" target="_blank" rel="noopener noreferrer">NIST glossary<span class="sr-only">, opens in a new tab</span></a>)</li>
             <li>The systems with the shortest RTO and RPO get the most attention and money in the plan</li>
-            <li>NIST's full guide: <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems</a></li>
+            <li>NIST's full guide: <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
         <li><b>Note: We can have issues if everything isn't documented well and the person/people who made the agreements and plans aren't there or forget to pass along the message</b></li>
         <li>People</li> 
@@ -105,7 +105,7 @@ layout: AdvSec
         </ul>
         <li>Business Continuity planning</li> 
         <ul>
-            <li> <a href="https://web.archive.org/web/20220421151228/https://www.ready.gov/business-continuity-plan"> Read an example of how to do a Business Continuity Plan here</a></li>
+            <li> <a href="https://web.archive.org/web/20220421151228/https://www.ready.gov/business-continuity-plan" target="_blank" rel="noopener noreferrer"> Read an example of how to do a Business Continuity Plan here<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
         <li>Testing</li> 
         <ul>
@@ -118,8 +118,8 @@ layout: AdvSec
         </ul>
         <li>Checklists</li>
         <ul>
-            <li> <a href="https://web.archive.org/web/20220120170010/http://www.cisco.com/en/US/technologies/collateral/tk869/tk769/white_paper_c11-453495.pdf">Example of Disaster Recovery Best practices from Cisco </a></li>
-            <li><a href="https://web.archive.org/web/20220421150822/https://www.ibm.com/docs/en/i/7.2?topic=procedures-disaster-action-checklist"> Example of Disaster Recovery Checklist from IBM</a></li>
+            <li> <a href="https://web.archive.org/web/20220120170010/http://www.cisco.com/en/US/technologies/collateral/tk869/tk769/white_paper_c11-453495.pdf" target="_blank" rel="noopener noreferrer">Example of Disaster Recovery Best practices from Cisco <span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20220421150822/https://www.ibm.com/docs/en/i/7.2?topic=procedures-disaster-action-checklist" target="_blank" rel="noopener noreferrer"> Example of Disaster Recovery Checklist from IBM<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
     </ul>   
 <!--Discussions and activities for the topic-->

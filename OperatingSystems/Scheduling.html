@@ -21,7 +21,7 @@ layout: opsys
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/OperatingSystems/CIS121 Week 5 Processor Scheduling.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/OperatingSystems/CIS121 Week 5 Processor Scheduling.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -44,7 +44,7 @@ layout: opsys
             <ul>
                 <li>Long-term: decides which jobs get loaded into memory, which controls the degree of multiprogramming</li>
                 <ul>
-                    <li>On a laptop it barely exists, since every app you open just runs. It lives on in job queues for supercomputers and the cloud, such as Slurm (<a href="https://slurm.schedmd.com/overview.html">Slurm Workload Manager: Overview</a>)</li>
+                    <li>On a laptop it barely exists, since every app you open just runs. It lives on in job queues for supercomputers and the cloud, such as Slurm (<a href="https://slurm.schedmd.com/overview.html" target="_blank" rel="noopener noreferrer">Slurm Workload Manager: Overview<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>Medium-term: moves processes out of memory and back again (swapping), covered in Week 11</li>
                 <li>Short-term: picks which ready process runs next on the CPU. This is what most of this week is about</li>
@@ -191,33 +191,33 @@ layout: opsys
             <ul>
                 <li>Divides the CPU between groups of users or apps, not just individual processes</li>
                 <li>Stops one group from hogging the system, and passes unused time to the others</li>
-                <li>Today on Linux, cgroups do this. They're how containers and cloud servers limit each customer's share of the CPU (<a href="https://docs.kernel.org/admin-guide/cgroup-v2.html">Linux kernel documentation: Control Group v2</a>)</li>
+                <li>Today on Linux, cgroups do this. They're how containers and cloud servers limit each customer's share of the CPU (<a href="https://docs.kernel.org/admin-guide/cgroup-v2.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Control Group v2<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>How Linux Schedules Today</li>
             <ul>
-                <li><strong>Historical note:</strong> from 2007 to 2023, Linux used the Completely Fair Scheduler (CFS). Still worth knowing because most textbooks and articles still describe it (<a href="https://docs.kernel.org/scheduler/sched-design-CFS.html">Linux kernel documentation: CFS Scheduler</a>)</li>
-                <li>Since 2023, Linux has used EEVDF (earliest eligible virtual deadline first) (<a href="https://docs.kernel.org/scheduler/sched-eevdf.html">Linux kernel documentation: EEVDF Scheduler</a>)</li>
+                <li><strong>Historical note:</strong> from 2007 to 2023, Linux used the Completely Fair Scheduler (CFS). Still worth knowing because most textbooks and articles still describe it (<a href="https://docs.kernel.org/scheduler/sched-design-CFS.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: CFS Scheduler<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Since 2023, Linux has used EEVDF (earliest eligible virtual deadline first) (<a href="https://docs.kernel.org/scheduler/sched-eevdf.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: EEVDF Scheduler<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Each task gets a fair share of the CPU, plus a "deadline" for its next turn</li>
                     <li>Tasks that need only short bursts, like interactive apps, get quick turns</li>
                 </ul>
-                <li>Since 2024, sched_ext lets custom schedulers be loaded into Linux, for things like gaming and big servers (<a href="https://docs.kernel.org/scheduler/sched-ext.html">Linux kernel documentation: Extensible Scheduler Class</a>)</li>
+                <li>Since 2024, sched_ext lets custom schedulers be loaded into Linux, for things like gaming and big servers (<a href="https://docs.kernel.org/scheduler/sched-ext.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Extensible Scheduler Class<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>How Windows and macOS Schedule</li>
             <ul>
-                <li>Windows: preemptive, with 32 priority levels (<a href="https://learn.microsoft.com/en-us/windows/win32/procthread/scheduling-priorities">Microsoft: Scheduling priorities</a>)</li>
+                <li>Windows: preemptive, with 32 priority levels (<a href="https://learn.microsoft.com/en-us/windows/win32/procthread/scheduling-priorities" target="_blank" rel="noopener noreferrer">Microsoft: Scheduling priorities<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
-                    <li>Gives a priority boost to the app you're using, and to threads that just finished waiting (<a href="https://learn.microsoft.com/en-us/windows/win32/procthread/priority-boosts">Microsoft: Priority boosts</a>)</li>
-                    <li>Task Manager's Efficiency mode lowers an app's priority and can move it to power-saving cores (<a href="https://devblogs.microsoft.com/performance-diagnostics/reduce-process-interference-with-task-manager-efficiency-mode/">Microsoft: Task Manager Efficiency mode</a>)</li>
+                    <li>Gives a priority boost to the app you're using, and to threads that just finished waiting (<a href="https://learn.microsoft.com/en-us/windows/win32/procthread/priority-boosts" target="_blank" rel="noopener noreferrer">Microsoft: Priority boosts<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Task Manager's Efficiency mode lowers an app's priority and can move it to power-saving cores (<a href="https://devblogs.microsoft.com/performance-diagnostics/reduce-process-interference-with-task-manager-efficiency-mode/" target="_blank" rel="noopener noreferrer">Microsoft: Task Manager Efficiency mode<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
-                <li>macOS: apps label their work with a quality of service level, such as user-interactive or background (<a href="https://developer.apple.com/library/archive/documentation/Performance/Conceptual/power_efficiency_guidelines_osx/PrioritizeWorkAtTheTaskLevel.html">Apple: Prioritize work at the task level</a>)</li>
+                <li>macOS: apps label their work with a quality of service level, such as user-interactive or background (<a href="https://developer.apple.com/library/archive/documentation/Performance/Conceptual/power_efficiency_guidelines_osx/PrioritizeWorkAtTheTaskLevel.html" target="_blank" rel="noopener noreferrer">Apple: Prioritize work at the task level<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>The system uses that label to pick performance or efficiency cores</li>
                 </ul>
             </ul>
         <li>Priorities You Can See</li>
             <ul>
-                <li>Linux: nice starts a program with a different priority, and renice changes a running one (Week 2) (<a href="https://man7.org/linux/man-pages/man1/nice.1.html">Linux manual page: nice</a>)</li>
+                <li>Linux: nice starts a program with a different priority, and renice changes a running one (Week 2) (<a href="https://man7.org/linux/man-pages/man1/nice.1.html" target="_blank" rel="noopener noreferrer">Linux manual page: nice<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Example: nice -n 10 starts a big job at a lower priority, so it doesn't slow down your desktop</li>
                 </ul>
@@ -256,8 +256,8 @@ layout: opsys
             </ul>
         <li>Real-Time on Linux</li>
             <ul>
-                <li>SCHED_DEADLINE lets Linux tasks use earliest deadline first (<a href="https://docs.kernel.org/scheduler/sched-deadline.html">Linux kernel documentation: Deadline Task Scheduling</a>)</li>
-                <li>Since late 2024 (Linux 6.12), real-time support called PREEMPT_RT has been part of the main Linux kernel (<a href="https://docs.kernel.org/core-api/real-time/index.html">Linux kernel documentation: Real-time preemption</a>)</li>
+                <li>SCHED_DEADLINE lets Linux tasks use earliest deadline first (<a href="https://docs.kernel.org/scheduler/sched-deadline.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Deadline Task Scheduling<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Since late 2024 (Linux 6.12), real-time support called PREEMPT_RT has been part of the main Linux kernel (<a href="https://docs.kernel.org/core-api/real-time/index.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Real-time preemption<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>It keeps delays very short, for things like audio, robotics, and factory machines</li>
                 </ul>

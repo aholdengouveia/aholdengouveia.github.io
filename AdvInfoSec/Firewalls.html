@@ -20,7 +20,7 @@ layout: AdvSec
 </div>
 <!--Download PowerPoint-->
 <p>
-    <a href="/AdvInfoSec/CIS215 Week 7 - Firewalls.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/AdvInfoSec/CIS215 Week 7 - Firewalls.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 
 <!--Outline Of lecture notes/powerpoint for the topic-->
@@ -35,10 +35,10 @@ layout: AdvSec
         <li>How are firewalls different on different operating systems?</li>
             <ul>
                 <li>Different Operating Systems use different types of firewalls and have different ways to interact with the firewall</li>
-                <li>Some examples include: <a href="https://help.ubuntu.com/community/UFW">UFW</a> (Ubuntu) <a href="https://firewalld.org/">Firewalld</a> (Red Hat) and <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/">Windows Defender Firewall</a> (Microsoft)</li>
-                <li>macOS has a built-in firewall too, turned on in System Settings (<a href="https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac">Apple Support</a>)</li>
-                <li>Firewalld is also used on CentOS Stream. The newest version, CentOS Stream 10, reaches end of life May 31, 2030 (<a href="https://www.centos.org/download/">CentOS download page</a>)</li>
-                <li>Underneath, most Linux firewalls rely on the kernel's packet filtering. The newer framework is <a href="https://wiki.nftables.org/wiki-nftables/index.php/Main_Page">nftables</a>; its wiki has a guide for "Moving from iptables to nftables" and lists the older tools as "Legacy xtables tools"</li>
+                <li>Some examples include: <a href="https://help.ubuntu.com/community/UFW" target="_blank" rel="noopener noreferrer">UFW<span class="sr-only">, opens in a new tab</span></a> (Ubuntu) <a href="https://firewalld.org/" target="_blank" rel="noopener noreferrer">Firewalld<span class="sr-only">, opens in a new tab</span></a> (Red Hat) and <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/" target="_blank" rel="noopener noreferrer">Windows Defender Firewall<span class="sr-only">, opens in a new tab</span></a> (Microsoft)</li>
+                <li>macOS has a built-in firewall too, turned on in System Settings (<a href="https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac" target="_blank" rel="noopener noreferrer">Apple Support<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Firewalld is also used on CentOS Stream. The newest version, CentOS Stream 10, reaches end of life May 31, 2030 (<a href="https://www.centos.org/download/" target="_blank" rel="noopener noreferrer">CentOS download page<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Underneath, most Linux firewalls rely on the kernel's packet filtering. The newer framework is <a href="https://wiki.nftables.org/wiki-nftables/index.php/Main_Page" target="_blank" rel="noopener noreferrer">nftables<span class="sr-only">, opens in a new tab</span></a>; its wiki has a guide for "Moving from iptables to nftables" and lists the older tools as "Legacy xtables tools"</li>
             </ul>
         <li>What kinds of firewalls are there and how do we sort them?</li>
             <ul>
@@ -46,22 +46,22 @@ layout: AdvSec
                 <li>Stateful vs Stateless</li>
                 <li>Network vs Host</li>
                 <li>Static vs Dynamic</li>
-                <li>Web application firewalls (WAF) protect websites from attacks like the ones in <a href="/AdvInfoSec/WebExploits.html">Web Exploitation</a>. "ModSecurity is the standard open-source web application firewall (WAF) engine" (<a href="https://owasp.org/www-project-modsecurity/">OWASP ModSecurity</a>). <a href="https://coraza.io/">OWASP Coraza</a> is a newer open source WAF.</li>
-                <li>Cloud firewalls: in AWS, "A security group controls the traffic that is allowed to reach and leave the resources that it is associated with" (<a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html">AWS documentation</a>)</li>
+                <li>Web application firewalls (WAF) protect websites from attacks like the ones in <a href="/AdvInfoSec/WebExploits.html">Web Exploitation</a>. "ModSecurity is the standard open-source web application firewall (WAF) engine" (<a href="https://owasp.org/www-project-modsecurity/" target="_blank" rel="noopener noreferrer">OWASP ModSecurity<span class="sr-only">, opens in a new tab</span></a>). <a href="https://coraza.io/" target="_blank" rel="noopener noreferrer">OWASP Coraza<span class="sr-only">, opens in a new tab</span></a> is a newer open source WAF.</li>
+                <li>Cloud firewalls: in AWS, "A security group controls the traffic that is allowed to reach and leave the resources that it is associated with" (<a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html" target="_blank" rel="noopener noreferrer">AWS documentation<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Rule order</li>
             <ul>
-                <li>Firewalls check rules in order, and the first rule that matches decides what happens. UFW's manual says "The rules are listed in the order they are evaluated by the kernel, and the first match wins." (<a href="https://manpages.ubuntu.com/manpages/noble/en/man8/ufw.8.html">ufw manual</a>)</li>
+                <li>Firewalls check rules in order, and the first rule that matches decides what happens. UFW's manual says "The rules are listed in the order they are evaluated by the kernel, and the first match wins." (<a href="https://manpages.ubuntu.com/manpages/noble/en/man8/ufw.8.html" target="_blank" rel="noopener noreferrer">ufw manual<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>So a broad allow rule placed above a deny rule makes the deny rule useless, because traffic never reaches it</li>
                 <li>Not every firewall uses first match wins:
                     <ul>
-                        <li>pf (OpenBSD, also used in pfSense): "For block and pass, the last matching rule decides what action is taken," unless a rule uses the <code>quick</code> option, which makes "evaluation of subsequent rules" stop at that rule (<a href="https://man.openbsd.org/pf.conf">pf.conf manual</a>)</li>
-                        <li>Windows Firewall doesn't go by order. Microsoft says "Explicit block rules take precedence over any conflicting allow rules" and "More specific rules take precedence over less specific rules, except if there are explicit block rules" (<a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules">Microsoft, Windows Firewall rules</a>)</li>
-                        <li>AWS network ACLs are first match by number: "Rules are evaluated starting with the lowest numbered rule. As soon as a rule matches traffic, it's applied regardless of any higher-numbered rule that might contradict it" (<a href="https://docs.aws.amazon.com/vpc/latest/userguide/nacl-rules.html">AWS documentation</a>)</li>
-                        <li>AWS security groups have no order at all, because "You can specify allow rules, but not deny rules" (<a href="https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html">AWS documentation</a>)</li>
+                        <li>pf (OpenBSD, also used in pfSense): "For block and pass, the last matching rule decides what action is taken," unless a rule uses the <code>quick</code> option, which makes "evaluation of subsequent rules" stop at that rule (<a href="https://man.openbsd.org/pf.conf" target="_blank" rel="noopener noreferrer">pf.conf manual<span class="sr-only">, opens in a new tab</span></a>)</li>
+                        <li>Windows Firewall doesn't go by order. Microsoft says "Explicit block rules take precedence over any conflicting allow rules" and "More specific rules take precedence over less specific rules, except if there are explicit block rules" (<a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules" target="_blank" rel="noopener noreferrer">Microsoft, Windows Firewall rules<span class="sr-only">, opens in a new tab</span></a>)</li>
+                        <li>AWS network ACLs are first match by number: "Rules are evaluated starting with the lowest numbered rule. As soon as a rule matches traffic, it's applied regardless of any higher-numbered rule that might contradict it" (<a href="https://docs.aws.amazon.com/vpc/latest/userguide/nacl-rules.html" target="_blank" rel="noopener noreferrer">AWS documentation<span class="sr-only">, opens in a new tab</span></a>)</li>
+                        <li>AWS security groups have no order at all, because "You can specify allow rules, but not deny rules" (<a href="https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html" target="_blank" rel="noopener noreferrer">AWS documentation<span class="sr-only">, opens in a new tab</span></a>)</li>
                     </ul>
                 </li>
-                <li>NIST notes that "Some vendors have restrictions or suggestions on the order of the rules in a ruleset" (<a href="https://csrc.nist.gov/pubs/sp/800/41/r1/final">NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy</a>), so check the documentation for the firewall you're using</li>
+                <li>NIST notes that "Some vendors have restrictions or suggestions on the order of the rules in a ruleset" (<a href="https://csrc.nist.gov/pubs/sp/800/41/r1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy<span class="sr-only">, opens in a new tab</span></a>), so check the documentation for the firewall you're using</li>
             </ul>
         <li>Allow all vs deny all</li>
             <ul>
@@ -79,7 +79,7 @@ layout: AdvSec
                         <li>Needs less hands-on watching</li>
                         <li>Used in places where you don't need as much protection such as small businesses</li>
                     </ul>
-                <li>What NIST recommends: "Generally, firewalls should block all inbound and outbound traffic that has not been expressly permitted by the firewall policy" and "deny by default is a more secure approach than permitting all traffic that is not explicitly forbidden" (<a href="https://csrc.nist.gov/pubs/sp/800/41/r1/final">NIST SP 800-41 Rev. 1</a>). What is recommended and what actually happens in real life commonly differ, because the world isn't ideal: time, money, staff, and old systems all get in the way.</li>
+                <li>What NIST recommends: "Generally, firewalls should block all inbound and outbound traffic that has not been expressly permitted by the firewall policy" and "deny by default is a more secure approach than permitting all traffic that is not explicitly forbidden" (<a href="https://csrc.nist.gov/pubs/sp/800/41/r1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-41 Rev. 1<span class="sr-only">, opens in a new tab</span></a>). What is recommended and what actually happens in real life commonly differ, because the world isn't ideal: time, money, staff, and old systems all get in the way.</li>
             </ul>
         <li>What firewalls are NOT good at</li>
             <ul>

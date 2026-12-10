@@ -21,7 +21,7 @@ layout: opsys
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/OperatingSystems/CIS121 Week 3 Performance and Processor Design.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/OperatingSystems/CIS121 Week 3 Performance and Processor Design.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -38,7 +38,7 @@ layout: opsys
                 <li><strong>Historical note:</strong> for years, clock speed (GHz) was the number everyone compared. Still worth knowing because it's still printed on every spec sheet</li>
                 <li>Today, speed also depends on:</li>
                 <ul>
-                    <li>How many cores there are, and how much work each clock tick gets done (<a href="https://www.ibm.com/think/topics/central-processing-unit">IBM: What is a CPU?</a>)</li>
+                    <li>How many cores there are, and how much work each clock tick gets done (<a href="https://www.ibm.com/think/topics/central-processing-unit" target="_blank" rel="noopener noreferrer">IBM: What is a CPU?<span class="sr-only">, opens in a new tab</span></a>)</li>
                     <li>Cache: small, very fast memory right on the processor</li>
                     <li>Memory and storage: for many tasks, an SSD makes a bigger difference than a faster processor</li>
                     <li>Heat: chips slow themselves down when they get too hot (thermal throttling)</li>
@@ -134,15 +134,15 @@ layout: opsys
             <ul>
                 <li>Run a standard program and time it, so systems can be compared fairly</li>
                 <li>A good benchmark gives nearly the same result each run, and matches what you'll actually use the system for</li>
-                <li>Industry standards: SPEC for processors and servers, and TPC for databases (<a href="https://www.spec.org/">SPEC</a>)</li>
-                <li>Ones you may see in reviews: Geekbench, Cinebench, and 3DMark (<a href="https://www.3dmark.com/">3DMark</a>)</li>
-                <li>On Linux: the free Phoronix Test Suite (<a href="https://www.phoronix-test-suite.com/">Phoronix Test Suite</a>)</li>
+                <li>Industry standards: SPEC for processors and servers, and TPC for databases (<a href="https://www.spec.org/" target="_blank" rel="noopener noreferrer">SPEC<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Ones you may see in reviews: Geekbench, Cinebench, and 3DMark (<a href="https://www.3dmark.com/" target="_blank" rel="noopener noreferrer">3DMark<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>On Linux: the free Phoronix Test Suite (<a href="https://www.phoronix-test-suite.com/" target="_blank" rel="noopener noreferrer">Phoronix Test Suite<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Can You Trust a Benchmark?</li>
             <ul>
                 <li>Some companies have tuned devices to score higher on benchmarks than in normal use</li>
                 <ul>
-                    <li>In 2026, UL, the maker of 3DMark, delisted the RedMagic 11 Pro phones. They spotted the benchmark app by name and scored up to 24% higher (<a href="https://benchmarks.ul.com/news/3dmark-delisting-of-redmagic-11-pro-phones">UL: 3DMark delisting of REDMAGIC 11 Pro phones</a>)</li>
+                    <li>In 2026, UL, the maker of 3DMark, delisted the RedMagic 11 Pro phones. They spotted the benchmark app by name and scored up to 24% higher (<a href="https://benchmarks.ul.com/news/3dmark-delisting-of-redmagic-11-pro-phones" target="_blank" rel="noopener noreferrer">UL: 3DMark delisting of REDMAGIC 11 Pro phones<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>Ask who ran the test, and why</li>
                 <li>Check whether real-world tests agree with the benchmark score</li>
@@ -152,15 +152,15 @@ layout: opsys
                 <li>Monitoring finds slow spots that administrators and developers can fix</li>
                 <li>Software monitors</li>
                 <ul>
-                    <li>Windows: Task Manager, Resource Monitor, and Performance Monitor (<a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/perfmon">Microsoft: perfmon</a>)</li>
-                    <li>macOS: Activity Monitor (<a href="https://support.apple.com/guide/activity-monitor/welcome/mac">Apple: Activity Monitor User Guide</a>)</li>
-                    <li>Linux: top, htop, free (memory), vmstat, iostat (drives), and the /proc folder (<a href="https://man7.org/linux/man-pages/man8/vmstat.8.html">Linux manual page: vmstat</a>)</li>
+                    <li>Windows: Task Manager, Resource Monitor, and Performance Monitor (<a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/perfmon" target="_blank" rel="noopener noreferrer">Microsoft: perfmon<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>macOS: Activity Monitor (<a href="https://support.apple.com/guide/activity-monitor/welcome/mac" target="_blank" rel="noopener noreferrer">Apple: Activity Monitor User Guide<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Linux: top, htop, free (memory), vmstat, iostat (drives), and the /proc folder (<a href="https://man7.org/linux/man-pages/man8/vmstat.8.html" target="_blank" rel="noopener noreferrer">Linux manual page: vmstat<span class="sr-only">, opens in a new tab</span></a>)</li>
                     <li>Monitors use resources themselves, so they can change the results slightly</li>
                 </ul>
                 <li>Hardware monitors</li>
                 <ul>
                     <li>Counters built into the processor record events like cache misses</li>
-                    <li>On Linux, the perf tool reads them (<a href="https://perfwiki.github.io/">perf wiki</a>)</li>
+                    <li>On Linux, the perf tool reads them (<a href="https://perfwiki.github.io/" target="_blank" rel="noopener noreferrer">perf wiki<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
             </ul>
         <li>Bottlenecks and Saturation</li>
@@ -183,7 +183,7 @@ layout: opsys
                 <li>Feedback loop: information about how busy the system is changes where new work goes</li>
                 <li>Negative feedback pushes things back toward balance (negative doesn't mean bad)</li>
                 <ul>
-                    <li>Like a maps app: when one road jams up, it sends drivers another way, so the jam doesn't get worse (<a href="https://blog.google/products-and-platforms/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/">Google: How AI helps predict traffic and determine routes</a>)</li>
+                    <li>Like a maps app: when one road jams up, it sends drivers another way, so the jam doesn't get worse (<a href="https://blog.google/products-and-platforms/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/" target="_blank" rel="noopener noreferrer">Google: How AI helps predict traffic and determine routes<span class="sr-only">, opens in a new tab</span></a>)</li>
                     <li>In a computer: when one server's line is long, new work goes to a less busy one</li>
                 </ul>
                 <li>Positive feedback pushes things further the same way, and can be misleading</li>
@@ -197,7 +197,7 @@ layout: opsys
                 <li>An instruction set is the list of basic commands a processor understands, such as add, compare, or load from memory</li>
                 <li>Programs are translated (compiled) into machine code: the 1s and 0s for one instruction set</li>
                 <li>The two big families today are x86 and ARM</li>
-                <li>An operating system has to be built separately for each one. That's why Linux distros offer x86 (amd64) and ARM (arm64) versions (<a href="https://www.debian.org/ports/">Debian: Ports</a>)</li>
+                <li>An operating system has to be built separately for each one. That's why Linux distros offer x86 (amd64) and ARM (arm64) versions (<a href="https://www.debian.org/ports/" target="_blank" rel="noopener noreferrer">Debian: Ports<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>CISC and RISC</li>
             <ul>
@@ -207,7 +207,7 @@ layout: opsys
                 </ul>
                 <li>RISC (reduced instruction set computer): fewer, simpler instructions that each run very fast</li>
                 <ul>
-                    <li>ARM and RISC-V processors (<a href="https://www.arm.com/architecture/cpu">Arm: CPU architecture</a>)</li>
+                    <li>ARM and RISC-V processors (<a href="https://www.arm.com/architecture/cpu" target="_blank" rel="noopener noreferrer">Arm: CPU architecture<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>The line has blurred: modern x86 chips break complex instructions into simpler, RISC-like steps inside</li>
             </ul>
@@ -219,19 +219,19 @@ layout: opsys
         <li>Processors Today</li>
             <ul>
                 <li>x86-64 (Intel and AMD): most Windows PCs, older Macs, and many servers</li>
-                <li>ARM: almost every phone and tablet, Apple silicon Macs, Windows on ARM laptops, and cloud servers like AWS Graviton (<a href="https://aws.amazon.com/ec2/graviton/">AWS Graviton</a>)</li>
+                <li>ARM: almost every phone and tablet, Apple silicon Macs, Windows on ARM laptops, and cloud servers like AWS Graviton (<a href="https://aws.amazon.com/ec2/graviton/" target="_blank" rel="noopener noreferrer">AWS Graviton<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Known for good performance per watt, which means long battery life</li>
                 </ul>
-                <li>RISC-V: an open design anyone can use without paying license fees, growing especially in small and embedded devices (<a href="https://riscv.org/about/">RISC-V International: About RISC-V</a>)</li>
+                <li>RISC-V: an open design anyone can use without paying license fees, growing especially in small and embedded devices (<a href="https://riscv.org/about/" target="_blank" rel="noopener noreferrer">RISC-V International: About RISC-V<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Why Programs Don't Just Swap Between ARM and x86</li>
             <ul>
                 <li>A program's machine code is written for one instruction set, like a recipe in a language the cook can't read</li>
                 <li>Ways around it:</li>
                 <ul>
-                    <li>Translation (emulation): Rosetta 2 on Macs, and Prism on Windows. Works for most apps, but can be slower (<a href="https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation">Microsoft: How emulation works on Arm</a>)</li>
-                    <li>Apps built for both: Apple's Universal apps (<a href="https://support.apple.com/en-us/102527">Apple: Using Intel-based apps on a Mac with Apple silicon</a>)</li>
+                    <li>Translation (emulation): Rosetta 2 on Macs, and Prism on Windows. Works for most apps, but can be slower (<a href="https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation" target="_blank" rel="noopener noreferrer">Microsoft: How emulation works on Arm<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Apps built for both: Apple's Universal apps (<a href="https://support.apple.com/en-us/102527" target="_blank" rel="noopener noreferrer">Apple: Using Intel-based apps on a Mac with Apple silicon<span class="sr-only">, opens in a new tab</span></a>)</li>
                     <li>Rebuild the program for each type: Linux distros offer separate packages</li>
                 </ul>
                 <li>Web apps, and programs in languages like Python and Java, run anywhere, because the browser or the language translates for them</li>
@@ -239,8 +239,8 @@ layout: opsys
             </ul>
         <li>Beyond the CPU</li>
             <ul>
-                <li>GPUs (graphics processing units): thousands of small cores, built for graphics and now also used for AI (<a href="https://www.ibm.com/think/topics/gpu">IBM: What is a GPU?</a>)</li>
-                <li>NPUs (neural processing units): chips built for AI tasks, now in many laptops and phones (<a href="https://learn.microsoft.com/en-us/windows/ai/npu-devices/">Microsoft: Copilot+ PCs developer guide</a>)</li>
+                <li>GPUs (graphics processing units): thousands of small cores, built for graphics and now also used for AI (<a href="https://www.ibm.com/think/topics/gpu" target="_blank" rel="noopener noreferrer">IBM: What is a GPU?<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>NPUs (neural processing units): chips built for AI tasks, now in many laptops and phones (<a href="https://learn.microsoft.com/en-us/windows/ai/npu-devices/" target="_blank" rel="noopener noreferrer">Microsoft: Copilot+ PCs developer guide<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Windows Copilot+ PCs require one, and Apple calls theirs the Neural Engine</li>
                 </ul>

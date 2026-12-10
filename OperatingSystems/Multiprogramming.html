@@ -21,7 +21,7 @@ layout: opsys
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/OperatingSystems/CIS121 Week 4 Multiprogramming.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/OperatingSystems/CIS121 Week 4 Multiprogramming.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -84,14 +84,14 @@ layout: opsys
                 <li>Socket: a physical processor chip. Most laptops and phones have one, and big servers may have two or more</li>
                 <li>Core: a complete processor inside the chip. Phones have 6 to 8, and server chips can have over 100</li>
                 <li>Logical processor: what the OS sees. With hyper-threading, each core shows up as two</li>
-                <li>Check yours: Task Manager, Performance, CPU on Windows, or lscpu and nproc on Linux (<a href="https://man7.org/linux/man-pages/man1/lscpu.1.html">Linux manual page: lscpu</a>)</li>
+                <li>Check yours: Task Manager, Performance, CPU on Windows, or lscpu and nproc on Linux (<a href="https://man7.org/linux/man-pages/man1/lscpu.1.html" target="_blank" rel="noopener noreferrer">Linux manual page: lscpu<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Flynn's Categories</li>
             <ul>
                 <li>Flynn's categories sort computers by how many instructions and how much data they handle at once</li>
                 <ul>
                     <li>SISD: one instruction on one piece of data. A classic single-core processor</li>
-                    <li>SIMD: the same instruction on lots of data at once. Built into every modern CPU, and how GPUs work (<a href="https://www.arm.com/technologies/neon">Arm: Neon</a>)</li>
+                    <li>SIMD: the same instruction on lots of data at once. Built into every modern CPU, and how GPUs work (<a href="https://www.arm.com/technologies/neon" target="_blank" rel="noopener noreferrer">Arm: Neon<span class="sr-only">, opens in a new tab</span></a>)</li>
                     <li>MISD: several instructions on the same data. Rarely used</li>
                     <li>MIMD: different instructions on different data. Any multi-core processor</li>
                 </ul>
@@ -134,7 +134,7 @@ layout: opsys
                 <li>Primary/secondary: one processor runs the OS, and the others only run user programs</li>
                 <ul>
                     <li>Simple, but if the primary fails, everything stops</li>
-                    <li>You may hear this called master/slave. We use primary/secondary instead, because the old terms come from slavery and can make people feel unwelcome, and the new terms describe the job just as clearly. The Linux kernel and many other projects have made the same change (<a href="https://docs.kernel.org/process/coding-style.html">Linux kernel coding style: inclusive terminology</a>)</li>
+                    <li>You may hear this called master/slave. We use primary/secondary instead, because the old terms come from slavery and can make people feel unwelcome, and the new terms describe the job just as clearly. The Linux kernel and many other projects have made the same change (<a href="https://docs.kernel.org/process/coding-style.html" target="_blank" rel="noopener noreferrer">Linux kernel coding style: inclusive terminology<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>Separate kernels: each processor runs its own copy of the OS. A failure only affects that processor</li>
                 <li>Symmetric: all processors share the OS and the work. The most fault tolerant, but it needs mutual exclusion</li>
@@ -155,7 +155,7 @@ layout: opsys
             <ul>
                 <li>Each node has a few processors and its own local memory</li>
                 <li>Local memory is faster than memory on another node, and NUMA scales to bigger systems than UMA</li>
-                <li>Big servers today are NUMA. On Linux, lscpu or numactl --hardware shows the nodes (<a href="https://docs.kernel.org/mm/numa.html">Linux kernel documentation: What is NUMA?</a>)</li>
+                <li>Big servers today are NUMA. On Linux, lscpu or numactl --hardware shows the nodes (<a href="https://docs.kernel.org/mm/numa.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: What is NUMA?<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Other Memory Designs</li>
             <ul>
@@ -171,15 +171,15 @@ layout: opsys
                     <li>Processor affinity: keep a process on the same core, because its data is already in that core's cache</li>
                 </ul>
                 <li>Simple approaches use one shared line for all processors. Smarter ones keep related processes together</li>
-                <li>Linux gives each core its own run queue (<a href="https://docs.kernel.org/scheduler/index.html">Linux kernel documentation: Scheduler</a>)</li>
-                <li>You can pin a program to certain cores: Set affinity in Task Manager's Details tab, or taskset on Linux (<a href="https://man7.org/linux/man-pages/man1/taskset.1.html">Linux manual page: taskset</a>)</li>
+                <li>Linux gives each core its own run queue (<a href="https://docs.kernel.org/scheduler/index.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: Scheduler<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>You can pin a program to certain cores: Set affinity in Task Manager's Details tab, or taskset on Linux (<a href="https://man7.org/linux/man-pages/man1/taskset.1.html" target="_blank" rel="noopener noreferrer">Linux manual page: taskset<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Scheduling on Mixed Cores</li>
             <ul>
                 <li>Many chips mix performance cores and efficiency cores (Week 3)</li>
                 <li>The OS sends demanding work to performance cores, and background work to efficiency cores</li>
                 <ul>
-                    <li>Intel's Thread Director gives the OS hints about each thread (<a href="https://www.intel.com/content/www/us/en/gaming/resources/how-hybrid-design-works.html">Intel: How Intel Core processors work</a>)</li>
+                    <li>Intel's Thread Director gives the OS hints about each thread (<a href="https://www.intel.com/content/www/us/en/gaming/resources/how-hybrid-design-works.html" target="_blank" rel="noopener noreferrer">Intel: How Intel Core processors work<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>This saves battery while keeping what you're using fast</li>
             </ul>

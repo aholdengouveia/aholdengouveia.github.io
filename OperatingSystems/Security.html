@@ -21,7 +21,7 @@ layout: opsys
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/OperatingSystems/CIS121 Week 12 Security.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/OperatingSystems/CIS121 Week 12 Security.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -64,7 +64,7 @@ layout: opsys
             </ul>
         <li>Passwords Today</li>
             <ul>
-                <li>Current NIST guidance for passwords: (<a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B: Authentication and Authenticator Management</a>)</li>
+                <li>Current NIST guidance for passwords: (<a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener noreferrer">NIST SP 800-63B: Authentication and Authenticator Management<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Length matters most: at least 15 characters when a password is the only factor</li>
                     <li>No forced mixes of symbols and numbers, and no forced changes every few months</li>
@@ -81,15 +81,15 @@ layout: opsys
                     <li>Authenticator apps and push approvals</li>
                     <li>Security keys and passkeys: built to resist phishing</li>
                 </ul>
-                <li>Weakness: MFA fatigue. In 2022, an attacker kept sending login approvals to an Uber contractor until one was accepted (<a href="https://www.uber.com/newsroom/security-update/">Uber: Security update (September 2022)</a>)</li>
+                <li>Weakness: MFA fatigue. In 2022, an attacker kept sending login approvals to an Uber contractor until one was accepted (<a href="https://www.uber.com/newsroom/security-update/" target="_blank" rel="noopener noreferrer">Uber: Security update (September 2022)<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
-                    <li>Number matching, where you type the number shown on screen, makes this much harder (<a href="https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-number-match">Microsoft: How number matching works in MFA</a>)</li>
+                    <li>Number matching, where you type the number shown on screen, makes this much harder (<a href="https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-number-match" target="_blank" rel="noopener noreferrer">Microsoft: How number matching works in MFA<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li><strong>Historical note:</strong> key-fob code generators like RSA SecurID were common at work. Still worth knowing because many companies still use them</li>
             </ul>
         <li>Passkeys and Biometrics</li>
             <ul>
-                <li>Passkeys replace passwords with a key stored on your device, unlocked with your face, fingerprint, or PIN (<a href="https://fidoalliance.org/passkeys/">FIDO Alliance: Passkeys</a>)</li>
+                <li>Passkeys replace passwords with a key stored on your device, unlocked with your face, fingerprint, or PIN (<a href="https://fidoalliance.org/passkeys/" target="_blank" rel="noopener noreferrer">FIDO Alliance: Passkeys<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Nothing to type, so nothing to phish</li>
                 </ul>
@@ -127,17 +127,17 @@ layout: opsys
             <ul>
                 <li>An access control list (ACL) gives finer control, such as letting one extra person read a file</li>
                 <ul>
-                    <li>Linux: getfacl shows them, and setfacl changes them (<a href="https://man7.org/linux/man-pages/man1/getfacl.1.html">Linux manual page: getfacl</a>)</li>
+                    <li>Linux: getfacl shows them, and setfacl changes them (<a href="https://man7.org/linux/man-pages/man1/getfacl.1.html" target="_blank" rel="noopener noreferrer">Linux manual page: getfacl<span class="sr-only">, opens in a new tab</span></a>)</li>
                     <li>Windows NTFS permissions are ACLs: right-click a file, then Properties, then Security</li>
                 </ul>
-                <li>User Account Control (UAC) on Windows: even an administrator works with normal rights until a prompt asks to allow a change (<a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/">Microsoft: User Account Control</a>)</li>
+                <li>User Account Control (UAC) on Windows: even an administrator works with normal rights until a prompt asks to allow a change (<a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/" target="_blank" rel="noopener noreferrer">Microsoft: User Account Control<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Weakness: people click Yes on every prompt without reading it</li>
             </ul>
         <li>SELinux and AppArmor</li>
             <ul>
                 <li>Normal permissions let the owner decide. Mandatory access control adds system-wide rules that even root has to follow</li>
-                <li>SELinux: used by Red Hat, Fedora, and Android (<a href="https://www.redhat.com/en/topics/linux/what-is-selinux">Red Hat: What is SELinux?</a>)</li>
-                <li>AppArmor: used by Ubuntu, Debian, and SUSE. Each program gets a profile listing what it may touch (<a href="https://ubuntu.com/server/docs/how-to/security/apparmor/">Ubuntu: AppArmor</a>)</li>
+                <li>SELinux: used by Red Hat, Fedora, and Android (<a href="https://www.redhat.com/en/topics/linux/what-is-selinux" target="_blank" rel="noopener noreferrer">Red Hat: What is SELinux?<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>AppArmor: used by Ubuntu, Debian, and SUSE. Each program gets a profile listing what it may touch (<a href="https://ubuntu.com/server/docs/how-to/security/apparmor/" target="_blank" rel="noopener noreferrer">Ubuntu: AppArmor<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>If a web server is hacked, the attacker is still boxed in by its rules</li>
                 <li>Weakness: the rules are complicated, so people often turn them off when something breaks, which removes the protection</li>
             </ul>
@@ -160,8 +160,8 @@ layout: opsys
             </ul>
         <li>Secure Boot and the TPM</li>
             <ul>
-                <li>Secure Boot: the firmware only runs boot software with a trusted digital signature, so malware can't load before the OS (<a href="https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot">Microsoft: Secure boot</a>)</li>
-                <li>TPM (Trusted Platform Module): a small security chip that stores keys and records what started up (<a href="https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview">Microsoft: Trusted Platform Module overview</a>)</li>
+                <li>Secure Boot: the firmware only runs boot software with a trusted digital signature, so malware can't load before the OS (<a href="https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot" target="_blank" rel="noopener noreferrer">Microsoft: Secure boot<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>TPM (Trusted Platform Module): a small security chip that stores keys and records what started up (<a href="https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview" target="_blank" rel="noopener noreferrer">Microsoft: Trusted Platform Module overview<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Full-disk encryption (Week 9) can keep its key in the TPM, so a stolen drive cannot be read in another computer</li>
                 </ul>
@@ -172,48 +172,48 @@ layout: opsys
             <ul>
                 <li>Secure Boot trusts whatever the manufacturer chose to trust, which on most PCs means software signed by Microsoft</li>
                 <ul>
-                    <li>Linux distributions boot by using a small loader (shim) signed by Microsoft, or you turn Secure Boot off, or enroll your own keys (<a href="https://wiki.debian.org/SecureBoot">Debian: SecureBoot</a>)</li>
+                    <li>Linux distributions boot by using a small loader (shim) signed by Microsoft, or you turn Secure Boot off, or enroll your own keys (<a href="https://wiki.debian.org/SecureBoot" target="_blank" rel="noopener noreferrer">Debian: SecureBoot<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>On phones, tablets, game consoles, and some laptops, you often can't choose a different OS at all</li>
-                <li>Critics such as the Free Software Foundation call this "Restricted Boot" when users cannot turn it off or install the OS they choose (<a href="https://www.fsf.org/campaigns/secure-boot-vs-restricted-boot">Free Software Foundation: Secure Boot vs Restricted Boot</a>)</li>
+                <li>Critics such as the Free Software Foundation call this "Restricted Boot" when users cannot turn it off or install the OS they choose (<a href="https://www.fsf.org/campaigns/secure-boot-vs-restricted-boot" target="_blank" rel="noopener noreferrer">Free Software Foundation: Secure Boot vs Restricted Boot<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Secure Boot, DRM, and Ownership</li>
             <ul>
                 <li>The same chain of trust is used for DRM (digital rights management) and anti-cheat: software checks that your device is "trusted" before it will run</li>
                 <ul>
-                    <li>Riot's Vanguard anti-cheat requires TPM 2.0 and Secure Boot on Windows 11, so you can't play with them off or on Linux (<a href="https://support.riotgames.com/en-us/riot/performance/vanguard-error-codes">Riot Games: Vanguard error codes</a>)</li>
+                    <li>Riot's Vanguard anti-cheat requires TPM 2.0 and Secure Boot on Windows 11, so you can't play with them off or on Linux (<a href="https://support.riotgames.com/en-us/riot/performance/vanguard-error-codes" target="_blank" rel="noopener noreferrer">Riot Games: Vanguard error codes<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>Security for the user and control by the company use the very same tools</li>
                 <li>The question to ask: if a company decides what your hardware will run, do you really own it?</li>
             </ul>
         <li>Weaknesses in Secure Boot and the TPM</li>
             <ul>
-                <li>BlackLotus (2023): malware that bypassed Secure Boot on Windows by using an older, still-trusted boot program (<a href="https://www.microsoft.com/en-us/security/blog/2023/04/11/guidance-for-investigating-attacks-using-cve-2022-21894-the-blacklotus-campaign/">Microsoft: Guidance for investigating BlackLotus</a>)</li>
-                <li>PKfail (2024): around 900 PC and server models shipped with test keys labeled "DO NOT TRUST", and one of those keys had leaked (<a href="https://www.binarly.io/blog/pkfail-untrusted-platform-keys-undermine-secure-boot">Binarly: PKfail</a>)</li>
-                <li>Someone with the laptop in hand can sometimes read the encryption key on its way out of the TPM. A startup PIN blocks this (<a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/countermeasures">Microsoft: BitLocker countermeasures</a>)</li>
+                <li>BlackLotus (2023): malware that bypassed Secure Boot on Windows by using an older, still-trusted boot program (<a href="https://www.microsoft.com/en-us/security/blog/2023/04/11/guidance-for-investigating-attacks-using-cve-2022-21894-the-blacklotus-campaign/" target="_blank" rel="noopener noreferrer">Microsoft: Guidance for investigating BlackLotus<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>PKfail (2024): around 900 PC and server models shipped with test keys labeled "DO NOT TRUST", and one of those keys had leaked (<a href="https://www.binarly.io/blog/pkfail-untrusted-platform-keys-undermine-secure-boot" target="_blank" rel="noopener noreferrer">Binarly: PKfail<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Someone with the laptop in hand can sometimes read the encryption key on its way out of the TPM. A startup PIN blocks this (<a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/countermeasures" target="_blank" rel="noopener noreferrer">Microsoft: BitLocker countermeasures<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Trust expires too: Microsoft's original 2011 Secure Boot certificates began expiring in June 2026, so devices needed updates to keep booting safely</li>
             </ul>
         <li>Updates and Patching</li>
             <ul>
                 <li>Most attacks use known bugs that already have a fix. Updates close those holes</li>
                 <li>A zero-day is a bug attackers use before a fix exists</li>
-                <li>CISA keeps a list of vulnerabilities being actively exploited, so admins know what to patch first (<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA: Known Exploited Vulnerabilities Catalog</a>)</li>
+                <li>CISA keeps a list of vulnerabilities being actively exploited, so admins know what to patch first (<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA: Known Exploited Vulnerabilities Catalog<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Linux: sudo apt upgrade or sudo dnf upgrade. Windows: Windows Update. Phones: system updates</li>
                 <li>End of life means no more fixes, ever (Week 1)</li>
                 <li>Weakness: updates can break things, so people delay them, which leaves the holes open</li>
             </ul>
         <li>Case Study: The CrowdStrike Outage (2024)</li>
             <ul>
-                <li>In July 2024, a faulty update to CrowdStrike, a security product that runs inside the Windows kernel, crashed about 8.5 million Windows computers (<a href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">Microsoft: Helping our customers through the CrowdStrike outage</a>)</li>
+                <li>In July 2024, a faulty update to CrowdStrike, a security product that runs inside the Windows kernel, crashed about 8.5 million Windows computers (<a href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/" target="_blank" rel="noopener noreferrer">Microsoft: Helping our customers through the CrowdStrike outage<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
-                    <li>Airlines, hospitals, and banks were knocked offline, and many machines had to be fixed by hand (<a href="https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/">CrowdStrike: Preliminary post incident report</a>)</li>
+                    <li>Airlines, hospitals, and banks were knocked offline, and many machines had to be fixed by hand (<a href="https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/" target="_blank" rel="noopener noreferrer">CrowdStrike: Preliminary post incident report<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>Lessons:</li>
                 <ul>
                     <li>Code running in the kernel can take down the whole system (Week 1)</li>
                     <li>Roll updates out to a few machines first, not everyone at once</li>
                 </ul>
-                <li>Microsoft responded by building a way for security software to run outside the kernel (<a href="https://blogs.windows.com/windowsexperience/2024/11/19/windows-security-and-resiliency-protecting-your-business/">Microsoft: Windows security and resiliency</a>)</li>
+                <li>Microsoft responded by building a way for security software to run outside the kernel (<a href="https://blogs.windows.com/windowsexperience/2024/11/19/windows-security-and-resiliency-protecting-your-business/" target="_blank" rel="noopener noreferrer">Microsoft: Windows security and resiliency<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>How Attacks Happen</li>
             <ul>
@@ -228,7 +228,7 @@ layout: opsys
             </ul>
         <li>Ransomware</li>
             <ul>
-                <li>Ransomware encrypts your files and demands payment for the key (<a href="https://www.cisa.gov/stopransomware/ransomware-guide">CISA: #StopRansomware Guide</a>)</li>
+                <li>Ransomware encrypts your files and demands payment for the key (<a href="https://www.cisa.gov/stopransomware/ransomware-guide" target="_blank" rel="noopener noreferrer">CISA: #StopRansomware Guide<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Many groups also steal the data first and threaten to publish it</li>
                 </ul>
@@ -244,8 +244,8 @@ layout: opsys
         <li>Case Study: The xz Utils Backdoor (2024)</li>
             <ul>
                 <li>xz is a small compression tool included in almost every Linux system, maintained mostly by one volunteer</li>
-                <li>An attacker spent a long time earning trust as a helper, then hid a backdoor in versions 5.6.0 and 5.6.1, aimed at SSH logins (<a href="https://www.openwall.com/lists/oss-security/2024/03/29/4">Andres Freund: backdoor in upstream xz/liblzma (oss-security)</a>)</li>
-                <li>Andres Freund, a developer, noticed SSH logins were using extra CPU and taking about half a second longer, and traced it back (<a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3094">NIST NVD: CVE-2024-3094</a>)</li>
+                <li>An attacker spent a long time earning trust as a helper, then hid a backdoor in versions 5.6.0 and 5.6.1, aimed at SSH logins (<a href="https://www.openwall.com/lists/oss-security/2024/03/29/4" target="_blank" rel="noopener noreferrer">Andres Freund: backdoor in upstream xz/liblzma (oss-security)<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Andres Freund, a developer, noticed SSH logins were using extra CPU and taking about half a second longer, and traced it back (<a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3094" target="_blank" rel="noopener noreferrer">NIST NVD: CVE-2024-3094<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>It was caught in test versions, before it reached most stable releases</li>
                 <li>Lessons: a supply chain attack hides in software you trust, and critical open source projects often depend on a few unpaid people</li>
             </ul>
@@ -253,7 +253,7 @@ layout: opsys
             <ul>
                 <li><strong>Historical note:</strong> antivirus used to rely on signatures, matching files against a list of known malware. Still worth knowing because signatures are still one layer</li>
                 <li>Today it also watches behavior, such as a program suddenly encrypting hundreds of files</li>
-                <li>Built in: Microsoft Defender on Windows, and XProtect on macOS (<a href="https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows">Microsoft: Defender Antivirus in Windows</a>)</li>
+                <li>Built in: Microsoft Defender on Windows, and XProtect on macOS (<a href="https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows" target="_blank" rel="noopener noreferrer">Microsoft: Defender Antivirus in Windows<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Linux: ClamAV, mostly used to scan files on mail and file servers</li>
                 <li>Weaknesses: new malware can slip past, false alarms happen, and security software with deep access can cause outages itself</li>
             </ul>
@@ -291,7 +291,7 @@ layout: opsys
                 <li>Examples: RSA, which relies on how hard it is to factor very large numbers, and elliptic curve cryptography</li>
                 <li>Weakness: future quantum computers could break RSA and elliptic curves</li>
                 <ul>
-                    <li>NIST published its first post-quantum encryption standards in 2024 (<a href="https://csrc.nist.gov/pubs/fips/203/final">NIST: FIPS 203, post-quantum key encapsulation</a>)</li>
+                    <li>NIST published its first post-quantum encryption standards in 2024 (<a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer">NIST: FIPS 203, post-quantum key encapsulation<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
             </ul>
         <li>Hashing and Digital Signatures</li>
@@ -310,7 +310,7 @@ layout: opsys
                 <li>A certificate ties a public key to a name, signed by a certificate authority (CA) that everyone trusts</li>
                 <li>The HTTPS padlock means your connection is encrypted to that site. It does not mean the site is honest</li>
                 <ul>
-                    <li>Let's Encrypt gives free certificates, so even phishing sites have padlocks (<a href="https://letsencrypt.org/how-it-works/">Let's Encrypt: How it works</a>)</li>
+                    <li>Let's Encrypt gives free certificates, so even phishing sites have padlocks (<a href="https://letsencrypt.org/how-it-works/" target="_blank" rel="noopener noreferrer">Let's Encrypt: How it works<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>Signed software: app stores, Windows drivers, and Linux packages from apt and dnf are all checked with signatures</li>
                 <li>Weakness: if a signing key is stolen, malware can be signed and look legitimate</li>
@@ -318,11 +318,11 @@ layout: opsys
         <li>Secure Connections</li>
             <ul>
                 <li>TLS protects web traffic (HTTPS), email, and most apps</li>
-                <li>VPNs create an encrypted tunnel across the internet. IPsec is the older standard, and WireGuard is built into Linux (<a href="https://www.wireguard.com/">WireGuard</a>)</li>
+                <li>VPNs create an encrypted tunnel across the internet. IPsec is the older standard, and WireGuard is built into Linux (<a href="https://www.wireguard.com/" target="_blank" rel="noopener noreferrer">WireGuard<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Weakness: a VPN moves your trust to the VPN company, which can see your traffic</li>
                 </ul>
-                <li>Wi-Fi: WPA3 is current (<a href="https://www.wi-fi.org/security">Wi-Fi Alliance: Security</a>)</li>
+                <li>Wi-Fi: WPA3 is current (<a href="https://www.wi-fi.org/security" target="_blank" rel="noopener noreferrer">Wi-Fi Alliance: Security<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li><strong>Historical note:</strong> WEP and the original WPA can be broken quickly. Still worth knowing because old routers and devices still use them</li>
                 </ul>
@@ -331,26 +331,26 @@ layout: opsys
         <li>AI Built Into the Operating System</li>
             <ul>
                 <li>Windows Copilot+ PCs and Apple devices run AI features on the NPU (Week 3)</li>
-                <li>Windows Recall takes regular snapshots of your screen so you can search everything you've seen (<a href="https://blogs.windows.com/windowsexperience/2024/09/27/update-on-recall-security-and-privacy-architecture/">Microsoft: Update on Recall security and privacy architecture</a>)</li>
+                <li>Windows Recall takes regular snapshots of your screen so you can search everything you've seen (<a href="https://blogs.windows.com/windowsexperience/2024/09/27/update-on-recall-security-and-privacy-architecture/" target="_blank" rel="noopener noreferrer">Microsoft: Update on Recall security and privacy architecture<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>After privacy concerns, Microsoft redesigned it: it is opt-in, encrypted, isolated in a protected enclave, and needs Windows Hello to search</li>
                 </ul>
-                <li>Apple sends some AI requests to its Private Cloud Compute, designed so even Apple can't read them (<a href="https://security.apple.com/blog/private-cloud-compute/">Apple: Private Cloud Compute</a>)</li>
+                <li>Apple sends some AI requests to its Private Cloud Compute, designed so even Apple can't read them (<a href="https://security.apple.com/blog/private-cloud-compute/" target="_blank" rel="noopener noreferrer">Apple: Private Cloud Compute<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Weakness: AI features collect and keep more of your data, which becomes one more thing to protect</li>
             </ul>
         <li>AI and Attackers</li>
             <ul>
-                <li>The FBI warns that criminals use generative AI to make scams more convincing and faster to produce (<a href="https://www.ic3.gov/PSA/2024/PSA241203">FBI IC3: Criminals use generative AI to facilitate financial fraud (2024)</a>)</li>
+                <li>The FBI warns that criminals use generative AI to make scams more convincing and faster to produce (<a href="https://www.ic3.gov/PSA/2024/PSA241203" target="_blank" rel="noopener noreferrer">FBI IC3: Criminals use generative AI to facilitate financial fraud (2024)<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Phishing emails without the spelling mistakes that used to give them away</li>
                     <li>Cloned voices of family members asking for money</li>
                 </ul>
-                <li>In 2024, a finance worker in Hong Kong paid out about $25 million after a video call where the "chief financial officer" and coworkers were deepfakes (<a href="https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk">CNN: Finance worker pays out $25 million after video call with deepfake CFO</a>)</li>
+                <li>In 2024, a finance worker in Hong Kong paid out about $25 million after a video call where the "chief financial officer" and coworkers were deepfakes (<a href="https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk" target="_blank" rel="noopener noreferrer">CNN: Finance worker pays out $25 million after video call with deepfake CFO<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Defense: verify through a second channel, such as calling back a number you already know</li>
             </ul>
         <li>New Weaknesses from AI</li>
             <ul>
-                <li>Prompt injection: hidden instructions in a web page, email, or file trick an AI assistant into doing something you didn't ask for (<a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP: LLM01 Prompt Injection</a>)</li>
+                <li>Prompt injection: hidden instructions in a web page, email, or file trick an AI assistant into doing something you didn't ask for (<a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP: LLM01 Prompt Injection<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>The more an AI agent can do on your computer, like reading files or sending email, the more damage it can do</li>
                     <li>Least privilege applies to AI too</li>

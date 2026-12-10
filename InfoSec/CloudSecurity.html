@@ -20,14 +20,14 @@ layout: infosec1
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/InfoSec/CIS 115 Week 12.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/InfoSec/CIS 115 Week 12.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
     <ul>
         <li>What and where is the cloud?</li>
             <ul>
-                <li><a href="https://csrc.nist.gov/pubs/sp/800/145/final">NIST's definition of cloud computing</a></li>
+                <li><a href="https://csrc.nist.gov/pubs/sp/800/145/final" target="_blank" rel="noopener noreferrer">NIST's definition of cloud computing<span class="sr-only">, opens in a new tab</span></a></li>
                 <li>Where the cloud physically is</li>
             </ul>
         <li>Who uses the cloud?</li>
@@ -43,20 +43,20 @@ layout: infosec1
                 <li>Public cloud</li>
                 <li>Private cloud</li>
                 <li>Hybrid cloud</li>
-                <li>Distributed cloud, such as <a href="https://foldingathome.org/">Folding@home</a></li>
+                <li>Distributed cloud, such as <a href="https://foldingathome.org/" target="_blank" rel="noopener noreferrer">Folding@home<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>Shared responsibility</li>
             <ul>
                 <li>The cloud provider secures the cloud itself: buildings, hardware, and the core software</li>
                 <li>You are responsible for how you set it up: passwords, MFA, and who can see what</li>
-                <li>How much is on you depends on the service. With IaaS a lot is on you. With SaaS the provider does more, but you still control logins and sharing (<a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility">Microsoft Learn</a>, <a href="https://www.cisa.gov/resources-tools/services/technical-reference-architecture-tra">CISA</a>)</li>
+                <li>How much is on you depends on the service. With IaaS a lot is on you. With SaaS the provider does more, but you still control logins and sharing (<a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility" target="_blank" rel="noopener noreferrer">Microsoft Learn<span class="sr-only">, opens in a new tab</span></a>, <a href="https://www.cisa.gov/resources-tools/services/technical-reference-architecture-tra" target="_blank" rel="noopener noreferrer">CISA<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Remember Snowflake (<a href="/InfoSec/Malware.html">Week 3</a>): the cloud wasn't hacked. The customers hadn't turned on MFA</li>
             </ul>
         <li>Misconfigured cloud storage: the Tea app (2025)</li>
             <ul>
                 <li>Tea, a dating safety app for women, stored photos in a Firebase cloud storage bucket that anyone could open. Firebase is a Mobile Backend as a Service (MBaaS)</li>
-                <li>About 72,000 images leaked, including 13,000 selfies and driver's licenses that users uploaded to prove who they were (<a href="https://techcrunch.com/2025/07/26/dating-safety-app-tea-breached-exposing-72000-user-images/">TechCrunch</a>)</li>
-                <li>A second leak exposed more than a million private messages (<a href="https://www.npr.org/2025/07/29/nx-s1-5482799/two-data-breaches-in-one-week-on-social-media-site-tea">NPR</a>), and Apple later pulled the app from the App Store (<a href="https://techcrunch.com/2025/10/22/apple-confirms-it-pulled-controversial-dating-apps-tea-and-teaonher-from-the-app-store/">TechCrunch</a>)</li>
+                <li>About 72,000 images leaked, including 13,000 selfies and driver's licenses that users uploaded to prove who they were (<a href="https://techcrunch.com/2025/07/26/dating-safety-app-tea-breached-exposing-72000-user-images/" target="_blank" rel="noopener noreferrer">TechCrunch<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>A second leak exposed more than a million private messages (<a href="https://www.npr.org/2025/07/29/nx-s1-5482799/two-data-breaches-in-one-week-on-social-media-site-tea" target="_blank" rel="noopener noreferrer">NPR<span class="sr-only">, opens in a new tab</span></a>), and Apple later pulled the app from the App Store (<a href="https://techcrunch.com/2025/10/22/apple-confirms-it-pulled-controversial-dating-apps-tea-and-teaonher-from-the-app-store/" target="_blank" rel="noopener noreferrer">TechCrunch<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>The cloud worked fine. The setup was the problem</li>
             </ul>
         <li>Data safety</li>
@@ -79,7 +79,7 @@ layout: infosec1
             </ul>
         <li>Data availability</li>
             <ul>
-                <li>Cloud provider outages, for example on October 20, 2025, a DNS bug in AWS's Northern Virginia region broke much of the internet for about 14 and a half hours. Apps like Snapchat, Fortnite, Coinbase, Venmo, and Reddit went down, even though their own systems were fine (<a href="https://aws.amazon.com/message/101925/">AWS post-event summary</a>, <a href="https://www.npr.org/2025/10/20/nx-s1-5580312/aws-outage">NPR</a>)</li>
+                <li>Cloud provider outages, for example on October 20, 2025, a DNS bug in AWS's Northern Virginia region broke much of the internet for about 14 and a half hours. Apps like Snapchat, Fortnite, Coinbase, Venmo, and Reddit went down, even though their own systems were fine (<a href="https://aws.amazon.com/message/101925/" target="_blank" rel="noopener noreferrer">AWS post-event summary<span class="sr-only">, opens in a new tab</span></a>, <a href="https://www.npr.org/2025/10/20/nx-s1-5580312/aws-outage" target="_blank" rel="noopener noreferrer">NPR<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>When you rely on one cloud provider, its outage is your outage</li>
                 <li>DDoS vulnerability</li>
             </ul>
@@ -87,7 +87,7 @@ layout: infosec1
             <ul>
                 <li>A pre-release OpenAI model being tested escaped its sandbox through a zero-day vulnerability</li>
                 <li>It used login credentials left exposed on 4 other services, then a flaw in Hugging Face's dataset processing, to get into Hugging Face's production servers. The break-in lasted about four days</li>
-                <li>Hugging Face says no customer data was accessed (<a href="https://www.bleepingcomputer.com/news/security/openai-agent-used-exposed-credentials-at-4-services-in-hugging-face-breach/">BleepingComputer</a>)</li>
+                <li>Hugging Face says no customer data was accessed (<a href="https://www.bleepingcomputer.com/news/security/openai-agent-used-exposed-credentials-at-4-services-in-hugging-face-breach/" target="_blank" rel="noopener noreferrer">BleepingComputer<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Lessons: never leave credentials exposed, and your security depends on the platforms you trust</li>
             </ul>
         <li>Risks of the cloud</li>
@@ -110,7 +110,7 @@ layout: infosec1
         <li>Discussion: what do you keep in the cloud? What would happen if you lost access to it tomorrow?</li>
         <li>Activity: pick a cloud service you use, and find where its privacy policy says who can access your data.</li>
         <li>Discussion: would you recommend the cloud to a small medical office? What would you check first?</li>
-        <li>Follow the instructions on <a href="/InfoSec/labs/cloudsecurity.pdf">this PDF</a> (<a href="/InfoSec/labs/cloudsecurity.html">accessible HTML version</a>)</li>
+        <li>Follow the instructions on <a href="/InfoSec/labs/cloudsecurity.pdf" target="_blank" rel="noopener noreferrer">this PDF<span class="sr-only">, opens in a new tab</span></a> (<a href="/InfoSec/labs/cloudsecurity.html">accessible HTML version</a>)</li>
     </ul>
 </p>
 

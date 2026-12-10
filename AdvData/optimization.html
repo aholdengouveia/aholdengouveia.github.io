@@ -21,7 +21,7 @@ layout: AdvData
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/AdvData/CIS 210 Week 5 Query Optimization.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/AdvData/CIS 210 Week 5 Query Optimization.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -32,9 +32,9 @@ layout: AdvData
                 <li>Each query has a plan, this is the steps the database is using to figure out the results to give you for the query</li>
                 <li>Each query can have different amounts of time needed to run based on  how it's put together</li>
                 <li>Some databases will come with a built in way to see the plan for your query, this will likely include things like  operator attributes and types</li>
-                <li><a href="https://web.archive.org/web/20230924202135/https://www.geeksforgeeks.org/query-execution-plan-in-sql/">Query execution plans in SQL</a></li>
+                <li><a href="https://web.archive.org/web/20230924202135/https://www.geeksforgeeks.org/query-execution-plan-in-sql/" target="_blank" rel="noopener noreferrer">Query execution plans in SQL<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
-        <li>What is <a href="https://web.archive.org/web/20240706040324/https://www.analyticsvidhya.com/blog/2021/10/a-detailed-guide-on-sql-query-optimization/">Query Optimization</a></li> 
+        <li>What is <a href="https://web.archive.org/web/20240706040324/https://www.analyticsvidhya.com/blog/2021/10/a-detailed-guide-on-sql-query-optimization/" target="_blank" rel="noopener noreferrer">Query Optimization<span class="sr-only">, opens in a new tab</span></a></li> 
         <ul>
             <li>Query optimization is a way to make a query more efficient</li>
             <li>Query optimization is really only useful for much more complex queries and large sets of data</li>
@@ -47,12 +47,12 @@ layout: AdvData
             <li>In the real world we have very large sets of data and very complex queries</li>
             <li>These datasets are not 10,000 records, they can be millions of records and that will make every second or even tenth of a second count if we have to go through each record</li>
             <li>Very complex queries have a lot of moving parts and can be put together in many ways to solve our problems</li>
-            <li><a href="https://web.archive.org/web/20240828132015/https://blog.quest.com/sql-query-optimization-how-to-determine-when-and-if-its-needed/">SQL query optimization — How to determine when and if it's needed</a></li>
+            <li><a href="https://web.archive.org/web/20240828132015/https://blog.quest.com/sql-query-optimization-how-to-determine-when-and-if-its-needed/" target="_blank" rel="noopener noreferrer">SQL query optimization — How to determine when and if it's needed<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
         <li>Ok, but where do we start</li> 
         <ul>
             <li>Indexes: Front line defense for improvement</li>
-            <li><a href="https://web.archive.org/web/20240715192712/https://www.codecademy.com/article/sql-indexes">What is an Index?</a></li>
+            <li><a href="https://web.archive.org/web/20240715192712/https://www.codecademy.com/article/sql-indexes" target="_blank" rel="noopener noreferrer">What is an Index?<span class="sr-only">, opens in a new tab</span></a></li>
                 <ul>
                     <li>An index is a way to copy some columns of the data so that we can get the information faster instead of having to sort through the whole table</li>
                     <li>You can also think of it as a map to the table, or shortcuts to the data. Like a cheat code of a hidden level in Mario to get to the last world</li>
@@ -73,7 +73,7 @@ layout: AdvData
                     <li>For example, a partial index could be used when you need to track a shipment that is in the warehouse, but not ordered or shipped or delivered so you can focus your queries more</li>
                     <li>Book data example: an index on just the digital books (Kindle Edition, ebook, Audiobook), so searches for digital titles only look through that small list</li>
                 </ul>
-            <li><a href="https://use-the-index-luke.com/">Use The Index, Luke: A guide to database performance for developers</a></li>    
+            <li><a href="https://use-the-index-luke.com/" target="_blank" rel="noopener noreferrer">Use The Index, Luke: A guide to database performance for developers<span class="sr-only">, opens in a new tab</span></a></li>    
         </ul>
         <li>What kind of changes and improvements can we expect?</li> 
         <ul>
@@ -82,13 +82,13 @@ layout: AdvData
             <li>Indexes can take a lot of space</li>
             <li> Moves a sequential search to a tree search</li>
                 <ul>
-                    <li><a href="https://web.archive.org/web/20240111143930/https://www.geeksforgeeks.org/linear-search-vs-binary-search/">Sequential(Linear) Search vs Binary Search</a></li>
-                    <li><a href="https://web.archive.org/web/20240925174929/http://watson.latech.edu/WatsonRebootTest/ch05s3p2.html">Binary search</a></li>
+                    <li><a href="https://web.archive.org/web/20240111143930/https://www.geeksforgeeks.org/linear-search-vs-binary-search/" target="_blank" rel="noopener noreferrer">Sequential(Linear) Search vs Binary Search<span class="sr-only">, opens in a new tab</span></a></li>
+                    <li><a href="https://web.archive.org/web/20240925174929/http://watson.latech.edu/WatsonRebootTest/ch05s3p2.html" target="_blank" rel="noopener noreferrer">Binary search<span class="sr-only">, opens in a new tab</span></a></li>
                 </ul>
         </ul>
         <li>Example: When an Index Helps</li>
         <ul>
-            <li>Same Penguin Books search from the lab, but on <a href="/AdvData/labs/BooksDatabase-Big.sqlite">BooksDatabase-Big.sqlite</a>: the same 99 books copied over and over (5,000 times) into a table called big_books, so 495,000 rows. It's not new or real data, just the same books repeated with #1, #2 and so on added to each title, made only for a speed demo. It has no indexes, so you can add your own</li>
+            <li>Same Penguin Books search from the lab, but on <a href="/AdvData/labs/BooksDatabase-Big.sqlite" target="_blank" rel="noopener noreferrer">BooksDatabase-Big.sqlite<span class="sr-only">, opens in a new tab</span></a>: the same 99 books copied over and over (5,000 times) into a table called big_books, so 495,000 rows. It's not new or real data, just the same books repeated with #1, #2 and so on added to each title, made only for a speed demo. It has no indexes, so you can add your own</li>
             <li>Heads up: BooksDatabase-Big.sqlite is too big for SandboxSQL, so you'll need another tool. One free option is a virtual machine with the SQLite command line installed:</li>
                 <ul>
                     <li>Set up VirtualBox and Linux Mint by following the first half of my <a href="/InfoSec/labs/VM1.html">virtual machine setup lab</a> (the Kali part isn't needed for this class). Everything in it is free</li>
@@ -99,32 +99,32 @@ layout: AdvData
             <li>Creating an index changes the database, so open a copy of the file (not read-only). In the SQLite command line, <code>.timer on</code> shows how long each query takes
 <pre class="code-block">SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Books';
 CREATE INDEX idx_big_publisher ON big_books(publisher);
-SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Books';</pre> <em>(Runs on a copy of <a href="/AdvData/labs/BooksDatabase-Big.sqlite">BooksDatabase-Big.sqlite</a>)</em>
+SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Books';</pre> <em>(Runs on a copy of <a href="/AdvData/labs/BooksDatabase-Big.sqlite" target="_blank" rel="noopener noreferrer">BooksDatabase-Big.sqlite<span class="sr-only">, opens in a new tab</span></a>)</em>
             </li>
             <li>Before the index: 0.02 seconds. After: 0.0009 seconds. About 20x faster, and the same 25,000 books both times. Your times will be different, since they depend on your computer</li>
             <li>0.02 seconds doesn't sound like much. Now run it thousands of times a day, on millions of rows, while a customer waits</li>
             <li>That's why we care: slow searches cost time, money, and patience. An index is often the cheapest fix</li>
-            <li>How do you know it's using the index? Put EXPLAIN QUERY PLAN in front of the query. The database tells you how it plans to find the rows, without actually running the query. Quoted directly from the <a href="https://www.sqlite.org/eqp.html">SQLite documentation</a>: "Most significantly, EXPLAIN QUERY PLAN reports on the way in which the query uses database indices."
+            <li>How do you know it's using the index? Put EXPLAIN QUERY PLAN in front of the query. The database tells you how it plans to find the rows, without actually running the query. Quoted directly from the <a href="https://www.sqlite.org/eqp.html" target="_blank" rel="noopener noreferrer">SQLite documentation<span class="sr-only">, opens in a new tab</span></a>: "Most significantly, EXPLAIN QUERY PLAN reports on the way in which the query uses database indices."
                 <ul>
                     <li>Step 1, before the index:
-<pre class="code-block">EXPLAIN QUERY PLAN SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Books';</pre> <em>(Runs on a copy of <a href="/AdvData/labs/BooksDatabase-Big.sqlite">BooksDatabase-Big.sqlite</a>)</em>
+<pre class="code-block">EXPLAIN QUERY PLAN SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Books';</pre> <em>(Runs on a copy of <a href="/AdvData/labs/BooksDatabase-Big.sqlite" target="_blank" rel="noopener noreferrer">BooksDatabase-Big.sqlite<span class="sr-only">, opens in a new tab</span></a>)</em>
                         The plan says <code>SCAN big_books</code>. SCAN means it reads every single row</li>
                     <li>Step 2, add the index and check again:
 <pre class="code-block">CREATE INDEX idx_big_publisher ON big_books(publisher);
-EXPLAIN QUERY PLAN SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Books';</pre> <em>(Runs on a copy of <a href="/AdvData/labs/BooksDatabase-Big.sqlite">BooksDatabase-Big.sqlite</a>)</em>
+EXPLAIN QUERY PLAN SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Books';</pre> <em>(Runs on a copy of <a href="/AdvData/labs/BooksDatabase-Big.sqlite" target="_blank" rel="noopener noreferrer">BooksDatabase-Big.sqlite<span class="sr-only">, opens in a new tab</span></a>)</em>
                         Now it says <code>SEARCH big_books USING COVERING INDEX idx_big_publisher (publisher=?)</code>. SEARCH means it takes the shortcut. COVERING means everything this query needs is already in the index, so it never has to look at the table at all (the library card has the info, you don't need the book!)</li>
                     <li>Step 3, if it doesn't help, undo it:
-<pre class="code-block">DROP INDEX idx_big_publisher;</pre> <em>(Runs on a copy of <a href="/AdvData/labs/BooksDatabase-Big.sqlite">BooksDatabase-Big.sqlite</a>)</em>
+<pre class="code-block">DROP INDEX idx_big_publisher;</pre> <em>(Runs on a copy of <a href="/AdvData/labs/BooksDatabase-Big.sqlite" target="_blank" rel="noopener noreferrer">BooksDatabase-Big.sqlite<span class="sr-only">, opens in a new tab</span></a>)</em>
                         Run the plan again and it's back to <code>SCAN big_books</code></li>
                     <li>Screenshot the plan before and after. That's your evidence</li>
                     <li>Other database systems have their own version of this, like EXPLAIN in MySQL and PostgreSQL, and the wording looks different. If you're using something else, check that system's documentation</li>
                 </ul>
             </li>
-            <li>Here's an option for even moar data: the <a href="https://zenodo.org/records/4265096">Best Books Ever data set on Zenodo</a>, where the example book data came from. It's 52,478 real books in one CSV file (about 74 MB), so you'll need to import it into your database tool first</li>
+            <li>Here's an option for even moar data: the <a href="https://zenodo.org/records/4265096" target="_blank" rel="noopener noreferrer">Best Books Ever data set on Zenodo<span class="sr-only">, opens in a new tab</span></a>, where the example book data came from. It's 52,478 real books in one CSV file (about 74 MB), so you'll need to import it into your database tool first</li>
         </ul>
-        <li>Warning: <a href="https://web.archive.org/web/20240519191830/https://www.pgmustard.com/blog/2019/05/20/multi-column-indexes">Multi-column indexes</a></li> 
+        <li>Warning: <a href="https://web.archive.org/web/20240519191830/https://www.pgmustard.com/blog/2019/05/20/multi-column-indexes" target="_blank" rel="noopener noreferrer">Multi-column indexes<span class="sr-only">, opens in a new tab</span></a></li> 
         <ul>
-            <li>Multi-column indexes are fine, but order matters. Cards sorted by author, then title, won't help you find a book by title alone. Quoted directly from <a href="https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys">Use The Index, Luke</a>: "The ordering of a two-column index is therefore like the ordering of a telephone directory: it is first sorted by surname, then by first name."</li>
+            <li>Multi-column indexes are fine, but order matters. Cards sorted by author, then title, won't help you find a book by title alone. Quoted directly from <a href="https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys" target="_blank" rel="noopener noreferrer">Use The Index, Luke<span class="sr-only">, opens in a new tab</span></a>: "The ordering of a two-column index is therefore like the ordering of a telephone directory: it is first sorted by surname, then by first name."</li>
             <li>Every index (multi-column or not) makes adding new rows a little slower</li>
             <li>If there isn't a lot of changes or writing happening to the database this might not be an issue</li>
             <li>If we continue the library index card example, this would be the cards sorted by author, and once we got the author, it was then sorted by title</li>
@@ -135,15 +135,15 @@ EXPLAIN QUERY PLAN SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Boo
             <li>Different types of indexes will use different data structures  internally</li>
             <li>Mostly the databases will make this choice for you, you don't have to pick which one is used</li>
             <li>Some examples of types include clustered index, hash index, bitmap index and filtered index</li>
-            <li>There are a lot more types, some are only available on some systems or in some databases (such as bitmap indexes, which <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/indexes-and-index-organized-tables.html">Oracle has</a> and SQLite doesn't)</li>
-            <li><a href="https://web.archive.org/web/20240419041740/https://vertabelo.com/blog/database-index-types/">What Are the Types of Indexes in a Relational Database?</a></li>
+            <li>There are a lot more types, some are only available on some systems or in some databases (such as bitmap indexes, which <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/indexes-and-index-organized-tables.html" target="_blank" rel="noopener noreferrer">Oracle has<span class="sr-only">, opens in a new tab</span></a> and SQLite doesn't)</li>
+            <li><a href="https://web.archive.org/web/20240419041740/https://vertabelo.com/blog/database-index-types/" target="_blank" rel="noopener noreferrer">What Are the Types of Indexes in a Relational Database?<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
         <li>Index implementation</li> 
         <ul>
             <li>Indexes will use data structures, the different databases will likely have different names for each data structure</li>
             <li> Some popular ways to implement indexes are hashes and trees (self-balanced binary search trees and B+ trees specifically)</li>
             <li>Most databases will create an index based on a primary key</li>
-            <li>Some databases might also create an index for foreign keys. SQLite doesn't. Quoted directly from the <a href="https://www.sqlite.org/foreignkeys.html">SQLite documentation</a>: "Indices are not required for child key columns but they are almost always beneficial."</li>
+            <li>Some databases might also create an index for foreign keys. SQLite doesn't. Quoted directly from the <a href="https://www.sqlite.org/foreignkeys.html" target="_blank" rel="noopener noreferrer">SQLite documentation<span class="sr-only">, opens in a new tab</span></a>: "Indices are not required for child key columns but they are almost always beneficial."</li>
             <li>There is a concept of a covering index, where what you need is actually in the index and you don't need to go find the record (The library card has the info, you don't need the book)</li>
             <li>There are no standards for how indexes are created</li>
         </ul>
@@ -158,7 +158,7 @@ EXPLAIN QUERY PLAN SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Boo
             <li>How long the query takes to run can be variable enough it may not be the best indicator of improvements</li>
             <li>Consider other metrics to also look for such as CPU use, or I/O</li>
             <li>Another metric you could consider is how understandable your query and plan is to future people</li>
-            <li>Writing it up for your boss? Follow the <a href="/AdvData/labs/SamplePerformanceTicket.txt">sample performance ticket</a>. It covers:
+            <li>Writing it up for your boss? Follow the <a href="/AdvData/labs/SamplePerformanceTicket.txt" target="_blank" rel="noopener noreferrer">sample performance ticket<span class="sr-only">, opens in a new tab</span></a>. It covers:
                 <ul>
                     <li>What was slow, and who reported it</li>
                     <li>The query involved</li>
@@ -182,7 +182,7 @@ EXPLAIN QUERY PLAN SELECT COUNT(*) FROM big_books WHERE publisher = 'Penguin Boo
 <!--Discussions and activities for the topic-->
 <p>Suggested Activities and Discussion Topics:
     <ul>
-        <li>Complete <a href="/AdvData/labs/week5optimization.pdf">This PDF</a> (<a href="/AdvData/labs/week5optimization.html">accessible HTML version</a>)</li>
+        <li>Complete <a href="/AdvData/labs/week5optimization.pdf" target="_blank" rel="noopener noreferrer">This PDF<span class="sr-only">, opens in a new tab</span></a> (<a href="/AdvData/labs/week5optimization.html">accessible HTML version</a>)</li>
 
     </ul>
 </p>

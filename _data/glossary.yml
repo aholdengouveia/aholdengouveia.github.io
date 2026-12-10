@@ -3,12 +3,92 @@
 #
 #   term:          the word as it should appear in the glossary heading
 #   definition:    plain-language definition (approved by Adrianna before use)
+#   example:       optional, a short example shown under the definition
+#   example_links: optional list of bullets under the example, each a label and its links
 #   quote:         optional, copied exactly from the source
 #   source_title:  where the definition or quote comes from
 #   source_url:    primary or official source where possible
 #
 # Keep entries in alphabetical order by id. Quotes are word for word,
 # including the source's own punctuation (curly apostrophes, "--").
+
+absolute-path:
+  term: absolute path
+  definition: >-
+    The full address of a file, starting all the way from the top at /. It
+    works no matter where you are.
+  example: >-
+    /etc/passwd
+  quote: >-
+    If the pathname starts with the '/' character, the starting lookup
+    directory is the root directory of the calling process.
+  source_title: "path_resolution(7), Linux manual page"
+  source_url: "https://man7.org/linux/man-pages/man7/path_resolution.7.html"
+
+argument:
+  term: argument
+  definition: >-
+    Whatever you hand a command to work with. In find /etc -name passwd, the
+    /etc, -name, and passwd are all arguments.
+  quote: >-
+    In the shell command language, a parameter passed to a utility as the
+    equivalent of a single string in the argv array created by one of the exec
+    functions. An argument is one of the options, option-arguments, or
+    operands following the command name.
+  source_title: "POSIX.1-2024, 3.22 Argument"
+  source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_22"
+
+backticks:
+  term: backticks
+  definition: >-
+    The ` marks around a command. They run it and drop its output right into
+    your line.
+  example: >-
+    echo "Today is `date`"
+  quote: >-
+    Command substitution allows the output of a command to replace the command
+    itself. There are two standard forms: $(command) or (deprecated) `command`.
+  source_title: "bash(1), Linux manual page, Command Substitution"
+  source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#EXPANSION"
+
+chmod:
+  term: chmod
+  definition: >-
+    A command line tool that lets you change file permissions. Try to use octal
+    numbers like the cool kids do.
+  example: >-
+    chmod 754 myscript.sh (octal) or chmod u=rw notes.txt (letters)
+  quote: >-
+    chmod changes the file mode bits of each given file according to mode,
+    which can be either a symbolic representation of changes to make, or an
+    octal number representing the bit pattern for the new mode bits.
+  source_title: "chmod(1), Linux manual page, DESCRIPTION"
+  source_url: "https://man7.org/linux/man-pages/man1/chmod.1.html#DESCRIPTION"
+
+comment:
+  term: comment
+  definition: >-
+    A note for humans. The computer skips anything after a #.
+  quote: >-
+    The comment causes that word and all remaining characters on that line to
+    be ignored.
+  source_title: "bash(1), Linux manual page, COMMENTS"
+  source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#COMMENTS"
+
+conditional:
+  term: conditional
+  definition: >-
+    A conditional is a way to have a script that allows multiple paths.
+  example: >-
+    if [ "$answer" = "Y" ], then echo "Yes", else echo "No", then fi to close
+    it.
+  quote: >-
+    The if list is executed. If its exit status is zero, the then list is
+    executed. Otherwise, each elif list is executed in turn, and if its exit
+    status is zero, the corresponding then list is executed and the command
+    completes. Otherwise, the else list is executed, if present.
+  source_title: "bash(1), Linux manual page, SHELL GRAMMAR"
+  source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#SHELL_GRAMMAR"
 
 configuration-file:
   term: configuration file
@@ -20,6 +100,17 @@ configuration-file:
     program; it must be static and cannot be an executable binary.
   source_title: "Filesystem Hierarchy Standard 3.0, 3.7 /etc"
   source_url: "https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch03s07.html"
+
+debugging:
+  term: debugging
+  definition: >-
+    Finding and fixing the mistakes in your code.
+  example: >-
+    A missing fi, or a missing space inside [ ], is a common thing to debug.
+  quote: >-
+    to remove bugs (= mistakes) from a computer program
+  source_title: "Cambridge Dictionary, debug"
+  source_url: "https://dictionary.cambridge.org/dictionary/english/debug"
 
 device:
   term: device
@@ -43,6 +134,17 @@ device-driver:
   source_title: "What is a driver?, Microsoft Learn"
   source_url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/what-is-a-driver-"
 
+directory:
+  term: directory
+  definition: >-
+    What Windows and Mac call a folder. It holds files and other directories,
+    and no two things in the same directory can have the same name.
+  quote: >-
+    A file that contains directory entries. No two directory entries in the
+    same directory have the same name.
+  source_title: "The Open Group Base Specifications, Issue 8 (POSIX.1-2024), 3.103 Directory"
+  source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_103"
+
 distribution:
   term: distribution
   definition: >-
@@ -54,6 +156,56 @@ distribution:
     system, and numerous packages that run on it.
   source_title: "The Debian GNU/Linux FAQ, Chapter 1: Definitions and overview"
   source_url: "https://www.debian.org/doc/manuals/debian-faq/basic-defs.en.html"
+
+environment-variable:
+  term: environment variable
+  definition: >-
+    The computer's cheat sheet. Programs check it for things like where home is
+    and where to find programs.
+  example: >-
+    HOME holds where home is, and PATH holds where to find programs.
+  quote: >-
+    When a program is invoked it is given an array of strings called the
+    environment. This is a list of name-value pairs, of the form name=value.
+  source_title: "bash(1), Linux manual page, ENVIRONMENT"
+  source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#ENVIRONMENT"
+
+grep:
+  term: grep
+  definition: >-
+    A command line tool that searches through text and shows only the lines
+    that match.
+  example: >-
+    grep Jane /etc/passwd shows only the lines with Jane in them.
+  quote: >-
+    grep searches for patterns in each FILE.
+  source_title: "grep(1), Linux manual page, DESCRIPTION"
+  source_url: "https://man7.org/linux/man-pages/man1/grep.1.html#DESCRIPTION"
+
+group:
+  term: group
+  definition: >-
+    A set of users with the same permissions.
+  quote: >-
+    The property of a file indicating access permissions for a process related
+    to the group identification of a process. A process is in the file group
+    class of a file if the process is not in the file owner class and if the
+    effective group ID or one of the supplementary group IDs of the process
+    matches the group ID associated with the file. Other members of the class
+    may be implementation-defined.
+  source_title: "POSIX.1-2024, 3.142 File Group Class"
+  source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_142"
+
+ip-address:
+  term: IP address
+  definition: >-
+    Your computer's address on a network, so other computers know where to
+    send stuff.
+  quote: >-
+    A name indicates what we seek. An address indicates where it is. A route
+    indicates how to get there.
+  source_title: "RFC 791, Internet Protocol (1981), section 2.3, Addressing"
+  source_url: "https://www.rfc-editor.org/rfc/rfc791.html#section-2.3"
 
 kernel:
   term: kernel
@@ -72,15 +224,32 @@ kernel:
 license:
   term: license
   definition: >-
-    The rules for what you're allowed to do with software: copy it, change it,
-    share it, or none of the above. Linux uses the GNU General Public License
-    version 2 (GPL).
+    The rules for what you're allowed to do. Different options exist for
+    different situations.
+  example: >-
+    The Linux kernel uses the GNU General Public License version 2 (GPLv2). A
+    newer version, GPLv3, is available.
+  example_links:
+    - label: "Compare free and open-source software licenses side by side:"
+      links:
+        - title: "Wikipedia: Comparison of free and open-source software licenses"
+          url: "https://en.wikipedia.org/wiki/Comparison_of_free_and_open-source_software_licenses"
+    - label: "For things like slides, videos, and pictures, look at the Creative Commons licenses:"
+      links:
+        - title: "Creative Commons: The CC Licenses"
+          url: "https://creativecommons.org/cc-licenses/"
+    - label: "Having trouble choosing a license? Try Choose a License. It compares the most common software licenses, and has a bigger table of 47:"
+      links:
+        - title: "Choose a License: Licenses"
+          url: "https://choosealicense.com/licenses/"
+        - title: "Choose a License: Appendix"
+          url: "https://choosealicense.com/appendix/"
   quote: >-
     By contrast, the GNU General Public License is intended to guarantee your
-    freedom to share and change free software--to make sure the software is
-    free for all its users.
-  source_title: "GNU General Public License, version 2, Preamble"
-  source_url: "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+    freedom to share and change all versions of a program--to make sure it
+    remains free software for all its users.
+  source_title: "GNU General Public License, version 3, Preamble"
+  source_url: "https://www.gnu.org/licenses/gpl-3.0.html#preamble"
 
 log:
   term: log
@@ -93,6 +262,47 @@ log:
     networks.
   source_title: "log, NIST Computer Security Resource Center glossary (from NIST SP 800-92)"
   source_url: "https://csrc.nist.gov/glossary/term/log"
+
+loop:
+  term: loop
+  definition: >-
+    A loop is a way to have your code do something over and over.
+    Event-controlled loops stop when something happens (or doesn't happen) and
+    count-controlled loops run until it is done counting down (or up).
+  example: >-
+    Event-controlled: while the coffee pot isn't empty, pour another cup.
+    Count-controlled: repeat 10 times, do one push-up.
+  quote: >-
+    The while command continuously executes the list list-2 as long as the last
+    command in the list list-1 returns an exit status of zero.
+  source_title: "bash(1), Linux manual page, SHELL GRAMMAR"
+  source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#SHELL_GRAMMAR"
+
+modal-editor:
+  term: modal editor
+  definition: >-
+    An editor where your keys do different things depending on what mode
+    you're in.
+  quote: >-
+    In Normal mode you can enter all the normal editor commands. If you start
+    the editor you are in this mode (unless you have set the 'insertmode'
+    option, see below). This is also known as command mode.
+  source_title: "Vim help, intro.txt, Modes"
+  source_url: "https://vimhelp.org/intro.txt.html#vim-modes"
+
+nested-if:
+  term: nested if
+  definition: >-
+    An if statement inside another if statement, so that you only have the
+    choice of the next path if you pick the matching path not just all the
+    time.
+  example: >-
+    Ask if they like ice cream, if they do ask what flavor. And you don't ask
+    what flavor if they say no.
+  quote: >-
+    Condition tests using the if/then construct may be nested.
+  source_title: "Advanced Bash-Scripting Guide, Nested if/then Condition Tests"
+  source_url: "https://tldp.org/LDP/abs/html/nestedifthen.html"
 
 open-source:
   term: open source
@@ -116,6 +326,133 @@ operating-system:
   source_title: "About Debian, Debian Project"
   source_url: "https://www.debian.org/intro/about"
 
+owner:
+  term: owner
+  definition: >-
+    The user a file belongs to, usually whoever made it.
+  quote: >-
+    The property of a file indicating access permissions for a process related
+    to the user identification of a process. A process is in the file owner
+    class of a file if the effective user ID of the process matches the user ID
+    of the file.
+  source_title: "POSIX.1-2024, 3.150 File Owner Class"
+  source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_150"
+
+parent-directory:
+  term: parent directory
+  definition: >-
+    The folder one level up from where you are. Written as .. so cd .. moves
+    you up one.
+  quote: >-
+    When discussing a given directory, the directory that both contains a
+    directory entry for the given directory and is represented by the pathname
+    dot-dot in the given directory.
+  source_title: "The Open Group Base Specifications, Issue 8 (POSIX.1-2024), 3.251 Parent Directory"
+  source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_251"
+
+path-variable:
+  term: PATH
+  definition: >-
+    PATH is where the computer looks for executable programs.
+  quote: >-
+    This variable shall represent the sequence of path prefixes that certain
+    functions and utilities apply in searching for an executable file. The
+    prefixes shall be separated by a <colon> ( ':' ).
+  source_title: "POSIX.1-2024, 8.3 Other Environment Variables"
+  source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html#tag_08_03"
+
+permissions:
+  term: permissions
+  definition: >-
+    The rules for who can read, write, or run a file.
+  quote: >-
+    Information about a file that is used, along with other information, to
+    determine whether a process has read, write, or execute/search permission
+    to a file. The bits are divided into three parts: owner, group, and other.
+  source_title: "POSIX.1-2024, 3.151 File Permission Bits"
+  source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_151"
+
+pid:
+  term: PID (process ID)
+  definition: >-
+    The number Linux gives each process so you can point at it, like when you
+    tell kill which one to stop.
+  quote: >-
+    The unique positive integer identifier representing a process during its
+    lifetime.
+  source_title: "POSIX.1-2024, 3.284 Process ID"
+  source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_284"
+
+ping:
+  term: ping
+  definition: >-
+    A command line tool that sends a quick "you there?" to another computer. If
+    it answers, you're connected.
+  quote: >-
+    ping uses the ICMP protocol's mandatory ECHO_REQUEST datagram to elicit an
+    ICMP ECHO_RESPONSE from a host or gateway.
+  source_title: "ping(8), Linux manual page, DESCRIPTION"
+  source_url: "https://man7.org/linux/man-pages/man8/ping.8.html#DESCRIPTION"
+
+positional-parameter:
+  term: positional parameter
+  definition: >-
+    Info you hand a script when you run it. The first one is $1, the second is
+    $2, and so on.
+  example: >-
+    ./testscript.sh Jane makes $1 Jane.
+  quote: >-
+    A positional parameter is a parameter denoted by one or more digits, other
+    than the single digit 0. Positional parameters are assigned from the
+    shell's arguments when it is invoked, and may be reassigned using the set
+    builtin command.
+  source_title: "bash(1), Linux manual page, Positional Parameters"
+  source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#PARAMETERS"
+
+process:
+  term: process
+  definition: >-
+    A program that's running right now. Every command you run starts a
+    process, and ps shows you which ones are going.
+  quote: >-
+    An address space with one or more threads executing within that address
+    space, and the required system resources for those threads.
+  source_title: "POSIX.1-2024, 3.189 Live Process"
+  source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_189"
+
+recursive:
+  term: recursive
+  definition: >-
+    Going into every folder inside a folder, and every folder inside those,
+    all the way down. ls -R and find both work this way.
+  quote: >-
+    GNU find searches the directory tree rooted at each given starting-point …
+  source_title: "find(1), Linux manual page"
+  source_url: "https://man7.org/linux/man-pages/man1/find.1.html#DESCRIPTION"
+
+relative-path:
+  term: relative path
+  definition: >-
+    Directions to a file starting from wherever you are right now. Same path,
+    different result depending on where you're standing.
+  example: >-
+    notes.txt or ../projects
+  quote: >-
+    A pathname not beginning with a <slash> character.
+  source_title: "The Open Group Base Specifications, Issue 8 (POSIX.1-2024), 3.311 Relative Pathname"
+  source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_311"
+
+script:
+  term: script
+  definition: >-
+    A file of commands you'd otherwise type one at a time. Write it once, run
+    it whenever.
+  quote: >-
+    A file containing shell commands. If the file is made executable, it can be
+    executed by specifying its name as a simple command.
+  source_title: "POSIX.1-2024, 3.335 Shell Script"
+  source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_335"
+
 server:
   term: server
   definition: >-
@@ -125,3 +462,99 @@ server:
     A computer or device on a network that manages network resources.
   source_title: "server, NIST Computer Security Resource Center glossary"
   source_url: "https://csrc.nist.gov/glossary/term/server"
+
+shebang:
+  term: shebang (shbang)
+  definition: >-
+    The #! first line of a script that says which shell runs it. Shebang and
+    shbang are both commonly used, and you may also see hashbang.
+  example: >-
+    #!/bin/bash
+  quote: >-
+    If the program is a file beginning with #!, the remainder of the first line
+    specifies an interpreter for the program.
+  source_title: "bash(1), Linux manual page, COMMAND EXECUTION"
+  source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#COMMAND_EXECUTION"
+
+signal:
+  term: signal
+  definition: >-
+    A message sent to a process. Plain kill sends one that asks it to stop.
+    kill -9 sends one it can't ignore.
+  quote: >-
+    A mechanism by which a process or thread may be notified of, or affected
+    by, an event occurring in the system. Examples of such events include
+    hardware exceptions and specific actions by processes. The term signal is
+    also used to refer to the event itself.
+  source_title: "POSIX.1-2024, 3.336 Signal"
+  source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_336"
+
+switch:
+  term: switch (option)
+  definition: >-
+    Extra bits after a command, with a dash in front, that change what the
+    command does. ls -l gets you the long version of ls. Also called an option
+    or a flag.
+  quote: >-
+    An argument to a command that is generally used to specify changes in the
+    utility's default behavior.
+  source_title: "POSIX.1-2024, 3.244 Option"
+  source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_244"
+
+tarball:
+  term: tarball
+  definition: >-
+    A bunch of files smooshed into one file with tar, so they're easy to move
+    around.
+  example: >-
+    name.tar, or name.tar.gz if it's also compressed.
+  quote: >-
+    GNU tar is an archiving program designed to store multiple files in a single
+    file (an archive), and to manipulate such archives.
+  source_title: "tar(1), Linux manual page, DESCRIPTION"
+  source_url: "https://man7.org/linux/man-pages/man1/tar.1.html#DESCRIPTION"
+
+text-editor:
+  term: text editor
+  definition: >-
+    A program for writing plain text files, no fonts or formatting.
+  quote: >-
+    A text editor is a small program that has been developed specifically for
+    writing and editing plain text.
+  source_title: "The Linux Information Project (LINFO), Text Editor Definition"
+  source_url: "https://linfo.org/text_editor.html"
+
+variable:
+  term: variable
+  definition: >-
+    A name that holds a value so you can use it later. Put a $ in front to use
+    it.
+  example: >-
+    read name stores what you type in name, and echo "Hello $name" uses it.
+  quote: >-
+    A parameter is an entity that stores values. … A variable is a parameter
+    denoted by a name.
+  source_title: "bash(1), Linux manual page, PARAMETERS"
+  source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#PARAMETERS"
+
+wildcard:
+  term: wildcard
+  definition: >-
+    A character that stands in for other characters when you name files.
+  example: >-
+    * matches anything, so *.txt means every file ending in .txt.
+  quote: >-
+    A string is a wildcard pattern if it contains one of the characters '?',
+    '*', or '['.
+  source_title: "glob(7), Linux manual page"
+  source_url: "https://man7.org/linux/man-pages/man7/glob.7.html"
+
+working-directory:
+  term: working directory
+  definition: >-
+    The folder you're in right now. Type pwd to see it. Relative paths start
+    from here.
+  quote: >-
+    pwd - print name of current/working directory
+  source_title: "pwd(1), Linux manual page, NAME section"
+  source_url: "https://man7.org/linux/man-pages/man1/pwd.1.html"

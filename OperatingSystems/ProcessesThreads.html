@@ -21,7 +21,7 @@ layout: opsys
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/OperatingSystems/CIS121 Week 2 Processes and Threads.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/OperatingSystems/CIS121 Week 2 Processes and Threads.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -35,7 +35,7 @@ layout: opsys
                 <li>A process is a program in memory that is running, or waiting for the CPU, I/O, or another service</li>
                 <li>Computers do many things at once: play music, load a web page, download a file, and check email</li>
                 <ul>
-                    <li>Processes let the OS keep track of all of them (<a href="https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads">Microsoft: About processes and threads</a>)</li>
+                    <li>Processes let the OS keep track of all of them (<a href="https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads" target="_blank" rel="noopener noreferrer">Microsoft: About processes and threads<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
             </ul>
         <li>What's Inside a Process</li>
@@ -54,7 +54,7 @@ layout: opsys
                 <ul>
                     <li>You open an app or type a command</li>
                     <li>A user logs in</li>
-                    <li>The system starts a service at boot. On Linux, systemd does this (<a href="https://systemd.io/">systemd</a>)</li>
+                    <li>The system starts a service at boot. On Linux, systemd does this (<a href="https://systemd.io/" target="_blank" rel="noopener noreferrer">systemd<span class="sr-only">, opens in a new tab</span></a>)</li>
                     <li>A running process creates another one</li>
                 </ul>
                 <li>A process is created if there's enough memory, and it waits if other resources it needs aren't available</li>
@@ -82,7 +82,7 @@ layout: opsys
             </ul>
         <li>Process States on Linux</li>
             <ul>
-                <li>ps and top show each process's state as a letter (<a href="https://man7.org/linux/man-pages/man1/ps.1.html">Linux manual page: ps</a>)</li>
+                <li>ps and top show each process's state as a letter (<a href="https://man7.org/linux/man-pages/man1/ps.1.html" target="_blank" rel="noopener noreferrer">Linux manual page: ps<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>R: running, or ready to run</li>
                     <li>S: sleeping (blocked, waiting for an event)</li>
@@ -127,15 +127,15 @@ layout: opsys
             <ul>
                 <li><strong>Historical note:</strong> this older tree starts with init, and shows kernel helpers like khubd and pdflush that modern Linux no longer has</li>
                 <li>Today most distros start systemd as process 1, and it starts everything else</li>
-                <li>Run pstree to see your own system's tree (<a href="https://man7.org/linux/man-pages/man1/pstree.1.html">Linux manual page: pstree</a>)</li>
+                <li>Run pstree to see your own system's tree (<a href="https://man7.org/linux/man-pages/man1/pstree.1.html" target="_blank" rel="noopener noreferrer">Linux manual page: pstree<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Interprocess Communication (IPC)</li>
             <ul>
                 <li>Processes often need to share data or work together</li>
                 <li>Common ways:</li>
                 <ul>
-                    <li>Pipes: one program's output feeds into the next. In a Linux shell, ls | grep txt is a pipe (<a href="https://man7.org/linux/man-pages/man7/pipe.7.html">Linux manual page: pipe</a>)</li>
-                    <li>Signals: short alerts. Ctrl+C sends one to stop a program, and kill sends one to a process ID (<a href="https://man7.org/linux/man-pages/man7/signal.7.html">Linux manual page: signal</a>)</li>
+                    <li>Pipes: one program's output feeds into the next. In a Linux shell, ls | grep txt is a pipe (<a href="https://man7.org/linux/man-pages/man7/pipe.7.html" target="_blank" rel="noopener noreferrer">Linux manual page: pipe<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Signals: short alerts. Ctrl+C sends one to stop a program, and kill sends one to a process ID (<a href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener noreferrer">Linux manual page: signal<span class="sr-only">, opens in a new tab</span></a>)</li>
                     <li>Sockets: connections between processes, even on different computers. This is how your browser talks to websites</li>
                     <li>Shared memory: two processes share one section of memory</li>
                 </ul>
@@ -156,32 +156,32 @@ layout: opsys
                 <li>The kernel keeps each PCB in protected memory that programs can't touch</li>
                 <li>Processes ask the kernel for help through system calls (Week 1)</li>
                 <li>fork creates a copy of a process. This is how the shell starts each command you type</li>
-                <li>Nice values run from -20 to 19. Lower numbers mean higher priority (<a href="https://man7.org/linux/man-pages/man1/nice.1.html">Linux manual page: nice</a>)</li>
+                <li>Nice values run from -20 to 19. Lower numbers mean higher priority (<a href="https://man7.org/linux/man-pages/man1/nice.1.html" target="_blank" rel="noopener noreferrer">Linux manual page: nice<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>nice and renice change them, and top shows them in the NI column</li>
                 </ul>
             </ul>
         <li>Seeing and Stopping Processes</li>
             <ul>
-                <li>Windows: Task Manager (Ctrl+Shift+Esc). Select a frozen app and choose End task (<a href="https://learn.microsoft.com/en-us/shows/inside/task-manager">Microsoft Learn: Task Manager</a>)</li>
-                <li>macOS: Activity Monitor, or Force Quit (Option+Command+Esc) (<a href="https://support.apple.com/en-us/102586">Apple: How to force an app to quit</a>)</li>
-                <li>Linux: top, htop, or ps aux show what's running (<a href="https://htop.dev/">htop</a>)</li>
+                <li>Windows: Task Manager (Ctrl+Shift+Esc). Select a frozen app and choose End task (<a href="https://learn.microsoft.com/en-us/shows/inside/task-manager" target="_blank" rel="noopener noreferrer">Microsoft Learn: Task Manager<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>macOS: Activity Monitor, or Force Quit (Option+Command+Esc) (<a href="https://support.apple.com/en-us/102586" target="_blank" rel="noopener noreferrer">Apple: How to force an app to quit<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Linux: top, htop, or ps aux show what's running (<a href="https://htop.dev/" target="_blank" rel="noopener noreferrer">htop<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
-                    <li>kill followed by a process ID asks a program to stop. kill -9 forces it (<a href="https://man7.org/linux/man-pages/man1/kill.1.html">Linux manual page: kill</a>)</li>
+                    <li>kill followed by a process ID asks a program to stop. kill -9 forces it (<a href="https://man7.org/linux/man-pages/man1/kill.1.html" target="_blank" rel="noopener noreferrer">Linux manual page: kill<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>Forcing a program to quit can lose unsaved work, so try closing it normally first</li>
             </ul>
         <li>Modern Apps Use Many Processes</li>
             <ul>
-                <li>Web browsers run websites in separate processes (<a href="https://www.chromium.org/Home/chromium-security/site-isolation/">Chromium: Site Isolation</a>)</li>
+                <li>Web browsers run websites in separate processes (<a href="https://www.chromium.org/Home/chromium-security/site-isolation/" target="_blank" rel="noopener noreferrer">Chromium: Site Isolation<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
-                    <li>Chrome calls this Site Isolation, and Firefox calls it Project Fission (<a href="https://wiki.mozilla.org/Project_Fission">Mozilla: Project Fission</a>)</li>
+                    <li>Chrome calls this Site Isolation, and Firefox calls it Project Fission (<a href="https://wiki.mozilla.org/Project_Fission" target="_blank" rel="noopener noreferrer">Mozilla: Project Fission<span class="sr-only">, opens in a new tab</span></a>)</li>
                     <li>One crashed tab doesn't take down the others, and a bad site can't easily read another site's data</li>
                 </ul>
                 <li>That's why Task Manager may show dozens of browser processes</li>
-                <li>Phones stop background apps to save battery and memory (<a href="https://developer.android.com/guide/components/activities/process-lifecycle">Android: Processes and app lifecycle</a>)</li>
+                <li>Phones stop background apps to save battery and memory (<a href="https://developer.android.com/guide/components/activities/process-lifecycle" target="_blank" rel="noopener noreferrer">Android: Processes and app lifecycle<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
-                    <li>Android and iOS can end an app you aren't using, and restart it when you come back (<a href="https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle">Apple: Managing your app's life cycle</a>)</li>
+                    <li>Android and iOS can end an app you aren't using, and restart it when you come back (<a href="https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle" target="_blank" rel="noopener noreferrer">Apple: Managing your app's life cycle<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
             </ul>
         <li>Threads</li>
@@ -222,7 +222,7 @@ layout: opsys
                     <li>A mix of both (many-to-many)</li>
                 </ul>
                 <li>Today, Linux and Windows use one-to-one: every thread is a kernel-level thread</li>
-                <li>Programmers create threads with libraries, such as POSIX threads (Pthreads) on Linux, or Java's thread classes (<a href="https://man7.org/linux/man-pages/man7/pthreads.7.html">Linux manual page: pthreads</a>)</li>
+                <li>Programmers create threads with libraries, such as POSIX threads (Pthreads) on Linux, or Java's thread classes (<a href="https://man7.org/linux/man-pages/man7/pthreads.7.html" target="_blank" rel="noopener noreferrer">Linux manual page: pthreads<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>User-level Threads</li>
             <ul>
@@ -240,17 +240,17 @@ layout: opsys
         <li>Combining User- and Kernel-level Threads</li>
             <ul>
                 <li>Many-to-many: many user threads share a smaller number of kernel threads</li>
-                <li><strong>Historical note:</strong> popular in older systems like Solaris, but Linux and Windows moved to one-to-one. Still worth knowing because it's back: Go's goroutines and Java's virtual threads (2023) work this way (<a href="https://openjdk.org/jeps/444">Java: JEP 444, Virtual Threads</a>)</li>
+                <li><strong>Historical note:</strong> popular in older systems like Solaris, but Linux and Windows moved to one-to-one. Still worth knowing because it's back: Go's goroutines and Java's virtual threads (2023) work this way (<a href="https://openjdk.org/jeps/444" target="_blank" rel="noopener noreferrer">Java: JEP 444, Virtual Threads<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Thread pools: worker threads that stay ready, so new tasks don't wait for a thread to be created. Web servers use them</li>
                 <li>Scheduler activations: the kernel tells the program's thread library when one of its threads blocks, so the library can run another</li>
                 <li>Diagram: three processes with different numbers of user threads, mapped onto a smaller number of kernel threads</li>
             </ul>
         <li>Multi-Core Processors</li>
             <ul>
-                <li>A core is a complete processor, and most computers and phones today have several (<a href="https://www.ibm.com/think/topics/central-processing-unit">IBM: What is a CPU?</a>)</li>
+                <li>A core is a complete processor, and most computers and phones today have several (<a href="https://www.ibm.com/think/topics/central-processing-unit" target="_blank" rel="noopener noreferrer">IBM: What is a CPU?<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Each core can run a different thread at the same time</li>
                 <li>Hyper-threading (simultaneous multithreading) lets one core juggle two threads</li>
-                <li>Newer chips mix fast performance cores with power-saving efficiency cores (<a href="https://www.intel.com/content/www/us/en/gaming/resources/how-hybrid-design-works.html">Intel: How Intel Core processors work</a>)</li>
+                <li>Newer chips mix fast performance cores with power-saving efficiency cores (<a href="https://www.intel.com/content/www/us/en/gaming/resources/how-hybrid-design-works.html" target="_blank" rel="noopener noreferrer">Intel: How Intel Core processors work<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Apple silicon, recent Intel Core chips, and most phone processors do this</li>
                     <li>The OS decides which threads go on which cores (Week 5, Processor Scheduling)</li>
@@ -288,7 +288,7 @@ layout: opsys
         <li>Linux Threads</li>
             <ul>
                 <li>Linux treats processes and threads the same way: both are tasks</li>
-                <li>fork creates a new process. clone creates a new task and chooses what to share with the parent (<a href="https://man7.org/linux/man-pages/man2/clone.2.html">Linux manual page: clone</a>)</li>
+                <li>fork creates a new process. clone creates a new task and chooses what to share with the parent (<a href="https://man7.org/linux/man-pages/man2/clone.2.html" target="_blank" rel="noopener noreferrer">Linux manual page: clone<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Share everything, and the new task is a thread</li>
                 </ul>
@@ -297,7 +297,7 @@ layout: opsys
             </ul>
         <li>Containers: Groups of Processes</li>
             <ul>
-                <li>A container is a group of processes kept separate from the rest of the system (<a href="https://www.redhat.com/en/topics/containers/whats-a-linux-container">Red Hat: What is a Linux container?</a>)</li>
+                <li>A container is a group of processes kept separate from the rest of the system (<a href="https://www.redhat.com/en/topics/containers/whats-a-linux-container" target="_blank" rel="noopener noreferrer">Red Hat: What is a Linux container?<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>They get their own view of files, the network, and other processes</li>
                 </ul>

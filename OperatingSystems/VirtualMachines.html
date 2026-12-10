@@ -21,7 +21,7 @@ layout: opsys
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/OperatingSystems/CIS121 Week 14 Virtual Machines Cloud and Distributed Systems.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/OperatingSystems/CIS121 Week 14 Virtual Machines Cloud and Distributed Systems.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -40,12 +40,12 @@ layout: opsys
             <ul>
                 <li>Type 1 (bare metal): the hypervisor is the operating system on the real hardware. Used in servers and data centers</li>
                 <ul>
-                    <li>KVM, built into Linux, and Proxmox, which is built on it (<a href="https://docs.kernel.org/virt/kvm/index.html">Linux kernel documentation: KVM</a>)</li>
-                    <li>Microsoft Hyper-V and VMware ESXi (<a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/overview">Microsoft: Hyper-V virtualization</a>)</li>
+                    <li>KVM, built into Linux, and Proxmox, which is built on it (<a href="https://docs.kernel.org/virt/kvm/index.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: KVM<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Microsoft Hyper-V and VMware ESXi (<a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/overview" target="_blank" rel="noopener noreferrer">Microsoft: Hyper-V virtualization<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>Type 2 (hosted): an app running on your normal OS. Used on laptops and desktops</li>
                 <ul>
-                    <li>VirtualBox and VMware Workstation, and Parallels or UTM on Macs (<a href="https://www.virtualbox.org/">VirtualBox</a>)</li>
+                    <li>VirtualBox and VMware Workstation, and Parallels or UTM on Macs (<a href="https://www.virtualbox.org/" target="_blank" rel="noopener noreferrer">VirtualBox<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>Modern processors have built-in support (Intel VT-x and AMD-V), so VMs run nearly as fast as the real hardware</li>
             </ul>
@@ -55,7 +55,7 @@ layout: opsys
                 <li>Testing software or risky files safely, then throwing the VM away</li>
                 <li>Running many servers on one physical machine, which saves money and power</li>
                 <li>Keeping old software running on a newer computer</li>
-                <li>WSL2 runs a real Linux kernel in a lightweight VM on Windows (<a href="https://learn.microsoft.com/en-us/windows/wsl/about">Microsoft: What is Windows Subsystem for Linux</a>)</li>
+                <li>WSL2 runs a real Linux kernel in a lightweight VM on Windows (<a href="https://learn.microsoft.com/en-us/windows/wsl/about" target="_blank" rel="noopener noreferrer">Microsoft: What is Windows Subsystem for Linux<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li><strong>Historical note:</strong> Windows 7 included "XP Mode", a Windows XP VM for old programs, and Microsoft Virtual PC has been retired. Still worth knowing because the same idea, a VM for old software, is still common</li>
             </ul>
         <li>Virtual Machine Requirements</li>
@@ -81,27 +81,27 @@ layout: opsys
                 <li>Each VM needs its own memory, drive space, and a full OS to update</li>
                 <li>Too many VMs on one host can slow everything down</li>
                 <li>VM escape: a rare but serious bug that lets a program break out of the guest into the host</li>
-                <li>Licensing can change overnight: after Broadcom bought VMware, it ended perpetual licenses and moved to subscriptions, raising costs for many companies (<a href="https://arstechnica.com/information-technology/2023/12/broadcom-ends-vmware-perpetual-license-sales-testing-customers-and-partners/">Ars Technica: Broadcom ends VMware perpetual license sales</a>)</li>
+                <li>Licensing can change overnight: after Broadcom bought VMware, it ended perpetual licenses and moved to subscriptions, raising costs for many companies (<a href="https://arstechnica.com/information-technology/2023/12/broadcom-ends-vmware-perpetual-license-sales-testing-customers-and-partners/" target="_blank" rel="noopener noreferrer">Ars Technica: Broadcom ends VMware perpetual license sales<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
-                    <li>Many moved to alternatives like Proxmox and Hyper-V (<a href="https://www.proxmox.com/en/products/proxmox-virtual-environment/overview">Proxmox Virtual Environment</a>)</li>
+                    <li>Many moved to alternatives like Proxmox and Hyper-V (<a href="https://www.proxmox.com/en/products/proxmox-virtual-environment/overview" target="_blank" rel="noopener noreferrer">Proxmox Virtual Environment<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
             </ul>
         <li>Containers vs. Virtual Machines</li>
             <ul>
-                <li>A VM includes a whole guest OS. A container shares the host's kernel, and just packages the app and what it needs (Week 2) (<a href="https://www.redhat.com/en/topics/containers/containers-vs-vms">Red Hat: Containers vs. VMs</a>)</li>
+                <li>A VM includes a whole guest OS. A container shares the host's kernel, and just packages the app and what it needs (Week 2) (<a href="https://www.redhat.com/en/topics/containers/containers-vs-vms" target="_blank" rel="noopener noreferrer">Red Hat: Containers vs. VMs<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>Containers start in seconds and use little memory</li>
                     <li>VMs give stronger isolation, and can run a different OS than the host</li>
                 </ul>
-                <li>Docker builds and runs containers. Kubernetes runs large numbers of them across many servers (<a href="https://docs.docker.com/get-started/docker-overview/">Docker: What is Docker?</a>)</li>
+                <li>Docker builds and runs containers. Kubernetes runs large numbers of them across many servers (<a href="https://docs.docker.com/get-started/docker-overview/" target="_blank" rel="noopener noreferrer">Docker: What is Docker?<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
-                    <li>Like shipping containers: the same box fits on any ship or truck (<a href="https://kubernetes.io/docs/concepts/overview/">Kubernetes: Overview</a>)</li>
+                    <li>Like shipping containers: the same box fits on any ship or truck (<a href="https://kubernetes.io/docs/concepts/overview/" target="_blank" rel="noopener noreferrer">Kubernetes: Overview<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>In the cloud, containers often run inside VMs, to get the benefits of both</li>
             </ul>
         <li>The Cloud</li>
             <ul>
-                <li>Cloud computing means renting computers you don't own, over the internet, and paying for what you use, like electricity (<a href="https://csrc.nist.gov/pubs/sp/800/145/final">NIST SP 800-145: The NIST Definition of Cloud Computing</a>)</li>
+                <li>Cloud computing means renting computers you don't own, over the internet, and paying for what you use, like electricity (<a href="https://csrc.nist.gov/pubs/sp/800/145/final" target="_blank" rel="noopener noreferrer">NIST SP 800-145: The NIST Definition of Cloud Computing<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Underneath, it's huge data centers running hypervisors and containers</li>
                 <li>The biggest providers are Amazon Web Services, Microsoft Azure, and Google Cloud</li>
                 <li>Most cloud servers run Linux</li>
@@ -118,7 +118,7 @@ layout: opsys
             <ul>
                 <li>Outages can take down many companies at once</li>
                 <ul>
-                    <li>In October 2025, an AWS bug left DynamoDB with an empty DNS record in its busiest region, and apps such as Snapchat and Slack went down for hours (<a href="https://aws.amazon.com/message/101925/">AWS: Summary of the DynamoDB service disruption</a>)</li>
+                    <li>In October 2025, an AWS bug left DynamoDB with an empty DNS record in its busiest region, and apps such as Snapchat and Slack went down for hours (<a href="https://aws.amazon.com/message/101925/" target="_blank" rel="noopener noreferrer">AWS: Summary of the DynamoDB service disruption<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>Costs can grow quickly, and moving away from one provider is hard (lock-in)</li>
                 <li>You share hardware with strangers, and you depend on the provider's security</li>
@@ -126,10 +126,10 @@ layout: opsys
             </ul>
         <li>Data Centers and Energy</li>
             <ul>
-                <li>Data centers used about 1.5% of the world's electricity in 2024 (<a href="https://www.iea.org/reports/energy-and-ai/executive-summary">IEA: Energy and AI</a>)</li>
+                <li>Data centers used about 1.5% of the world's electricity in 2024 (<a href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank" rel="noopener noreferrer">IEA: Energy and AI<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>The IEA expects that to more than double by 2030, driven mostly by AI</li>
                 <li>Operating systems help by putting idle cores to sleep, packing VMs and containers onto fewer servers, and turning off unused machines</li>
-                <li>Edge computing: process data close to where it's made, in phones, cars, and IoT devices, instead of sending everything to a data center (Week 13) (<a href="https://www.ibm.com/think/topics/edge-computing">IBM: What is edge computing?</a>)</li>
+                <li>Edge computing: process data close to where it's made, in phones, cars, and IoT devices, instead of sending everything to a data center (Week 13) (<a href="https://www.ibm.com/think/topics/edge-computing" target="_blank" rel="noopener noreferrer">IBM: What is edge computing?<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Different Jobs, Different Operating Systems</li>
             <ul>
@@ -143,29 +143,29 @@ layout: opsys
             <ul>
                 <li>Servers favor stability over new features, so they use long-term support releases</li>
                 <ul>
-                    <li>Red Hat Enterprise Linux: 10 years of support for each major version (<a href="https://access.redhat.com/support/policy/updates/errata">Red Hat: RHEL life cycle</a>)</li>
-                    <li>Ubuntu LTS: a new long-term release every 2 years, with 5 years of standard security updates (<a href="https://ubuntu.com/about/release-cycle">Ubuntu: Release cycle</a>)</li>
-                    <li>Windows Server LTSC: 5 years of mainstream and 5 of extended support (<a href="https://learn.microsoft.com/en-us/windows-server/get-started/servicing-channels-comparison">Microsoft: Windows Server servicing channels</a>)</li>
+                    <li>Red Hat Enterprise Linux: 10 years of support for each major version (<a href="https://access.redhat.com/support/policy/updates/errata" target="_blank" rel="noopener noreferrer">Red Hat: RHEL life cycle<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Ubuntu LTS: a new long-term release every 2 years, with 5 years of standard security updates (<a href="https://ubuntu.com/about/release-cycle" target="_blank" rel="noopener noreferrer">Ubuntu: Release cycle<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Windows Server LTSC: 5 years of mainstream and 5 of extended support (<a href="https://learn.microsoft.com/en-us/windows-server/get-started/servicing-channels-comparison" target="_blank" rel="noopener noreferrer">Microsoft: Windows Server servicing channels<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>Usually installed without a GUI, and managed with the command line and automation tools</li>
-                <li>IBM mainframes still run z/OS and Linux for banks and airlines (Week 1) (<a href="https://www.ibm.com/products/z">IBM Z</a>)</li>
+                <li>IBM mainframes still run z/OS and Linux for banks and airlines (Week 1) (<a href="https://www.ibm.com/products/z" target="_blank" rel="noopener noreferrer">IBM Z<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>NAS and Data Center Operating Systems</li>
             <ul>
                 <li>NAS operating systems are managed through a web page, and focus on storage, RAID, snapshots, and sharing</li>
                 <ul>
-                    <li>TrueNAS, built around the ZFS file system (Week 9) (<a href="https://www.truenas.com/truenas-community-edition/">TrueNAS Community Edition</a>)</li>
-                    <li>Synology's DiskStation Manager, which is Linux-based (<a href="https://www.synology.com/en-us/dsm">Synology: DiskStation Manager</a>)</li>
+                    <li>TrueNAS, built around the ZFS file system (Week 9) (<a href="https://www.truenas.com/truenas-community-edition/" target="_blank" rel="noopener noreferrer">TrueNAS Community Edition<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Synology's DiskStation Manager, which is Linux-based (<a href="https://www.synology.com/en-us/dsm" target="_blank" rel="noopener noreferrer">Synology: DiskStation Manager<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
-                <li>Container-focused operating systems are tiny and update themselves as a whole, so there is less to attack (<a href="https://fedoraproject.org/coreos/">Fedora CoreOS</a>)</li>
+                <li>Container-focused operating systems are tiny and update themselves as a whole, so there is less to attack (<a href="https://fedoraproject.org/coreos/" target="_blank" rel="noopener noreferrer">Fedora CoreOS<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
-                    <li>Fedora CoreOS, and Amazon's Bottlerocket (<a href="https://aws.amazon.com/bottlerocket/">AWS: Bottlerocket</a>)</li>
+                    <li>Fedora CoreOS, and Amazon's Bottlerocket (<a href="https://aws.amazon.com/bottlerocket/" target="_blank" rel="noopener noreferrer">AWS: Bottlerocket<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li>Hypervisor hosts run Proxmox, Hyper-V, VMware ESXi, or KVM on Linux</li>
             </ul>
         <li>Distributed Systems</li>
             <ul>
-                <li>Many computers working together over a network, so that users feel like they are using one machine (<a href="https://www.ibm.com/think/topics/distributed-systems">IBM: What are distributed systems?</a>)</li>
+                <li>Many computers working together over a network, so that users feel like they are using one machine (<a href="https://www.ibm.com/think/topics/distributed-systems" target="_blank" rel="noopener noreferrer">IBM: What are distributed systems?<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Computing and storage are spread across many machines</li>
                 <li>Examples you use every day: search engines, streaming services, online games, and cloud storage</li>
                 <li>Goals: performance, scalability, reliability, and working even when some machines fail</li>
@@ -184,7 +184,7 @@ layout: opsys
                 <ul>
                     <li>Like the number of likes on a post showing differently on your phone and your laptop for a few seconds</li>
                 </ul>
-                <li>The CAP theorem: when the network splits, a system has to choose between staying fully consistent and staying available (<a href="https://www.ibm.com/think/topics/cap-theorem">IBM: What is the CAP theorem?</a>)</li>
+                <li>The CAP theorem: when the network splits, a system has to choose between staying fully consistent and staying available (<a href="https://www.ibm.com/think/topics/cap-theorem" target="_blank" rel="noopener noreferrer">IBM: What is the CAP theorem?<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <ul>
                     <li>A bank picks consistency. A social media feed picks availability</li>
                 </ul>
@@ -192,13 +192,13 @@ layout: opsys
         <li>Distributed File Systems</li>
             <ul>
                 <li>Share files across many computers, as if they were on one drive</li>
-                <li>NFS mounts a folder from another computer (Weeks 9 and 13) (<a href="https://docs.kernel.org/filesystems/nfs/index.html">Linux kernel documentation: NFS</a>)</li>
+                <li>NFS mounts a folder from another computer (Weeks 9 and 13) (<a href="https://docs.kernel.org/filesystems/nfs/index.html" target="_blank" rel="noopener noreferrer">Linux kernel documentation: NFS<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>Large systems spread files across many servers, and keep copies in case one fails</li>
                 <li>Cloud storage like OneDrive and Google Drive is a distributed file system you use every day</li>
             </ul>
         <li>Clusters</li>
             <ul>
-                <li>A cluster is a group of computers that work together as one system (<a href="https://www.ibm.com/think/topics/hpc">IBM: What is high-performance computing?</a>)</li>
+                <li>A cluster is a group of computers that work together as one system (<a href="https://www.ibm.com/think/topics/hpc" target="_blank" rel="noopener noreferrer">IBM: What is high-performance computing?<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>High-performance: every computer works on one big job, like supercomputers (Week 1)</li>
                 <li>High-availability: backup computers take over if one fails</li>
                 <li>A head node hands out the work, and worker nodes do it. The diagram in the PowerPoint uses the older term "slave nodes"</li>
@@ -211,15 +211,15 @@ layout: opsys
                 <li>Every computer (peer) is both a client and a server</li>
                 <li>Centralized: a server helps peers find each other, then they connect directly</li>
                 <li>Pure: no server at all. Peers find each other by asking around, which can be slow</li>
-                <li>Examples: BitTorrent, some game updates, and video calls that connect directly (<a href="https://www.bittorrent.org/beps/bep_0003.html">BitTorrent: Protocol specification</a>)</li>
+                <li>Examples: BitTorrent, some game updates, and video calls that connect directly (<a href="https://www.bittorrent.org/beps/bep_0003.html" target="_blank" rel="noopener noreferrer">BitTorrent: Protocol specification<span class="sr-only">, opens in a new tab</span></a>)</li>
             </ul>
         <li>Grid and Volunteer Computing</li>
             <ul>
                 <li>A grid connects computers in different places, often owned by different groups, to work on one big problem</li>
                 <li>Volunteer computing: people donate their computer's spare time</li>
                 <ul>
-                    <li>Folding@home studies how proteins fold, to understand diseases (<a href="https://foldingathome.org/">Folding@home</a>)</li>
-                    <li>BOINC runs many science projects this way (<a href="https://boinc.berkeley.edu/">BOINC</a>)</li>
+                    <li>Folding@home studies how proteins fold, to understand diseases (<a href="https://foldingathome.org/" target="_blank" rel="noopener noreferrer">Folding@home<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>BOINC runs many science projects this way (<a href="https://boinc.berkeley.edu/" target="_blank" rel="noopener noreferrer">BOINC<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
                 <li><strong>Historical note:</strong> many earlier projects, like Docking@Home, have finished. Still worth knowing because the same idea powers research today</li>
             </ul>

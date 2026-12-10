@@ -19,7 +19,7 @@ layout: AdvSec
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/AdvInfoSec/CIS215 Week 4 - The Other Side.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/AdvInfoSec/CIS215 Week 4 - The Other Side.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -29,13 +29,13 @@ layout: AdvSec
                 <li>IDS vs IPS
                     <ul>
                         <li>NIST: "Intrusion detection is the process of monitoring the events occurring in a computer system or network and analyzing them for signs of possible incidents, which are violations or imminent threats of violation of computer security policies, acceptable use policies, or standard security practices." "Intrusion prevention is the process of performing intrusion detection and attempting to stop detected possible incidents."</li>
-                        <li>The difference: "IPS technologies can respond to a detected threat by attempting to prevent it from succeeding" (<a href="https://csrc.nist.gov/pubs/sp/800/94/final">NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems</a>). An IDS watches and alerts. An IPS sits in the path of the traffic and can block it, which means it can also block legitimate traffic by mistake.</li>
-                        <li>Common tools that can detect scans: <a href="https://www.snort.org/">Snort</a>, a "network intrusion detection system (NIDS)"; <a href="https://github.com/OISF/suricata">Suricata</a>, "a network Intrusion Detection System, Intrusion Prevention System and Network Security Monitoring engine"; and <a href="https://zeek.org/">Zeek</a>, "The Open Source Network Monitor"</li>
+                        <li>The difference: "IPS technologies can respond to a detected threat by attempting to prevent it from succeeding" (<a href="https://csrc.nist.gov/pubs/sp/800/94/final" target="_blank" rel="noopener noreferrer">NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems<span class="sr-only">, opens in a new tab</span></a>). An IDS watches and alerts. An IPS sits in the path of the traffic and can block it, which means it can also block legitimate traffic by mistake.</li>
+                        <li>Common tools that can detect scans: <a href="https://www.snort.org/" target="_blank" rel="noopener noreferrer">Snort<span class="sr-only">, opens in a new tab</span></a>, a "network intrusion detection system (NIDS)"; <a href="https://github.com/OISF/suricata" target="_blank" rel="noopener noreferrer">Suricata<span class="sr-only">, opens in a new tab</span></a>, "a network Intrusion Detection System, Intrusion Prevention System and Network Security Monitoring engine"; and <a href="https://zeek.org/" target="_blank" rel="noopener noreferrer">Zeek<span class="sr-only">, opens in a new tab</span></a>, "The Open Source Network Monitor"</li>
                     </ul>
                 </li>
                 <li>Scripts - is this Hacker vs legitimate user vs search engine spider </li>
                 <li>Snapshots - Checks of what is on the system at a specific point in time</li>
-                <li>Traps and triggers such as <a href="https://web.archive.org/web/20220527142453/https://phase3.net/blogs/tech-bytes/how-to-create-a-honeypot-to-catch-a-hacker">Honeytrap</a> or <a href="https://web.archive.org/web/20220527142834/https://hackercombat.com/how-to-use-canary-tokens-for-threat-detection/">Canary</a> (see the honeypot and honey trap note in <a href="/AdvInfoSec/Recon.html">Reconnaissance</a>, and <a href="https://canarytokens.org/">Canarytokens</a> for free traps you can set up)</li>
+                <li>Traps and triggers such as <a href="https://web.archive.org/web/20220527142453/https://phase3.net/blogs/tech-bytes/how-to-create-a-honeypot-to-catch-a-hacker" target="_blank" rel="noopener noreferrer">Honeytrap<span class="sr-only">, opens in a new tab</span></a> or <a href="https://web.archive.org/web/20220527142834/https://hackercombat.com/how-to-use-canary-tokens-for-threat-detection/" target="_blank" rel="noopener noreferrer">Canary<span class="sr-only">, opens in a new tab</span></a> (see the honeypot and honey trap note in <a href="/AdvInfoSec/Recon.html">Reconnaissance</a>, and <a href="https://canarytokens.org/" target="_blank" rel="noopener noreferrer">Canarytokens<span class="sr-only">, opens in a new tab</span></a> for free traps you can set up)</li>
             </ul>
         <li>Examples of traps</li> 
         <ul>
@@ -44,7 +44,7 @@ layout: AdvSec
             <li>Fake admin login info in plain text</li>
             <li>White on white text</li>
             <li>Crawler traps (be mindful of SEO)</li>
-            <li>robots.txt tells legitimate bots which pages to skip, but it is public, so attackers read it too. The standard warns: "Listing paths in the robots.txt file exposes them publicly and thus makes the paths discoverable" (<a href="https://www.rfc-editor.org/rfc/rfc9309.html">RFC 9309, Robots Exclusion Protocol</a>)</li>
+            <li>robots.txt tells legitimate bots which pages to skip, but it is public, so attackers read it too. The standard warns: "Listing paths in the robots.txt file exposes them publicly and thus makes the paths discoverable" (<a href="https://www.rfc-editor.org/rfc/rfc9309.html" target="_blank" rel="noopener noreferrer">RFC 9309, Robots Exclusion Protocol<span class="sr-only">, opens in a new tab</span></a>)</li>
             <li>Be careful of accessibility!</li>
         </ul>
         <li>How to hide emails, employee lists and other info</li> 
@@ -98,7 +98,7 @@ layout: AdvSec
                         <li>If they aren't, why not? Is it a you problem? Or a them problem?</li>
                         <li>As a company you shouldn't use PII as authentication</li>
                             <ul>
-                                <li>Mother's maiden name isn't good proof you are you. NIST's password guidance says "Verifiers and CSPs SHALL NOT prompt subscribers to use knowledge-based authentication (KBA) (e.g., “What was the name of your first pet?”) or security questions when choosing passwords" (<a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B</a>)</li>
+                                <li>Mother's maiden name isn't good proof you are you. NIST's password guidance says "Verifiers and CSPs SHALL NOT prompt subscribers to use knowledge-based authentication (KBA) (e.g., “What was the name of your first pet?”) or security questions when choosing passwords" (<a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener noreferrer">NIST SP 800-63B<span class="sr-only">, opens in a new tab</span></a>)</li>
                                 <li> Knowledge Based Answers are not good proof of ID, think of all the social media quizzes "10 things you should know about me!" and how many answers are posted publicly.</li>
                             </ul>
                         <li>Mission critical systems should have extra layers of protection</li>    
@@ -115,7 +115,7 @@ layout: AdvSec
                         <li>Phishing email campaign with an invite for more training</li>
                         <li>Spoofed email addresses</li>
                         <li>Dangerous links, shortened links and attachments</li>
-                        <li>AI makes phishing harder to spot (see the FBI warning in <a href="/AdvInfoSec/Enumeration.html">Enumeration</a>), so training alone isn't enough. Phishing-resistant login methods help: NIST says applications at its middle assurance level "must offer a phishing-resistant authentication" option (<a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B</a>). Passkeys are one example: "Passkeys are FIDO cryptographic credentials that are tied to a user’s account on a website or application" (<a href="https://fidoalliance.org/passkeys/">FIDO Alliance</a>)</li>
+                        <li>AI makes phishing harder to spot (see the FBI warning in <a href="/AdvInfoSec/Enumeration.html">Enumeration</a>), so training alone isn't enough. Phishing-resistant login methods help: NIST says applications at its middle assurance level "must offer a phishing-resistant authentication" option (<a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener noreferrer">NIST SP 800-63B<span class="sr-only">, opens in a new tab</span></a>). Passkeys are one example: "Passkeys are FIDO cryptographic credentials that are tied to a user’s account on a website or application" (<a href="https://fidoalliance.org/passkeys/" target="_blank" rel="noopener noreferrer">FIDO Alliance<span class="sr-only">, opens in a new tab</span></a>)</li>
                     </ul>
                 <li>Vishing</li>    
                     <ul>
@@ -143,7 +143,7 @@ layout: AdvSec
                 <li>Ports - What's open? Is that still needed?</li>
                 <li>Services - What's running? Is that still needed? Can you get rid of it? Any extras on the system is one more potential vulnerability for a hacker to find</li>
                 <li>Patch Management - What is your update cycle? Patch cycle? How often do you audit your systems?</li>
-                <li>Security checkups - Examples like <a href="https://cisofy.com/lynis/">Lynis</a> for Linux</li>
+                <li>Security checkups - Examples like <a href="https://cisofy.com/lynis/" target="_blank" rel="noopener noreferrer">Lynis<span class="sr-only">, opens in a new tab</span></a> for Linux</li>
                 <li>Firewalls</li>
                     <ul>
                         <li>Firewalls are used to direct traffic</li>
@@ -153,7 +153,7 @@ layout: AdvSec
             </ul>
         <li>Policies and Procedures</li>  
             <ul>
-                <li>Security Audits - Frequent security audits to make sure everything is still in date and valid.  For example, if you haven't had a winXP machine in 10yrs do you still need them running? Are they controlling anything? Windows 10 support ended October 14, 2025 (<a href="https://support.microsoft.com/en-us/windows/windows-10-support-has-ended-on-october-14-2025-2ca8b313-1946-43d3-b55c-2b95b107f281">Microsoft</a>), so Windows 10 machines are now in the same spot.</li>
+                <li>Security Audits - Frequent security audits to make sure everything is still in date and valid.  For example, if you haven't had a winXP machine in 10yrs do you still need them running? Are they controlling anything? Windows 10 support ended October 14, 2025 (<a href="https://support.microsoft.com/en-us/windows/windows-10-support-has-ended-on-october-14-2025-2ca8b313-1946-43d3-b55c-2b95b107f281" target="_blank" rel="noopener noreferrer">Microsoft<span class="sr-only">, opens in a new tab</span></a>), so Windows 10 machines are now in the same spot.</li>
                 <li>Devices - Are you keeping a running log of changes to the infrastructure and devices</li>
                 <li>Devices - BYOD? Are there rules such as lockers for all devices before getting on the campus?</li>
                 <li>Passwords - What's your password policy? What about shared passwords? Who holds master passwords?  How do you backup the passwords? Who updates the backups?</li>
@@ -164,8 +164,8 @@ layout: AdvSec
 <p>Suggested Activities and Discussion Topics:
     <ul>
         <li>As pairs, discuss 1 thing that wasn't already mentioned on how to hide info, hide email addresses, or a trap you think is valuable for a company to have set up. Be ready to share</li>
-        <li>Now that you know about digital footprints.  What's yours? What can you find about yourself online? What alerts do you have set up? <a href="https://web.archive.org/web/20220527150552/https://tryhackme.com/resources/blog/google-fu">Remember to do more than just google your name</a>, think of all the things you learned in OSINT and apply them here</li>
-        <li>Activity: create a free document token at <a href="https://canarytokens.org/">canarytokens.org</a>, save it somewhere on your own computer, then open it. Look at the alert you receive. Where in a company could a trap like this catch an attacker?</li>
+        <li>Now that you know about digital footprints.  What's yours? What can you find about yourself online? What alerts do you have set up? <a href="https://web.archive.org/web/20220527150552/https://tryhackme.com/resources/blog/google-fu" target="_blank" rel="noopener noreferrer">Remember to do more than just google your name<span class="sr-only">, opens in a new tab</span></a>, think of all the things you learned in OSINT and apply them here</li>
+        <li>Activity: create a free document token at <a href="https://canarytokens.org/" target="_blank" rel="noopener noreferrer">canarytokens.org<span class="sr-only">, opens in a new tab</span></a>, save it somewhere on your own computer, then open it. Look at the alert you receive. Where in a company could a trap like this catch an attacker?</li>
         <li>Discussion: an IPS can block attacks automatically, but it can also block legitimate traffic by mistake. For a hospital network, would you rather risk blocking real traffic or risk letting an attack through? Does your answer change for an online store?</li>
         <li>Discussion: is it ethical for a company to set traps and honeypots that collect information about the people who attack them? Where is the line?</li>
     </ul>
