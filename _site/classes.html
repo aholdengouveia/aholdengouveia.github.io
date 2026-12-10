@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -145,13 +150,13 @@
 
 
     <main id="main-content">
-        <main role="main">
+        <div class="page-main">
 
       <!--Jumbotron for the page header -->
       <section class="jumbotron text-xs-center"style="background: url(/images/binarytunnelclasseswelcome.jpg) no-repeat center center fixed; -webkit-background-size: cover; -moz-background-size: cover; -o-background-size: cover; background-size: cover;">
         <div class="container lt-image-overlay">
           <h1 class="jumbotron-heading" style="font-weight:bold; font-family: Georgia, serif;">Classes </h1>
-          <p class="lead text-muted">Each course I have created has objectives for both the course as a whole and broken down into objectives per topic/week, videos I have created, PowerPoints I've put together, and resources I've curated.  Please feel free to use these materials for your own needs, but don't forget to give me credit.</p>
+          <p class="lead text-muted">Every course here has learning outcomes for the whole course and for each week, plus my videos, slides, and the resources I've collected. You're welcome to use these materials, just give me credit.</p>
           <!--Buttons for a call to action. But don't think I have a use right now
             <p>
             <a href="#" class="btn btn-primary">Main call to action</a>
@@ -170,7 +175,7 @@
             <div class="card">
               <img class="rounded-circle" src="/images/Tux" alt="Image of a Penguin Drawn with GIMP by Larry Ewing By https://en.wikipedia.org/wiki/Larry_Ewing - &lt;https://en.wikipedia.org/wiki/Tux_(mascot)&gt;, &lt;https://en.wikipedia.org/wiki/File:Tux.png&gt;, &lt;https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png&gt;, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php?curid=97150979"  width="140" height="140">
               <p class="card-text"><h2>Introduction to Linux</h2>
-                <p>This class is designed for someone that has never used Linux before and would like to start.  We go over how to ssh into a server or setup a virtual machine for practice. Starting at the very beginning of what is Linux, who uses it, and then going into some more depth for some basic scripting practice.  </p>
+                <p>Never used Linux before? This class starts at the very beginning: what Linux is, who uses it, and how to get around the command line. You'll set up a virtual machine to practice in, learn everyday commands, file permissions, and networking basics, then write your first shell scripts with variables, conditionals, and loops.</p>
                 <p><a class="btn btn-secondary" href="/introlinux.html" role="button">View details &raquo;</a></p>
               </div></p>
             </div>
@@ -179,7 +184,7 @@
               <div class="card">
                 <img class="rounded-circle" src="/images/worldofdata.jpg" alt="Matrix code representing how the world is made of data" width="140" height="140">
                 <h2>Introduction to Data </h2>
-                <p>This is an introductory course in data literacy and databases.  The course includes aspects of database design including entity relationship modeling, tables, and queries.  Students will utilize database applications and Structured Query Language (SQL). Data science including data collection, modeling, and visualization will be discussed. Best practices for data security and privacy in regards to current regulations around the world will be emphasized in this course. </p>
+                <p>Data is for everyone, not just data scientists. This class covers how data is collected, kept accurate, and organized into databases, then gets you writing SQL, including table joins. We finish with how data is used and misused, how to visualize it well, how to keep it secure, the laws that protect it, and what "big data" means.</p>
                 <p><a class="btn btn-secondary" href="/introdata.html" role="button">View details &raquo;</a></p>
               </div>
             </div>
@@ -188,7 +193,7 @@
               <div class="card">
                 <img class="rounded-circle" src="/images/lightbulb2.png" alt="Light-Bulb Prefereably said in the voice of Gru From Minions" width="140" height="140">
                 <h2>Introduction to IT </h2>
-                <p>Have you tried turing it off and on again?? </p>
+                <p>Have you tried turning it off and on again?? </p>
                 <p><a class="btn btn-secondary" href="/introit.html" role="button">View details &raquo;</a></p>
               </div>
             </div>
@@ -214,15 +219,23 @@
   <div class="card">
       <img class="rounded-circle" src="/images/ComputerMonitor.png" alt="Computer Monitor" width="140" height="140">
       <h2>Introduction to Security</h2>
-      <p>This class is designed for everyone to learn about security.  I talk about why security is important for everyone in every field, not just tech people.  We'll talk about some of the key concepts in security that everyone should know, such as MFA (Multifactor authentication), encryption, and some ethical concerns that are currently going on in the world today. </p>
+      <p>Security isn't just for tech people. This class covers what everyone should know to protect themselves at home and at work: passwords and multifactor authentication, malware, social engineering, privacy, encryption, web security, and what to do after a data breach. Along the way we look at the ethical questions security raises, with hands-on labs in a safe environment.</p>
       <p><a class="btn btn-secondary" href="/introinfosec.html" role="button">View details &raquo;</a></p>
   </div>
 </div>
             <div class="col">
               <div class="card">
+                <img class="rounded-circle" src="/images/RetroComputersCard.png" alt="Four retro computers from the 1980s, with old games on their screens, a cassette tape drive, and a floppy disk" width="140" height="140">
+                <h2>Introduction to Operating Systems</h2>
+                <p>What actually happens when you open an app? This class looks behind the scenes at how an operating system runs your computer, phone, and even your car, with a focus on Linux. We cover processes, scheduling, memory, files and storage, security, networking, virtual machines, and the cloud, using everyday examples and no programming.</p>
+                <p><a class="btn btn-secondary" href="/operatingsystems.html" role="button">View details &raquo;</a></p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card">
                 <img class="rounded-circle" src="/images/LockonBackgroundOfCircuits.png" alt="picture of circuits" width="140" height="140">
                 <h2>Advanced Security</h2>
-                <p>This course is designed for people that are interested in taking their security knowledge to the next level.  We're going to go over certified ethical hacker topics such as penetration testing and the tools needed for that, OSINT both how to do it and how to work around it, and some of the important vocabulary you'll need.  We are going to talk about things like backups, CSIRT terms, disaster recovery planning, and threat analysis.  We also talk about resources to help guide you to the steps beyond this class and where you can go to next. </p>
+                <p>For people ready to take security further. We cover the topics on ethical hacking certifications: penetration testing and its tools, reconnaissance and OSINT (and how to defend against it), enumeration, and exploitation, including web exploitation. Then we switch sides to firewalls, hardening, audits, security frameworks, incident response, and disaster recovery, and finish with where to go next in your career.</p>
                 <p><a class="btn btn-secondary" href="/AdvSec.html" role="button">View details &raquo;</a></p>
               </div>
             </div>
@@ -231,7 +244,7 @@
               <div class="card">
                 <img class="rounded-circle" src="/images/AdvDataheadofdataV2.jpg" alt="image of a head in blue light with a background that looks like a circuit made of blue lights" width="140" height="140">
                 <h2>Advanced Database Management </h2>
-                <p>This course will focus on advanced techniques and concepts in database management.  Emphasis will be on Structured Query Language (SQL) and current industry best practices for utilizing data and databases. This course will be using hands-on exercises and real-world case studies for topics such as database optimization, database scalability, performance tuning, and concurrency control.</p>
+                <p>For people heading into database work. We go beyond the basics with schema design, query optimization, and documentation, then look at what happens when SQL isn't the answer: NoSQL, choosing the right database for the job, and scaling both. We finish with big data, visualization, and reporting. All the labs run in your browser.</p>
                 <p><a class="btn btn-secondary" href="/advdata.html" role="button">View details &raquo;</a></p>
               </div>
             </div>
@@ -241,16 +254,20 @@
               <div class="card">
                 <img class="rounded-circle" src="/images/tuxpartdeux.jpeg" alt="NO one fscks with Tux.  Linux.  For the Truly hardcore" width="140" height="140">
                 <h2>Linux Administration</h2>
-                <p>This is an advanced course in system administration with a heavy focus on Linux. The course utilizes hands-on labs for topics such as software configuration and installation. Students will build and maintain a small network of virtualized Linux servers from the ground up employing best practices for all aspects of backups, disaster recovery, planning, testing and troubleshooting. Students will read, utilize, and produce technical documentation. </p>
+                <p>For people heading into system administration. You'll build and run a small network of virtual Linux servers from the ground up: users, installs and updates, troubleshooting, networking, iptables, security, backups and disaster recovery, virtualization, and containers. You'll also get comfortable with grep, awk, sed, and regular expressions, write real technical documentation, and build a portfolio to show employers.</p>
                 <p><a class="btn btn-secondary" href="/advlinux.html" role="button">View details &raquo;</a></p>
               </div>
             </div>
 
-            
+
           </div>
-  
+
+          <h2>Tools</h2>
+          <p>Looking for the practice tools from my classes, like the paths practice or the firewall simulator? They're all on the <a href="/tools.html">Tools page</a>.</p>
+
         </div>
       </div>
+</div>
 
     </main>
 
@@ -264,15 +281,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -292,6 +309,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

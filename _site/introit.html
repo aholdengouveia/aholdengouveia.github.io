@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -145,8 +150,63 @@
 
 
     <main id="main-content">
-    <h1>Introduction to Information technology</h1>
-<p>Coming Soon!</p>
+    <!-- Sidebar for the course by topic/week-->
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-4 col-md-3">
+            <div id="sidebar-wrapper">
+                <ul class="sidebar-nav">
+                    <li class="sidebar-brand"><a href="/introit.html">Overview</a></li>
+                    <li><a href="/IntroIT/History.html">History of the Computer</a></li>
+                    <li><a href="/IntroIT/Productivity.html">Applications and Productivity</a></li>
+                    <li><a href="/IntroIT/WebSafety.html">Web Searching, Safety, and Netiquette</a></li>
+                    <li><a href="/IntroIT/WebDevelopment.html">Web Development</a></li>
+                    <li><a href="/IntroIT/Hardware.html">Hardware</a></li>
+                    <li><a href="/IntroIT/OperatingSystems.html">Operating Systems</a></li>
+                    <li><a href="/IntroIT/FileManagement.html">File Management</a></li>
+                    <li><a href="/IntroIT/Networking.html">Networking</a></li>
+                    <li><a href="/IntroIT/Security.html">Security</a></li>
+                    <li><a href="/IntroIT/OfficeSoftware.html">Office Software</a></li>
+                    <li><a href="/IntroIT/DigitalMedia.html">Digital Devices and the Media</a></li>
+                    <li><a href="/IntroIT/Future.html">The Future</a></li>
+                    <li><a href="/IntroIT/Resources.html">Resources</a></li>
+                </ul>
+            </div>
+        </div>
+        <!--Main content of the page will fill in here-->
+        <div class="col course-topic">
+            <br><br>
+            <h1>Introduction to Information Technology</h1>
+
+<p>
+This course provides students with an overview of the core aspects of information technology, including computer hardware, computer networks, operating systems, application software, information security, interactive media, and programming. The focus of this course is to define how each IT area relates to and interacts with each other. Upon completion of this course, students will have the knowledge necessary for further study in IT, as well as an understanding of the impact of technology in society and organizations of all types.
+</p>
+
+<h2>Learning Objectives</h2>
+<ul>
+  <li>State the principles of how computers work, including typical computer architecture, using standard terminology</li>
+  <li>Demonstrate basic operating system usage for Windows and Linux (command based), including basic file and folder management</li>
+  <li>Demonstrate safe computer usage, including basic PC security and information assurance</li>
+  <li>Describe what happens when you email, use a web browser, or send an instant message</li>
+  <li>Describe the differences among network types, and the typical network equipment and networking terminology, including protocols, ports, and IP addresses</li>
+  <li>Explain the basic use of office application software, and use it for basic problem solving in an information technology context</li>
+  <li>Demonstrate the implementation of an algorithm</li>
+  <li>Demonstrate a basic understanding of software and patch management</li>
+  <li>Demonstrate the basic process of help desk calls</li>
+  <li>Describe the importance of ethics in information technology, using specific examples</li>
+  <li>Demonstrate an understanding of web terminology and tools, including a basic understanding of web development</li>
+  <li>Demonstrate proficiency with virtualization, cloud computing, and collaborative tools</li>
+</ul>
+<br><br>
+
+<p>Would you like to see some more classes?
+<a href="/classes.html">View all classes</a>
+</p>
+
+        </div>
+    </div>
+</div>
+
     </main>
 
 
@@ -159,15 +219,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -187,6 +247,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

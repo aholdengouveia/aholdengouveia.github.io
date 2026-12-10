@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -165,7 +170,7 @@
                         <a href="/IntroLinux/cmdsandwildcards.html">Wildcards & processes</a> 
                     </li>
                     <li>
-                        <a href="/IntroLinux/envvar.html">Environmental Variables</a> 
+                        <a href="/IntroLinux/envvar.html">Environment Variables</a> 
                     </li>
                     <li>
                         <a href="/IntroLinux/networking.html">Networking & file permissions</a>
@@ -202,88 +207,111 @@
             <br><br>
             <!--Learning Outcomes for this topic-->
 <h1>Introduction to Linux and history</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Describe the origins of linux operating systems</li>
-        <li>State several differences from Windows OS</li>
-        <li>List characteristics of open source software</li>
-    </ul>
-</p>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Describe the origins of Linux operating systems</li>
+    <li>State several differences from Windows OS</li>
+    <li>List characteristics of open source software</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/QLzD5c-KA6A" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/QLzD5c-KA6A" title="CIS117 week 1 Linux Basics" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/IntroLinux/Week 1 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/IntroLinux/Week 1 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li>What is Linux?</li>
-            <ul>
-                <li>Linux is an Operating System</li>
-                <li>Operating Systems are how we can communicate with the hardware of a device</li>
-                <li><a href="https://web.archive.org/web/20221118162543/https://www.digitalocean.com/community/tutorials/brief-history-of-linux">A Brief History of Linux</a></li>
-                <li><a href="https://web.archive.org/web/20221218024504/http://www.ee.surrey.ac.uk/Teaching/Unix/unixintro.html">UNIX Introduction</a></li> 
-            </ul>
-        <li>Common Uses for Linux</li> 
-            <ul>
-                <li>Phones and Tablets (Android is Linux Based) and <a href="https://gs.statcounter.com/os-market-share/mobile/worldwide">about 70%</a> of the market as of 2022</li>
-                <li>Servers, <a href="https://w3techs.com/technologies/overview/operating_system">over 80% of web sites run some version of Linux/Unix</a></li>
-                <li>Supercomputers, <a href="https://web.archive.org/web/20230110125615/https://www.top500.org/statistics/details/osfam/1/">starting in November of 2017</a>, all 500 of the top Supercomputers run some version of Linux</li>
-            </ul>
-        <li>Advantages and Disadvantages of Linux</li> 
-            <ul>
-                <li>Advantages</li>
-                    <ul>
-                        <li><a href="https://web.archive.org/web/20230115085435/https://www.computerworld.com/article/3252823/why-linux-is-better-than-windows-or-macos-for-security.html">Why Linux has better Security</a></li>
-                        <li>Almost all versions of Linux are Free!</li>
-                        <li>Linux can handle less resources so you can use older computers longer, and cheap computers with less power (ex. <a href="https://www.raspberrypi.com/">Raspberry Pi</a>)</li>
-                        <li>Everything can be customized!</li>
-                        <li><a href="https://distrowatch.com/dwres.php?resource=major">There are a lot of options to choose from</a></li>
-                    </ul>
-                <li>Disadvantages</li>
-                    <ul>
-                        <li>Linux is less popular on Desktop Computers so most people aren't familiar with it, and the learning curve can be rough. </li>
-                        <li>Compatibility, because it's not widely adopted, Linux programs aren't common, and most things are made for Windows.</li>
-                        <li>There is NO tech support, if you run into an issue it's all on you to solve, hope your GoogleFu is strong.</li>
-                        <li>Hardware Compatibility, Device drivers are an issue with Linux, it can be hard to find things that work with your system. If you want a printer you can't just go buy one, you need to find one that's compatible. </li>
-                        <li>Everything can be customized!</li>
-                    </ul>
-            </ul>
-        <li>Vocabulary</li>    
-            <ul>
-                <li><a href="https://www.kernel.org/doc/man-pages/">Man pages</a> (Short for Manual)</li>
-                <li><a href="https://itsfoss.com/what-is-linux-distribution/">Distros or Flavours</a> are which kind of Linux you're using</li>
-                <li><a href="https://itsfoss.com/what-is-linux/">What is Linux and is it more then just a Kernel</a></li>
-            </ul>
-            
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/linuxhistory.pdf">PDF version</a> (<a href="labs/linuxhistory.html">accessible HTML version</a>)</li>
-        <li>Find one person you think is interesting in the open source community and write a quick paragraph to tell us about them.  First come first serve on who you pick.  </li>
-        <li>This discussion is about all the variety of Linux flavors that are out there and your thoughts on that. Pick 1 flavor of Linux and tell us about it. Things to think about:
-            <ul>
-                <li>You know from the materials in this first topic that Linux has more options then any other OS, do you think that's good? Bad? Neither?</li>
-                <li>Can you see any problems with having so many options?</li>
-                <li>Can you see any benefits to having so many options?</li>
-            </ul>
-        <li>If using these on an LMS (Learning Management System such as Blackboard or Canvas) consider adding the following: Your person is picked by including their name in the title of your thread after you name.  Duplications are not counted</li>    
-    <li>Activity: Listen to <a href="podcasts/Linux_Unveiled__The_Hidden_Powerhouse_Behind_Your_Digital_LifeCIS117wk1.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk01.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk01.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk01.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+<ul>
+    <li>What is Linux?
+        <ul>
+            <li>Linux is an <a class="glossary-term" href="/glossary.html#operating-system" data-term="operating system" data-definition="The software that runs the whole show. It talks to the hardware so the rest of your programs don&#39;t have to. Windows, macOS, Android and Linux are all operating systems.">Operating System</a></li>
+            <li>Operating Systems are how we can communicate with the hardware of a device</li>
+            <li><a href="https://web.archive.org/web/20221118162543/https://www.digitalocean.com/community/tutorials/brief-history-of-linux" target="_blank" rel="noopener noreferrer">A Brief History of Linux<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20221218024504/http://www.ee.surrey.ac.uk/Teaching/Unix/unixintro.html" target="_blank" rel="noopener noreferrer">UNIX Introduction<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+    <li>Common Uses for Linux
+        <ul>
+            <li>Phones and Tablets (Android is Linux Based) and <a href="https://gs.statcounter.com/os-market-share/mobile/worldwide" target="_blank" rel="noopener noreferrer">about 70%<span class="sr-only">, opens in a new tab</span></a> of the market as of 2022</li>
+            <li><a class="glossary-term" href="/glossary.html#server" data-term="server" data-definition="A computer whose job is to do things for other computers over a network, like hosting a website, storing files or running a database.">Servers</a>, <a href="https://w3techs.com/technologies/overview/operating_system" target="_blank" rel="noopener noreferrer">about 92% of websites run some version of Linux/Unix<span class="sr-only">, opens in a new tab</span></a> (as of December 2026)</li>
+            <li>Supercomputers, <a href="https://web.archive.org/web/20230110125615/https://www.top500.org/statistics/details/osfam/1/" target="_blank" rel="noopener noreferrer">starting in November of 2017<span class="sr-only">, opens in a new tab</span></a>, all 500 of the top Supercomputers run some version of Linux</li>
+        </ul>
+    </li>
+    <li>Advantages and Disadvantages of Linux
+        <ul>
+            <li>Advantages
+                <ul>
+                    <li><a href="https://web.archive.org/web/20230115085435/https://www.computerworld.com/article/3252823/why-linux-is-better-than-windows-or-macos-for-security.html" target="_blank" rel="noopener noreferrer">Why Linux has better Security<span class="sr-only">, opens in a new tab</span></a>, but Linux isn't immune. In March 2024 a backdoor was found hidden in XZ Utils, a compression tool included in many Linux systems (<a href="https://www.openwall.com/lists/oss-security/2024/03/29/4" target="_blank" rel="noopener noreferrer">the first public report<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Almost all versions of Linux are Free!</li>
+                    <li>Linux can handle less resources so you can use older computers longer, and cheap computers with less power (ex. <a href="https://www.raspberrypi.com/" target="_blank" rel="noopener noreferrer">Raspberry Pi<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Everything can be customized!</li>
+                    <li><a href="https://distrowatch.com/dwres.php?resource=major" target="_blank" rel="noopener noreferrer">There are a lot of options to choose from<span class="sr-only">, opens in a new tab</span></a></li>
+                </ul>
+            </li>
+            <li>Disadvantages
+                <ul>
+                    <li>Linux is less popular on Desktop Computers so most people aren't familiar with it, and the learning curve can be rough. </li>
+                    <li>Compatibility, because it's not widely adopted, Linux programs aren't common, and most things are made for Windows.</li>
+                    <li>There is limited tech support, and most of it is paid support for businesses, if you run into an issue it's all on you to solve, hope your GoogleFu is strong.</li>
+                    <li>Hardware Compatibility, <a class="glossary-term" href="/glossary.html#device-driver" data-term="device driver" data-definition="The translator between your operating system and a piece of hardware, like a printer or Wi-Fi card. No driver, no working hardware.">Device drivers</a> are an issue with Linux, it can be hard to find things that work with your system. If you want a printer you can't just go buy one, you need to find one that's compatible. </li>
+                    <li>Everything can be customized!</li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+    <li>What is Open Source?
+        <ul>
+            <li>The source code (the human-readable instructions a program is built from) is available for anyone to read</li>
+            <li>Anyone can change the code and share their changed version</li>
+            <li>You can give the software away or share it with others</li>
+            <li>The <a class="glossary-term" href="/glossary.html#license" data-term="license" data-definition="The rules for what you&#39;re allowed to do. Different options exist for different situations.">license</a> sets the rules. The Linux <a class="glossary-term" href="/glossary.html#kernel" data-term="kernel" data-definition="The core of the operating system. It decides which program gets the processor, memory and hardware, and when. Technically, Linux is just the kernel.">kernel</a> uses the <a href="https://www.kernel.org/doc/html/latest/process/license-rules.html" target="_blank" rel="noopener noreferrer">GNU General Public License version 2 (GPL-2.0)<span class="sr-only">, opens in a new tab</span></a>, so if you share a changed version, you have to share its source code too</li>
+            <li>It's built by a community, anyone can report bugs, suggest fixes, or help write it</li>
+            <li>Examples you may already use: Firefox, LibreOffice, VLC, and the core of Android</li>
+            <li>The full list of rules is in <a href="https://opensource.org/osd" target="_blank" rel="noopener noreferrer">The Open Source Definition<span class="sr-only">, opens in a new tab</span></a> from the Open Source Initiative</li>
+        </ul>
+    </li>
+    <li>Vocabulary
+        <ul>
+            <li><a href="https://www.kernel.org/doc/man-pages/" target="_blank" rel="noopener noreferrer">Man pages<span class="sr-only">, opens in a new tab</span></a> (Short for Manual)</li>
+            <li><a href="https://itsfoss.com/what-is-linux-distribution/" target="_blank" rel="noopener noreferrer">Distros or Flavors<span class="sr-only">, opens in a new tab</span></a> are which kind of Linux you're using</li>
+            <li><a href="https://itsfoss.com/what-is-linux/" target="_blank" rel="noopener noreferrer">What is Linux and is it more than just a Kernel<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+</ul>
 
-    </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/linuxhistory.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/linuxhistory.html">accessible HTML version</a>)</li>
+    <li data-brightspace="remove">Find one person you think is interesting in the <a class="glossary-term" href="/glossary.html#open-source" data-term="open source" data-definition="Software where the code is out in the open. Anyone can read it, change it and share it, as long as they follow the license.">open source</a> community and write a quick paragraph to tell us about them.  First come, first served on who you pick.  </li>
+    <li data-brightspace="show" hidden>Study buddy idea: find one person in the open source community you think is interesting, and tell a classmate or study buddy about them. What did they work on, and why did they catch your eye?</li>
+    <li data-brightspace="remove">This discussion is about all the variety of Linux flavors that are out there and your thoughts on that. Pick 1 <a class="glossary-term" href="/glossary.html#distribution" data-term="distribution" data-definition="A version of Linux someone has bundled up and made ready to go: the kernel plus all the programs, tools and settings around it. Ubuntu, Fedora and Debian are all distributions. You&#39;ll also hear distro or flavor.">flavor</a> of Linux and tell us about it. Things to think about:
+        <ul>
+            <li>You know from the materials in this first topic that Linux has more options than any other OS, do you think that's good? Bad? Neither?</li>
+            <li>Can you see any problems with having so many options?</li>
+            <li>Can you see any benefits to having so many options?</li>
+        </ul>
+    </li>
+    <li data-brightspace="show" hidden>Study buddy idea: pick 1 flavor of Linux and talk it through with a classmate or study buddy. Things to think about:
+        <ul>
+            <li>You know from the materials in this first topic that Linux has more options than any other OS, do you think that's good? Bad? Neither?</li>
+            <li>Can you see any problems with having so many options?</li>
+            <li>Can you see any benefits to having so many options?</li>
+        </ul>
+    </li>
+    <li data-brightspace="remove">If using these on an LMS (Learning Management System such as Blackboard or Canvas) consider adding the following: Your person is picked by including their name in the title of your thread after your name.  Duplications are not counted</li>
+    <li>Activity: Listen to <a href="podcasts/Linux_Unveiled__The_Hidden_Powerhouse_Behind_Your_Digital_LifeCIS117wk1.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> that was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk01.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk01.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk01.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
-<p>Would you like to see some more classes?  
+<p>Would you like to see some more classes?
     <a href="/classes.html">Click here </a>
 </p>
+
         </div>
     </div>
 </div>
@@ -299,15 +327,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -327,6 +355,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

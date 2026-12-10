@@ -2,6 +2,7 @@
 
 \usepackage{fontawesome}
 \usepackage{hyperref}
+\usepackage{xurl}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
@@ -14,7 +15,6 @@
     pdfsubject={Linux Administration - Lab Assignment},
     pdflang={en-US},
     pdfkeywords={Linux installs, updates, package management, Fail2Ban, repositories}
-
 }
 
 % Configure PDF bookmarks for navigation
@@ -25,7 +25,6 @@
 
 % Configure list spacing for better accessibility
 \setlist{nosep}
-
 
 
 \title{Installs, Updates, and Documentation}
@@ -55,40 +54,67 @@
 \section*{Accessibility Notice}
 This document is also available in HTML format at:
 
-Link: \href{https://aholdengouveia.name/LinuxAdmin/labexcercises/contSetup.html}{\textbf{https://aholdengouveia.name/LinuxAdmin/labexcercises/contSetup.html}}
+Link: \href{https://aholdengouveia.name/LinuxAdmin/labexcercises/contSetup.html}{\textbf{\nolinkurl{https://aholdengouveia.name/LinuxAdmin/labexcercises/contSetup.html}}}
 
 The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.
 
-\section*{Objectives:}
+
+\section*{Ticket}
+\noindent\textbf{Ticket:} ACME-5508\\
+\textbf{Requested by:} Development team\\
+\textbf{Systems:} Both report servers
+
+\section*{Background}
+Acme Corp's developers have asked for some tools on both servers, and the team needs a change log that records every change made to the servers. You will be working on the two servers you set up in the Server Setup lab: your Red Hat based server and your second server.
+
+\section*{Learning Outcomes}
+By the end of this lab, you will be able to:
 \begin{itemize}
-    \item The objective of this lab is to introduce students to essential Linux system administration tasks including package management, software installation, and system updates. Through hands-on exercises across multiple servers, students will learn to manage repositories, install and configure various software packages, and maintain comprehensive documentation of system changes—critical skills for effective server administration and team collaboration.
+    \item Find, add, and manage software repositories, including third-party repositories
+    \item Install, update, and configure software packages, including Fail2Ban
+    \item Troubleshoot software installs that don't work the first time
+    \item Keep a change log of every change made to a server
 \end{itemize}
-\section*{Complete the following problems}
 
-References, a video, a PowerPoint and some notes are available at my website
-Link: \href{https://www.aholdengouveia.name/LinuxAdmin/installs.html}{\textbf{https://www.aholdengouveia.name/LinuxAdmin/installs.html}}
+\section*{Requirements}
+Go through both servers and complete the following.
+\begin{enumerate}
+    \item Check the repositories that are included by default on both servers, find out how you'd go about adding a repository (an official repository and a third-party repository, such as a PPA on Ubuntu or EPEL on a Red Hat based server), and make sure you can install programs.
+    \item Install tmux, emacs, and Fail2Ban.  Make sure you look through the Fail2Ban settings as you do the install, and note anything that needs to be changed or modified to get Fail2Ban up and working.
+    \item Just for fun, install cowsay and lolcat.   (Yes I know these are silly, the point is that I know they aren't there already.)
+    \item Update vi to vim, and update your servers if it's needed.
+\end{enumerate}
 
-
-
-\subsection*{Go through both servers and complete the following problems.  Make sure your deliverables include documents for BOTH servers clearly labeled with what the document is and which server it's for}
-    \begin{enumerate}
-        \item Check your repositories that are included by default on both servers, find out how you'd go about adding a repository, (both official and PPA) and make sure you can install programs.
-        \item Install Tmux, emacs, and Fail2Ban.  Make sure you look through the Fail2Ban settings as you do the install, and note anything that needs to be changed or modified to get Fail2Ban up and working.
-        \item Just for fun, install cowsay and lolcat.   (Yes I know these are silly, the point is that i know they aren't there already.)
-        \item Update VI to vim, update your servers if it's needed.
-        \item Documentation should include locations of any files you've created or need to reference. You should include any programs you've installed or updated as well, with dates of when you've done those things. You also need to make sure to show how to open each program, what they look like when open, how to use them, and how to close each program.
-    \end{enumerate}
+\section*{Acceptance Criteria}
+\begin{itemize}
+    \item If you had to look anything up to figure out a command, cite your source with a link to the reference.
+    \item Everything is installed on both servers.
+    \item Fail2Ban is running on both servers, with a screenshot showing its status.
+    \item Your documentation includes the locations of any files you've created or need to reference.
+    \item For each program, your documentation shows how to open it, what it looks like when open, how to use it, and how to close it.
+    \item Every install, update, and change is recorded in your change log with the date you did it.
+    \item Every terminal screenshot shows your prompt with your username and hostname, and either the output of \texttt{date} or a note beside the terminal with your name and the term. Hostnames must match your server inventory from the Server Setup lab.
+    \item Your Troubleshooting FAQ covers at least 2 problems you ran into, each with a screenshot of the error and an explanation of how you fixed it.
+\end{itemize}
 
 \section*{Deliverables}
-Target Market is someone trying to do the installs on their servers as well, assume technical knowledge but not expertise.  Screenshots are helpful to go with your descriptions. 
+Audience: someone trying to do the installs on their servers as well. Assume technical knowledge but not expertise.  Screenshots are helpful to go with your descriptions.
 
+Make sure your deliverables include documents for BOTH servers, clearly labeled with what the document is and which server it's for.
 \begin{itemize}
     \item A document showing how you installed everything on both servers.
-    \item A short document showing how to find where your repos live on both servers as well as how to add/modify a repo or PPA.
-    \item A short document outlining what you've installed on your servers,  including the programs listed here. Make sure to show how to find everything installed on the server.
-    \item A short document including any updates and dependencies that needed to be done or changed and the dates that you did this.  Anything you've turned on/off should be included as well, don't forget the dates that you did this
-    \item For Fail2ban make sure you note what you've changed (if anything) and why you made that change.
+    \item A short document showing how to find where your repos live on both servers, as well as how to add or modify a repo, including a third-party repo.
+    \item A short document outlining what you've installed on your servers, including the programs listed here. Make sure to show how to find everything installed on the server.
+    \item Your change log: any updates and dependencies that needed to be done or changed, and anything you've turned on or off, with the date you did each one.
+    \item For Fail2Ban, note what you've changed (if anything) and why you made that change, and include your screenshot showing it running.
+    \item A Troubleshooting FAQ for the next person who does this: at least 2 problems you ran into, written as questions and answers, each with a screenshot of the error and how you fixed it.
 \end{itemize}
 
+\section*{Resources}
+References, a video, a PowerPoint and some notes are available at my website
+Link: \href{https://www.aholdengouveia.name/LinuxAdmin/installs.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/LinuxAdmin/installs.html}}}
+
+Notes on dependencies, configs, and troubleshooting are also available at my website
+Link: \href{https://www.aholdengouveia.name/LinuxAdmin/dependencies.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/LinuxAdmin/dependencies.html}}}
 
 \end{document}

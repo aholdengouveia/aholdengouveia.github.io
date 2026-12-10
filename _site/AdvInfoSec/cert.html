@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -171,10 +176,8 @@
                 <li><a href="/AdvInfoSec/SocialEngineering.html">Social Engineering</a></li>
                 <li><a href="/AdvInfoSec/SystemRecoveryCleanUp.html">Incident Recovery</a> </li>
                 <li><a href="/AdvInfoSec/HardeningSystems.html">Hardening</a> </li>
-                <!--
                 <li><a href="/AdvInfoSec/SecurityFrameworks.html">Security Frameworks</a> </li>
                 <li><a href="/AdvInfoSec/AdvSecNext.html">Where to go next</a></li>
-                -->
                 <li><a href="/AdvInfoSec/Resources.html">Links to other Resources</a></li>
             </ul>
         </div>
@@ -185,10 +188,10 @@
 <h1>CERT/CSIRT</h1>
 <p>Learning outcomes
     <ul>
-        <li>Describe the function of CERT/CSIRT teams</li>
-        <li>Describe the common structure for a CERT/CSIRT team</li>
-        <li>Describe the pre-planning and primary concerns of a CERT/CSIRT team</li>
-        <li>List the typical steps in an incident handling process</li>       
+        <li>Describe the purpose of a CERT or CSIRT, and the types you might see, including a Security Operations Center (SOC)</li>
+        <li>Explain how a CSIRT is structured, and how to decide who's on it</li>
+        <li>Describe the planning and communication a CSIRT needs before an incident</li>
+        <li>Outline the typical steps in an incident handling process</li>
     </ul>
 </p>
 
@@ -198,7 +201,7 @@
 </div>
 <!--Download PowerPoint-->
 <p>
-    <a href="/AdvInfoSec/CIS215 Week 8 - CERT and CSIRT.pptx">Would you like to download my PowerPoint to folllow along?</a>
+    <a href="/AdvInfoSec/CIS215 Week 8 - CERT and CSIRT.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -208,15 +211,20 @@
                 <li>Computer Emergency Response Team (CERT)</li>
                 <li>Computer Security Incident Response Team (CSIRT)</li>
                 <li>Went from CERT to CSIRT to panic people less</li>
+                <li>Technically CERT is also a registered trademark (Carnegie Mellon University), registered with the U.S. Patent and Trademark Office (<a href="https://www.sei.cmu.edu/legal/trademarks-and-service-marks/" target="_blank" rel="noopener noreferrer">SEI: Trademarks and Service Marks<span class="sr-only">, opens in a new tab</span></a>)</li>
                 <li>CSIRT is usually housed/run by the SOC (Security Operations Center)</li>
             </ul>
         <li>Types of CSIRT you might see</li> 
             <ul>
                 <li>National CSIRT</li>
                     <ul>
-                        <li>US-CERT run by DHS (the Cyber Security Division</li>
-                        <li>CERT-CC combo of DARPA and Carnegie Mellon</li>
-                        <li>FIRST Forum of Incident Response and Security Teams</li>
+                        <li>US-CERT run by DHS (the Cyber Security Division)
+                            <ul><li><strong>Historical note:</strong> it used to be us-cert.gov, but that has been updated: us-cert.gov now goes to <a href="https://www.cisa.gov/" target="_blank" rel="noopener noreferrer">CISA<span class="sr-only">, opens in a new tab</span></a> (Cybersecurity and Infrastructure Security Agency), which now handles this work. Still worth knowing because you will still see the US-CERT name in older documents and advisories.</li></ul>
+                        </li>
+                        <li>CERT-CC combo of DARPA and Carnegie Mellon
+                            <ul><li>Today the <a href="https://www.sei.cmu.edu/about/divisions/cert/" target="_blank" rel="noopener noreferrer">CERT Division<span class="sr-only">, opens in a new tab</span></a> is part of Carnegie Mellon's Software Engineering Institute, which is "Sponsored by the Department of War's (DoW's) Office of the Under Secretary of War for Research and Engineering" (<a href="https://www.sei.cmu.edu/about/" target="_blank" rel="noopener noreferrer">SEI<span class="sr-only">, opens in a new tab</span></a>)</li></ul>
+                        </li>
+                        <li><a href="https://www.first.org/about/" target="_blank" rel="noopener noreferrer">FIRST<span class="sr-only">, opens in a new tab</span></a> Forum of Incident Response and Security Teams. FIRST says "The idea of FIRST goes back until 1989, only one year after the CERT(r) Coordination Center was created after the infamous Internet worm."</li>
                     </ul>
                 <li>More Local CSIRT</li>
                     <ul>
@@ -228,8 +236,8 @@
             <ul>
                 <li>Larger companies might have a CSIRT and a SOC.</li>
                 <li>Smaller companies with dedicated IT might have only a NOC (Network Operations Center) that does double duty as a SOC</li>
-                <li>A SOC is for detection, containment and remediation of threats will happen.</li>
-                <li>A SOC is created when there is a lot of sensitive data is being handled, or because of industry or government that says you need one</li>
+                <li>A SOC is for detection, containment and remediation of threats.</li>
+                <li>A SOC is created when there is a lot of sensitive data being handled, or because of industry or government that says you need one</li>
                 <li>Some SOCs are 24/7 some are regular 9-5, some have on call options, totally dependent on the company and its needs</li>
                 <li>Government branches will generally have a SOC because of the threats and scale of the threats they deal with</li>
             </ul>
@@ -253,8 +261,26 @@
                     <li>Is everyone on the team still working for the company? In the same role? Are we missing any departments? Are we missing any new info or situations that have changed?</li>
                 </ul>
                 <li>Everyone talks and agrees what should be done in the event of an emergency</li>
-                <li>Regular meetings are needed,Both for planning, but also because you need to trust your team.  Trust they are doing their part.  That goes better when you know them</li>
-                <li><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf">Checklists are the best way to plan </a>, don't assume logical thoughts in an emergency</li> 
+                <li>Regular meetings are needed, both for planning, but also because you need to trust your team.  Trust they are doing their part.  That goes better when you know them</li>
+                <li><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf" target="_blank" rel="noopener noreferrer">Checklists are the best way to plan <span class="sr-only">, opens in a new tab</span></a>, don't assume logical thoughts in an emergency
+                    <ul><li><strong>Historical note:</strong> that link is NIST SP 800-61 Rev. 2 from 2012. NIST replaced it with <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener noreferrer">SP 800-61 Rev. 3<span class="sr-only">, opens in a new tab</span></a>: "Date Published: April 2025 Supersedes: SP 800-61 Rev. 2 (08/06/2012)." Still worth knowing because Rev. 2's checklists and four phases are still widely used.</li></ul>
+                </li> 
+            </ul>
+        <li>Steps in handling an incident</li>
+            <ul>
+                <li>NIST SP 800-61 Rev. 2 lists "the major phases of the incident response process—preparation, detection and analysis, containment, eradication and recovery, and post-incident activity" (<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf#page=31" target="_blank" rel="noopener noreferrer">NIST SP 800-61 Rev. 2, page 21<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Preparation: build and train the team, and get the tools ready before anything happens</li>
+                <li>Detection and analysis: notice something is wrong and figure out what it is</li>
+                <li>Containment, eradication and recovery: stop it spreading, remove it, and get back to normal. NIST notes "activity often cycles back to detection and analysis"</li>
+                <li>Post-incident activity: write up what happened and what to change, so it doesn't happen again</li>
+                <li>Why both versions are listed: Rev. 2 (2012) gives clear, step-by-step phases and checklists, which is why it is still widely used. Rev. 3 (2025) replaced it, and changes the approach rather than updating the steps.
+                    <ul>
+                        <li>Why NIST changed it: when Rev. 2 was written, "incidents were relatively rare, the scope of most incidents was narrow and well-defined, and incident response and recovery was usually completed within a day or two." Now "incidents occur frequently and cause far more damage. Recovering from them often takes weeks or months due to their breadth, complexity, and dynamic nature" (<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf#page=12" target="_blank" rel="noopener noreferrer">NIST SP 800-61 Rev. 3, page 4<span class="sr-only">, opens in a new tab</span></a>)</li>
+                        <li>Not a step-by-step guide anymore: "it is no longer feasible to capture and maintain that information in a single static publication. Instead, this version focuses on improving cybersecurity risk management for all of the NIST Cybersecurity Framework (CSF) 2.0 Functions" (<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf#page=11" target="_blank" rel="noopener noreferrer">Rev. 3, page 3<span class="sr-only">, opens in a new tab</span></a>)</li>
+                        <li>New model: instead of four phases in a circle, Rev. 3 uses the six CSF 2.0 Functions. Govern, Identify, and Protect help prevent incidents and prepare. Detect, Respond, and Recover handle an incident when it happens.</li>
+                        <li>Incident response is no longer a separate job done by a separate team: "Incident response is now considered a critical part of cybersecurity risk management that should be integrated across organizational operations," and "lessons learned during incident response should often be shared as soon as they are identified, not delayed until after recovery concludes" (<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf#page=12" target="_blank" rel="noopener noreferrer">Rev. 3, page 4<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    </ul>
+                </li>
             </ul>
         <li>Things to think about</li>  
             <ul>
@@ -275,7 +301,7 @@
 <!--Discussions and activities for the topic-->
 <p>Suggested Activities and Discussion Topics:
     <ul>
-        <li>Pick a recent cybersecurity incident from the news in the last 6 months. Say 5 things they did correctly, and 5 things they could work on according to  <a href="https://www.cisa.gov/sites/default/files/publications/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf">this checklist</a> </li>
+        <li>Pick a recent cybersecurity incident from the news in the last 6 months. Say 5 things they did correctly, and 5 things they could work on according to  <a href="https://www.cisa.gov/sites/default/files/publications/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf" target="_blank" rel="noopener noreferrer">this checklist<span class="sr-only">, opens in a new tab</span></a> </li>
 
         <li>In small groups, discuss what's missing from my things to think about list.  What else might a company need to consider when planning for an incident?</li>
         <li>In small groups, imagine the company email and phone system are down in the middle of an incident. How would your CSIRT communicate? Put together a backup communication plan that includes who has the contact list and where it is stored.</li>
@@ -303,15 +329,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -331,6 +357,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

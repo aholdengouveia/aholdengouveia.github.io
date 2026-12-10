@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -165,7 +170,7 @@
                         <a href="/IntroLinux/cmdsandwildcards.html">Wildcards & processes</a> 
                     </li>
                     <li>
-                        <a href="/IntroLinux/envvar.html">Environmental Variables</a> 
+                        <a href="/IntroLinux/envvar.html">Environment Variables</a> 
                     </li>
                     <li>
                         <a href="/IntroLinux/networking.html">Networking & file permissions</a>
@@ -202,77 +207,88 @@
             <br><br>
             <!--Learning Outcomes for this topic-->
 <h1>Common commands (and basic switches)</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Explain the differences of Absolute vs relative paths and why it matters</li>
-        <li>Demonstrate the use of Basic commands</li>
-        <li>Show how to use some common switches for the ls command</li>
-    </ul>
-</p>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Explain the differences of Absolute vs relative paths and why it matters</li>
+    <li>Demonstrate the use of Basic commands</li>
+    <li>Show how to use some common switches for the ls command</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/Apv9jjfm69w?si=MF33R6fcFa-UAeym" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/Apv9jjfm69w?si=MF33R6fcFa-UAeym" title="TLDR CIS 117 Week 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="Week 3 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="Week 3 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li><a href="https://web.archive.org/web/20240106221618/https://www.redhat.com/sysadmin/linux-path-absolute-relative">Absolute vs relative path</a></li>
-            <ul>
-                <li>Absolute path</li>
-                <li>Relative path</li>
-                <li><a href="https://web.archive.org/web/20240118165414/https://www.geeksforgeeks.org/absolute-relative-pathnames-unix/">Absolute and Relative pathnames with examples</a></li>
-            </ul>
-        <li>Map your system</li> 
-            <ul>
-                <li><a href="https://web.archive.org/web/20231127145642/https://linuxize.com/post/current-working-directory/">Working directory and PWD</a></li>
-                <li>mkdir vs cd</li>
-            </ul>
-        <li><a href="https://web.archive.org/web/20230309072256/https://fosspost.org/linux-command-line-basics-examples/">Good to know symbols</a></li> 
-            <ul>
-                <li><a href="https://fosspost.org/linux-command-line-basics-examples/#Common_BashLinux_Command_Line_Symbols">Some examples of Symbols</a></li>
-                <li>. (Current or working directory)</li>
-                <li>.. (parent directory, or one up)</li>
-                <li>/ (directory or folder)</li>
-                <li>* (wildcard)</li>
-            </ul>
-        <li>How to try out Linux</li> 
-            <ul>
-                <li><a href="https://distrosea.com/">Distrosea: Click here to try different distros online</li>
-                <li><a href="https://www.webminal.org/">FWebminal:free account needed to try Linux in your browser</a></li>
-                <li><a href="https://cocalc.com/features/terminal">CoCalc: required free login but has some AI help</a> </li>
-            </ul>
-        <li><a href="https://tldp.org/LDP/abs/html/basic.html">Some first commands to try</a></li> 
-            <ul>
-                <li><a href="https://linuxcommandlibrary.com/man/ls">ls</a></li>
-                <li><a href="https://linuxcommandlibrary.com/man/touch">touch</a></li>
-                <li><a href="https://linuxcommandlibrary.com/man/rm">rm</a></li>
-                <li><a href="https://linuxcommandlibrary.com/man/cp">cp</a></li>
-                <li><a href="https://linuxcommandlibrary.com/man/mkdir">mkdir</a></li>
-            </ul>
+<ul>
+    <li><a href="https://web.archive.org/web/20240106221618/https://www.redhat.com/sysadmin/linux-path-absolute-relative" target="_blank" rel="noopener noreferrer">Absolute vs relative path<span class="sr-only">, opens in a new tab</span></a>
+        <ul>
+            <li><a class="glossary-term" href="/glossary.html#absolute-path" data-term="absolute path" data-definition="The full address of a file, starting all the way from the top at /. It works no matter where you are.">Absolute path</a></li>
+            <li><a class="glossary-term" href="/glossary.html#relative-path" data-term="relative path" data-definition="Directions to a file starting from wherever you are right now. Same path, different result depending on where you&#39;re standing.">Relative path</a></li>
+            <li><a href="https://web.archive.org/web/20240118165414/https://www.geeksforgeeks.org/absolute-relative-pathnames-unix/" target="_blank" rel="noopener noreferrer">Absolute and Relative pathnames with examples<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+    <li>Map your system
+        <ul>
+            <li><a href="https://web.archive.org/web/20231127145642/https://linuxize.com/post/current-working-directory/" target="_blank" rel="noopener noreferrer">Working directory and PWD<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>mkdir vs cd</li>
+        </ul>
+    </li>
+    <li>Some common switches for <code>ls</code>
+        <ul>
+            <li><code>ls -a</code>: show hidden files too (names that start with a dot)</li>
+            <li><code>ls -l</code>: long listing, with the permissions, owner, size, and date for each file</li>
+            <li><code>ls -lh</code>: the same long listing, with sizes like 1K, 234M, or 2G</li>
+            <li><code>ls -R</code>: everything in every folder below this one too (<a class="glossary-term" href="/glossary.html#recursive" data-term="recursive" data-definition="Going into every folder inside a folder, and every folder inside those, all the way down. ls -R and find both work this way.">recursive</a>)</li>
+            <li>The full list is in the <a href="https://man7.org/linux/man-pages/man1/ls.1.html" target="_blank" rel="noopener noreferrer">ls manual page<span class="sr-only">, opens in a new tab</span></a>, or type <code>man ls</code></li>
+        </ul>
+    </li>
+    <li><a href="https://web.archive.org/web/20230309072256/https://fosspost.org/linux-command-line-basics-examples/" target="_blank" rel="noopener noreferrer">Good to know symbols<span class="sr-only">, opens in a new tab</span></a>
+        <ul>
+            <li><a href="https://fosspost.org/linux-command-line-basics-examples/#Common_BashLinux_Command_Line_Symbols" target="_blank" rel="noopener noreferrer">Some examples of Symbols<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>. (Current or <a class="glossary-term" href="/glossary.html#working-directory" data-term="working directory" data-definition="The folder you&#39;re in right now. Type pwd to see it. Relative paths start from here.">working directory</a>)</li>
+            <li>.. (<a class="glossary-term" href="/glossary.html#parent-directory" data-term="parent directory" data-definition="The folder one level up from where you are. Written as .. so cd .. moves you up one.">parent directory</a>, or one up)</li>
+            <li>/ (on its own, or at the start of a path, it's the root <a class="glossary-term" href="/glossary.html#directory" data-term="directory" data-definition="What Windows and Mac call a folder. It holds files and other directories, and no two things in the same directory can have the same name.">directory</a>. Between names, like <code>/etc/passwd</code>, it separates the folders and files in a path)</li>
+            <li>* (<a class="glossary-term" href="/glossary.html#wildcard" data-term="wildcard" data-definition="A character that stands in for other characters when you name files.">wildcard</a>, also called <a href="https://ss64.com/jargon.html#s" target="_blank" rel="noopener noreferrer">splat<span class="sr-only">, opens in a new tab</span></a>)</li>
+        </ul>
+    </li>
+    <li>How to try out Linux
+        <ul>
+            <li><a href="https://distrosea.com/" target="_blank" rel="noopener noreferrer">Distrosea: Click here to try different distros online<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.webminal.org/" target="_blank" rel="noopener noreferrer">Webminal: free account needed to try Linux in your browser<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://bellard.org/jslinux/" target="_blank" rel="noopener noreferrer">JSLinux: try Linux in your browser, no account needed<span class="sr-only">, opens in a new tab</span></a> </li>
+        </ul>
+    </li>
+    <li><a href="https://tldp.org/LDP/abs/html/basic.html" target="_blank" rel="noopener noreferrer">Some first commands to try<span class="sr-only">, opens in a new tab</span></a>
+        <ul>
+            <li><a href="https://linuxcommandlibrary.com/man/ls" target="_blank" rel="noopener noreferrer">ls<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://linuxcommandlibrary.com/man/touch" target="_blank" rel="noopener noreferrer">touch<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://linuxcommandlibrary.com/man/rm" target="_blank" rel="noopener noreferrer">rm<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://linuxcommandlibrary.com/man/cp" target="_blank" rel="noopener noreferrer">cp<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://linuxcommandlibrary.com/man/mkdir" target="_blank" rel="noopener noreferrer">mkdir<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+</ul>
 
-    </ul>   
 <!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/commoncommands.pdf">PDF version</a> (<a href="labs/commoncommands.html">accessible HTML version</a>)</li>
-        <li>Activity: Watch <a href="https://youtu.be/AKXNB7XQwU8?si=NpIBx1rKrpkHk6ZG">this YouTube video</a> and follow along with me</li>
-         <li>Activity: Listen to <a href="podcasts/Digital_GPS__Navigating_Your_Computer_s_File_System_with_AbsoluCiS117wk3.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk03.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk03.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk03.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
-
-    </ul>
-</p>
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/commoncommands.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/commoncommands.html">accessible HTML version</a>)</li>
+    <li>Activity: Watch <a href="https://youtu.be/AKXNB7XQwU8?si=NpIBx1rKrpkHk6ZG" target="_blank" rel="noopener noreferrer">this YouTube video<span class="sr-only">, opens in a new tab</span></a> and follow along with me</li>
+    <li>Activity: Listen to <a href="podcasts/Digital_GPS__Navigating_Your_Computer_s_File_System_with_AbsoluCiS117wk3.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> that was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk03.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk03.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk03.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
-<p>Would you like to see some more classes?  
+<p>Would you like to see some more classes?
     <a href="/classes.html">Click here </a>
 </p>
+
         </div>
     </div>
 </div>
@@ -288,15 +304,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -316,6 +332,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

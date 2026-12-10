@@ -4,11 +4,13 @@
 \usepackage{hyperref}
 \usepackage{xurl}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
 
 \hypersetup{
+    pdfdisplaydoctitle=true,
     colorlinks=false,
     pdfborder={0 0 0},
     pdftitle={Introduction to SQL Lab},
@@ -16,7 +18,6 @@
     pdfsubject={Introduction to Data - Lab Assignment},
     pdflang={en-US},
     pdfkeywords={SQL, structured query language, databases, Khan Academy}
-
 }
 
 % Configure PDF bookmarks for navigation
@@ -27,7 +28,6 @@
 
 % Configure list spacing for better accessibility
 \setlist{nosep}
-
 
 
 \title{Introduction to SQL}
@@ -57,46 +57,87 @@
 \section*{Accessibility Notice}
 This document is also available in HTML format at:
 
-Link: \href{https://aholdengouveia.name/IntroData/labs/dbsql1.html}{\textbf{https://aholdengouveia.name/IntroData/labs/dbsql1.html}}
+Link: \href{https://aholdengouveia.name/IntroData/labs/dbsql1.html}{\textbf{\nolinkurl{https://aholdengouveia.name/IntroData/labs/dbsql1.html}}}
 
 The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.
 
-\section*{Objectives:}
+\section*{Learning Outcomes}
+By the end of this lab, you will be able to:
 \begin{itemize}
-    \item The objective of this lab is to introduce students to the basic concepts of Structured Query Language (SQL). No prior knowledge of SQL is assumed. Students will gain a basic understanding of SQL through interactive methods utilizing a free online tutorial and other resources.
+    \item Write basic SQL to create a table, add data, and select data
+    \item Explain what you found challenging when learning SQL, and why
+    \item Compare SQL tutorials, and evaluate one in depth
 \end{itemize}
-\section*{Instructions}
 
-References, a video, a PowerPoint and some notes are available at my website
-Link: \href{https://www.aholdengouveia.name/IntroData/introsql.html}{\textbf{https://www.aholdengouveia.name/IntroData/introsql.html}}
+\section*{Lab Instructions}
 
-The tutorial you will be following is here: Link: \href{https://www.khanacademy.org/computing/computer-programming/sql/sql-basics/v/welcome-to-sql}{\textbf{https://www.khanacademy.org/computing/computer-programming/sql/sql-basics/v/welcome-to-sql}} You will be going through of SQL basics.  You should be able to sign up for free, do not pay money. If you run into issues let me know.
 
-\subsection*{Please include answers to the following questions}
-    \begin{itemize}
+The tutorial you will be following is here: Link: \href{https://www.khanacademy.org/computing/computer-programming/sql/sql-basics/v/welcome-to-sql}{\textbf{\nolinkurl{https://www.khanacademy.org/computing/computer-programming/sql/sql-basics/v/welcome-to-sql}}} You will be going through the SQL basics unit.  You should be able to sign up for free, do not pay money. If you run into issues let me know.
+
+\subsection*{Questions}
+    \begin{enumerate}
         \item Have you used SQL before? If yes, for what and how much experience do you have with it?
-        \item After completing this, what are your opinions on the difficulty? 
+        \item After completing this, what are your opinions on the difficulty?
         \item What is one thing you liked about this tutorial? What is one thing you think they could have done better?
-        \item If you want to attempt more on Kahn Academy you can, did you try it? If yes, why? If no, why not?
-        \item Take screenshots of each completed challenge that you solve, make sure to have a note with your name and the term in the screenshot, screenshot should be focused on the note and answer, not the full desktop.  Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:        
- 
-        \begin{figure}[h!]
+        \item Did you try any more of the Khan Academy SQL lessons? Why or why not?
+        \item For \textbf{each} of the 3 challenges and the project (4 total), include:
+        \begin{enumerate}
+            \item The name of the challenge or project
+            \item A screenshot of your answer
+            \item What, if anything, you found challenging, and why
+        \end{enumerate}
+        The 3 challenges are Book list database, Box office hits database, and TODO list database stats. The project is Design a store database.
+    \end{enumerate}
+
+\textbf{Screenshot rules:} make sure to have a note with your name and the term in each screenshot. The screenshot should be focused on the note and your answer, not the full desktop.  Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:
+
+        \begin{figure}[H]
+            \alt{Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR}
             \centerline{\includegraphics[scale=.2]{ExampleScreenshot.png}}
             \caption{This is an image of what each of your screenshots should look like}
-            \alt{Example screenshot showing a text document with student name and term/year alongside data visualization}
-            \end{figure} 
-    \end{itemize}
+            \end{figure}
 
     \section*{Tutorial Recommendation}
-You should find a tutorial that you would recommend to another person that wanted to learn SQL.  The tutorial can be interactive or not.  Videos that you can follow along with count as tutorials for this. You should find at least 3 options for tutorials/videos that you also include here. In your recommendation you should explain why you picked the one you did over the other two including pros and cons of each. 
+You will find 3 tutorials for someone who wants to learn SQL, compare them, and then write a more thorough review of your favorite.  The tutorials can be interactive or not.  Videos that you can follow along with count as tutorials for this.
 
-You may not include any of the links I've shared anywhere on Blackboard or my website in your list, they must be new to you materials and tutorials/videos. 
+\textbf{Everything you list must be new.} You must find these yourself:
+\begin{itemize}
+    \item Do not ask an AI to find or recommend them.
+    \item Do not include anything I've shared on Brightspace or my website.
+    \item Do not include anything you've already submitted for another assignment.
+\end{itemize}
 
+\subsection*{Part 1: Compare 3 tutorials}
+Find 3 tutorials or videos on SQL. For \textbf{each} one, include:
+\begin{enumerate}[label=(\alph*)]
+    \item Its title and link
+    \item Its type (interactive, video, or written)
+    \item Its pros
+    \item Its cons
+\end{enumerate}
+
+\subsection*{Part 2: Review your favorite}
+Pick your favorite of the 3 and write a more thorough review of it. Your review should include:
+\begin{enumerate}[label=(\alph*)]
+    \item Why you picked it over the other two
+    \item What it covers
+    \item How well it teaches SQL
+    \item What, if anything, is missing or could be better
+    \item Who you would recommend it to
+\end{enumerate}
+
+Your review should be at least one paragraph and no more than two pages.
 
 \section*{Deliverables}
-\begin{itemize}
-    \item A document containing all requested screenshots
-    \item Answers to the above questions
-    \item Your tutorial Recommendation.  Review should be at least a paragraph but no more then two pages. 
-\end{itemize} 
+You may submit everything in one document, or in two documents where the second one is your Tutorial Recommendation.
+\begin{enumerate}
+    \item Your answers to questions 1 to 5, labelled with their question numbers
+    \item All 4 screenshots, following the screenshot rules
+    \item Your Tutorial Recommendation: Part 1 (comparing 3 tutorials) and Part 2 (the review of your favorite)
+\end{enumerate}
+
+\section*{Resources}
+References, a video, a PowerPoint and some notes are available at my website
+Link: \href{https://www.aholdengouveia.name/IntroData/introsql.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/introsql.html}}}
+
 \end{document}

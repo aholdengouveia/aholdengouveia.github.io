@@ -17,7 +17,7 @@
   gtag('config', 'G-Q9SWNFD6DB');
 </script>
 
-    <title>More  commands and switches</title>
+    <title>More commands and switches</title>
 
     <link rel="canonical" href="https://getbootstrap.com/docs/4.0/examples/carousel/">
 
@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -165,7 +170,7 @@
                         <a href="/IntroLinux/cmdsandwildcards.html">Wildcards & processes</a> 
                     </li>
                     <li>
-                        <a href="/IntroLinux/envvar.html">Environmental Variables</a> 
+                        <a href="/IntroLinux/envvar.html">Environment Variables</a> 
                     </li>
                     <li>
                         <a href="/IntroLinux/networking.html">Networking & file permissions</a>
@@ -201,79 +206,93 @@
         <div class="col course-topic">
             <br><br>
             <!--Learning Outcomes for this topic-->
-<h1>More  commands and switches</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Demonstrate finding files with several criteria</li>
-        <li>Show the use of ls with wildcards and recursive searches</li>
-        <li>Explain how to locate running processes and kill a process</li>
-    </ul>
-</p>
+<h1>More commands and switches</h1>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Demonstrate finding files with several criteria</li>
+    <li>Show the use of ls with wildcards and recursive searches</li>
+    <li>Explain how to locate running processes and kill a process</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/t_Osref_Ntc?si=GzBOBGrjU9y3Etjm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/t_Osref_Ntc?si=GzBOBGrjU9y3Etjm" title="TLDR CIS 117 Week 4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="Week 4 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="Week 4 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li>Using Switches</li>
-            <ul>
-                <li>Commands have their own sentence structure</li>
-                <li>The basic pattern is "Command Switch Argument"</li>
-                <li>Switches give us the ability to get more details and power from commands</li>
-            </ul>
-        <li>the find command</li> 
+<ul>
+    <li>Using <a class="glossary-term" href="/glossary.html#switch" data-term="switch (option)" data-definition="Extra bits after a command, with a dash in front, that change what the command does. ls -l gets you the long version of ls. Also called an option or a flag.">Switches</a>
         <ul>
-            <li>Search using find (or locate)</li>
+            <li>Commands have their own sentence structure</li>
+            <li>The basic pattern is "Command Switch <a class="glossary-term" href="/glossary.html#argument" data-term="argument" data-definition="Whatever you hand a command to work with. In find /etc -name passwd, the /etc, -name, and passwd are all arguments.">Argument</a>"</li>
+            <li>Switches give us the ability to get more details and power from commands</li>
+        </ul>
+    </li>
+    <li>the find command
+        <ul>
+            <li>Search using find (or locate, which isn't installed on every system)</li>
             <li>find -name myfile (basic)</li>
             <li>find /etc -name passwd (within a folder)</li>
-            <li>find -name “*.txt” (search by extension)</li>
-            <li>find - testfile (case insensitive find)</li>
-            <li>Groups, user, file type, dirdctory, empty files, date, last access etc.</li>
-            <li>Video: <a href="https://www.youtube.com/watch?v=JYR_s4TIWSM">How to use the find command</a></li>
+            <li>find -name "*.txt" (search by extension)</li>
+            <li>find -name is case sensitive by default, so testfile and Testfile are two different files</li>
+            <li>Groups, user, file type, directory, empty files, date, last access etc.</li>
+            <li>Video: <a href="https://www.youtube.com/watch?v=JYR_s4TIWSM" target="_blank" rel="noopener noreferrer">How to use the find command<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-        <li>Wildcards</li> 
+    </li>
+    <li>Wildcards
         <ul>
             <li>* any number of characters</li>
             <li>? Single character</li>
             <li>[aA] sets</li>
-            <li><a href="https://fosspost.org/linux-command-line-basics-examples/#Common_BashLinux_Command_Line_Symbols">Some examples of Symbols</a></li>
-
+            <li><a href="https://fosspost.org/linux-command-line-basics-examples/#Common_BashLinux_Command_Line_Symbols" target="_blank" rel="noopener noreferrer">Some examples of Symbols<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-        <li>Processes</li> 
+    </li>
+    <li><a class="glossary-term" href="/glossary.html#process" data-term="process" data-definition="A program that&#39;s running right now. Every command you run starts a process, and ps shows you which ones are going.">Processes</a>
         <ul>
-            <li>What is <a href="https://web.archive.org/web/20230521153719/https://www.geeksforgeeks.org/processes-in-linuxunix/">Processes in Linux</a></li>
-            <li>How to <a href="https://web.archive.org/web/20240109042115/https://www.linuxfoundation.org/blog/blog/classic-sysadmin-how-to-kill-a-process-from-the-command-line">Kill a Process from the Linux Command Line</a></li>
-            <li>Monzy's <a href="https://www.youtube.com/watch?v=IuGjtlsKo4s">kill -9 rap video</a></li>
+            <li>What is <a href="https://web.archive.org/web/20230521153719/https://www.geeksforgeeks.org/processes-in-linuxunix/" target="_blank" rel="noopener noreferrer">Processes in Linux<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><code>ps</code> and <code>ps -a</code> list running processes, with the <a class="glossary-term" href="/glossary.html#pid" data-term="PID (process ID)" data-definition="The number Linux gives each process so you can point at it, like when you tell kill which one to stop.">PID (process ID)</a> for each</li>
+            <li><code>ps -fu username</code> lists the processes for one user</li>
+            <li><code>kill PID</code> sends a <a class="glossary-term" href="/glossary.html#signal" data-term="signal" data-definition="A message sent to a process. Plain kill sends one that asks it to stop. kill -9 sends one it can&#39;t ignore.">signal</a> asking the process to stop. Try this first.</li>
+            <li><code>kill -9 PID</code> forces it to stop, for when it won't</li>
+            <li>Try it: start a sleep process and stop it
+                <ol>
+                    <li><code>sleep 300 &amp;</code> starts a process that waits for 300 seconds (5 minutes). The <code>&amp;</code> runs it in the background, so you get your prompt back right away. The shell prints a job number and the PID, something like <code>[1] 4321</code>. Your numbers will be different.</li>
+                    <li><code>ps</code> lists your processes. Find the line that ends in <code>sleep</code>. The number at the start of that line is its PID.</li>
+                    <li><code>kill 4321</code>, using your own PID, asks sleep to stop.</li>
+                    <li><code>ps</code> again. The sleep line should be gone. You may also see a message like <code>[1]+  Terminated  sleep 300</code>.</li>
+                    <li>Still there? Use <code>kill -9</code> with the same PID.</li>
+                </ol>
+            </li>
+            <li>How to <a href="https://web.archive.org/web/20240109042115/https://www.linuxfoundation.org/blog/blog/classic-sysadmin-how-to-kill-a-process-from-the-command-line" target="_blank" rel="noopener noreferrer">Kill a Process from the Linux Command Line<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Monzy's <a href="https://www.youtube.com/watch?v=IuGjtlsKo4s" target="_blank" rel="noopener noreferrer">kill -9 rap video<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/cmdsandwildcards.pdf">PDF version</a> (<a href="labs/cmdsandwildcards.html">accessible HTML version</a>)</li>
-        <li>Activity: Go to a Linux Emulator or Linux machine and try to solve the following problems using wildcards:</li>
-            <ul>
-                <li>All files including hidden files</li>
-                <li>Files that start with “f”</li>
-                <li>Files that start with “f” or “F”</li>
-                <li>Files that have “f” or “F” anywhere in the name</li>
-                <li>Files that have a digit in the name</li>
-                <li>Files that start with a through d</li>
-                <li>Files that end with 1 or 2</li>
-                <li>Experiment with the find command. Include going to your home directory and using find.</li>
-            </ul>
-             <li>Activity: Listen to <a href="podcasts/Mastering_the_Linux_Command_Line__Unlocking_Strategic_Control_aCIS117wk4.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk04.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk04.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk04.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+    </li>
+</ul>
 
-    </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/cmdsandwildcards.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/cmdsandwildcards.html">accessible HTML version</a>)</li>
+    <li>Activity: Go to a Linux Emulator or Linux machine and try to solve the following problems using wildcards:
+        <ul>
+            <li>All files including hidden files</li>
+            <li>Files that start with “f”</li>
+            <li>Files that start with “f” or “F”</li>
+            <li>Files that have “f” or “F” anywhere in the name</li>
+            <li>Files that have a digit in the name</li>
+            <li>Files that start with a through d</li>
+            <li>Files that end with 1 or 2</li>
+            <li>Experiment with the find command. Include going to your home directory and using find.</li>
+        </ul>
+    </li>
+    <li>Activity: Listen to <a href="podcasts/Mastering_the_Linux_Command_Line__Unlocking_Strategic_Control_aCIS117wk4.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk04.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk04.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk04.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
 <p>Would you like to see some more classes?  
@@ -294,15 +313,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -322,6 +341,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

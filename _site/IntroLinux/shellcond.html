@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -165,7 +170,7 @@
                         <a href="/IntroLinux/cmdsandwildcards.html">Wildcards & processes</a> 
                     </li>
                     <li>
-                        <a href="/IntroLinux/envvar.html">Environmental Variables</a> 
+                        <a href="/IntroLinux/envvar.html">Environment Variables</a> 
                     </li>
                     <li>
                         <a href="/IntroLinux/networking.html">Networking & file permissions</a>
@@ -202,76 +207,100 @@
             <br><br>
             <!--Learning Outcomes for this topic-->
 <h1>Scripts with conditionals</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Write and test a script with a conditional and explain the use of conditionals</li>
-        <li>Demonstrate how to debug a script with conditionals</li>    </ul>
-</p>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Write and test a script with a conditional and explain the use of conditionals</li>
+    <li>Demonstrate how to debug a script with conditionals</li>
+</ul>
 
 <div class="video-wrapper">
-<iframe width="560" height="315" src="https://www.youtube.com/embed/Mctd8Fq7VOU?si=MT_WTvTTY6Dh7RYQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Mctd8Fq7VOU?si=MT_WTvTTY6Dh7RYQ" title="TLDR CIS 117 Week 11" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="Week 11 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="Week 11 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li>Basic If-Then-Else loop</li>
-            <ul>
-                <li>Conditionals mean you have choices in a path, this is not the same as a loop</li>
-                <pre> 
-                    if [condition]
-                    then
-                    echo 
-                    yes
-                    
-                    else
-                    echo "no"
-                    
-                    fi </pre>
-                    <li>if [ $answer = “Y” ] Brackets do test (can also use function test)</li>
-                    <li>There are some required pieces of syntax such as "then" that are needed for an if statement</li>
-                    <li>echo “Yes” If condition is true (can be multiple statements)</li>
-                    <li>echo “No” If condition is false (can be multiple statements)</li>
-                    <li>fi End of conditional (if backwards) is used to indicate the if statement has ended</li>
-                    <li>if statements can also be nested if you wish to have multiple paths, be careful though!  A nested if is NOT the same as two if statements next to each other.</li>
-                    <li><a href="https://web.archive.org/web/20240128013417/https://ioflood.com/blog/bash-if-statement/">if statements in bash in more detail with some examples</a></li>
-            </ul>
-        <li>Case Statements</li> 
+<ul>
+    <li>Basic If-Then-Else
         <ul>
-            <li>Another kind of conditional.  This is still a way of indicating paths and choices, not loops, but has differnt syntax.</li>
-            <li>If statements can be used to evaluate if one thing has happened, or if you include if-then-else two choices, but they can also include multiple choices by using the if-elseif-elseif...-else </li>
-            <li><a href="https://web.archive.org/web/20231207115828/https://www.warp.dev/terminus/bash-case-statement">Case statement example in bash with a comparison to if-else statements</a></li>
+            <li><a class="glossary-term" href="/glossary.html#conditional" data-term="conditional" data-definition="A conditional is a way to have a script that allows multiple paths.">Conditionals</a> mean you have choices in a path, this is not the same as a loop
+<pre><code>echo "Master Yoda: You must unlearn what you have learned."
+echo "Luke Skywalker: All right. I’ll give it a try."
+echo "Master Yoda: No. Try not."
+echo "Do… or do not. There is no try."
+echo "(type do or do not)"
+read answer
+if [ "$answer" = "do" ]
+then
+    echo "The greatest teacher, failure is."
+else
+    echo "That is why you fail."
+fi</code></pre>
+            </li>
+            <li><code>if [ "$answer" = "do" ]</code> Brackets do test (can also use the test command)</li>
+            <li>There are some required pieces of syntax such as "then" that are needed for an if statement</li>
+            <li><code>echo "The greatest teacher, failure is."</code> If condition is true (can be multiple statements)</li>
+            <li><code>echo "That is why you fail."</code> If condition is false (can be multiple statements)</li>
+            <li>fi End of conditional (if backwards) is used to indicate the if statement has ended</li>
+            <li>if statements can also be nested if you wish to have multiple paths, be careful though! A nested if is NOT the same as two if statements next to each other.</li>
+            <li>A <a class="glossary-term" href="/glossary.html#nested-if" data-term="nested if" data-definition="An if statement inside another if statement, so that you only have the choice of the next path if you pick the matching path not just all the time.">nested if</a> is an if statement inside another if statement. The inside one only runs if the outside one goes that way:
+<pre><code>echo "A red shirt shows up on the bridge."
+echo "How are you today?"
+read mood
+if [ "$mood" = "good" ]
+then
+    echo "Want to go on an adventure with the away team? (type yes or no)"
+    read adventure
+    if [ "$adventure" = "yes" ]
+    then
+        echo "The red shirt beams down, saves the whole away team, dies heroically."
+    else
+        echo "The red shirt stays on the ship, trips over a tribble and somehow dies."
+    fi
+else
+    echo "Crushed by a rock that falls out of the sky"
+fi</code></pre>
+            </li>
+            <li><a href="https://web.archive.org/web/20240128013417/https://ioflood.com/blog/bash-if-statement/" target="_blank" rel="noopener noreferrer">if statements in bash in more detail with some examples<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-        <li>Conditional statement options</li> 
+    </li>
+    <li>Case Statements
         <ul>
-            <li>Tests for string comparison use "="</li> <pre> string = string</pre>
-            <li>Test for numbers (-eq -le -ge -gt -lt )</li> <pre>14 -eq 14</pre>
-            <li>You can also have <a href="https://web.archive.org/web/20240206005354/https://tldp.org/LDP/abs/html/fto.html">file test operators</a> such as -e and -s</li> <pre>-e /path/path/file</pre>
-            <li><a href="https://web.archive.org/web/20240206005006/https://tldp.org/LDP/abs/html/comparison-ops.html">Examples of both string and number test operators including sample code</a></li>
+            <li>Another kind of conditional. This is still a way of indicating paths and choices, not loops, but has different syntax.</li>
+            <li>If statements can be used to evaluate if one thing has happened, or if you include if-then-else two choices, but they can also include multiple choices by using if-elif-elif...-else</li>
+            <li><a href="https://web.archive.org/web/20231207115828/https://www.warp.dev/terminus/bash-case-statement" target="_blank" rel="noopener noreferrer">Case statement example in bash with a comparison to if-else statements<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-        <li>Debugging and common mistakes</li> 
+    </li>
+    <li>Conditional statement options
+        <ul>
+            <li>Tests for string comparison use "=": <code>string = string</code></li>
+            <li>Test for numbers (-eq -le -ge -gt -lt): <code>14 -eq 14</code></li>
+            <li>You can also have <a href="https://web.archive.org/web/20240206005354/https://tldp.org/LDP/abs/html/fto.html" target="_blank" rel="noopener noreferrer">file test operators<span class="sr-only">, opens in a new tab</span></a> such as -e and -s: <code>-e /path/path/file</code></li>
+            <li><a href="https://web.archive.org/web/20240206005006/https://tldp.org/LDP/abs/html/comparison-ops.html" target="_blank" rel="noopener noreferrer">Examples of both string and number test operators including sample code<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+    <li><a class="glossary-term" href="/glossary.html#debugging" data-term="debugging" data-definition="Finding and fixing the mistakes in your code.">Debugging</a> and common mistakes
         <ul>
             <li>Space matters (there and not there, can be picky)</li>
             <li>Make sure the condition is right type (-eq vs = vs -f)</li>
             <li>Watch for closing fi</li>
-            <li><a href="https://web.archive.org/web/20240212213439/https://learn.openwaterfoundation.org/owf-learn-linux-shell/troubleshooting/troubleshooting/">Some troubleshooting tips</a></li>
+            <li>Put quotes around variables, like <code>"$answer"</code>, so an empty answer doesn't break the test</li>
+            <li><a href="https://web.archive.org/web/20240212213439/https://learn.openwaterfoundation.org/owf-learn-linux-shell/troubleshooting/troubleshooting/" target="_blank" rel="noopener noreferrer">Some troubleshooting tips<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/shellcond.pdf">PDF version</a> (<a href="labs/shellcond.html">accessible HTML version</a>)</li>
-        <li>Watch <a href="https://youtu.be/0N0tgZJLHZc?si=m3vRMSap8BIT8KjH">This Video</a> on conditionals with scripting and follow along</li>
-    <li>Activity: Listen to <a href="podcasts/Building_Interactive_Shell_Scripts__Master_Conditionals_&_DecisCIS117Wk11.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk11.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk11.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk11.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+    </li>
+</ul>
 
-    </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/shellcond.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/shellcond.html">accessible HTML version</a>)</li>
+    <li>Watch <a href="https://youtu.be/0N0tgZJLHZc?si=m3vRMSap8BIT8KjH" target="_blank" rel="noopener noreferrer">This Video<span class="sr-only">, opens in a new tab</span></a> on conditionals with scripting and follow along</li>
+    <li>Activity: Listen to <a href="podcasts/Building_Interactive_Shell_Scripts__Master_Conditionals_&amp;_DecisCIS117Wk11.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk11.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk11.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk11.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
 <p>Would you like to see some more classes?  
@@ -292,15 +321,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -320,6 +349,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

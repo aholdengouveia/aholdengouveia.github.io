@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -171,10 +176,8 @@
                 <li><a href="/AdvInfoSec/SocialEngineering.html">Social Engineering</a></li>
                 <li><a href="/AdvInfoSec/SystemRecoveryCleanUp.html">Incident Recovery</a> </li>
                 <li><a href="/AdvInfoSec/HardeningSystems.html">Hardening</a> </li>
-                <!--
                 <li><a href="/AdvInfoSec/SecurityFrameworks.html">Security Frameworks</a> </li>
                 <li><a href="/AdvInfoSec/AdvSecNext.html">Where to go next</a></li>
-                -->
                 <li><a href="/AdvInfoSec/Resources.html">Links to other Resources</a></li>
             </ul>
         </div>
@@ -182,17 +185,35 @@
     <div class="col course-topic">
         <br><br>
         <h1>Links to Resources</h1>
+
+<div class="container">
+    <h2>Videos</h2>
+        <ul>
+            <li>Videos: <a href="https://www.youtube.com/playlist?list=PLQOmuLC45eoQffshW1BY5tbZ_MmMtuaY2" target="_blank" rel="noopener noreferrer">Adrianna's TLDR series on YouTube for Advanced Security<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+</div>
+
+<!--Overlapping material, for a different explanation of topics covered in class-->
+<div class="container">
+    <h2>Another Explanation of What We Covered</h2>
+        <p>These overlap with this course. Use them if you want a topic explained a different way.</p>
+        <ul>
+            <li><a href="https://www.professormesser.com/" target="_blank" rel="noopener noreferrer">Professor Messer<span class="sr-only">, opens in a new tab</span></a>, free video courses for Security+, Network+ and A+</li>
+            <li><a href="https://www.netacad.com/courses/introduction-to-cybersecurity" target="_blank" rel="noopener noreferrer">Cisco Networking Academy's Introduction to Cybersecurity<span class="sr-only">, opens in a new tab</span></a>, a free online course</li>
+        </ul>
+</div>
+
 <!--Search engines other then Google-->
 <div class="container">
     <h2>Search Engines Beyond Google</h2>
         <ul>
-            <li><a href="https://www.shodan.io/">Shodan Search Engine for the Internet of Everything</a></li>
-            <li> <a href="https://ciph3r.medium.com/how-to-use-shodan-like-a-pro-50c15e085563">How to Use Shodan</a></li>
-            <li><a href="https://www.onyphe.io/">Cyber Defense Search Engine
-            </a></li>
-            <li><a href="https://hunter.io/">Find email addresses and employee lists</a></li>
-            <li><a href="https://www.zoomeye.ai/">Find open and unsecured Devices with this Chinese search engine</a></li>
-            <li><a href="https://wigle.net/">Find information on wireless networks</a></li>
+            <li><a href="https://www.shodan.io/" target="_blank" rel="noopener noreferrer">Shodan Search Engine for the Internet of Everything<span class="sr-only">, opens in a new tab</span></a></li>
+            <li> <a href="https://ciph3r.medium.com/how-to-use-shodan-like-a-pro-50c15e085563" target="_blank" rel="noopener noreferrer">How to Use Shodan<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.onyphe.com/" target="_blank" rel="noopener noreferrer">Cyber Defense Search Engine
+            <span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://hunter.io/" target="_blank" rel="noopener noreferrer">Find email addresses and employee lists<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.zoomeye.ai/" target="_blank" rel="noopener noreferrer">Find open and unsecured Devices with this Chinese search engine<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://wigle.net/" target="_blank" rel="noopener noreferrer">Find information on wireless networks<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>  
 </div>
 
@@ -200,17 +221,19 @@
 <div class="container">
     <h2>Magazines, reporters and experts in the field</h2>
         <ul>
-            <li><a href="https://www.scmagazine.com/">SC Media</a></li>
-            <li> <a href=https://www.infosecurity-magazine.com/">Infosecurity Group Magazines</a></li>
-            <li><a href="https://www.darkreading.com/">Dark Reading
-            </a></li>
-            <li><a href="https://www.infosecurity-magazine.com/">Information Security Magazine</a></li>
-            <li><a href="https://www.schneier.com/">Schneier on Security</a></li>
-            <li><a href="https://www.cisa.gov/resources-tools/resources">CyberSecurity and Infrastructure Security Agency(USA Government)</a></li>
-            <li><a href="https://krebsonsecurity.com/">Krebs on Security</a></li>
-            <li><a href="https://www.nytimes.com/by/nicole-perlroth">Nicole Perlroth</a></li>
-            <li><a href="https://web.archive.org/web/20220525193923/https://blog.compass-security.com/2019/10/hacking-tools-cheat-sheet/">Hacking Tools Cheat Sheet</a></li>
-            <li><a href="https://www.schneier.com/">Schneier on Security</a></li>
+            <li><a href="https://www.scworld.com/" target="_blank" rel="noopener noreferrer">SC Media<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.darkreading.com/" target="_blank" rel="noopener noreferrer">Dark Reading
+            <span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.infosecurity-magazine.com/" target="_blank" rel="noopener noreferrer">Information Security Magazine<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.schneier.com/" target="_blank" rel="noopener noreferrer">Schneier on Security<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.cisa.gov/resources-tools/resources" target="_blank" rel="noopener noreferrer">CyberSecurity and Infrastructure Security Agency(USA Government)<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://krebsonsecurity.com/" target="_blank" rel="noopener noreferrer">Krebs on Security<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.nytimes.com/by/nicole-perlroth" target="_blank" rel="noopener noreferrer">Nicole Perlroth<span class="sr-only">, opens in a new tab</span></a>, past New York Times reporting on cyberattacks</li>
+            <li><a href="https://web.archive.org/web/20220525193923/https://blog.compass-security.com/2019/10/hacking-tools-cheat-sheet/" target="_blank" rel="noopener noreferrer">Hacking Tools Cheat Sheet<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.bleepingcomputer.com/" target="_blank" rel="noopener noreferrer">BleepingComputer<span class="sr-only">, opens in a new tab</span></a>, security and tech news</li>
+            <li><a href="https://therecord.media/" target="_blank" rel="noopener noreferrer">The Record<span class="sr-only">, opens in a new tab</span></a>, cybersecurity news from Recorded Future</li>
+            <li><a href="https://isc.sans.edu/" target="_blank" rel="noopener noreferrer">SANS Internet Storm Center<span class="sr-only">, opens in a new tab</span></a>, daily threat updates from security analysts</li>
+            <li><a href="https://darknetdiaries.com/" target="_blank" rel="noopener noreferrer">Darknet Diaries<span class="sr-only">, opens in a new tab</span></a>, a podcast of true hacking stories</li>
         </ul>  
 </div>
 
@@ -219,15 +242,15 @@
 <div class="container">
     <h2>Help using some common tools</h2>
         <ul>
-            <li><a href="https://www.gremwell.com/magictreedoc">How to use Magic Tree from creators(Reporting Software)</a></li>
-            <li><a href="https://dradisframework.com/support/">Dradis Support Documents from creators(Reporting Software)</a></li>
-            <li><a href="https://www.infosecinstitute.com/resources/penetration-testing/kali-reporting-tools/">How to use Magic Tree, Dradis and Metagoofil by Infosec Institute which is part of Cengage Group</a></li>
-            <li> <a href="https://github.com/secfigo/Awesome-Fuzzing">Curating list of common fuzzing tools</a></li>
-            <li> <a href="https://nmap.org/">Nmap documentation from the creators</a></li>
-            <li> <a href="https://www.youtube.com/watch?v=d5-wBkMRPQU">Video:NMap 101: Fun With Firewalls! HakTip 102</a></li>
-            <li> <a href="https://web.archive.org/web/20220525192826/https://linuxaria.com/article/understanding-nmap-commands-tutorial">Understanding NMap Part 1</a></li>
-            <li> <a href="https://web.archive.org/web/20220525192933/https://linuxaria.com/article/understanding-nmap-commands-tutorial-2">Understanding NMap Part 2</a></li>
-            <li> <a href="https://catonmat.net/unix-utilities-netcat">Netcat:The swiss army knife</a></li>
+            <li><a href="https://www.gremwell.com/magictreedoc" target="_blank" rel="noopener noreferrer">How to use Magic Tree from creators(Reporting Software)<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://dradisframework.com/support/" target="_blank" rel="noopener noreferrer">Dradis Support Documents from creators(Reporting Software)<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.infosecinstitute.com/resources/penetration-testing/kali-reporting-tools/" target="_blank" rel="noopener noreferrer">How to use Magic Tree, Dradis and Metagoofil by Infosec Institute which is part of Cengage Group<span class="sr-only">, opens in a new tab</span></a></li>
+            <li> <a href="https://github.com/secfigo/Awesome-Fuzzing" target="_blank" rel="noopener noreferrer">Curating list of common fuzzing tools<span class="sr-only">, opens in a new tab</span></a></li>
+            <li> <a href="https://nmap.org/" target="_blank" rel="noopener noreferrer">Nmap documentation from the creators<span class="sr-only">, opens in a new tab</span></a></li>
+            <li> <a href="https://www.youtube.com/watch?v=d5-wBkMRPQU" target="_blank" rel="noopener noreferrer">Video:NMap 101: Fun With Firewalls! HakTip 102<span class="sr-only">, opens in a new tab</span></a></li>
+            <li> <a href="https://web.archive.org/web/20220525192826/https://linuxaria.com/article/understanding-nmap-commands-tutorial" target="_blank" rel="noopener noreferrer">Understanding NMap Part 1<span class="sr-only">, opens in a new tab</span></a></li>
+            <li> <a href="https://web.archive.org/web/20220525192933/https://linuxaria.com/article/understanding-nmap-commands-tutorial-2" target="_blank" rel="noopener noreferrer">Understanding NMap Part 2<span class="sr-only">, opens in a new tab</span></a></li>
+            <li> <a href="https://catonmat.net/unix-utilities-netcat" target="_blank" rel="noopener noreferrer">Netcat:The swiss army knife<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>  
 </div>
 
@@ -235,21 +258,48 @@
 <div class="container">
     <h2>Capture the Flag (CTF)</h2>
         <ul>
-            <li><a href="http://pwnable.kr/play.php">Wargame site pwnable.kr (Start with Toddler's Bottle)</a></li>
-            <li><a href="https://www.hackthissite.org/">Hack This Site</a></li>
-            <li><a href="https://ctftime.org/"> CTFTime lists CTFs happening around the world</a></li>
-            <li> <a href="https://picoctf.org">PicoCTF out of Carnegie Mellon University</a></li>
+            <li><a href="https://pwnable.kr/play.php" target="_blank" rel="noopener noreferrer">Wargame site pwnable.kr (Start with Toddler's Bottle)<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.hackthissite.org/" target="_blank" rel="noopener noreferrer">Hack This Site<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://ctftime.org/" target="_blank" rel="noopener noreferrer"> CTFTime lists CTFs happening around the world<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://picoctf.org" target="_blank" rel="noopener noreferrer">picoCTF<span class="sr-only">, opens in a new tab</span></a>, from Carnegie Mellon University, now part of the CyLab Security Academy</li>
         </ul>  
 </div>
 
 <!--Misc resources-->
 <div class="container">
+    <h2>Hands-on Practice</h2>
+        <ul>
+            <li><a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">TryHackMe<span class="sr-only">, opens in a new tab</span></a>, guided hands-on security labs</li>
+            <li><a href="https://academy.hackthebox.com/" target="_blank" rel="noopener noreferrer">HTB Academy<span class="sr-only">, opens in a new tab</span></a>, security courses with hands-on labs from Hack The Box</li>
+            <li><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy<span class="sr-only">, opens in a new tab</span></a>, free web security training and labs</li>
+        </ul>
+</div>
+
+<div class="container">
+    <h2>Frameworks and References</h2>
+        <ul>
+            <li><a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">OWASP Top 10<span class="sr-only">, opens in a new tab</span></a>, the most critical web application security risks</li>
+            <li><a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK<span class="sr-only">, opens in a new tab</span></a>, a knowledge base of attacker tactics and techniques</li>
+            <li><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer">NIST Cybersecurity Framework<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef<span class="sr-only">, opens in a new tab</span></a>, decode, encode, and convert data in your browser</li>
+            <li><a href="https://gtfobins.github.io/" target="_blank" rel="noopener noreferrer">GTFOBins<span class="sr-only">, opens in a new tab</span></a>, how ordinary Unix commands can be misused to get around security</li>
+        </ul>
+</div>
+
+<div class="container">
+    <h2>Careers</h2>
+        <ul>
+            <li><a href="https://www.cyberseek.org/" target="_blank" rel="noopener noreferrer">CyberSeek<span class="sr-only">, opens in a new tab</span></a>, cybersecurity jobs near you, salaries, and career paths</li>
+        </ul>
+</div>
+
+<div class="container">
     <h2>Miscellaneous Resources</h2>
         <ul>
-            <li><a href="https://www.sicherheitstacho.eu/start/main">Deutsche Telekom showing live data on attacks</a></li>
-            <li><a href="https://webkay.robinlinus.com/">What every browser knows about you</a></li>
-            <li><a href="https://www.veracode.com/blog/intro-appsec/sql-injection-attacks-and-how-prevent-them-infographic">SQL Injection Attack Infographics</a></li>
-            <li><a href="https://cheatsheetseries.owasp.org/Glossary.html">Cheat sheets from OWASP </a></li>
+            <li><a href="https://www.sicherheitstacho.eu/start/main" target="_blank" rel="noopener noreferrer">Deutsche Telekom showing live data on attacks<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://webkay.robinlinus.com/" target="_blank" rel="noopener noreferrer">What every browser knows about you<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.veracode.com/blog/intro-appsec/sql-injection-attacks-and-how-prevent-them-infographic" target="_blank" rel="noopener noreferrer">SQL Injection Attack Infographics<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://cheatsheetseries.owasp.org/Glossary.html" target="_blank" rel="noopener noreferrer">Cheat sheets from OWASP <span class="sr-only">, opens in a new tab</span></a></li>
         </ul>  
 </div>
     </div>
@@ -267,15 +317,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -295,6 +345,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

@@ -17,7 +17,7 @@
   gtag('config', 'G-Q9SWNFD6DB');
 </script>
 
-    <title>Environmental variables, PATH. vi (vim)</title>
+    <title>Environment variables, PATH, vi (vim)</title>
 
     <link rel="canonical" href="https://getbootstrap.com/docs/4.0/examples/carousel/">
 
@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -165,7 +170,7 @@
                         <a href="/IntroLinux/cmdsandwildcards.html">Wildcards & processes</a> 
                     </li>
                     <li>
-                        <a href="/IntroLinux/envvar.html">Environmental Variables</a> 
+                        <a href="/IntroLinux/envvar.html">Environment Variables</a> 
                     </li>
                     <li>
                         <a href="/IntroLinux/networking.html">Networking & file permissions</a>
@@ -201,59 +206,60 @@
         <div class="col course-topic">
             <br><br>
             <!--Learning Outcomes for this topic-->
-<h1>Environmental variables, PATH. vi (vim)</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Show the use of vi to create, edit and save a text file</li>
-        <li>Explain how the environmental variable PATH is displayed and why it is important</li>
-        <li>Describe two  environmental variables other than PATH</li>
-    </ul>
-</p>
+<h1>Environment variables, PATH, vi (vim)</h1>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Show the use of vi to create, edit and save a text file</li>
+    <li>Explain how the environment variable PATH is displayed and why it is important</li>
+    <li>Describe the HOME environment variable and what it is used for</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/hdgPUPUhwLc?si=E1h6zM5Kx9NNbe4k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/hdgPUPUhwLc?si=E1h6zM5Kx9NNbe4k" title="TLDR CIS 117 Week 5" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="Week 5 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="Week 5 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li>VI</li>
-            <ul>
-                <li>Modal editor, which means you need to be in the correct mode to change the file, and a different one to save the file</li>
-                <li><a href="https://web.archive.org/web/20240118122320/https://www.howtogeek.com/102468/a-beginners-guide-to-editing-text-files-with-vi/">A Beginner's Guide to Editing Text Files With Vi</a></li>
-                <li>Learn VI through <a href="https://vim-adventures.com">VIM adventures</a></li>
-                <li><a href="https://web.archive.org/web/20240112151010/https://ryanstutorials.net/linuxtutorial/cheatsheetvi.php">VI Cheat Sheet</a></li>
-            </ul>
-        <li>Environmental Variables</li> 
+<ul>
+    <li>VI, a <a class="glossary-term" href="/glossary.html#text-editor" data-term="text editor" data-definition="A program for writing plain text files, no fonts or formatting.">text editor</a>
+        <ul>
+            <li><a class="glossary-term" href="/glossary.html#modal-editor" data-term="modal editor" data-definition="An editor where your keys do different things depending on what mode you&#39;re in.">Modal editor</a>, which means you need to be in the correct mode to change the file, and a different one to save the file</li>
+            <li><a href="https://web.archive.org/web/20240118122320/https://www.howtogeek.com/102468/a-beginners-guide-to-editing-text-files-with-vi/" target="_blank" rel="noopener noreferrer">A Beginner's Guide to Editing Text Files With Vi<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Learn VI through <a href="https://vim-adventures.com" target="_blank" rel="noopener noreferrer">VIM adventures<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20240112151010/https://ryanstutorials.net/linuxtutorial/cheatsheetvi.php" target="_blank" rel="noopener noreferrer">VI Cheat Sheet<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+    <li><a class="glossary-term" href="/glossary.html#environment-variable" data-term="environment variable" data-definition="The computer&#39;s cheat sheet. Programs check it for things like where home is and where to find programs.">Environment Variables</a>
         <ul>
             <li>Used to keep track of things on system</li>
-            <li>Global variables are all upper case</li>
+            <li>Environment variables are written in all capital letters by convention
                 <ul>
-                    <li>PATH places to look for files</li>
+                    <li><a class="glossary-term" href="/glossary.html#path-variable" data-term="PATH" data-definition="PATH is where the computer looks for executable programs.">PATH</a>: the folders the shell searches to find commands, like /usr/bin</li>
                     <li>HOME the home directory</li>
                 </ul>
-            <li>printenv displays environmental variables</li>
-            <li>set can change values, DANGER HERE Linux will let you be stupid and not give warnings</li>    
-            <li><a href="https://web.archive.org/web/20230610012234/https://www.rosehosting.com/blog/guide-to-linux-environment-variables/">Guide to Linux Environment Variables</a></li>
-            <li><a href="https://web.archive.org/web/20240117121018/https://www.digitalocean.com/community/tutorials/how-to-read-and-set-environmental-and-shell-variables-on-linux">How To Read and Set Environmental and Shell Variables on Linux</a></li>
+            </li>
+            <li><code>echo $PATH</code> shows PATH, and printenv displays all the environment variables</li>
+            <li>set can change values, DANGER HERE Linux will let you be stupid and not give warnings</li>
+            <li><code>NAME=value</code> sets a variable, and <code>export NAME</code> makes it an environment variable. Same DANGER here: <code>PATH=/somewhere</code> replaces your whole PATH with no warning, and commands stop working until you log out and back in.</li>
+            <li><a href="https://web.archive.org/web/20230610012234/https://www.rosehosting.com/blog/guide-to-linux-environment-variables/" target="_blank" rel="noopener noreferrer">Guide to Linux Environment Variables<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20240117121018/https://www.digitalocean.com/community/tutorials/how-to-read-and-set-environmental-and-shell-variables-on-linux" target="_blank" rel="noopener noreferrer">How To Read and Set Environmental and Shell Variables on Linux<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/envvar.pdf">PDF version</a> (<a href="labs/envvar.html">accessible HTML version</a>)</li>
-        <li>Activity: Watch <a href="https://www.youtube.com/watch?v=GlrS0dOCecY">my video on YouTube for VI</a> and follow along with me</li>
-    <li>Activity: Listen to <a href="podcasts/Unlocking_Linux__Mastering_Vi_and_Environmental_Variables_for_DCIS114wk5.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk05.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk05.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk05.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+    </li>
+</ul>
 
-    </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/envvar.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/envvar.html">accessible HTML version</a>)</li>
+    <li>Activity: Watch <a href="https://www.youtube.com/watch?v=GlrS0dOCecY" target="_blank" rel="noopener noreferrer">my video on YouTube for VI<span class="sr-only">, opens in a new tab</span></a> and follow along with me</li>
+    <li>Activity: Listen to <a href="podcasts/Unlocking_Linux__Mastering_Vi_and_Environmental_Variables_for_DCIS114wk5.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk05.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk05.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk05.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
 <p>Would you like to see some more classes?  
@@ -274,15 +280,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -302,6 +308,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

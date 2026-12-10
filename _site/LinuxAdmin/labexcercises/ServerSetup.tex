@@ -2,6 +2,7 @@
 
 \usepackage{fontawesome}
 \usepackage{hyperref}
+\usepackage{xurl}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
@@ -53,59 +54,62 @@
 \section*{Accessibility Notice}
 This document is also available in HTML format at:
 
-Link: \href{https://aholdengouveia.name/LinuxAdmin/labexcercises/ServerSetup.html}{\textbf{https://aholdengouveia.name/LinuxAdmin/labexcercises/ServerSetup.html}}
+Link: \href{https://aholdengouveia.name/LinuxAdmin/labexcercises/ServerSetup.html}{\textbf{\nolinkurl{https://aholdengouveia.name/LinuxAdmin/labexcercises/ServerSetup.html}}}
 
 The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.
 
-\section*{Objectives:}
+
+\section*{Ticket}
+\noindent\textbf{Ticket:} ACME-4721\\
+\textbf{Requested by:} IT Manager\\
+\textbf{Systems:} Two new Linux servers
+
+\section*{Background}
+Welcome to Acme Corp! You have accepted the post of Systems Administrator for Acme Corp. Congratulations on your new job! Your first assignment is to build the two Linux servers the team will use for the rest of the term.
+
+\section*{Learning Outcomes}
+By the end of this lab, you will be able to:
 \begin{itemize}
-    \item The objective of this lab is to introduce students to the fundamental practices of Linux server deployment and configuration management. Through hands-on installation of multiple server distributions, students will learn to set up production-ready server environments, configure essential services including network connectivity and file sharing, and develop professional technical documentation skills—establishing the foundational infrastructure and documentation practices that will support all subsequent system administration work throughout the course.
-\end{itemize}
-\section*{Welcome to Acme Corporation!}
-\subsection*{You have accepted the post of Systems Administrator for Acme corporation.} 
-\subsection*{Congratulations on your new job!}
-
-If you've never done technical documentation before, go through the module on Technical documentation and portfolios before attempting this lab.
-
-    \begin{itemize}
-\item References for an Introduction to Servers, a video and some notes are available at my website
-
-Link: \href{https://www.aholdengouveia.name/LinuxAdmin/IntroServers.html}{\textbf{https://www.aholdengouveia.name/LinuxAdmin/IntroServers.html}} 
-
-
-\item I also have a section on how to do documentation 
-
-Link: \href{https://www.aholdengouveia.name/LinuxAdmin/Documentation.html}{\textbf{https://www.aholdengouveia.name/LinuxAdmin/Documentation.html}}
-
-
+    \item Install and configure two different Linux server distributions, including a Red Hat based distro
+    \item Set up and test network connectivity and file sharing on a server
+    \item Write technical documentation that someone else can follow to build a server
 \end{itemize}
 
-\section*{Complete the following problems}
+\section*{Requirements}
+We need two Linux systems that are servers. Virtual machines are the recommended option.
+\begin{enumerate}
+    \item Use 2 different Linux distributions (also known as distros or flavours), one for each server.
+    \item One must be a Red Hat based distro. CentOS Stream or Rocky Linux are recommended, but any version of CentOS is ok. This gives you free experience with the Red Hat family of Linux, which is very popular in industry.
+    \item The other can be another server distro of your choice, such as Ubuntu Server, Debian, OpenSUSE or Fedora. Ubuntu Server or Debian is strongly recommended.
+    \item You MUST use the server version. Desktop operating systems are NOT ok for this!
+    \item Use the standard server install, not the minimal install. You can use a GUI to do the install, but once the server is booted it should be command prompt only.
+    \item Turn on Internet access for both servers, and test it.
+    \item Include a way to share files (such as SmarTTY or SCP).
+\end{enumerate}
 
-\subsection*{We need two Linux systems that are servers.  Virtual machines are the recommended option}
-    \begin{enumerate}
-        \item You will need to use 2 different Linux Distributions (also known as distros or flavours), one for each setup.
-        \item One must be CentOS, the other can be another server distro of your choice such as Ubuntu Server, Debian, OpenSUSE or Fedora.  Ubuntu Server or Debian is strongly recommended
-        \item You MUST use the server version, desktop Operating Systems  are NOT ok for this! 
-        \item Do not use the GUI or the minimal install. You can use a GUI to do the install, but once the server is booted it should be command prompt only.
-        \item Make sure you turn on Internet access for both servers.  This needs to be tested
-        \item Include a way to share files (such as SmarTTY or SCP)
-
-
-    \end{enumerate}
-
-
+\section*{Acceptance Criteria}
+\begin{itemize}
+    \item If you had to look anything up to figure out a command, cite your source with a link to the reference.
+    \item Both servers use a server version of their distro, and are command prompt only once booted.
+    \item Internet access is tested on both servers, with a screenshot showing it works (for example, \texttt{ping} or \texttt{curl} to an outside site).
+    \item Your file share works, and your documentation shows how you set it up and how to use it.
+    \item Every terminal screenshot shows your prompt with your username and hostname, and either the output of \texttt{date} or a note beside the terminal with your name and the term. Hostnames must match your server inventory.
+\end{itemize}
 
 \section*{Deliverables}
+Audience: someone trying to follow along with you to make their own servers. Assume some technical knowledge but not expertise. Screenshots are helpful to go with your descriptions.
+\begin{enumerate}
+    \item A short document showing how you did your installs.
+    \item A short document saying what you included in your installs, including any software you added and any configurations you changed.
+    \item Documentation on how you set up your file share and how to use it.
+    \item A server inventory listing each server's hostname, distro and version, and IP address.
+\end{enumerate}
 
-Target market is someone trying to follow along with you to make their own machines, assume some technical knowledge but not expertise. 
+\section*{Resources}
+If you've never done technical documentation before, go through the module on technical documentation and portfolios before attempting this lab. I have a section on how to do documentation on my website
+Link: \href{https://www.aholdengouveia.name/LinuxAdmin/Documentation.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/LinuxAdmin/Documentation.html}}}
 
-Screenshots are helpful to go with your descriptions.
+References for an Introduction to Servers, a video, and some notes are available at my website
+Link: \href{https://www.aholdengouveia.name/LinuxAdmin/IntroServers.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/LinuxAdmin/IntroServers.html}}}
 
-\begin{itemize}
-    \item A short document showing how you did installs.
-    \item A short document saying what you have included in your installs, including any software you've added and any configurations you've changed. 
-    \item Make sure to include documentation on how to use your your file share as well as how you setup your file share.
-\end{itemize}
- 
 \end{document}

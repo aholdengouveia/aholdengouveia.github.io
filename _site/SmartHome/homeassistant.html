@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,13 +61,15 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
@@ -79,9 +79,12 @@
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -123,7 +128,7 @@
 
 <!--Home Automation Section of NavBar-->
   <li class="nav-item">
-    <a class="nav-link" href="/SmartHome/smarthomewelcome.html">Smart Home Project</a>
+    <a class="nav-link" href="/SmartHome/smarthomewelcome.html" aria-current="true">Smart Home Project</a>
   </li>
 
 
@@ -146,7 +151,7 @@
 
     <main id="main-content">
     <div class="smarthome-content">
-<main role="main">
+<div class="page-main">
     <!--Jumbotron for the page header -->
     <div class="jumbotron" style="background: url(/SmartHome/smarthomeimages/homeassistantheader.jpg) no-repeat center center fixed; -webkit-background-size: cover; -moz-background-size: cover; -o-background-size: cover; background-size: cover;">
         <div class="container lt-image-overlay">
@@ -159,7 +164,7 @@
     <br><br>
 <!--Tutorial Link to the original Builder of the project-->    
 <div class="container">
-    <p>For this project we are going to be using an Open Source project called <a href="https://www.home-assistant.io/">Home Assistant</a>, there is a Docker install, pi install, and hardware you can buy from them as options.  The project is open source and privacy forward, so by default everything is done locally so you can control your own data.  
+    <p>For this project we are going to be using an Open Source project called <a href="https://www.home-assistant.io/" target="_blank" rel="noopener noreferrer">Home Assistant<span class="sr-only">, opens in a new tab</span></a>, there is a Docker install, pi install, and hardware you can buy from them as options.  The project is open source and privacy forward, so by default everything is done locally so you can control your own data.  
     </p>
 </div>  
 
@@ -184,7 +189,7 @@
             <li>If you choose to use a Pi you'll need one of those</li>
             <li>Ability to use the command prompt</li>
         </ul>  
-        <p> NOTE: <a href="https://youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo">Need a refresh? Check out my YouTube playlist on how to use the Command Prompt</a> </p>
+        <p> NOTE: <a href="https://youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo" target="_blank" rel="noopener noreferrer">Need a refresh? Check out my YouTube playlist on how to use the Command Prompt<span class="sr-only">, opens in a new tab</span></a> </p>
 </div>
 
 <!--Supplies and Cost of the project-->
@@ -201,7 +206,7 @@
 
 <div class="container">
     <p><h2>Home Assistant</h2>
-        Home Assistant is an open source project where you can integrate lots of devices and information into one place so you can see a ton of information about your home.  A great example is <a href="https://demo.home-assistant.io/#/lovelace/0">their Demo</a> of a fully featured home assistant setup showing things like energy distribution of a home, cameras, lighting, and even have integrated music.  One of the things that makes this project so interesting is that anyone can develop for it!  So there is a huge library of things we can add, devices we can work with, and even have the option to create our own things if we want to. 
+        Home Assistant is an open source project where you can integrate lots of devices and information into one place so you can see a ton of information about your home.  A great example is <a href="https://demo.home-assistant.io/#/lovelace/0" target="_blank" rel="noopener noreferrer">their Demo<span class="sr-only">, opens in a new tab</span></a> of a fully featured home assistant setup showing things like energy distribution of a home, cameras, lighting, and even have integrated music.  One of the things that makes this project so interesting is that anyone can develop for it!  So there is a huge library of things we can add, devices we can work with, and even have the option to create our own things if we want to. 
     </p>
 
     <p>
@@ -216,7 +221,7 @@
 <div class="container">
     <p><h2>How to set up Home Assistant using Docker </h2>
         <p>
-            First we need to login to our server.  Then we can run the given Docker command from <a href="https://www.home-assistant.io/installation/odroid">the documentation</a> You'll need to scroll down to the portion that is for container installs. 
+            First we need to login to our server.  Then we can run the given Docker command from <a href="https://www.home-assistant.io/installation/odroid" target="_blank" rel="noopener noreferrer">the documentation<span class="sr-only">, opens in a new tab</span></a> You'll need to scroll down to the portion that is for container installs. 
             <div class="container">
                 <!--Don't use code tag on multi-line code chunks, makes html mad.-->
                 <pre>docker run -d 
@@ -264,14 +269,14 @@
 <!--Install using Raspberry Pi-->
 <div class="container">
     <p><h2>How to set up Home Assistant using a Raspberry Pi </h2>
-    There is actually a great <a href="https://www.home-assistant.io/installation/raspberrypi">guide for installing on a Raspberry Pi</a> right in their documentation.  You'll need a Pi, power supply, SD card and an ethernet cable.  The documentation will take you through how to put the Operating System on the SD card, and then you can start up your Pi and get going.  You will need to know how to see the IP address of your Pi, this can be done <a href="https://pimylifeup.com/raspberry-pi-ip-address/">in several ways</a>, option 1 is logging into your router and checking the address of the Pi, option 2 is logging into the Pi and running <pre>hostname -I</pre>  You're likely to see the address as either <pre>192.168.X.X</pre> or <pre>10.10.X.X</pre>
+    There is actually a great <a href="https://www.home-assistant.io/installation/raspberrypi" target="_blank" rel="noopener noreferrer">guide for installing on a Raspberry Pi<span class="sr-only">, opens in a new tab</span></a> right in their documentation.  You'll need a Pi, power supply, SD card and an ethernet cable.  The documentation will take you through how to put the Operating System on the SD card, and then you can start up your Pi and get going.  You will need to know how to see the IP address of your Pi, this can be done <a href="https://pimylifeup.com/raspberry-pi-ip-address/" target="_blank" rel="noopener noreferrer">in several ways<span class="sr-only">, opens in a new tab</span></a>, option 1 is logging into your router and checking the address of the Pi, option 2 is logging into the Pi and running <pre>hostname -I</pre>  You're likely to see the address as either <pre>192.168.X.X</pre> or <pre>10.10.X.X</pre>
     </p>
 </div>
 
 <!--No install, just buy-->
 <div class="container">
     <p><h2>No install, just buy</h2>
-        One option you can do if none of the above are appealing to you, is buy their hardware with home assistant pre-installed.  You do not have to, but you can if you wish.  It is still the open source version of home assistant, so nothing is changing in the code, it's just a way to get setup very quickly by spending money instead of time.  As of October 2022 they are doing <a href="https://yellow.home-assistant.io/">pre-order for home assistant Yellow</a> and there are three options; standard, kit with power supply, and Kit using Power over Ethernet (PoE).  NOTE: This kit is basically a Raspberry Pi with some fun additions like ZigBee, PoE and a nice case.  This is still Open Source, it's still using Home Assistant, and it's still community driven, what you're paying for is the convenience of having it come to you already set up and basically ready to go.
+        One option you can do if none of the above are appealing to you, is buy their hardware with home assistant pre-installed.  You do not have to, but you can if you wish.  It is still the open source version of home assistant, so nothing is changing in the code, it's just a way to get setup very quickly by spending money instead of time.  As of October 2022 they are doing <a href="https://yellow.home-assistant.io/" target="_blank" rel="noopener noreferrer">pre-order for home assistant Yellow<span class="sr-only">, opens in a new tab</span></a> and there are three options; standard, kit with power supply, and Kit using Power over Ethernet (PoE).  NOTE: This kit is basically a Raspberry Pi with some fun additions like ZigBee, PoE and a nice case.  This is still Open Source, it's still using Home Assistant, and it's still community driven, what you're paying for is the convenience of having it come to you already set up and basically ready to go.
     </p>
 </div>
 
@@ -283,13 +288,13 @@
         and then we can pick our username and password <p><img src="/SmartHome/smarthomeimages/HAcreaterusername.png" class="img-fluid" alt ="image of  homeassistant creating username"></p>
     </p>
     <p>
-        Now, lucky for us the documentation for the setup process is actually pretty good!  So we can go to <a href="https://www.home-assistant.io/getting-started/onboarding/"> Onboarding</a>, and then follow the steps to get our home assistant located on the map
+        Now, lucky for us the documentation for the setup process is actually pretty good!  So we can go to <a href="https://www.home-assistant.io/getting-started/onboarding/" target="_blank" rel="noopener noreferrer"> Onboarding<span class="sr-only">, opens in a new tab</span></a>, and then follow the steps to get our home assistant located on the map
         <p><img src="/SmartHome/smarthomeimages/HAgetlocation.png" class="img-fluid" alt ="image of  homeassistant getting location"></p> 
         see if there is anything it can detect as devices it can talk to in your home, and then we are greeted with a dashboard. 
         <p><img src="/SmartHome/smarthomeimages/HAemptydashboard.png" class="img-fluid" alt ="image of  homeassistant empty dashboard"></p>
     </p>
     <p>
-        <b>Congratulations! </b> You are now ready to automate your home as you like!  This is a vibrant community of people and possibilities.   You could get started by doing some home automation <a href="https://www.home-assistant.io/getting-started/automation/">like turning lights on at sunset</a> or maybe you would like to <a href="https://www.home-assistant.io/integrations/#camera">add a camera</a>, there are a huge number of <a href="https://www.home-assistant.io/examples/">examples to choose from</a>, and there is a <a href="https://community.home-assistant.io/">a forum</a> with even more choices.  <b>Have fun!</b>
+        <b>Congratulations! </b> You are now ready to automate your home as you like!  This is a vibrant community of people and possibilities.   You could get started by doing some home automation <a href="https://www.home-assistant.io/getting-started/automation/" target="_blank" rel="noopener noreferrer">like turning lights on at sunset<span class="sr-only">, opens in a new tab</span></a> or maybe you would like to <a href="https://www.home-assistant.io/integrations/#camera" target="_blank" rel="noopener noreferrer">add a camera<span class="sr-only">, opens in a new tab</span></a>, there are a huge number of <a href="https://www.home-assistant.io/examples/" target="_blank" rel="noopener noreferrer">examples to choose from<span class="sr-only">, opens in a new tab</span></a>, and there is a <a href="https://community.home-assistant.io/" target="_blank" rel="noopener noreferrer">a forum<span class="sr-only">, opens in a new tab</span></a> with even more choices.  <b>Have fun!</b>
     </p>
 </div>
 <!--recommended upgrades and integrations
@@ -298,13 +303,13 @@
 
         <h2>Recommended Upgrades</h2>
         <ul>
-            <li>The first integration that I tried was a <a href="https://www.home-assistant.io/integrations/#weather">weather one</a>, you go into the settings, then into devices and services, and then at the bottom right there is a button that says add integration. When you click on that button you will be able to search what they have available, I chose the national weather service and then was able to update that with my information. Now when I go to the overview console I have the current weather. </li>
-            <li>Add in <a href="https://www.home-assistant.io/integrations/#camera">a camera</a> for your home, you can use the same ones used in the <a href="/SmartHome/CCTV.html">Zoneminder Guide</a></li>
+            <li>The first integration that I tried was a <a href="https://www.home-assistant.io/integrations/#weather" target="_blank" rel="noopener noreferrer">weather one<span class="sr-only">, opens in a new tab</span></a>, you go into the settings, then into devices and services, and then at the bottom right there is a button that says add integration. When you click on that button you will be able to search what they have available, I chose the national weather service and then was able to update that with my information. Now when I go to the overview console I have the current weather. </li>
+            <li>Add in <a href="https://www.home-assistant.io/integrations/#camera" target="_blank" rel="noopener noreferrer">a camera<span class="sr-only">, opens in a new tab</span></a> for your home, you can use the same ones used in the <a href="/SmartHome/CCTV.html">Zoneminder Guide</a></li>
         </ul>
         
     </p>
 </div>-->
-</main>
+</div>
 </div>
 
     </main>
@@ -319,15 +324,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -347,6 +352,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

@@ -10,16 +10,13 @@ Accessibility-specific notes and fixes live in `WCAG_TODO.md`.
 
 ### Website-wide
 
-- [ ] **Update the VPAT for dark mode.** It describes the light colours only (#000000 on #e7e6ef). Add a line that the site follows the device's dark mode setting, with the dark colours.
-- [ ] **Study notes page heading.** `Howtos/Study/Howtotakenotes.html` starts with an h3 where pa11y wants an h1.
-- [ ] **Intro to Linux "File compression and archives" page.** Week 7 is the exam, but this page is still linked in the Intro Linux menu and is a blank template (placeholder bullets, no video or PowerPoint). The lab is written and tested. Decide: finish the page, or take it out of the menu.
 - [ ] **Linux Admin review (after the term).** Notes so far: Week 8 slide 13 says "acces" (should be "access").
-- [ ] **Link the LMS pages from each class home page.** Once a course is fully updated and its LMS pages are made, add a link to that course's folder in `LMS files` on GitHub to the class home page (like `introlinux.html`), with a one-sentence description, next to the sample syllabus link. Intro to Linux is first, after Week 13.
+- [ ] **Link the LMS pages from each class home page.** Once a course is fully updated and its LMS pages are made, add a link to that course's folder in `LMS files` on GitHub to the class home page (like `introlinux.html`), with a one-sentence description, next to the sample syllabus link. Intro to Linux is done; do the same for each class as it's finished.
 - [ ] **Add new tools to the Tools page** as they get built.
 - [ ] **Glossary.** Add terms as each week gets reviewed.
 - [ ] **Grading notes.** After a class is finished, update its grading notes in Documents to match the current labs.
-- [ ] **Recheck `WCAG_TODO.md`.** It's from the April 2026 audit and needs a fresh pass and a cleanup. Re-run the full pa11y scan once everything below is sorted.
-- [ ] **Lab PDFs fail PDF/UA.** Every lab built with the LaTeX accessibility package fails it. The HTML versions pass. A real fix needs newer TeX tagging. Security Part 1 and 2 also drop the last list item before Resources, and page 4 doesn't show in Chrome on phones.
+- [ ] **Lab PDFs fail PDF/UA.** Details in `WCAG_TODO.md`. The VPAT says the HTML page is the accessible version (December 2026). TeX Live 2026 tagging was tried and dropped (Panorama still failed it). Security Part 1 and 2 also drop the last list item before Resources, and page 4 doesn't show in Chrome on phones.
+- [ ] **Intro Data review is next** (full checklist: topic pages, decks, labs). Also check that no lab, page or deck still refers to LibreOffice; the Database Explorer replaced it.
 
 
 ---
@@ -49,6 +46,8 @@ Accessibility-specific notes and fixes live in `WCAG_TODO.md`.
 
 ### December 2026
 
+- All 64 lab PDFs rebuilt (10 December): each shows its title, and labs with one picture now carry the right alt text (`\alt{}` moved before the picture). Old unused `IntroData/labs/libreofficeLesson6.pdf` deleted.
+- Full WCAG AAA recheck of all 260 pages in light and dark mode (10 December). Fixed duplicate IDs on the two threat model labs (converter fix), the study notes page heading, and the converter's empty spacer rows. VPAT updated for dark mode, the practice tools' input fields, and the new page count. `WCAG_TODO.md` rewritten.
 - Site-wide accessibility pass (pa11y AAA on all 259 pages):
   - top menu: solid white links, a lilac accent line, the section you're in gets a bar and is announced to screen readers, 44 pixel targets, dropdowns scroll on short screens, and each dropdown starts with an "All ..." overview link
   - page tops no longer hide under the menu
@@ -71,6 +70,7 @@ Accessibility-specific notes and fixes live in `WCAG_TODO.md`.
 - New Tools page, linked from the bottom of the Classes page. The menu and footer didn't change.
 - New Absolute and Relative Paths Practice tool. Week 3 lab: solve 1 challenge. Week 4 lab: solve 2. Each needs a screenshot with a name and term note.
 - Brightspace export script (`~/AccessibilityTools/brightspace-export.py`), its own standalone script. Run it from the site folder after a build, like `python3 ~/AccessibilityTools/brightspace-export.py IntroLinux/linuxhistory.html`. The copy lands in the `LMS files` folder in this repo (on GitHub for anyone teaching the course in Brightspace, but not built into the website or linked) with full links, the week's sentence and note at the top, the lab line and teacher-only bits taken out, and "Study Ideas" in place of Suggested Activities.
+- **Intro to Linux (CIS 117) review complete** (Weeks 1-6 and 8-13, Resources page, LMS copies linked from the class page, grading notes, optional lab templates). Week 7 is the exam.
 - Intro to Linux Week 13 (Power Up Your Prompt) fully reviewed (page, deck, lab). Title now matches the menu, .bash_history fixed, PS1 described as a variable, .bashrc vs .bash_profile wording that's true on any system, and the lab rebuilt into three parts (aliases, the .bash files, your prompt).
 - Intro to Linux Week 12 (Loops) fully reviewed (page, deck, lab, 1 glossary term). Slide 4 redrawn with $((i+1)), code pictures now have the full code as alt text, the lab adds a "what didn't work" comment and clearer wording, and there's an optional template.
 - Intro to Linux Week 11 (Conditionals) fully reviewed (page, deck, lab, 3 glossary terms). Fixed the if/then/else example, curly quotes, elif, and the -s test; added a nested if example; the lab story now has 2 to 4 choices, the joke has 3 test runs, each finished script has a "what didn't work" comment, and there's an optional template.

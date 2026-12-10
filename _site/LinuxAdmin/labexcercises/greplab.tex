@@ -2,6 +2,7 @@
 
 \usepackage{fontawesome}
 \usepackage{hyperref}
+\usepackage{xurl}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
@@ -14,7 +15,6 @@
     pdfsubject={Linux Administration - Lab Assignment},
     pdflang={en-US},
     pdfkeywords={grep, pattern matching, text search, Linux, regular expressions}
-
 }
 
 % Configure PDF bookmarks for navigation
@@ -27,7 +27,6 @@
 \setlist{nosep}
 
 
-
 \title{Grep}
 \author{
         Adrianna Holden-Gouveia \\
@@ -38,8 +37,6 @@
         \faGithub {: aholdengouveia} \\
         %\faTwitter {: aholdengouveia} \\
         }
-
-
 
 
 \begin{document}    
@@ -55,22 +52,31 @@
 \section*{Accessibility Notice}
 This document is also available in HTML format at:
 
-Link: \href{https://aholdengouveia.name/LinuxAdmin/labexcercises/greplab.html}{\textbf{https://aholdengouveia.name/LinuxAdmin/labexcercises/greplab.html}}
+Link: \href{https://aholdengouveia.name/LinuxAdmin/labexcercises/greplab.html}{\textbf{\nolinkurl{https://aholdengouveia.name/LinuxAdmin/labexcercises/greplab.html}}}
 
 The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.
 
-\section*{Objectives:}
+
+\section*{Ticket}
+\noindent\textbf{Ticket:} ACME-1386\\
+\textbf{Requested by:} HR\\
+\textbf{Systems:} Any one Linux system
+
+\section*{Background}
+Acme Corp's HR team exported a contact list, and they need specific records pulled from it quickly. Use grep on the GrepLab file (linked under Resources) to find each set of records below.
+
+\textbf{Scope:} You only need to do this lab on one Linux system. These commands only work with the data file, so nothing on your servers changes.
+
+\section*{Learning Outcomes}
+By the end of this lab, you will be able to:
 \begin{itemize}
-    \item The objective of this lab is to introduce students to grep, a fundamental Linux command-line tool for searching and filtering text using pattern matching and regular expressions. Through hands-on exercises, students will learn to construct effective search patterns for finding specific information in files, including working with literal strings, character classes, anchors, and negation—essential skills for log analysis, data extraction, and system troubleshooting.
+    \item Build grep patterns using literal strings, character classes, anchors, and negation
+    \item Use grep to find specific records in a data file
+    \item Explain how a grep command works in your own words
 \end{itemize}
-\section*{Complete the following problems}
 
-References, a video and some notes are available at my website
-
-Link: \href{https://www.aholdengouveia.name/LinuxAdmin/Grep.html}{\textbf{https://www.aholdengouveia.name/LinuxAdmin/Grep.html}}
-
-\subsection*{Please include the command, a screenshot showing it works as intended, cite all sources you used, and give a short explanation of how the command works and why.}
-    \begin{enumerate}
+\section*{Requirements}
+\begin{enumerate}
         \item Print all lines containing the string Lane
         \item Print all lines where the person's first name starts with H
         \item Print all lines ending in three zeros (000)
@@ -85,11 +91,24 @@ Link: \href{https://www.aholdengouveia.name/LinuxAdmin/Grep.html}{\textbf{https:
 
     \end{enumerate}
 
-
+\section*{Acceptance Criteria}
+\begin{itemize}
+    \item If you had to look anything up to figure out a command, cite your source with a link to the reference.
+    \item For each problem, include the command, a screenshot that includes the command and a few results showing it works as intended, and a short explanation of how the command works and why.
+    \item Everything is in your own words. Think of each explanation as you walking someone through how to use grep when they haven't heard of it before.
+    \item Every terminal screenshot shows your prompt with your username and hostname, and either the output of \texttt{date} or a note beside the terminal with your name and the term.
+\end{itemize}
 
 \section*{Deliverables}
-A text document with the grep statements used to get each result.  Clearly labeled so I can see which answer goes to which question.
+\begin{itemize}
+    \item A text document with the grep statements used to get each result, clearly labeled so I can see which answer goes to which question, with your screenshots and explanations.
+\end{itemize}
 
+\section*{Resources}
+The data file for this lab, GrepLab
+Link: \href{https://www.aholdengouveia.name/LinuxAdmin/labexcercises/GrepLab}{\textbf{\nolinkurl{https://www.aholdengouveia.name/LinuxAdmin/labexcercises/GrepLab}}}
 
-Please include the command, a screenshot that includes the command and a few results showing it works as intended, cite all sources you used, and give a short explanation of how the command works and why. Make sure everything is in your own words.  Think of the explanation as you trying to walk someone through how to use grep when they haven't heard of it before.
+References, a video and some notes are available at my website
+Link: \href{https://www.aholdengouveia.name/LinuxAdmin/Grep.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/LinuxAdmin/Grep.html}}}
+
 \end{document}

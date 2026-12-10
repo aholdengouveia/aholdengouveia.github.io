@@ -339,7 +339,7 @@ stream
 25 1943 30 2060 22 2127 32 2252 33 2355 35 2456 36 2561 34 2668 38 2750 39 2855
 37 2962 41 3044 42 3149 40 3256 44 3338 43 3443 31 3518 47 3654 4 3757 15 3899
 27 4068 61 4270 62 4471 52 4671 53 4725 58 4779 63 4833 65 4887 50 4941 48 5078
-68 5180 69 5284 71 5386 74 5495 75 5605 70 5707 67 5810 77 5923 78 6182 76 6286
+68 5180 69 5284 71 5386 74 5650 75 5760 70 5862 67 5965 77 6078 78 6182 76 6286
 79 6417 81 6518 82 6624 80 6732 84 6814 49 6920 73 7037 89 7142 90 7197 91 7252
 92 7307 87 7362 86 7486 83 7594 95 7676 96 7782 94 7925 98 8007 99 8113 97 8221
 101 8303 100 8411 104 8488 105 8594 103 8700 106 8822 108 8924 109 9032 107 9142 111 9227
@@ -489,7 +489,7 @@ stream
 % 69 0 obj
 <</Type /StructElem /P 67 0 R /C /Normal /K [ <</Type /MCR /Pg 49 0 R /MCID 29>>] /S /P >>
 % 71 0 obj
-<</Type /StructElem /P 70 0 R /C /Normal /K [ <</Type /MCR /Pg 49 0 R /MCID 30>>] /S /Figure   >>
+<</Type /StructElem /P 70 0 R /C /Normal /K [ <</Type /MCR /Pg 49 0 R /MCID 30>>] /S /Figure   /Alt(Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR)>>
 % 74 0 obj
 <</Type /StructElem /P 70 0 R /C /Normal /K [ <</Type /MCR /Pg 49 0 R /MCID 31>>] /S /Caption   >>
 % 75 0 obj
@@ -499,7 +499,7 @@ stream
 % 67 0 obj
 <</Type /StructElem /P 46 0 R /T (Screenshots)/C /Normal  /K [ 68 0 R 69 0 R 70 0 R] /S /Subsection>>
 % 77 0 obj
-<</Type /StructElem /P 76 0 R /C /Normal /K [ <</Type /MCR /Pg 49 0 R /MCID 33>>] /S /H   /Alt(Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR)>>
+<</Type /StructElem /P 76 0 R /C /Normal /K [ <</Type /MCR /Pg 49 0 R /MCID 33>>] /S /H   >>
 % 78 0 obj
 <</Type /StructElem /P 76 0 R /C /Normal /K [ <</Type /MCR /Pg 49 0 R /MCID 34>>] /S /P   >>
 % 76 0 obj
@@ -3692,8 +3692,8 @@ endobj
 <<
 /Producer (pdfTeX-1.40.22)
 /Author(\376\377\000A\000d\000r\000i\000a\000n\000n\000a\000\040\000H\000o\000l\000d\000e\000n\000-\000G\000o\000u\000v\000e\000i\000a)/Title(\376\377\000B\000r\000e\000a\000c\000h\000\040\000A\000n\000a\000l\000y\000s\000i\000s\000\040\000L\000a\000b)/Subject(\376\377\000I\000n\000f\000o\000r\000m\000a\000t\000i\000o\000n\000\040\000S\000e\000c\000u\000r\000i\000t\000y\000\040\000-\000\040\000L\000a\000b\000\040\000A\000s\000s\000i\000g\000n\000m\000e\000n\000t)/Creator(LaTeX with hyperref)/Keywords(\376\377\000d\000a\000t\000a\000\040\000b\000r\000e\000a\000c\000h\000,\000\040\000b\000r\000e\000a\000c\000h\000\040\000n\000o\000t\000i\000c\000e\000,\000\040\000F\000T\000C\000,\000\040\000M\000a\000s\000s\000a\000c\000h\000u\000s\000e\000t\000t\000s\000\040\0009\0003\000H\000,\000\040\000H\000a\000v\000e\000\040\000I\000\040\000B\000e\000e\000n\000\040\000P\000w\000n\000e\000d)
-/CreationDate (D:20261015122326-04'00')
-/ModDate (D:20261015122326-04'00')
+/CreationDate (D:20261210162731-05'00')
+/ModDate (D:20261210162731-05'00')
 /Trapped /False
 /PTEX.Fullbanner (This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) kpathsea version 6.3.4/dev)
 >>
@@ -3703,7 +3703,7 @@ endobj
 /Type /ObjStm
 /N 31
 /First 265
-/Length 5651      
+/Length 5694      
 >>
 stream
 340 0 343 352 345 582 347 907 349 1366 351 1601 353 1981 331 2197 335 2257 337 2317
@@ -3967,7 +3967,7 @@ stream
 /Type /Catalog
 /Pages 66 0 R
 /Names 372 0 R
-/PageMode/UseOutlines/Lang(en-US)/StructTreeRoot 1 0 R/MarkInfo <</Marked true /LetterspaceFlags 0>>
+/PageMode/UseOutlines/ViewerPreferences<</DisplayDocTitle true>>/Lang(en-US)/StructTreeRoot 1 0 R/MarkInfo <</Marked true /LetterspaceFlags 0>>
 /OpenAction 2 0 R
 >>
 
@@ -3981,7 +3981,7 @@ endobj
 /W [1 3 1]
 /Root 373 0 R
 /Info 374 0 R
-/ID [<D6E8620AC7588CB81AB38C610266B61F> <D6E8620AC7588CB81AB38C610266B61F>]
+/ID [<61070FF6F8D787B47C1B39DF0C576A5E> <61070FF6F8D787B47C1B39DF0C576A5E>]
 /Length 1880      
 >>
 stream
@@ -3990,9 +3990,9 @@ stream
   - U U  )  *  . U  / U  8  2  3  7  4 &   B  5  6  ;  9  :  <  ?  =  >  I  @  z  H  G π   C  D  E  F(d'   L  J  K  O  M  N  Q  P   Äˇ  T  R  S  U  X  V  W  [  Y  Z  ^  \  ]  a  _  `  z   b  c6=’   z  z  z  z  z   ¥ˇ  z  z  z  z	  z  z
   z  z  z  zF  z  z5˙™   z  z  z  z  z  z  z  z  z  z  z  z  z   z  z  z#  z!  z"  z&  z$  z%  z)  z'  z(  z,  z*  z+  z/  z-  z.  z2  z0  z1  z5  z3  z4  z7  z6   √ˇ  z:  z8  z9  z=  z;  z<  z@  z>  z?  zC  zA  zB  zE  zD   Ëˇ  z[  zY  Â   zX6Û   zG  zH  zI  zJ  zK  zL  zM  zN  zO  zP  zQ  zR  zS  zT  zU  zV  zW  zZ  z\  z_  z]  z^  zb  z`  za  Â  zc  Â 6ñ–   Â  Â   ˚ˇ  Â  Â  Â  Â  Â  Â	  Â
   Â  Â  Â  Â  Â  Â  Â  Â  Â  Â  Â   ˇˇ  ÂC  Â  Â  ˇ  Â!  Â  Â  Â  	ˇ  Â$  Â  Â  Â3  ˇ  Â'  Â  Â  Â26dı   Â*  Â+  Â,  Â-  Â.  Â/  Â0  Â1  Â"  Â#  Â%  Â&  Â(  Â)  ÂG  Â6  $ˇ  ÂK  Â4  Â5  Â9  )ˇ  ÂN  Â7  Â8  Â<  .ˇ  ÂO  Â:  Â;  Â?  3ˇ  ÂT  Â=  Â>  ÂB  Jˇ  ÂW  Â@  ÂA  ÂE  ÂH  Â]6Ü
-   Â\  ÂI  ÂJ  ÂL  ÂM  ÂP  ÂQ  ÂR  ÂS  ÂU  ÂV  ÂX  ÂY  ÂZ  Â[    ˇ U  Â^  Â_  Â` U  Âa U	  Âb  Âc U 8è 6ÿë  U6˜¬  U73‚  U7Ñ™  U7™@  U7”ª  U7Îi 7∫ 7¯Ç 7ˇ 8w 8o 8≤  U U U U U U U U U U U U U8 84˝ 
+   Â\  ÂI  ÂJ  ÂL  ÂM  ÂP  ÂQ  ÂR  ÂS  ÂU  ÂV  ÂX  ÂY  ÂZ  Â[    ˇ U  Â^  Â_  Â` U  Âa U	  Âb  Âc U 8è 6ÿë  U6˜¬  U73‚  U7Ñ™  U7™@  U7”ª  U7Îi 7∫ 7¯Ç 7ˇ 8w 8o 8≤  U U U U U U U U U U U U U8 85( 
 endstream
 endobj
 startxref
-3683581
+3683624
 %%EOF

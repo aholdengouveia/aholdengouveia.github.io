@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -171,6 +176,7 @@
                     <li><a href="/LinuxAdmin/Sed.html">Sed</a></li>   
                     <li><a href="/LinuxAdmin/Regex.html">Regular Expressions</a></li>
                     <li><a href="/LinuxAdmin/Documentation.html">Documentation</a></li> 
+                    <li><a href="/LinuxAdmin/Portfolios.html">Portfolios</a></li>
                     <li><a href="/LinuxAdmin/Resources.html">Resources</a></li>  
                 </ul>
             </div>
@@ -196,19 +202,19 @@
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/LinuxAdmin/CIS245 Week 3.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/LinuxAdmin/CIS245 Week 3.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
     <ul>
-        <li><a href="https://web.archive.org/web/20220216203056/https://opensource.com/article/19/8/linux-permissions-101">Permission Review</a></li>
+        <li><a href="https://web.archive.org/web/20220216203056/https://opensource.com/article/19/8/linux-permissions-101" target="_blank" rel="noopener noreferrer">Permission Review<span class="sr-only">, opens in a new tab</span></a></li>
             <ul>
                 <li>Directory access</li>
                     <ul>
                         <li>X for directories will allow us to control who can go inside the directory, R would be to read contents of directory</li>
                         <li>An example of use case might be for things such as hiding directories on websites</li>
                     </ul>
-                <li><a href="https://web.archive.org/web/20220804151028/https://opensource.com/article/19/6/understanding-linux-permissions">File permission</a></li>
+                <li><a href="https://web.archive.org/web/20220804151028/https://opensource.com/article/19/6/understanding-linux-permissions" target="_blank" rel="noopener noreferrer">File permission<span class="sr-only">, opens in a new tab</span></a></li>
                     <ul>
                         <li>Owner, Group, World</li>
                         <li>Read, Write, Execute (RWX)</li>
@@ -224,9 +230,9 @@
             </ul>
         <li>File access Commands</li> 
             <ul>
-                <li><a href="https://web.archive.org/web/20220823190256/https://linuxize.com/post/chmod-command-in-linux/">Chmod</a> - change file permissions</li>
-                <li><a href="https://web.archive.org/web/20220823190314/https://linuxize.com/post/linux-chown-command/">Chown</a> - change file owner/group</li>
-                <li><a href="https://web.archive.org/web/20220522012338/https://linuxize.com/post/chgrp-command-in-linux/">Chgrp</a> - Regular users can change group membership of a file</li>
+                <li><a href="https://web.archive.org/web/20220823190256/https://linuxize.com/post/chmod-command-in-linux/" target="_blank" rel="noopener noreferrer">Chmod<span class="sr-only">, opens in a new tab</span></a> - change file permissions</li>
+                <li><a href="https://web.archive.org/web/20220823190314/https://linuxize.com/post/linux-chown-command/" target="_blank" rel="noopener noreferrer">Chown<span class="sr-only">, opens in a new tab</span></a> - change file owner/group</li>
+                <li><a href="https://web.archive.org/web/20220522012338/https://linuxize.com/post/chgrp-command-in-linux/" target="_blank" rel="noopener noreferrer">Chgrp<span class="sr-only">, opens in a new tab</span></a> - Regular users can change group membership of a file</li>
             </ul>
         <li>Repositories</li> 
             <ul>
@@ -259,7 +265,7 @@
                                 <li>Restricted - propriety, may include device drivers</li>
                             </ul>        
                     </ul>
-                <li>How to <a href="https://web.archive.org/web/20220115224353/https://www.networkworld.com/article/3305810/how-to-list-repositories-on-linux.html">add a repository</a> (needs sudo)</li>
+                <li>How to <a href="https://web.archive.org/web/20220115224353/https://www.networkworld.com/article/3305810/how-to-list-repositories-on-linux.html" target="_blank" rel="noopener noreferrer">add a repository<span class="sr-only">, opens in a new tab</span></a> (needs sudo)</li>
                     <ul>
                         <li>CentOS https://wiki.centos.org/AdditionalResources/Repositories</li>
                         <li>OpenSuse - zypper addrepo</li>
@@ -291,9 +297,9 @@
                         <li>Can break your system and be incompatible with programs you have installed</li>
                         <li>Not unheard of for patches/updates to cripple a system</li>
                     </ul>
-                <li>There are many resources with examples on how to do installs at the command prompt such as <a href="https://web.archive.org/web/20220902132356/https://www.control-escape.com/linux/lx-swinstall.html">Example 1</a> <a href="https://web.archive.org/web/20220616153302/https://opensource.com/article/18/8/how-install-software-linux-command-line">Example 2</a> and <a href="https://web.archive.org/web/20220906202310/https://www.linux.com/training-tutorials/how-install-software-linux-introduction/">Example 3</a></li>    
+                <li>There are many resources with examples on how to do installs at the command prompt such as <a href="https://web.archive.org/web/20220902132356/https://www.control-escape.com/linux/lx-swinstall.html" target="_blank" rel="noopener noreferrer">Example 1<span class="sr-only">, opens in a new tab</span></a> <a href="https://web.archive.org/web/20220616153302/https://opensource.com/article/18/8/how-install-software-linux-command-line" target="_blank" rel="noopener noreferrer">Example 2<span class="sr-only">, opens in a new tab</span></a> and <a href="https://web.archive.org/web/20220906202310/https://www.linux.com/training-tutorials/how-install-software-linux-introduction/" target="_blank" rel="noopener noreferrer">Example 3<span class="sr-only">, opens in a new tab</span></a></li>    
             </ul>                  
-        <li><a href="https://web.archive.org/web/20210506180338/https://www.thegeekstuff.com/2010/09/linux-file-system-structure/?utm_source=tuicool">System Files</a> and special files</li> 
+        <li><a href="https://web.archive.org/web/20210506180338/https://www.thegeekstuff.com/2010/09/linux-file-system-structure/?utm_source=tuicool" target="_blank" rel="noopener noreferrer">System Files<span class="sr-only">, opens in a new tab</span></a> and special files</li> 
             <ul>
                 <li>/        The directory called “root.” It is the starting point for the file system hierarchy. 
                     <ul>
@@ -306,7 +312,7 @@
                 <li>/tmp     Temporary space, typically cleared on reboot</li>
                 <li>/usr     User related programs</li>
                 <li>/usr/bin and /usr/sbin (for admins)</li>
-                <li>/var     Variable data, web sites (webroot) and log files <a href="https://web.archive.org/web/20210804200252/https://www.networkworld.com/article/3333784/linux-systems-scraping-up-information-about-apt-updates.html">which can include apt</a></li>
+                <li>/var     Variable data, web sites (webroot) and log files <a href="https://web.archive.org/web/20210804200252/https://www.networkworld.com/article/3333784/linux-systems-scraping-up-information-about-apt-updates.html" target="_blank" rel="noopener noreferrer">which can include apt<span class="sr-only">, opens in a new tab</span></a></li>
                 <li>Special Files</li>
                     <ul>
                         <li>/dev/null</li>
@@ -318,7 +324,7 @@
                         <li>/proc</li>
                             <ul>
                                 <li>Illusionary filesystem in memory, Kind of like task manager</li>
-                                <li>Has some <a href="https://web.archive.org/web/20220913152134/https://www.networkworld.com/article/3227929/making-good-use-of-the-files-in-proc.html">good use cases</a></li>
+                                <li>Has some <a href="https://web.archive.org/web/20220913152134/https://www.networkworld.com/article/3227929/making-good-use-of-the-files-in-proc.html" target="_blank" rel="noopener noreferrer">good use cases<span class="sr-only">, opens in a new tab</span></a></li>
                             </ul>
                     </ul>
             </ul>
@@ -329,9 +335,10 @@
     <ul>
         <li>On your own server, Make a bunch of files and folders, then try to create a group, add a user to the system then add the user to your group.  Make sure to check the user can login.  Now try each of the chmod, chgrp, chown commands</li>
         <li>On both of your servers, go find the system files and special files and make note of thier location and if they have any differences to the list above, such as name, location, or function.</li>
-        <li>Try creating a script for your server to Backup using <a href="https://web.archive.org/web/20220425112234/https://www.networkworld.com/article/3328840/working-with-tarballs-on-linux.html">tar</a> (<a href="https://www.youtube.com/watch?v=x0EK6PmKRCU">Adrianna's video on how to use tar</a>).</li>
+        <li>Try creating a script for your server to Backup using <a href="https://web.archive.org/web/20220425112234/https://www.networkworld.com/article/3328840/working-with-tarballs-on-linux.html" target="_blank" rel="noopener noreferrer">tar<span class="sr-only">, opens in a new tab</span></a> (<a href="https://www.youtube.com/watch?v=x0EK6PmKRCU" target="_blank" rel="noopener noreferrer">Adrianna's video on how to use tar<span class="sr-only">, opens in a new tab</span></a>).</li>
         <li>Go through both of your servers and make notes on What repositories are already on your system, where you found your list of repositories, and why you might want to add a repository to your system</li>
-        <li>Try creating a script to <a href="https://web.archive.org/web/20220607232203/https://www.networkworld.com/article/3330497/linux-commands-for-measuring-disk-activity.html">monitor disk activity</a> on your system for all users and another for some users.</li>
+        <li>Try creating a script to <a href="https://web.archive.org/web/20220607232203/https://www.networkworld.com/article/3330497/linux-commands-for-measuring-disk-activity.html" target="_blank" rel="noopener noreferrer">monitor disk activity<span class="sr-only">, opens in a new tab</span></a> on your system for all users and another for some users.</li>
+        <li>Complete the lab that is found on <a href="/LinuxAdmin/labexcercises/permissions.pdf" target="_blank" rel="noopener noreferrer">This PDF<span class="sr-only">, opens in a new tab</span></a> (<a href="/LinuxAdmin/labexcercises/permissions.html">accessible HTML version</a>) Make sure you are paying careful attention to the requirements.</li>
     </ul>
 </p>
 
@@ -354,15 +361,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -382,6 +389,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

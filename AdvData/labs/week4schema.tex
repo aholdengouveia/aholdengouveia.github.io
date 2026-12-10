@@ -9,6 +9,7 @@
 \usepackage{enumitem}
 
 \hypersetup{
+    pdfdisplaydoctitle=true,
     colorlinks=false,
     pdfborder={0 0 0},
     pdftitle={Database Schema},
@@ -115,9 +116,9 @@ Make your schema in two drafts, the way a design gets reviewed at work. Make a f
 My schema example (linked under Resources) gives you an idea of what to create. Don't copy it, or feel you have to use the same design. My example is kept small, so yours should have more tables, a legend, and your rules.
 
 \begin{figure}[h!]
+    \alt{Example database schema with four tables. BOOK has book id as its primary key, a title, and foreign keys for author id, publisher id and genre id. AUTHOR, PUBLISHER and GENRE each have their own primary key. Each line from BOOK to another table uses crow's foot notation: a crow's foot and bar at the BOOK end, meaning one to many, and two bars at the other end, meaning one and only one. A legend says green is the primary key and purple is the foreign key.}
     \centerline{\includegraphics[width=0.85\textwidth]{cis210schemaexampleV3.png}}
     \caption{An example schema. Yours should have more tables, a legend, and your rules listed.}
-    \alt{Example database schema with four tables. BOOK has book id as its primary key, a title, and foreign keys for author id, publisher id and genre id. AUTHOR, PUBLISHER and GENRE each have their own primary key. Each line from BOOK to another table uses crow's foot notation: a crow's foot and bar at the BOOK end, meaning one to many, and two bars at the other end, meaning one and only one. A legend says green is the primary key and purple is the foreign key.}
 \end{figure}
 
 \section*{Acceptance Criteria}

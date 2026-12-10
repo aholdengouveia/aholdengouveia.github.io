@@ -6,7 +6,7 @@ layout: default
 <!--Main portion of the website with the carousel and sections -->
     <div class="page-main">
 
-      <div id="myCarousel" class="carousel slide" data-ride="carousel">
+      <div id="myCarousel" class="carousel slide">
         <ol class="carousel-indicators">
           <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
           <li data-target="#myCarousel" data-slide-to="1"></li>
@@ -83,6 +83,29 @@ layout: default
           <span class="sr-only">Next</span>
         </button>
       </div>
+      <!-- Pause button: the slides move on their own, so people need a way to stop them (WCAG 2.2.2).
+           It sits below the slideshow so it doesn't overlap the Previous arrow. -->
+      <div class="carousel-pause-wrap">
+        <button type="button" class="carousel-pause" id="carousel-pause">Pause slideshow</button>
+      </div>
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          var btn = document.getElementById("carousel-pause");
+          var $c = window.jQuery && jQuery("#myCarousel");
+          if (!btn || !$c) return;
+          var paused = false;
+          function set(p) {
+            paused = p;
+            $c.carousel(p ? "pause" : "cycle");
+            btn.textContent = p ? "Play slideshow" : "Pause slideshow";
+          }
+          // Start the slideshow here instead of with data-ride, so Bootstrap doesn't restart it after a pause
+          $c.carousel();
+          btn.addEventListener("click", function () { set(!paused); });
+          // Start paused for people who have asked their device for less motion
+          if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) set(true);
+        });
+      </script>
 
 <br><br><br>
       <!-- Marketing messaging and featurettes

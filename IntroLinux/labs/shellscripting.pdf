@@ -501,8 +501,8 @@ endobj
 <<
 /Type /ObjStm
 /N 100
-/First 818
-/Length 12714     
+/First 819
+/Length 12715     
 >>
 stream
 2 0 7 41 11 148 10 260 14 343 13 477 12 630 17 713 16 825 19 908
@@ -512,9 +512,9 @@ stream
 49 4681 50 4735 54 4789 59 4843 61 4897 47 4951 63 5076 44 5187 65 5312 66 5425
 64 5536 41 5676 68 5806 69 5919 73 6030 74 6166 70 6302 78 6429 79 6565 75 6701
 81 6793 82 6906 80 7018 84 7149 85 7264 83 7381 87 7472 88 7587 86 7704 90 7795
-89 7910 67 7994 93 8148 94 8261 96 8372 100 8490 46 8610 72 8773 107 9004 108 9236
-77 9468 109 9698 110 9929 103 10159 104 10215 105 10271 106 10327 111 10383 112 10439 113 10494
-114 10550 115 10606 101 10662 117 10752 119 11034 116 11155 95 11263 92 11378 121 11504 125 11757
+89 7910 67 7994 93 8148 94 8261 96 8372 100 8652 46 8772 72 8935 107 9166 108 9398
+77 9630 109 9860 110 10091 103 10321 104 10377 105 10433 106 10489 111 10545 112 10601 113 10656
+114 10712 115 10768 101 10824 117 10914 119 11172 116 11293 95 11401 92 11516 121 11642 125 11757
 % 2 0 obj
 << /S /GoTo /D [4 0 R /Fit] >>
 % 7 0 obj
@@ -704,7 +704,7 @@ stream
 % 94 0 obj
 <</Type /StructElem /P 92 0 R /C /Normal /K [ <</Type /MCR /Pg 46 0 R /MCID 49>>] /S /P /Lang(EN)>>
 % 96 0 obj
-<</Type /StructElem /P 95 0 R /C /Normal /K [ <</Type /MCR /Pg 97 0 R /MCID 50>>] /S /Figure /Lang(EN)  >>
+<</Type /StructElem /P 95 0 R /C /Normal /K [ <</Type /MCR /Pg 97 0 R /MCID 50>>] /S /Figure /Lang(EN)  /Alt(Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2)>>
 % 100 0 obj
 <</Type /StructElem /P 95 0 R /C /Normal /K [ <</Type /MCR /Pg 97 0 R /MCID 51>>] /S /Caption /Lang(EN)  >>
 % 46 0 obj
@@ -800,7 +800,7 @@ stream
 /ProcSet [ /PDF /Text ]
 >>
 % 117 0 obj
-<</Type /StructElem /P 116 0 R /C /Normal /K [ <</Type /MCR /Pg 97 0 R /MCID 53>>] /S /Figure /Lang(EN)  /Alt(Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2)>>
+<</Type /StructElem /P 116 0 R /C /Normal /K [ <</Type /MCR /Pg 97 0 R /MCID 53>>] /S /Figure /Lang(EN)  /Alt(Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM)>>
 % 119 0 obj
 <</Type /StructElem /P 116 0 R /C /Normal /K [ <</Type /MCR /Pg 97 0 R /MCID 54>>] /S /Caption /Lang(EN)  >>
 % 116 0 obj
@@ -810,7 +810,7 @@ stream
 % 92 0 obj
 <</Type /StructElem /P 5 0 R /T (Example Screenshots)/C /Normal  /Lang(EN)/K [ 93 0 R 94 0 R 95 0 R] /S /Section>>
 % 121 0 obj
-<</Type /StructElem /P 120 0 R /C /Normal /K [ <</Type /MCR /Pg 97 0 R /MCID 55>>] /S /H /Lang(EN)  /Alt(Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM)>>
+<</Type /StructElem /P 120 0 R /C /Normal /K [ <</Type /MCR /Pg 97 0 R /MCID 55>>] /S /H /Lang(EN)  >>
 % 125 0 obj
 <</Type /StructElem /P 122 0 R /C /Normal /K [<</Type /MCR /Pg 97 0 R /MCID 58>> <</Type /OBJR /Obj 124 0 R>>] /S /Reference>>
 
@@ -1029,7 +1029,7 @@ stream
       </dc:description>
       <dc:date>
         <rdf:Seq>
-          <rdf:li>2026-12-09T10:03:56-05:00</rdf:li>
+          <rdf:li>2026-12-10T16:28:40-05:00</rdf:li>
         </rdf:Seq>
       </dc:date>
       <dc:type>
@@ -1054,13 +1054,13 @@ stream
           <rdf:li>en-US</rdf:li>
         </rdf:Bag>
       </dc:language>
-      <xmp:CreateDate>2026-12-09T10:03:56-05:00</xmp:CreateDate>
-      <xmp:ModifyDate>2026-12-09T10:03:56-05:00</xmp:ModifyDate>
-      <xmp:MetadataDate>2026-12-09T10:03:56-05:00</xmp:MetadataDate>
+      <xmp:CreateDate>2026-12-10T16:28:40-05:00</xmp:CreateDate>
+      <xmp:ModifyDate>2026-12-10T16:28:40-05:00</xmp:ModifyDate>
+      <xmp:MetadataDate>2026-12-10T16:28:40-05:00</xmp:MetadataDate>
       <xmp:CreatorTool>LaTeX with hyperref</xmp:CreatorTool>
       <pdfuaid:part>1</pdfuaid:part>
       <xmpMM:DocumentID>uuid:4c4c4cea-820a-439b-9888-8dc9541d7590</xmpMM:DocumentID>
-      <xmpMM:InstanceID>uuid:20aef205-9546-4205-9000-a82bb67f20a8</xmpMM:InstanceID>
+      <xmpMM:InstanceID>uuid:39054ce4-cef2-4bb1-826c-41390054cefd</xmpMM:InstanceID>
       <xmpMM:VersionID>1</xmpMM:VersionID>
       <xmpMM:RenditionClass>default</xmpMM:RenditionClass>
       <prism:complianceProfile>three</prism:complianceProfile>
@@ -98592,8 +98592,8 @@ endobj
 181 0 obj
 <<
 /Title(\376\377\000B\000a\000s\000i\000c\000\040\000S\000c\000r\000i\000p\000t\000i\000n\000g)/Subject(\376\377\000I\000n\000t\000r\000o\000d\000u\000c\000t\000i\000o\000n\000\040\000t\000o\000\040\000L\000i\000n\000u\000x\000\040\000-\000\040\000L\000a\000b\000\040\000A\000s\000s\000i\000g\000n\000m\000e\000n\000t)/Creator(LaTeX with hyperref)/Producer(pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) kpathsea version 6.3.4/dev)
-/CreationDate (D:20261209100356-05'00')
-/ModDate (D:20261209100356-05'00')
+/CreationDate (D:20261210162840-05'00')
+/ModDate (D:20261210162840-05'00')
 /Trapped /False
 /PTEX.Fullbanner (This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) kpathsea version 6.3.4/dev)
 >>
@@ -98937,15 +98937,15 @@ endobj
 /W [1 3 1]
 /Root 180 0 R
 /Info 181 0 R
-/ID [<413BAD1AA3B127EDD61DA0CEF5831B8C> <413BAD1AA3B127EDD61DA0CEF5831B8C>]
+/ID [<211520CCE03E65D2425EC9F2830FD881> <211520CCE03E65D2425EC9F2830FD881>]
 /Length 915       
 >>
 stream
    ˇ      3,   #                      $      
-  	           (ˇ  %                               Gˇ  3     !  /  "  L  -     (  )  (  '  %  *  &  )  &  '  +  *  ,  +  .  2  0  1  G  4  5  8   Lˇ  M  6  7  ;   [ˇ  P  9  :  >  <  =  A  ?  @  D  B  C  F  E   {ˇ  a  H  I  `  J  	 ∞m     K  \ !   S  T  U  V  N  O  Q  R  W  X  Y  Z  [  _  ]`÷   ^    b     Åˇ    c   7≠?      îˇ       e0     
-   §Å                 ¥p *∞É     ˇ  #        $      6v"   6îú   6œç   7Õ    7A‘   !7iè   "7Å= 7â 7ê 7ñ˙ 7ùÚ 7§5   ,  -  .  /  0  17™ë 7”U 
+  	           (ˇ  %                               Gˇ  3     !  /  "  L  -     (  )  (  '  %  *  &  )  &  '  +  *  ,  +  .  2  0  1  G  4  5  8   Lˇ  M  6  7  ;   [ˇ  P  9  :  >  <  =  A  ?  @  D  B  C  F  E   {ˇ  a  H  I  `  J  	 ∞n     K  \ !   S  T  U  V  N  O  Q  R  W  X  Y  Z  [  _  ]`◊   ^    b     Åˇ    c   7≠@      îˇ       e1     
+   §Ç                 ¥q *∞Ñ     ˇ  #        $      6v#   6îù   6œé   7Œ    7A’   !7iê   "7Å> 7â 7ê 7ñ˚ 7ùÛ 7§6   ,  -  .  /  0  17™í 7”V 
 endstream
 endobj
 startxref
-3658581
+3658582
 %%EOF

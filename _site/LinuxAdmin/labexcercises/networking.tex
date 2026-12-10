@@ -2,12 +2,20 @@
 
 \usepackage{fontawesome}
 \usepackage{hyperref}
+\usepackage{xurl}
+\usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
 
 \hypersetup{
     colorlinks=false,
-    pdfborder={0 0 0}
+    pdfborder={0 0 0},
+    pdftitle={Networking Lab},
+    pdfauthor={Adrianna Holden-Gouveia},
+    pdfsubject={Linux Administration - Lab Assignment},
+    pdflang={en-US},
+    pdfkeywords={networking, Linux}
+}
 
 % Configure PDF bookmarks for navigation
 \bookmarksetup{
@@ -17,9 +25,6 @@
 
 % Configure list spacing for better accessibility
 \setlist{nosep}
-
-,
-}
 
 
 \title{Networking}
@@ -49,37 +54,64 @@
 \section*{Accessibility Notice}
 This document is also available in HTML format at:
 
-Link: \href{https://aholdengouveia.name/LinuxAdmin/labexcercises/networking.html}{\textbf{https://aholdengouveia.name/LinuxAdmin/labexcercises/networking.html}}
+Link: \href{https://aholdengouveia.name/LinuxAdmin/labexcercises/networking.html}{\textbf{\nolinkurl{https://aholdengouveia.name/LinuxAdmin/labexcercises/networking.html}}}
 
 The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.
 
-\section*{Objectives:}
+
+\section*{Ticket}
+\noindent\textbf{Ticket:} ACME-3647\\
+\textbf{Requested by:} Help desk\\
+\textbf{Systems:} Both report servers
+
+\section*{Background}
+Acme Corp's help desk keeps getting network tickets. Your manager wants each server's network setup documented, and tools that help the team troubleshoot faster. You will be working on the two servers you set up in the Server Setup lab: your Red Hat based server and your second server.
+
+\section*{Learning Outcomes}
+By the end of this lab, you will be able to:
 \begin{itemize}
-    \item The objective of this lab is to introduce students to Linux networking fundamentals and network troubleshooting techniques essential for server administration. Through hands-on exercises across multiple servers, students will learn to document and understand network configurations, create automated scripts for gathering network diagnostic information, develop interactive troubleshooting tools, and apply systematic approaches to resolving common network connectivity issues—critical skills for maintaining reliable networked systems.
+    \item Document a server's network configuration so someone else can maintain it
+    \item Write a script that gathers network information and saves it to a file
+    \item Write an interactive script that gives troubleshooting steps for each type of server
+    \item Research and explain which network information is most useful to collect
 \end{itemize}
-\section*{Complete the following problems}
 
-References, a video, a PowerPoint and some notes are available at my website
-Link: \href{https://www.aholdengouveia.name/LinuxAdmin/networking.html}{\textbf{https://www.aholdengouveia.name/LinuxAdmin/networking.html}}
+\section*{Requirements}
+Go through both servers and complete the following.
+\begin{enumerate}
+    \item Document network setup, this must include the network configuration as discussed in the PowerPoint and video. Your setup should include how to find all the networking information, as well as the basics on how your server does networking by default, this needs to be more than just the IP address. This should include locations of any files you've created or need to reference. Add any programs you install or update to your change log, with the dates you did them.
+    \item Write a script to dump network info to the command line and to a file, you may use the language from your Intro to Programming course, or your Intro to Linux course, make sure you start with what was suggested in the PowerPoint.  Make sure the name of the file includes the date, your name, and the purpose.  This needs to be more than just a single command or two, really think about the format of the file it's going into, what's useful, and what you would want if someone handed you this file. For the script, make sure to include your system info, and the commands you used to get that info. Screenshot your system to show it matches the script output.
+    \item Create a second script using the language from your Intro to Linux course that includes a structure for user interaction (a refresher is linked under Resources), which will ask for your server version, and then depending on which one you choose will give you different troubleshooting suggestions.  Script should cover both types of servers you picked.  You should have some general troubleshooting suggestions for fixing things like no internet connectivity, setting a static IP address and DNS to check, and running a trace on a path to a common website of your choice.
+\end{enumerate}
 
-
-
-\subsection*{Go through both servers and complete the following problems.  Make sure your deliverables include documents for BOTH servers clearly labeled with what the document is and which server it's for}
-    \begin{enumerate}
-        \item Document network setup, this must include the network configuration as discussed in the PowerPoint and video. Your setup should include how to find all the networking information, as well as the basics on how your server does networking by default, this needs to be more then just the IP address. This should include locations of any files you've created or need to reference. You should include any programs you've installed or updated as well, with dates of when you've done those things. Include a short document including how you did any of the installs or updates. 
-        \item Write a script to dump network info to the commandline and to a file, you may use the language from your intro to programming course, or your intro to Linux course, make sure you start with what was suggested in the Powerpoint.  Make sure the name of the file includes the date, your name, and the purpose.  This needs to be more then just a single command or two, really think about the format of the file it's going into, what's useful, and what you would want if someone handed you this file. For the script, make sure to include your system info, and the commands you used to get that info. Screenshot your system to show it matches the script output.
-        \item Create a second script using the language from your Intro to Linux course that includes that structure for user interaction, (a refresher can be found at Link: \href{https://www.aholdengouveia.name/introlinux.html}{\textbf{https://www.aholdengouveia.name/introlinux.html}}) which will ask for your server version, and then depending on which one you choose will give you different troubleshooting suggestions.  Script should cover both types of servers you picked.  You should have some general troubleshooting suggestions for fixing things like no internet connectivity, setting a static IP address and DNS to check, and running a trace on a path to a common website of your choice. 
-    \end{enumerate}
+\section*{Acceptance Criteria}
+\begin{itemize}
+    \item \textbf{Everything must be cited.} Every command, statement, and line of code in your scripts and documents must be cited, either with a link to a reference or with a note naming the previous class where you learned it, for example: \texttt{\# Learned in CIS 117 Intro to Linux}. In scripts, put the citation in a comment next to the code. Anything without a citation will not count.
+    \item Both scripts are well commented and tested, with a sample run of each script on each server.
+    \item Your network info script output is checked against your system, with a screenshot showing they match.
+    \item Your scripts are uploaded to GitHub, and the actual script files are submitted as well.
+    \item Every terminal screenshot shows your prompt with your username and hostname, and either the output of \texttt{date} or a note beside the terminal with your name and the term. Hostnames must match your server inventory from the Server Setup lab.
+    \item Your GitHub repository shows your work over time: several commits across more than one day, each with a message describing the change, not a single upload of finished code.
+\end{itemize}
 
 \section*{Deliverables}
-Target Market is someone trying to take care of your server that hasn't used them before, assume technical knowledge but not expertise.  Screenshots are helpful to go with your descriptions. 
+Audience: someone trying to take care of your server who hasn't used it before. Assume technical knowledge but not expertise.  Screenshots are helpful to go with your descriptions.
 
+Make sure your deliverables include documents for BOTH servers, clearly labeled with what the document is and which server it's for.
 \begin{itemize}
-    \item A  document that is your current network setup, including notes of what is installed, the last time it was updated and any changes you've made to the defaults. Make sure to include a short paragraph explaining how networking works on your server by default as well as how to find all relevant information/scripts/configs/tools.
-    \item At least one page of research on what you've chosen to add to your networking info dump script and why.  Remember to cite your sources and explain why you think this additions are valuable.Sources do not count towards the one page.
-    \item Well commented and well tested scripts, and a sample run of each script on each server.  Include any instructions needed for running the script.  Such as, does it need to be run in a special folder? does it save the textfile to a special place (it should) and where that might be? Which commands you've chosen to put in the script and why.  Make sure to upload both your actual scripts not just the link to where they live on GitHub.
-    \item link to your GitHub where your scripts have been uploaded
+    \item A document that is your current network setup, including notes of what is installed, the last time it was updated and any changes you've made to the defaults. Make sure to include a short paragraph explaining how networking works on your server by default as well as how to find all relevant information, scripts, configs, and tools.
+    \item A short document on how you did any of the installs or updates.
+    \item Your updated change log.
+    \item At least one page of research on what you've chosen to add to your networking info dump script and why.  Remember to cite your sources and explain why you think these additions are valuable. Sources do not count towards the one page.
+    \item Well commented and well tested scripts, and a sample run of each script on each server.  Include any instructions needed for running the script.  Such as, does it need to be run in a special folder? Does it save the text file to a special place (it should) and where might that be? Which commands have you chosen to put in the script and why?  Make sure to upload your actual scripts, not just the link to where they live on GitHub.
+    \item A link to your GitHub where your scripts have been uploaded.
 \end{itemize}
 
+\section*{Resources}
+References, a video, a PowerPoint and some notes are available at my website
+Link: \href{https://www.aholdengouveia.name/LinuxAdmin/networking.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/LinuxAdmin/networking.html}}}
+
+A refresher on scripting from Intro to Linux
+Link: \href{https://www.aholdengouveia.name/introlinux.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/introlinux.html}}}
 
 \end{document}

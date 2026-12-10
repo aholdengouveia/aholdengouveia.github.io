@@ -2,6 +2,7 @@
 
 \usepackage{fontawesome}
 \usepackage{hyperref}
+\usepackage{xurl}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
@@ -14,7 +15,6 @@
     pdfsubject={Linux Administration - Lab Assignment},
     pdflang={en-US},
     pdfkeywords={AWK, text processing, scripting, Linux, command line}
-
 }
 
 % Configure PDF bookmarks for navigation
@@ -25,7 +25,6 @@
 
 % Configure list spacing for better accessibility
 \setlist{nosep}
-
 
 
 \title{Awk}
@@ -40,8 +39,6 @@
         }
 
 
-
-
 \begin{document}    
 
 \maketitle
@@ -54,36 +51,46 @@
 \section*{Accessibility Notice}
 This document is also available in HTML format at:
 
-Link: \href{https://aholdengouveia.name/LinuxAdmin/labexcercises/awklab.html}{\textbf{https://aholdengouveia.name/LinuxAdmin/labexcercises/awklab.html}}
+Link: \href{https://aholdengouveia.name/LinuxAdmin/labexcercises/awklab.html}{\textbf{\nolinkurl{https://aholdengouveia.name/LinuxAdmin/labexcercises/awklab.html}}}
 
 The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.
 
-\section*{Objectives:}
+
+\section*{Ticket}
+\noindent\textbf{Ticket:} ACME-2973\\
+\textbf{Requested by:} Fundraising team\\
+\textbf{Systems:} Any one Linux system
+
+\section*{Background}
+Acme Corp's fundraising team tracks campaign contributions over the last three months, and they need some quick reports pulled from the contributor list. Use awk on the AwkLab.data file (linked under Resources) to produce each report below.
+
+\textbf{Scope:} You only need to do this lab on one Linux system. These commands only work with the data file, so nothing on your servers changes.
+
+\section*{Learning Outcomes}
+By the end of this lab, you will be able to:
 \begin{itemize}
-    \item The objective of this lab is to introduce students to AWK, a powerful text-processing and pattern-matching language commonly used in Linux administration. Through hands-on exercises, students will learn to extract, filter, and manipulate data from structured text files using AWK's field-oriented processing capabilities, pattern matching, and computational features.
+    \item Use awk to extract and reformat fields from a data file
+    \item Use awk patterns and conditions to filter records
+    \item Use awk to calculate totals and averages
+    \item Write an awk script that combines several steps
 \end{itemize}
-\section*{Complete the following problems}
 
-References, a video and some notes are available at my website
-
-Link: \href{https://www.aholdengouveia.name/LinuxAdmin/Awk.html}{\textbf{https://www.aholdengouveia.name/LinuxAdmin/Awk.html}}
-
-\subsection*{Please include the command, a screenshot showing it works as intended, cite all sources you used, and give a short explanation of how the command works and why.}
-    \begin{enumerate}
+\section*{Requirements}
+\begin{enumerate}
         \item Print all the First Names.
         \item Print phone numbers for Tom and Frodo after their names
         \item Print Peregrin's full name and phone number area code only.
         \item Print all phone numbers (full number) in the 123 area code along with the names
         \item Print all Last names beginning with either a T or D (careful of middle names!)
-        \item Print all first names containing four or less characters.
+        \item Print all first names containing four or fewer characters.
         \item Print the first names and area codes of all those in the 916 area code.
         \item Print Sacharissa's campaign contributions following her name. Each value should be printed with a leading dollar sign; e.g., \$250 \$100 \$175.
-        \item Print last names followed by a comma and the phone number.  Be careful of the last names's format.
+        \item Print last names followed by a comma and the phone number.  Be careful of the last names' format.
         \item Print the first and last names of those who contributed more than \$110 in the last month. Make sure to include their last month contribution amount after the name
         \item Print the last names, phone numbers, and first month contribution of those who contributed less than \$150 in the first month.
         \item Print the first names and contribution of those who contributed between \$10 and \$200 in the first month.
         \item Print the first name, last names and total contributions of those who contributed less than \$700 over the three-month period.
-        \item Print the first names and first letter of the last name, and average contribution of those who had an average contribution of more then \$300
+        \item Print the first names and first letter of the last name, and average contribution of those who had an average contribution of more than \$300
         \item Print the last name and area code of those not in the 916 area code.
         \item Print each record preceded by the number of the record.
         \item Print the name and total contribution of each person.
@@ -91,9 +98,9 @@ Link: \href{https://www.aholdengouveia.name/LinuxAdmin/Awk.html}{\textbf{https:/
         \item Change Samwise Gamgee's name to Sean Astin
         \item Write an awk script  to do the following (MUST be an awk script not just a bash script or commands on the commandline)
         \begin{enumerate}
-            \item Prints first name of the all the Tooks followed by their total campaign contributions .
+            \item Print the first name of all the Tooks followed by their total campaign contributions.
             \item Print the full names and contributions of anyone who contributed between \$10 and \$200 in the last contribution
-            \item Prints the full names and average contribution of those who contributed less than \$300 on average
+            \item Print the full names and average contribution of those who contributed less than \$300 on average
 
         \end{enumerate}
     
@@ -102,11 +109,24 @@ Link: \href{https://www.aholdengouveia.name/LinuxAdmin/Awk.html}{\textbf{https:/
 
     \end{enumerate}
 
-
+\section*{Acceptance Criteria}
+\begin{itemize}
+    \item If you had to look anything up to figure out a command or your awk script, cite your source with a link to the reference. Your awk script can be covered by a single source, you don't need to cite every line.
+    \item For each problem, include the command, a screenshot that includes the command and a few results showing it works as intended, and a short explanation of how the command works and why.
+    \item Everything is in your own words. Think of each explanation as you walking someone through how to use awk when they haven't heard of it before.
+    \item Every terminal screenshot shows your prompt with your username and hostname, and either the output of \texttt{date} or a note beside the terminal with your name and the term.
+\end{itemize}
 
 \section*{Deliverables}
-A text document with the awk statements used to get each result.  Clearly labeled so I can see which answer goes to which question.
+\begin{itemize}
+    \item A text document with the awk statements used to get each result, clearly labeled so I can see which answer goes to which question, with your screenshots and explanations.
+\end{itemize}
 
+\section*{Resources}
+The data file for this lab, AwkLab.data
+Link: \href{https://www.aholdengouveia.name/LinuxAdmin/labexcercises/AwkLab.data}{\textbf{\nolinkurl{https://www.aholdengouveia.name/LinuxAdmin/labexcercises/AwkLab.data}}}
 
-Please include the command, a screenshot that includes the command and a few results showing it works as intended, cite all sources you used, and give a short explanation of how the command works and why. Make sure everything is in your own words.  Think of the explanation as you trying to walk someone through how to use awk when they haven't heard of it before.
+References, a video and some notes are available at my website
+Link: \href{https://www.aholdengouveia.name/LinuxAdmin/Awk.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/LinuxAdmin/Awk.html}}}
+
 \end{document}

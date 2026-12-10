@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,13 +61,15 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
@@ -79,9 +79,12 @@
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -123,7 +128,7 @@
 
 <!--Home Automation Section of NavBar-->
   <li class="nav-item">
-    <a class="nav-link" href="/SmartHome/smarthomewelcome.html">Smart Home Project</a>
+    <a class="nav-link" href="/SmartHome/smarthomewelcome.html" aria-current="true">Smart Home Project</a>
   </li>
 
 
@@ -146,7 +151,7 @@
 
     <main id="main-content">
     <div class="smarthome-content">
-<main role="main">
+<div class="page-main">
     <!--Jumbotron for the page header -->
     <div class="jumbotron" style="background: url(/SmartHome/smarthomeimages/translationdockertoyaml.png) no-repeat center center fixed; -webkit-background-size: cover; -moz-background-size: cover; -o-background-size: cover; background-size: cover;">
         <div class="container image-overlay">
@@ -195,7 +200,7 @@
 <div class="container">
     <h2>What is YAML</h2>
     <p>
-        The <a href="https://yaml.org/">Official YAML website</a> says that YAML Ain't Markup Language.  Which, while true, is not likely to help you much right now.  YAML is a way to be able to write information so that it's easier for a person to understand, but also the computer is able to understand what you want.  It's really commonly used in configuration files, it's used to setup Kubernetes Containers.
+        The <a href="https://yaml.org/" target="_blank" rel="noopener noreferrer">Official YAML website<span class="sr-only">, opens in a new tab</span></a> says that YAML Ain't Markup Language.  Which, while true, is not likely to help you much right now.  YAML is a way to be able to write information so that it's easier for a person to understand, but also the computer is able to understand what you want.  It's really commonly used in configuration files, it's used to setup Kubernetes Containers.
     </p>
     <h2>Why YAML is good to learn</h2>
     <p>
@@ -226,11 +231,11 @@
     <p>
         Both of these images are of the same YAML file in two different programs.  Any reasonable text editor or IDE should be able to help you edit your YAML files.  The Text editor I'm using is called gedit, but almost anything should be fine.  However, I do recommend you use one of the many free but not always pre-installed options. There are some features that will make your life considerably easier. For example, the regular text editor in Windows, Notepad, is not likely to work great for this.  We're going to want an editor that at the very least can help us with colour coding words and line numbers.  You can get fancier and use and IDE which can help with code formatting, auto-filling and things like that.
         <ul>
-            <li> Windows only: <a href="https://notepad-plus-plus.org/downloads/">Notepad++</a></li>
-            <li>MAC only: <a href="https://www.barebones.com/products/bbedit/comparison.html">BBedit Free Mode</a></li>
-            <li>Open Source: <a href="https://code.visualstudio.com/">VSCode</a></li>
-            <li>Open Source: <a href="https://wiki.gnome.org/Apps/Gedit">Gedit</a></li>
-            <li>NOT FREE: <a href="https://www.sublimetext.com/">Sublime</a></li>
+            <li> Windows only: <a href="https://notepad-plus-plus.org/downloads/" target="_blank" rel="noopener noreferrer">Notepad++<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>MAC only: <a href="https://www.barebones.com/products/bbedit/comparison.html" target="_blank" rel="noopener noreferrer">BBedit Free Mode<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Open Source: <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">VSCode<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Open Source: <a href="https://wiki.gnome.org/Apps/Gedit" target="_blank" rel="noopener noreferrer">Gedit<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>NOT FREE: <a href="https://www.sublimetext.com/" target="_blank" rel="noopener noreferrer">Sublime<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
     </p>
 </div>
@@ -247,7 +252,7 @@
         Next we have something called, key-value pairs. For example, if we see, "kind: Deployment" <p><img src="/SmartHome/smarthomeimages/kinddeploymentkeyvaluepairHAyamlfile.png" class="img-fluid" alt ="key-value pair example"></p> That means we have the key "kind" which matches to the value "Deployment".  Most of our file is going to be made up of these key-value pairings.
     </p>
     <p>
-        Key-value pairs can also have sub key-value pairs, also referred to as inner and outer keys and values. We can also use the dictionary data structure (<a href="https://en.wikibooks.org/wiki/A-level_Computing/AQA/Paper_1/Fundamentals_of_data_structures/Dictionaries">Fundamentals of Data Structure from Wiki Books</a> Open books for an Open world).  This gives us the ability to store more information in a single key, this can be done inline, or nested. 
+        Key-value pairs can also have sub key-value pairs, also referred to as inner and outer keys and values. We can also use the dictionary data structure (<a href="https://en.wikibooks.org/wiki/A-level_Computing/AQA/Paper_1/Fundamentals_of_data_structures/Dictionaries" target="_blank" rel="noopener noreferrer">Fundamentals of Data Structure from Wiki Books<span class="sr-only">, opens in a new tab</span></a> Open books for an Open world).  This gives us the ability to store more information in a single key, this can be done inline, or nested. 
         <p><img src="/SmartHome/smarthomeimages/metadatasectionofHAyamlfile.png" class="img-fluid" alt ="metadata section of the HA YAML file"></p>
         For example, we can see in the above YAML file, we have a category called "metadata" (metadata is often referred to as data about other data).  This doesn't have a paired value like we saw before, because the whole category (or dictionary) is called "metadata", and instead we want to use whitespace to indicate which key-value pairs belong with the "metadata" category.  We can see the key-value pair "name: home-assistant", so we know that in the metadata section, we want to name our container with the key "name" which then has the value "home-assistant".  So that's the first place we can see the label for what this container will be called, we can change the value if we want to, but not the key.  Knowing this, can you guess what the next thing you see means? "namespace: smart-home"
     </p>
@@ -372,9 +377,7 @@
         </p>
     </p>
 </div>
-
-
-
+</div>
 
 </div>
 
@@ -390,15 +393,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -418,6 +421,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

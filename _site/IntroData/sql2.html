@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -192,7 +197,7 @@
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/IntroData/CIS 113 Week 8.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/IntroData/CIS 113 Week 8.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -212,13 +217,13 @@
                 <li>Let's say we have a table of books and a table of library patrons</li>
                 <li>From what we know about SQL so far we can look at the contents of each table individually and manipulate the data on each single table</li>
                 <li>Adding in joins allows us to look at combos, such as who borrowed a book or the borrowing history of each patron</li>
-                <li><a href="https://web.archive.org/web/20240211234915/https://www.atlassian.com/data/sql/sql-join-types-explained-visually">SQL Join types explained visually</a></li>
+                <li><a href="https://web.archive.org/web/20240211234915/https://www.atlassian.com/data/sql/sql-join-types-explained-visually" target="_blank" rel="noopener noreferrer">SQL Join types explained visually<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>SQL filters</li> 
             <ul>
                 <li>We can also use filters or groupings to get data out of the database</li>
                 <li>FILTER can show particular pieces of data</li>
-                <li><a href="https://docs.data.world/documentation/sql/concepts/intermediate/GROUP_BY.html">An introduction to the GROUP BY clause and FILTER modifier</a> with samples to try right in your browser</li>
+                <li><a href="https://docs.data.world/documentation/sql/concepts/intermediate/GROUP_BY.html" target="_blank" rel="noopener noreferrer">An introduction to the GROUP BY clause and FILTER modifier<span class="sr-only">, opens in a new tab</span></a> with samples to try right in your browser</li>
                 <li>One example of filtering data is using the following symbols: = != &lt &gt </li>
                 <li>For example you could see all books that cost less than $10, or more then $5 or cost equal to $9.99</li>
                 <li>An example of how this might look in a SQL command would be :
@@ -229,7 +234,7 @@
         <li>Adding in multiple options</li> 
             <ul>
                 <li>We can also use AND condition and the OR condition to get multiple options selected</li>
-                <li><a href="https://web.archive.org/web/20231110091106/https://www.techonthenet.com/sql/and_or.php">AND condition and the OR condition explained with examples</a></li>
+                <li><a href="https://web.archive.org/web/20231110091106/https://www.techonthenet.com/sql/and_or.php" target="_blank" rel="noopener noreferrer">AND condition and the OR condition explained with examples<span class="sr-only">, opens in a new tab</span></a></li>
                 <li>For example, if you wanted to look at books that cost less than $10 AND were published in the last 10 years</li>
                 <li>An example of how this might look in a SQL command would be 
                     <pre>SELECT * FROM books_table WHERE price &lt 10 AND publish_date &gt 2015;</pre>
@@ -239,7 +244,7 @@
             <ul>
                 <li>We could also look for items that are unique, or distinct using SQL</li>
                 <li> This would allow us to look at data without duplication</li>
-                <li><a href="https://web.archive.org/web/20231021161427/https://www.sqlshack.com/common-use-cases-of-sql-select-distinct/">Common use cases of SQL SELECT Distinct</a></li>
+                <li><a href="https://web.archive.org/web/20231021161427/https://www.sqlshack.com/common-use-cases-of-sql-select-distinct/" target="_blank" rel="noopener noreferrer">Common use cases of SQL SELECT Distinct<span class="sr-only">, opens in a new tab</span></a></li>
                 <li>Example 1: If we wanted to make sure we have unique library patrons, we could look for addresses to make sure we are only seeing unique addresses and no duplicates</li>
                 <li>Example 2: Looking at books we might want to make sure we are looking at a distinct or unique catalog of books, without duplication so we can take accurate inventory of what we might be missing</li>
             </ul>
@@ -250,14 +255,14 @@
                 <li>SQL has the options of Ascending or Descending</li>
                 <li>These are denoted by ASC and DESC functions, These are used by saying ORDER BY</li>
                 <li>In SQL this might look like <pre>SELECT * FROM books_table ORDER BY cost desc;</pre></li>
-                <li><a href="https://web.archive.org/web/20231210163900/https://learnsql.com/cookbook/how-to-sort-in-sql/">How to Sort in SQL</a></li>
+                <li><a href="https://web.archive.org/web/20231210163900/https://learnsql.com/cookbook/how-to-sort-in-sql/" target="_blank" rel="noopener noreferrer">How to Sort in SQL<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>Other functions with SQL</li> 
             <ul>
                 <li>SQL has a number of other functions that are helpful as well</li>
                 <li>CAUTION:  The type of SQL you're using affects what functions there are and how they are labelled</li>
                 <li>Some functions are there in all the common dialects of SQL and look the same</li>
-                <li><a href="https://en.wikibooks.org/wiki/SQL_Dialects_Reference">Here</a> are some examples of what functions look like by dialect</li>
+                <li><a href="https://en.wikibooks.org/wiki/SQL_Dialects_Reference" target="_blank" rel="noopener noreferrer">Here<span class="sr-only">, opens in a new tab</span></a> are some examples of what functions look like by dialect</li>
                 <li>For example, if you wanted to find Natural logarithm of x</li>
                     <ul>
                         <li>Standard SQL says it's LN(x)</li>
@@ -268,7 +273,7 @@
         <li>How SQL queries are processed</li> 
             <ul>
                 <li>FROM/JOIN --&gt  WHERE --&gt GROUP BY --&gt HAVING --&gt SELECT --&gt ORDER BY --&gt LIMIT</li>
-                <li><a href="https://twitter.com/maybeshalinii/status/1728363137903267905">Tweet about this with visual</a></li>
+                <li><a href="https://twitter.com/maybeshalinii/status/1728363137903267905" target="_blank" rel="noopener noreferrer">Tweet about this with visual<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
     </ul> 
 </p>  
@@ -276,9 +281,9 @@
 <!--Discussions and activities for the topic-->
 <p>Suggested Activities and Discussion Topics:
     <ul>
-        <li>Follow the instructions on <a href="labs/dbsql2.pdf">this PDF</a> (<a href="labs/dbsql2.html">accessible HTML version</a>)</li>
-        <li>Activity: Listen to <a href="Podcasts/SQL_Unlocked__Master_Joins,_Filters,_and_the_Art_of_Data_PrecisionCIS113WK8.m4a">This Podcast</a> That was created using AI from these materials.  <a href="Podcasts/TranscriptCIS113WK8.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-            <li>Go through <a href="studymaterials/week8studyguide.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+        <li>Follow the instructions on <a href="labs/dbsql2.pdf" target="_blank" rel="noopener noreferrer">this PDF<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/dbsql2.html">accessible HTML version</a>)</li>
+        <li>Activity: Listen to <a href="Podcasts/SQL_Unlocked__Master_Joins,_Filters,_and_the_Art_of_Data_PrecisionCIS113WK8.m4a">This Podcast</a> That was created using AI from these materials.  <a href="Podcasts/TranscriptCIS113WK8.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+            <li>Go through <a href="studymaterials/week8studyguide.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
 
     </ul>
 </p>
@@ -302,15 +307,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -330,6 +335,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

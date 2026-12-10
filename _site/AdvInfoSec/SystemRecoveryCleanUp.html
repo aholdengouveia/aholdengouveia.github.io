@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -171,10 +176,8 @@
                 <li><a href="/AdvInfoSec/SocialEngineering.html">Social Engineering</a></li>
                 <li><a href="/AdvInfoSec/SystemRecoveryCleanUp.html">Incident Recovery</a> </li>
                 <li><a href="/AdvInfoSec/HardeningSystems.html">Hardening</a> </li>
-                <!--
                 <li><a href="/AdvInfoSec/SecurityFrameworks.html">Security Frameworks</a> </li>
                 <li><a href="/AdvInfoSec/AdvSecNext.html">Where to go next</a></li>
-                -->
                 <li><a href="/AdvInfoSec/Resources.html">Links to other Resources</a></li>
             </ul>
         </div>
@@ -185,8 +188,7 @@
 <h1>System Recovery and Clean Up</h1>
 <p>Learning outcomes:
     <ul>
-        <li>Identify common signs that a system has been infected or compromised</li>
-        <li>Describe the steps to contain an infected system and keep malware from spreading</li>
+        <li>Identify common signs that a system has been compromised, and describe how to contain it and keep malware from spreading</li>
         <li>Compare cleaning an infected system with rebuilding it from a known good image, and explain when each is the better choice</li>
         <li>Explain how to preserve evidence and document an incident before cleaning up</li>
         <li>Describe how to verify that a system is clean and safe to return to production</li>
@@ -200,7 +202,7 @@
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/AdvInfoSec/CIS215  Week 12 - Recovery and Clean up after Incident.pptx">Would you like to download my PowerPoint to folllow along?</a>
+    <a href="/AdvInfoSec/CIS215 Week 12 - Recovery and Clean up after Incident.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -216,13 +218,13 @@
             <ul>
                 <li>Emergencies are when people make mistakes</li>
                 <li>Have a checklist ready before you need it</li>
-                <li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">Follow your incident response plan if one exists</a></li>
-                <li><a href="https://www.sans.org/white-papers/33901/">The SANS Incident Handler's Handbook is a practical place to start</a></li>
+                <li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener noreferrer">Follow your incident response plan if one exists<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://www.sans.org/white-papers/33901/" target="_blank" rel="noopener noreferrer">The SANS Incident Handler's Handbook is a practical place to start<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>Containment</li>
             <ul>
                 <li>Disconnect from the network, but don't power off yet</li>
-                <li><a href="https://csrc.nist.gov/pubs/sp/800/83/r1/final">Stop the spread to other systems</a></li>
+                <li><a href="https://csrc.nist.gov/pubs/sp/800/83/r1/final" target="_blank" rel="noopener noreferrer">Stop the spread to other systems<span class="sr-only">, opens in a new tab</span></a></li>
                 <li>Change passwords from a clean device</li>
             </ul>
         <li>Preserving Evidence</li>
@@ -230,7 +232,7 @@
                 <li>Why evidence matters: legal, insurance, and finding the root cause</li>
                 <li>Memory disappears when you power off</li>
                 <li>Take screenshots and notes, and record the timeline</li>
-                <li><a href="https://csrc.nist.gov/pubs/sp/800/86/final">Chain of custody basics</a></li>
+                <li><a href="https://csrc.nist.gov/pubs/sp/800/86/final" target="_blank" rel="noopener noreferrer">Chain of custody basics<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>Documenting the Incident</li>
             <ul>
@@ -242,26 +244,27 @@
                 <li>Cleaning: faster, but you can't be sure it worked</li>
                 <li>Rebuilding: slower, but you know the result is clean</li>
                 <li>Industry rule of thumb: if in doubt, rebuild</li>
-                <li>Rootkits and firmware infections mean rebuild</li>
+                <li>Rootkits mean rebuild. Firmware infections can survive a rebuild, so the firmware has to be re-flashed or the hardware replaced</li>
+                <li>Quoted directly from ESET's write-up on <a href="https://www.welivesecurity.com/2018/09/27/lojax-first-uefi-rootkit-found-wild-courtesy-sednit-group/" target="_blank" rel="noopener noreferrer">LoJax, the first UEFI rootkit found in the wild (2018)<span class="sr-only">, opens in a new tab</span></a>: "This persistence method is particularly invasive as it will not only survive an OS reinstall, but also a hard disk replacement. Moreover, cleaning a system’s UEFI firmware means re-flashing it, an operation not commonly done and certainly not by the typical computer owner."</li>
             </ul>
         <li>Rebuilding from a Known Good Image</li>
             <ul>
                 <li>Golden images and why they need to stay current</li>
                 <li>Restore data from backups, not programs</li>
                 <li>Check that the backups aren't infected too</li>
-                <li><a href="https://www.cisa.gov/stopransomware/ransomware-guide">CISA's #StopRansomware Guide covers backups and recovery checklists</a></li>
+                <li><a href="https://www.cisa.gov/stopransomware/ransomware-guide" target="_blank" rel="noopener noreferrer">CISA's #StopRansomware Guide covers backups and recovery checklists<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>Verifying the System Is Clean</li>
             <ul>
                 <li>Scan with several tools</li>
                 <li>Watch network traffic and logs after reconnecting</li>
                 <li>Patch the hole that let the attacker in before going back to production</li>
-                <li><a href="https://csrc.nist.gov/pubs/sp/800/184/final">NIST's Guide for Cybersecurity Event Recovery</a></li>
+                <li><a href="https://csrc.nist.gov/pubs/sp/800/184/final" target="_blank" rel="noopener noreferrer">NIST's Guide for Cybersecurity Event Recovery<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>Personal Device Recovery</li>
             <ul>
-                <li><a href="https://consumer.ftc.gov/articles/how-recognize-remove-avoid-malware">What to do if your own computer or phone is infected</a></li>
-                <li>Hit by ransomware? Check <a href="https://www.nomoreransom.org/">No More Ransom</a> for free decryption tools</li>
+                <li><a href="https://consumer.ftc.gov/articles/how-recognize-remove-avoid-malware" target="_blank" rel="noopener noreferrer">What to do if your own computer or phone is infected<span class="sr-only">, opens in a new tab</span></a></li>
+                <li>Hit by ransomware? Check <a href="https://www.nomoreransom.org/" target="_blank" rel="noopener noreferrer">No More Ransom<span class="sr-only">, opens in a new tab</span></a> for free decryption tools</li>
                 <li>Back up personal files regularly (3-2-1 rule)</li>
                 <li>When to factory reset</li>
                 <li>Check your accounts for unauthorized access afterwards</li>
@@ -269,8 +272,9 @@
         <li>Lessons Learned</li>
             <ul>
                 <li>How did they get in, and how do we stop it next time?</li>
-                <li><a href="https://sre.google/sre-book/postmortem-culture/">Blameless reviews: focus on fixing the process</a></li>
+                <li><a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener noreferrer">Blameless reviews: focus on fixing the process<span class="sr-only">, opens in a new tab</span></a></li>
                 <li>Update the plan and the training</li>
+                <li>Real example: Change Healthcare (2024). Quoted directly from the CEO's <a href="https://www.finance.senate.gov/imo/media/doc/0501_witty_testimony.pdf#page=3" target="_blank" rel="noopener noreferrer">written testimony to the Senate Finance Committee (page 3)<span class="sr-only">, opens in a new tab</span></a>: "On February 12, criminals used compromised credentials to remotely access a Change Healthcare Citrix portal, an application used to enable remote access to desktops. The portal did not have multi-factor authentication."</li>
             </ul>
     </ul>   
 <!--Discussions and activities for the topic-->
@@ -285,6 +289,10 @@
         <li>Activity: use the <a href="/AdvInfoSec/Examples/RecoveryChecklists.html#industry">example industry checklist</a> to work through Scenario 1. Which steps can the company do right away? What would you add to the checklist?</li>
         <li>Activity: start from the <a href="/AdvInfoSec/Examples/RecoveryChecklists.html#personal">example personal checklist</a> and make your own version for your devices and accounts. Where are your backups? Which account would you secure first?</li>
         <li>Discussion: should a company ever pay a ransom? Does your answer change if it's a hospital and patient care is affected?</li>
+            <ul>
+                <li>Quoted directly from the <a href="https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams/ransomware" target="_blank" rel="noopener noreferrer">FBI's ransomware page<span class="sr-only">, opens in a new tab</span></a>: "The FBI does not support paying a ransom in response to a ransomware attack. Paying a ransom doesn’t guarantee you or your organization will get any data back. It also encourages perpetrators to target more victims and offers an incentive for others to get involved in this type of illegal activity."</li>
+                <li>Change Healthcare, which processes health insurance claims, paid. Quoted directly from the CEO's <a href="https://www.finance.senate.gov/imo/media/doc/0501_witty_testimony.pdf#page=3" target="_blank" rel="noopener noreferrer">Senate testimony (page 3)<span class="sr-only">, opens in a new tab</span></a>: "As chief executive officer, the decision to pay a ransom was mine. This was one of the hardest decisions I’ve ever had to make. And I wouldn’t wish it on anyone."</li>
+            </ul>
     </ul>
 </p>
 
@@ -307,15 +315,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -335,6 +343,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

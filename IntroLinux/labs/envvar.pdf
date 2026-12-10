@@ -98500,8 +98500,8 @@ endobj
 <<
 /Producer (pdfTeX-1.40.22)
 /Author(\376\377\000A\000d\000r\000i\000a\000n\000n\000a\000\040\000H\000o\000l\000d\000e\000n\000-\000G\000o\000u\000v\000e\000i\000a)/Title(\376\377\000E\000d\000i\000t\000o\000r\000\040\000\050\000v\000i\000\051)/Subject(\376\377\000I\000n\000t\000r\000o\000d\000u\000c\000t\000i\000o\000n\000\040\000t\000o\000\040\000L\000i\000n\000u\000x\000\040\000-\000\040\000L\000a\000b\000\040\000A\000s\000s\000i\000g\000n\000m\000e\000n\000t)/Creator(LaTeX with hyperref)/Keywords(\376\377\000l\000a\000b\000\040\000a\000s\000s\000i\000g\000n\000m\000e\000n\000t\000,\000\040\000E\000d\000i\000t\000o\000r\000\040\000\050\000v\000i\000\051)
-/CreationDate (D:20261208181151-05'00')
-/ModDate (D:20261208181151-05'00')
+/CreationDate (D:20261210162826-05'00')
+/ModDate (D:20261210162826-05'00')
 /Trapped /False
 /PTEX.Fullbanner (This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) kpathsea version 6.3.4/dev)
 >>
@@ -98511,13 +98511,13 @@ endobj
 /Type /ObjStm
 /N 85
 /First 762
-/Length 14834     
+/Length 14877     
 >>
 stream
 121 0 44 77 126 271 127 377 125 483 128 589 130 690 131 798 129 908 133 992
-132 1100 136 1176 137 1282 139 1386 143 1498 145 1611 147 1885 99 1998 142 2118 150 2224
-151 2280 152 2336 153 2392 154 2448 155 2504 156 2560 157 2616 158 2672 148 2727 144 2853
-138 2953 135 3061 161 3182 165 3427 166 3567 162 3707 170 3830 171 3970 167 4110 160 4197
+132 1100 136 1176 137 1282 139 1386 143 1660 145 1773 147 2023 99 2136 142 2256 150 2362
+151 2418 152 2474 153 2530 154 2586 155 2642 156 2698 157 2754 158 2810 148 2865 144 2991
+138 3091 135 3199 161 3320 165 3427 166 3567 162 3707 170 3830 171 3970 167 4110 160 4197
 5 4308 172 4455 1 4816 140 4956 173 5121 164 5389 169 5585 179 5800 180 6015 176 6230
 177 6287 178 6344 174 6401 183 6527 185 6929 186 7323 187 7799 189 8431 190 8449 191 9062
 193 9546 195 9767 197 10060 199 10480 201 10726 203 11011 205 11363 184 11586 188 11656 62 11716
@@ -98550,11 +98550,11 @@ stream
 % 137 0 obj
 <</Type /StructElem /P 135 0 R /C /Normal /K [ <</Type /MCR /Pg 99 0 R /MCID 73>>] /S /P >>
 % 139 0 obj
-<</Type /StructElem /P 138 0 R /C /Normal /K [ <</Type /MCR /Pg 140 0 R /MCID 74>>] /S /Figure   >>
+<</Type /StructElem /P 138 0 R /C /Normal /K [ <</Type /MCR /Pg 140 0 R /MCID 74>>] /S /Figure   /Alt(Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2)>>
 % 143 0 obj
 <</Type /StructElem /P 138 0 R /C /Normal /K [ <</Type /MCR /Pg 140 0 R /MCID 75>>] /S /Caption   >>
 % 145 0 obj
-<</Type /StructElem /P 144 0 R /C /Normal /K [ <</Type /MCR /Pg 140 0 R /MCID 76>>] /S /Figure   /Alt(Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2)>>
+<</Type /StructElem /P 144 0 R /C /Normal /K [ <</Type /MCR /Pg 140 0 R /MCID 76>>] /S /Figure   /Alt(Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM)>>
 % 147 0 obj
 <</Type /StructElem /P 144 0 R /C /Normal /K [ <</Type /MCR /Pg 140 0 R /MCID 77>>] /S /Caption   >>
 % 99 0 obj
@@ -98618,7 +98618,7 @@ stream
 % 135 0 obj
 <</Type /StructElem /P 5 0 R /T (Example Screenshots)/C /Normal  /K [ 136 0 R 137 0 R 138 0 R] /S /Section>>
 % 161 0 obj
-<</Type /StructElem /P 160 0 R /C /Normal /K [ <</Type /MCR /Pg 140 0 R /MCID 79>>] /S /H   /Alt(Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM)>>
+<</Type /StructElem /P 160 0 R /C /Normal /K [ <</Type /MCR /Pg 140 0 R /MCID 79>>] /S /H   >>
 % 165 0 obj
 <</Type /StructElem /P 162 0 R /C /Normal /K [<</Type /MCR /Pg 140 0 R /MCID 82>> <</Type /OBJR /Obj 164 0 R>>] /S /Reference>>
 % 166 0 obj
@@ -98950,7 +98950,7 @@ stream
 /Type /Catalog
 /Pages 69 0 R
 /Names 219 0 R
-/PageMode/UseOutlines/Lang(en-US)/StructTreeRoot 1 0 R/MarkInfo <</Marked true /LetterspaceFlags 0>>
+/PageMode/UseOutlines/ViewerPreferences<</DisplayDocTitle true>>/Lang(en-US)/StructTreeRoot 1 0 R/MarkInfo <</Marked true /LetterspaceFlags 0>>
 /OpenAction 2 0 R
 >>
 
@@ -98964,16 +98964,16 @@ endobj
 /W [1 3 1]
 /Root 220 0 R
 /Info 221 0 R
-/ID [<7C45802697D20A8037E46E25E520B0ED> <7C45802697D20A8037E46E25E520B0ED>]
+/ID [<1EAF162077FA0E94F5B327F1F56A5F4D> <1EAF162077FA0E94F5B327F1F56A5F4D>]
 /Length 1115      
 >>
 stream
    ˇ  |*    6	   )  |(                    *      
   	           +ˇ  +        "                        !      /ˇ  |  #  (   3ˇ  ,  $  %   Mˇ  -  &  '  4  3     .  /  |H  |G  |E  0  |F  |J  1  |K  2  |L  M  7  5  6  <  8  ;   bˇ  N  9  :  ?  =  >  B  @  A  E  C  D  H  F  G  K  I  J  \  L   {ˇ  |  [ è   O  P  Q  R  |I  S  T  U  V  W  X  Y  Z  _  ]  ^  b  `  a  |   c   Üˇ7¨Ü   |  |  |  |  |  |  |  |
   |	   £ˇ  |  |  |  |  |  |+ vù   |  |  |  |/æ   |  | `›   |  |  |  |  |  |  |  |  |z°   |'  |   |#   ®ˇ  |-  |!  |"  |&   ∂ˇ  |.  |$  |%  |)  |,  |4'   |1  |2  |3  |/  |0*k     ˇ  |5  |C  |6  |7  |8  |D  |9  |:  |;6E
-   |<6cÑ   |=6öC   |>6È    |?7,   |@79A   |A7_Â   |B7xö 7Äb 7á_ 7éW 7ïO 7úd 7¢ß   |M  |N  |O  |P  |Q  |R  |S  |T7© 7Ê” 
+   |<6cÑ   |=6öC   |>6È    |?7,   |@79A   |A7_Â   |B7xö 7Äb 7á_ 7éW 7ïO 7úd 7¢ß   |M  |N  |O  |P  |Q  |R  |S  |T7© 7Ê˛ 
 endstream
 endobj
 startxref
-3663571
+3663614
 %%EOF

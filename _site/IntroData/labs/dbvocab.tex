@@ -4,11 +4,13 @@
 \usepackage{hyperref}
 \usepackage{xurl}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
 
 \hypersetup{
+    pdfdisplaydoctitle=true,
     colorlinks=false,
     pdfborder={0 0 0},
     pdftitle={Database Vocabulary, Keys and Normalization Lab},
@@ -16,7 +18,6 @@
     pdfsubject={Introduction to Data - Lab Assignment},
     pdflang={en-US},
     pdfkeywords={database design, primary keys, foreign keys, normalization, ERD}
-
 }
 
 % Configure PDF bookmarks for navigation
@@ -27,7 +28,6 @@
 
 % Configure list spacing for better accessibility
 \setlist{nosep}
-
 
 
 \title{Database Vocabulary, Keys and Normalization}
@@ -57,58 +57,141 @@
 \section*{Accessibility Notice}
 This document is also available in HTML format at:
 
-Link: \href{https://aholdengouveia.name/IntroData/labs/dbvocab.html}{\textbf{https://aholdengouveia.name/IntroData/labs/dbvocab.html}}
+Link: \href{https://aholdengouveia.name/IntroData/labs/dbvocab.html}{\textbf{\nolinkurl{https://aholdengouveia.name/IntroData/labs/dbvocab.html}}}
 
 The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.
 
-\section*{Objectives:}
+\section*{Learning Outcomes}
+By the end of this lab, you will be able to:
 \begin{itemize}
-    \item The objective of this lab is to introduce students to the fundamental concepts of database keys, vocabulary, and normalization without involving programming or mathematical operations. Students will gain a basic understanding of these concepts through hands-on exploration and practical examples.
+    \item Diagram a database table, and plan how to split data into related tables using normalization
+    \item Choose primary and foreign keys for your tables, and justify your choices
+    \item Create an Entity Relationship Diagram (ERD), and compare it with the one your database draws
+    \item Build related tables in a database, and test the relationships between them
 \end{itemize}
 
-References, a video, a PowerPoint and some notes are available at my website Link: \href{https://www.aholdengouveia.name/IntroData/databasekeysandvocab.html}{\textbf{https://www.aholdengouveia.name/IntroData/databasekeysandvocab.html}}
+\section*{Lab Instructions}
+You'll do this lab in two places:
+\begin{itemize}
+    \item \textbf{Part 1, planning:} on paper, or in any drawing program.
+    \item \textbf{Part 2, building:} my Database Explorer, the same website you used last week. Open it here:
+    Link: \href{https://www.aholdengouveia.name/IntroData/labs/database-explorer.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/database-explorer.html}}}
+\end{itemize}
+In Part 2 you'll use the database you made in the Intro to Databases lab. To open it, select the \textbf{1. Start} button in the Database Explorer, then under Or open a database you saved before, select Choose File, and pick your .sqlite file. If you need to switch away from your original data for any reason, check in with me before you do so.
 
+My examples are based on my book data, 100bestbooks.csv, linked under Resources.
 
-\section*{Complete the following}
+\textbf{Remember to save.} Select \textbf{Save database} at the top of the Database Explorer before you start Part 2, so you have a copy to go back to if something goes wrong, and again when you're done.
 
+\subsection*{Screenshots}
+This lab asks for 5 screenshots. Each screenshot should have your name, term, and year.  One of the easiest ways to do that is make a text document with your name and term/year on your computer and save it to use all term. Any screenshots that don't include this information won't be counted.
 
-\subsection*{Using the data you have collected and started working with}
+\begin{figure}[H]
+    \alt{Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR}
+    \centerline{\includegraphics[scale=.2]{ExampleScreenshot.png}}
+    \caption{This is an image of what each of your screenshots should look like}
+    \end{figure}
 
-If you need to switch away from your original data for any reason, please check in with me before you do so. 
-
-My examples will be based on the book data I collected previously, 100bestbooks.csv if you have trouble adding your data, make sure to check how many characters are allowed in each field, it's likely the default will be a text[varchar] and only allow 100 characters, but you can change that to whatever you need. 
-
-
-    \begin{itemize}
-        \item Create a table that has the labels for all your data. You can create this graphic using any program you want. Here is an example of what this should look like based on my book data: 
-        
-        \begin{figure}[h!]
+\subsection*{Part 1: Plan your database}
+Do this part on paper or in any drawing program first. Planning before you build is how database designers work.
+    \begin{enumerate}
+        \item Create a diagram of the table that holds all your data right now. Your diagram should show the table name and every column name. Do not include any of your actual records. This diagram shows how your data is organized, not the data itself. You can use the Structure tab in the Database Explorer to help. Here is an example based on my book data:
+        \begin{figure}[H]
+            \alt{Database table diagram showing a single table structure for 100 best books data with column headers and field definitions from the original CSV file}
             \centerline{\includegraphics[scale=.3]{Table1Example1_100bestbooks.png}}
             \caption{This is an image of my single table from the original CSV.}
-            \alt{Database table diagram showing a single table structure for 100 best books data with column headers and field definitions from the original CSV file}
             \end{figure}
-
-        \item Identify some potential ways you could separate out your data in into other tables, and list at least 3 options including an explanation of why you think those might be good choices. For example with my books data you could have a table for authors, genres, Book format, publishers, or awards.
-        \item Identify potential keys for the different tables, for example with my sample data about books I could use things such as "Book ID" for the Books table and "Author ID" for the Authors table.  Submit a list of possible keys for your different tables along with some pros and cons for each option.
-        \item Determine which key(s) should be designated as primary keys and foreign keys based on their uniqueness and relationship with other tables. Make sure to explain why you've chosen what you have, but keep in mind the rules for primary key and foreign key.
-        \item Create an Entity Relationship Diagram (ERD) for your database keeping in mind all of the the above constraints.  You need to have at least 3 tables, an identified and labeled Primary key for each table, and each table must have a foreign key labeled as well with the relationship noted.You may use free online ERD makers or something else.  It's more important to have the relationships modeled clearly and labeled well then it is to use the standard shapes and lines. An example of what this would look like for my books data is here:
-        
-        \begin{figure}[h!]
+        \item Normalization
+        \begin{enumerate}
+            \item Does any column have more than one value in a single field, such as a list of genres? That breaks first normal form. How would you fix it? If none of your columns do, explain how you know.
+            \item Which columns have the same values repeated many times? How would putting those values in their own table help keep your data accurate? Think about the Tolkien example from this week's notes.
+        \end{enumerate}
+        \item Plan your tables. List at least 3 tables you could split your data into. For each one, give:
+        \begin{enumerate}
+            \item The table name, and the columns it would hold
+            \item Its primary key
+            \item The foreign key that would link it to your main table
+            \item Why it's a good choice
+        \end{enumerate}
+        For example, with my book data: a Publishers table, holding \nolinkurl{publisher_name}, with \nolinkurl{publisher_id} as its primary key. My Books table would get a \nolinkurl{publisher_id} foreign key that points to it. It's a good choice because the same publishers show up for many books, and this way each publisher's name is typed only once.
+        \item Create an Entity Relationship Diagram (ERD) for your database, keeping in mind all of the above. Your ERD must have:
+        \begin{enumerate}
+            \item At least 3 tables
+            \item An identified and labeled primary key for each table
+            \item A labeled foreign key in each table, with the relationship noted
+        \end{enumerate}
+        You may use any drawing program or a free online ERD maker. It's more important to have the relationships modeled clearly and labeled well than it is to use the standard shapes and lines. An example of what this would look like for my books data is here:
+        \begin{figure}[H]
+            \alt{Entity relationship diagram showing three normalized database tables with primary and foreign key relationships for the books database schema}
             \centerline{\includegraphics[scale=.3]{TableMapOption3.png}}
             \caption{This is an image of my 3 tables after choosing how I want to start normalizing my data and planning my database.}
-            \alt{Entity relationship diagram showing three normalized database tables with primary and foreign key relationships for the books database schema}
             \end{figure}
+    \end{enumerate}
 
-    \end{itemize}
+\subsection*{Part 2: Build your tables}
+\textbf{Where:} the Database Explorer. Each step tells you which numbered button to use.
 
+Your CSV made one table. In this part, you'll build the other tables from your ERD, and link them together, so your database has \textbf{at least 3 tables and at least 2 links}.
+    \begin{enumerate}[start=5]
+        \item Primary key. Select the \textbf{2. Structure} button.
+        \begin{enumerate}
+            \item \textbf{Screenshot 1:} your main table, showing its primary key.
+            \item Explain why your primary key is unique.
+        \end{enumerate}
+        \item Add at least 2 new tables from your ERD. Select the \textbf{4. Relationships} button, and scroll down to \textbf{Add more tables}. There are two ways, and you can use either or both:
+        \begin{itemize}
+            \item \textbf{Make a new table from a column that repeats.} Pick a column from your main table, type a name for the new table, and select Check this column. Read what the tool tells you about it. If it's a good fit, select Make the new table. The tool moves the values into the new table, and links the tables for you.
+            \item \textbf{Make a new empty table.} Type a table name, add its columns, and select Create table. Then select the \textbf{3. Records} button, choose your new table, and add its records with Add a new record. Finally, link it to your main table, as in question 7.
+        \end{itemize}
+        \begin{enumerate}
+            \item Which tables did you add, and which way did you use for each?
+            \item If you used Check this column, what did the tool say about your column? Did you agree?
+            \item Select the \textbf{3. Records} button, and choose one of your new tables. What's in it? How is it different from the column it came from in your main table?
+        \end{enumerate}
+        \item Link your tables. You need at least 2 links. Tables made from a column that repeats are linked for you. For any other table, on the \textbf{4. Relationships} button, select the foreign key column in the diagram (it turns yellow), then the primary key it should point to (possible keys turn green). You can also use the form under \textbf{Link two tables}.
+        \begin{enumerate}
+            \item List your links, for example: \nolinkurl{books.publisher_id} points to \nolinkurl{publishers.publisher_id}.
+            \item If the tool refused a link, what did it say, and how did you fix it?
+        \end{enumerate}
+        \item Your diagram. On the \textbf{4. Relationships} button, drag the tables in Your diagram so they're laid out like your ERD.
+        \begin{enumerate}
+            \item \textbf{Screenshot 2:} your diagram, showing at least 3 tables and the links between them.
+            \item Compare the diagram with the ERD you drew in question 4. What's the same? What's different?
+            \item Now that you've built it, is there anything you'd change about your ERD? Why?
+        \end{enumerate}
+        \item Test a relationship. Select the \textbf{3. Records} button.
+        \begin{enumerate}
+            \item Choose your main table. Change a foreign key in one of its records to a value that doesn't exist in the other table, and select Save changes. \textbf{Screenshot 3:} the message you get. Explain in your own words why the database stopped you.
+            \item Choose one of your new tables. Go to a record that other records point to, and select Delete this record. \textbf{Screenshot 4:} the message you get. Why is it a good thing that the database stopped you?
+            \item What would have happened if you made both of these changes in a spreadsheet?
+        \end{enumerate}
+        \item The SQL behind it. Scroll to the box called The SQL behind it, near the bottom of the Database Explorer, and find a line that starts with FOREIGN KEY. \textbf{Screenshot 5:} that part of the SQL. Explain in your own words what you think it tells the database to do.
+    \end{enumerate}
+When you're done, select \textbf{Save database} at the top of the Database Explorer, and keep the .sqlite file.
 
+\subsection*{Optional: see it in a professional tool}
+In the Database Explorer, on the 4. Relationships button, scroll to the bottom and open Optional: see your tables in ChartDB. Copy your tables, and paste them into ChartDB, a free diagram tool database professionals use. In ChartDB, start a new diagram, and when it asks What is your Database?, choose \textbf{SQLite}, not Generic, or you'll get an error. Then select \textbf{SQL Script}, paste your tables, and select Import. How does its diagram compare with the Database Explorer's, and with your ERD?
 
 \section*{Deliverables}
 \begin{enumerate}
-    \item A text document that contains the answers to all the above questions 
-    \item Your data in saved as a database, not a spreadsheet. 
-    \item Image of your original labeled table from question 1
-    \item Image of your Entity Relationship Diagram (ERD) from question 5
+    \item One document with your answers to all the questions, labeled with their question numbers
+    \item An image of your single table diagram from question 1
+    \item An image of your Entity Relationship Diagram (ERD) from question 4
+    \item Your 5 screenshots, clearly labeled (Screenshot 1 to Screenshot 5)
+    \item Your updated database as a .sqlite file, from Save database in the Database Explorer, with at least 3 tables and 2 links
 \end{enumerate}
+
+\section*{Resources}
+References, a video, a PowerPoint and some notes are available at my website
+Link: \href{https://www.aholdengouveia.name/IntroData/databasekeysandvocab.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/databasekeysandvocab.html}}}
+
+My Database Explorer, for this lab
+Link: \href{https://www.aholdengouveia.name/IntroData/labs/database-explorer.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/database-explorer.html}}}
+
+My book data, which my examples are based on
+Link: \href{https://www.aholdengouveia.name/IntroData/labs/100bestbooks.csv}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/100bestbooks.csv}}}
+
+ChartDB, a free database diagram tool, for the optional part
+Link: \href{https://app.chartdb.io/}{\textbf{\nolinkurl{https://app.chartdb.io/}}}
 
 \end{document}

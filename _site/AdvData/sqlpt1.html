@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -164,7 +169,7 @@
                     <li><a href="/AdvData/BigData.html">Big Data</a></li> 
                     <li><a href="/AdvData/SQLscaling.html">SQL Scaling</a></li> 
                     <li><a href="/AdvData/NoSQLscaling.html">NoSQL Scaling</a></li> 
-                    <li><a href="/AdvData/Datavis.html">Data Visualizations</a></li> 
+                    <li><a href="/AdvData/Datavis.html">Data Visualization</a></li> 
                     <li><a href="/AdvData/Reporting.html">Reporting</a></li>  
                     <li><a href="/AdvData/Resources.html">Resources</a></li>  
                 </ul>
@@ -177,11 +182,10 @@
 <h1>SQL Review</h1>
 <p>Learning outcomes:
     <ul>
-        <li>Describe the use of SQL in a database</li>
-        <li>List some advantages of using query languages like SQL</li>
-        <li>Describe the parts of a basic SQL query such as :
-            Select Title from books where PublishingDate = 2001;</li>
+        <li>Describe the use of SQL in a database, and the advantages of query languages like SQL</li>
+        <li>Describe the parts of a basic SQL query such as: Select Title from books where PublishingDate = 2001;</li>
         <li>Demonstrate using SQL with multiple filters and/or functions</li>
+        <li>Write documented SQL queries that answer business questions about a data set</li>
     </ul>
 </p>
 
@@ -192,21 +196,21 @@
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/AdvData/CIS 210 Week 2 SQL pt1.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/AdvData/CIS 210 Week 2 SQL pt1.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
     <ul>
-        <li>What is <a href="https://www.ibm.com/docs/en/informix-servers/14.10?topic=language-standard-sql">SQL</a></li>
+        <li>What is <a href="https://www.ibm.com/docs/en/informix-servers/14.10?topic=language-standard-sql" target="_blank" rel="noopener noreferrer">SQL<span class="sr-only">, opens in a new tab</span></a></li>
             <ul>
                 <li>SQL or Structured Query Language is how we can interact with our database</li>
                 <li>SQL can be used to view, organize and manage the data</li>
-                <li>SQL commands or queries are done on the command prompt and look similar to command line commands</li>
+                <li>SQL commands or queries can be typed at a command prompt or in a tool like <a href="https://www.sandboxsql.com/" target="_blank" rel="noopener noreferrer">SandboxSQL<span class="sr-only">, opens in a new tab</span></a>, and look similar to command line commands</li>
                 <li>SQL is relatively human readable once you're used to the syntax</li>
                 <li>Scripts can be written to automate things and make queries more efficient to use</li>
-                <li><a href="https://selectstarsql.com/">Select Star SQL: Interactive textbook to learn SQL</a></li>
+                <li><a href="https://selectstarsql.com/" target="_blank" rel="noopener noreferrer">Select Star SQL: Interactive textbook to learn SQL<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
-            <li><a href="https://web.archive.org/web/20240118203009/https://www.geeksforgeeks.org/sql-vs-mysql/">SQL and mySQL</a></li>
+            <li><a href="https://web.archive.org/web/20240118203009/https://www.geeksforgeeks.org/sql-vs-mysql/" target="_blank" rel="noopener noreferrer">SQL and mySQL<span class="sr-only">, opens in a new tab</span></a></li>
             <ul>
                 <li>SQL or Structured Query Language is how you interact with a relational database</li>
                 <li>SQL is the language</li>
@@ -221,73 +225,75 @@
                 <li>It's close enough to programming a lot of developers are very comfortable learning it quickly</li>
                 <li>Because it's popular a lot of people learn and use it, therefore making it more popular</li>
                 <li>SQL is relatively dependable and has been in use so long a lot of people have done a lot of testing on it</li>
-                <li>Once it's setup correctly a company is unlikely to move away into a new technology</li>
-                <li>Because SQL is relatively human readable a lot of people use it in companies including marketing, QA and sales,some larger companies will even offer free courses for people to learn it</li>
+                <li>Once it's set up correctly a company is unlikely to move away into a new technology</li>
+                <li>Because SQL is relatively human readable a lot of people use it in companies including marketing, QA and sales, some larger companies will even offer free courses for people to learn it</li>
             </ul>
             <li>SQL the brand</li>
             <ul>
                 <li>SQL was standardized in the 80s, but there are different dialects depending on what database you're using </li>
-                <li>SQL server is proprietary and owned by MS, Dialects including PostgreSQL and SQLite</li>
-                <li>For example PostgreSQL is open source and for Object oriented databases (we've been talking about relational), and can also suppose JSON data types</li>
+                <li>SQL Server (Microsoft, paid), PostgreSQL (free, open source), MySQL and SQLite each have their own dialect</li>
+                <li>For example, PostgreSQL is object-relational, and can also support JSON data types. Quoted directly from <a href="https://www.postgresql.org/about/" target="_blank" rel="noopener noreferrer">postgresql.org<span class="sr-only">, opens in a new tab</span></a>: "PostgreSQL is a powerful, open source object-relational database system that uses and extends the SQL language combined with many features that safely store and scale the most complicated data workloads."</li>
             </ul>
         <li>Breakdown of a basic query</li>
             <ul>
                 <li>For right now we're just using basic SQL standard</li>
                 <li>Each table in our database will have fields, each record will have a row and column. We need to know what we want to look at to form our query properly</li>
                 <li>Each SQL query is going to start and include commands such as SELECT, UPDATE, INSERT and DELETE</li>
-                <li>You want to figure out what you want first, and then try and translate it into a query. For example if you want to look at all customers in your database you might say "SELECT * FROM Customers;"</li>
+                <li>You want to figure out what you want first, and then try and translate it into a query. For example if you want to look at all the books in the example book data you might say <code>SELECT * FROM books;</code></li>
                     <ul>
                         <li>SELECT is saying what you want</li>
                         <li>The * indicates you want everything</li>
                         <li>FROM is where you're getting the info</li>
-                        <li>Customers is the table we're pulling from</li>
+                        <li>books is the table we're pulling from</li>
                     </ul>
-                <li><a href="https://www.w3schools.com/sql/default.asp">SQL Tutorial from W3Schools</a></li>    
+                <li><a href="https://www.w3schools.com/sql/default.asp" target="_blank" rel="noopener noreferrer">SQL Tutorial from W3Schools<span class="sr-only">, opens in a new tab</span></a></li>    
             </ul>
             <li>SQL ascending and descending</li> 
             <ul>
                 <li>We can also easily organize our data</li>
                 <li>Asking the database to give results in any order or organizational pattern we want without changing the data can give us the ability to play with the data in more ways</li>
                 <li>SQL has the options of Ascending or Descending</li>
-                <li>These are denoted by ASC and DESC functions, These are used by saying ORDER BY</li>
-                <li>In SQL this might look like <pre>SELECT * FROM books_table ORDER BY cost desc;</pre></li>
-                <li><a href="https://web.archive.org/web/20231210163900/https://learnsql.com/cookbook/how-to-sort-in-sql/">How to Sort in SQL</a></li>
+                <li>These are denoted by ASC and DESC keywords, These are used by saying ORDER BY</li>
+                <li>In SQL this might look like <pre class="code-block">SELECT title, rating FROM books ORDER BY rating DESC;</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase.sqlite" target="_blank" rel="noopener noreferrer">BooksDatabase.sqlite<span class="sr-only">, opens in a new tab</span></a>)</em> In the example book data, Harry Potter and the Deathly Hallows (4.62) comes out on top</li>
+                <li><a href="https://web.archive.org/web/20231210163900/https://learnsql.com/cookbook/how-to-sort-in-sql/" target="_blank" rel="noopener noreferrer">How to Sort in SQL<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
             <li>SQL filters</li> 
             <ul>
                 <li>We can also use filters or groupings to get data out of the database</li>
-                <li>FILTER can show particular pieces of data</li>
-                <li><a href="https://docs.data.world/documentation/sql/concepts/intermediate/GROUP_BY.html">An introduction to the GROUP BY clause and FILTER modifier</a> with samples to try right in your browser</li>
-                <li>One example of filtering data is using the following symbols: = != &lt &gt </li>
-                <li>For example you could see all books that cost less than $10, or more then $5 or cost equal to $9.99</li>
+                <li>WHERE filters which rows you get back</li>
+                <li>FILTER is a more advanced add-on for counts and totals: <a href="https://docs.data.world/documentation/sql/concepts/intermediate/GROUP_BY.html" target="_blank" rel="noopener noreferrer">An introduction to the GROUP BY clause and FILTER modifier<span class="sr-only">, opens in a new tab</span></a> with samples to try right in your browser</li>
+                <li>One example of filtering data is using the following symbols: <code>=</code> <code>!=</code> <code>&lt;</code> <code>&gt;</code></li>
+                <li>Not equal can be written two ways. Quoted directly from the <a href="https://www.sqlite.org/lang_expr.html" target="_blank" rel="noopener noreferrer">SQLite documentation<span class="sr-only">, opens in a new tab</span></a>: "The not-equal operator can be either != or &lt;&gt; ."</li>
+                <li>For example you could see all Fantasy books, all books that aren't Fantasy, or all books rated over 4.4</li>
                 <li>An example of how this might look in a SQL command would be :
-                <pre>SELECT * FROM books_table WHERE price &lt 10;</pre> 
-                 <pre>SELECT * FROM books_table WHERE price = 9.99;</pre>
+                <pre class="code-block">SELECT * FROM books WHERE genre = 'Fantasy';</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase.sqlite" target="_blank" rel="noopener noreferrer">BooksDatabase.sqlite<span class="sr-only">, opens in a new tab</span></a>)</em>
+                 <pre class="code-block">SELECT * FROM books WHERE rating &gt; 4.4;</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase.sqlite" target="_blank" rel="noopener noreferrer">BooksDatabase.sqlite<span class="sr-only">, opens in a new tab</span></a>)</em>
                 </li>
             </ul>
             <li>Adding in multiple options</li> 
             <ul>
                 <li>We can also use AND condition and the OR condition to get multiple options selected</li>
-                <li><a href="https://web.archive.org/web/20231110091106/https://www.techonthenet.com/sql/and_or.php">AND condition and the OR condition explained with examples</a></li>
-                <li>For example, if you wanted to look at books that cost less than $10 AND were published in the last 10 years</li>
+                <li><a href="https://web.archive.org/web/20231110091106/https://www.techonthenet.com/sql/and_or.php" target="_blank" rel="noopener noreferrer">AND condition and the OR condition explained with examples<span class="sr-only">, opens in a new tab</span></a></li>
+                <li>For example, if you wanted to look at books that are Fantasy AND rated over 4.4</li>
                 <li>An example of how this might look in a SQL command would be 
-                    <pre>SELECT * FROM books_table WHERE price &lt 10 AND publish_date &gt 2015;</pre>
+                    <pre class="code-block">SELECT * FROM books WHERE genre = 'Fantasy' AND rating &gt; 4.4;</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase.sqlite" target="_blank" rel="noopener noreferrer">BooksDatabase.sqlite<span class="sr-only">, opens in a new tab</span></a>)</em> In the example book data this gives 6 books
                 </li>
             </ul>
         <li>SQL distinct</li> 
             <ul>
                 <li>We could also look for items that are unique, or distinct using SQL</li>
                 <li> This would allow us to look at data without duplication</li>
-                <li><a href="https://web.archive.org/web/20231021161427/https://www.sqlshack.com/common-use-cases-of-sql-select-distinct/">Common use cases of SQL SELECT Distinct</a></li>
+                <li><a href="https://web.archive.org/web/20231021161427/https://www.sqlshack.com/common-use-cases-of-sql-select-distinct/" target="_blank" rel="noopener noreferrer">Common use cases of SQL SELECT Distinct<span class="sr-only">, opens in a new tab</span></a></li>
                 <li>Example 1: If we wanted to make sure we have unique library patrons, we could look for addresses to make sure we are only seeing unique addresses and no duplicates</li>
                 <li>Example 2: Looking at books we might want to make sure we are looking at a distinct or unique catalog of books, without duplication so we can take accurate inventory of what we might be missing</li>
+                <li>Example 3: <code>SELECT DISTINCT genre FROM books;</code> lists each genre once. The example book data has 10</li>
             </ul>
             <li>Other functions with SQL</li> 
             <ul>
                 <li>SQL has a number of other functions that are helpful as well</li>
                 <li>CAUTION:  The type of SQL you're using affects what functions there are and how they are labelled</li>
                 <li>Some functions are there in all the common dialects of SQL and look the same</li>
-                <li><a href="https://en.wikibooks.org/wiki/SQL_Dialects_Reference">Here</a> are some examples of what functions look like by dialect</li>
+                <li><a href="https://en.wikibooks.org/wiki/SQL_Dialects_Reference" target="_blank" rel="noopener noreferrer">Here<span class="sr-only">, opens in a new tab</span></a> are some examples of what functions look like by dialect</li>
                 <li>For example, if you wanted to find Natural logarithm of x</li>
                     <ul>
                         <li>Standard SQL says it's LN(x)</li>
@@ -297,40 +303,70 @@
             </ul>
             <li>How SQL queries are processed</li> 
             <ul>
-                <li>FROM/JOIN --&gt  WHERE --&gt GROUP BY --&gt HAVING --&gt SELECT --&gt ORDER BY --&gt LIMIT</li>
-                <li><a href="https://twitter.com/maybeshalinii/status/1728363137903267905">Tweet about this with visual</a></li>
+                <li>FROM/JOIN --&gt; WHERE --&gt; GROUP BY --&gt; HAVING --&gt; SELECT --&gt; DISTINCT --&gt; ORDER BY --&gt; LIMIT</li>
+                <li>Quoted directly from <a href="https://learn.microsoft.com/en-us/sql/t-sql/queries/select-transact-sql" target="_blank" rel="noopener noreferrer">Microsoft's SELECT documentation<span class="sr-only">, opens in a new tab</span></a>: "The following steps show the logical processing order, or binding order, for a SELECT statement."</li>
+                <li><a href="https://twitter.com/maybeshalinii/status/1728363137903267905" target="_blank" rel="noopener noreferrer">Tweet about this with visual<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
-            <li><a href="https://web.archive.org/web/20231004072344/https://www.techopedia.com/definition/5547/primary-key">Primary Keys</a></li>
+        <li>Documenting Your Queries</li>
+            <ul>
+                <li>Future you will not remember why you wrote this query. Leave notes! Comments explain a query so you, and the rest of your team, can reuse it later</li>
+                <li>Quoted directly from the <a href="https://www.sqlite.org/lang_comment.html" target="_blank" rel="noopener noreferrer">SQLite documentation<span class="sr-only">, opens in a new tab</span></a>: "SQL comments begin with two consecutive "-" characters" and "C-style comments begin with "/*" and extend up to and including the next "*/" character pair."</li>
+                <li>What to write: the business question, what the query returns, and who wrote it and when</li>
+                <li>Example, from the <a href="/AdvData/labs/SampleQueryDocumentation.txt" target="_blank" rel="noopener noreferrer">sample query documentation<span class="sr-only">, opens in a new tab</span></a>:
+<pre class="code-block">-- Request:        Q1
+-- Business question: Which of our books have the highest ratings?
+-- Requested by:   Store manager
+-- Justification:  The manager wants to build a "Staff Picks" display,
+--                 and highly rated books are most likely to sell.
+-- Author:         Your Name
+-- Date:           2026-01-27
+-- Notes:          Shows the top 5 only, since the display has 5 spots.
+SELECT title, rating, pages
+FROM books
+WHERE rating &gt; 4.4
+ORDER BY rating DESC
+LIMIT 5;</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase.sqlite" target="_blank" rel="noopener noreferrer">BooksDatabase.sqlite<span class="sr-only">, opens in a new tab</span></a>)</em>
+                </li>
+            </ul>
+            <li><a href="https://web.archive.org/web/20231004072344/https://www.techopedia.com/definition/5547/primary-key" target="_blank" rel="noopener noreferrer">Primary Keys<span class="sr-only">, opens in a new tab</span></a></li>
             <ul>
                 <li>Identifier</li>
-                <li>Used to be Numeric only</li>
+                <li>Often a number (like an ID that counts up), but can be text or a combination of columns</li>
                 <li>Unique</li>
                 <li>NOT data (i.e not social security numbers)</li>
-                <li>Microsoft refers to primary keys as ID</li>
+                <li>Microsoft Access names its automatic primary key ID. Quoted directly from <a href="https://support.microsoft.com/en-us/access/add-or-change-a-table-s-primary-key-in-access" target="_blank" rel="noopener noreferrer">Microsoft's Access help<span class="sr-only">, opens in a new tab</span></a>: "When you create a new table in Datasheet view, Access automatically creates a primary key for you and assigns it a field name of "ID" and the AutoNumber data type."</li>
+                <li>Standards vs real life: quoted directly from the <a href="https://www.sqlite.org/lang_createtable.html" target="_blank" rel="noopener noreferrer">SQLite documentation<span class="sr-only">, opens in a new tab</span></a>: "According to the SQL standard, PRIMARY KEY should always imply NOT NULL. Unfortunately, due to a bug in some early versions, this is not the case in SQLite."</li>
                 <li>Modern trend has been to make Primary keys GUID or UUID instead of numeric to make parallelism easier</li>
                     <ul>
                         <li>Example of a guid: e2bd848b-3472-49ab-8836-9ff21aaf8c56</li>
                             <li>Used to make sure if multiple systems are entering in data they don't use the same key</li>
                             <li>Won't create chokepoint the way incremental key generation might</li>
                             <li>Windows people might use guid, Unix people might say uuid</li>
+                            <li>Newer: UUID version 7 is sorted by time, which works better in databases. Quoted directly from <a href="https://www.rfc-editor.org/rfc/rfc9562.html" target="_blank" rel="noopener noreferrer">RFC 9562 (2024)<span class="sr-only">, opens in a new tab</span></a>: "UUIDv7 features a time-ordered value field derived from the widely implemented and well-known Unix Epoch timestamp source"</li>
                     </ul>
             </ul>
-        <li><a href="https://web.archive.org/web/20230605103131/https://www.techopedia.com/definition/7272/foreign-key">Foreign keys</a></li>
+        <li><a href="https://web.archive.org/web/20230605103131/https://www.techopedia.com/definition/7272/foreign-key" target="_blank" rel="noopener noreferrer">Foreign keys<span class="sr-only">, opens in a new tab</span></a></li>
             <ul>
-                <li>Also called functionally dependent keys</li>
-                <li>Abbreviated FD</li>
+                <li>Don't mix this up with a functional dependency (FD), which is about table design. We'll see it in the Schema week</li>
                 <li>Point to table with the data</li>
-                <li>Always point to a primary key</li>
+                <li>Usually points to a primary key, but can also point to a column marked unique</li>
                 <li>In other words is a way to link data between tables in your database</li>
-                <li>Some databases call both foreign key AND primary key the ID (<--BADBAD)</li>
+                <li>Some databases call both foreign key AND primary key the ID (&lt;--BADBAD)</li>
             </ul>
     </ul>   
 <!--Discussions and activities for the topic-->
 <p>Suggested Activities and Discussion Topics:
     <ul>
-        <li>Beginner Activity: Go to <a href="https://www.w3schools.com/sql/sql_syntax.asp">The W3 Schools and try their basic SQL syntax, make sure to go through at least a couple pages so you can see several examples</a></li>
-        <li>Intermediate Activity: Go to either the <a href="http://wwwlgis.informatik.uni-kl.de/extra/game/?lang=en">Island Adventure</a> or the <a href="https://sqlpd.com/">Crime Solving Adventure</a> sites and try some of the puzzles</li>
-        <li>Complete <a href="/AdvData/labs/week2.pdf">This PDF</a> (<a href="/AdvData/labs/week2.html">accessible HTML version</a>)</li>
+        <li>Beginner Activity: Go to <a href="https://www.w3schools.com/sql/sql_syntax.asp" target="_blank" rel="noopener noreferrer">The W3 Schools and try their basic SQL syntax, make sure to go through at least a couple pages so you can see several examples<span class="sr-only">, opens in a new tab</span></a></li>
+        <li>Intermediate Activity: Go to either the <a href="https://sql-island.informatik.uni-kl.de/" target="_blank" rel="noopener noreferrer">Island Adventure<span class="sr-only">, opens in a new tab</span></a> or the <a href="https://sqlpd.com/" target="_blank" rel="noopener noreferrer">Crime Solving Adventure<span class="sr-only">, opens in a new tab</span></a> sites and try some of the puzzles</li>
+        <li>Activity: break down this query from the example book data. For each part (SELECT, FROM, WHERE, ORDER BY, DESC, LIMIT), write what it does. Then predict how many rows you'll get back.
+<pre class="code-block">SELECT title, rating, pages
+FROM books
+WHERE rating &gt; 4.4
+ORDER BY rating DESC
+LIMIT 5;</pre> <em>(Runs on <a href="/AdvData/labs/BooksDatabase.sqlite" target="_blank" rel="noopener noreferrer">BooksDatabase.sqlite<span class="sr-only">, opens in a new tab</span></a>)</em>
+        </li>
+        <li>Complete <a href="/AdvData/labs/week2.pdf" target="_blank" rel="noopener noreferrer">This PDF<span class="sr-only">, opens in a new tab</span></a> (<a href="/AdvData/labs/week2.html">accessible HTML version</a>)</li>
 
     </ul>
 </p>
@@ -354,15 +390,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -382,6 +418,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

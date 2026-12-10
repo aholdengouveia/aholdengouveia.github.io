@@ -98308,8 +98308,8 @@ stream
 115 0 120 85 119 193 44 270 123 517 124 623 122 729 125 835 127 936 128 1044
 126 1154 130 1238 131 1346 129 1456 133 1540 49 1649 138 1754 139 1810 140 1866 141 1922
 142 1978 143 2034 144 2088 145 2144 146 2200 147 2256 148 2312 149 2368 150 2424 151 2480
-152 2536 153 2592 154 2648 155 2704 136 2760 132 2850 157 2926 158 3033 160 3138 163 3250
-165 3363 167 3637 164 3750 159 3850 156 3958 169 4079 173 4324 174 4464 170 4604 178 4727
+152 2536 153 2592 154 2648 155 2704 136 2760 132 2850 157 2926 158 3033 160 3138 163 3412
+165 3525 167 3775 164 3888 159 3988 156 4096 169 4217 173 4324 174 4464 170 4604 178 4727
 179 4867 134 5007 162 5164 172 5270 187 5479 188 5688 182 5897 183 5954 184 6011 185 6067
 186 6124 180 6181 175 6332 194 6419 196 6559 191 6699 168 6786 5 6905 197 7060 1 7421
 195 7561 198 7727 177 7995 202 8210 203 8425 193 8640 204 8826 205 9012 201 9198 199 9255
@@ -98437,11 +98437,11 @@ stream
 % 158 0 obj
 <</Type /StructElem /P 156 0 R /C /Normal /K [ <</Type /MCR /Pg 134 0 R /MCID 72>>] /S /P >>
 % 160 0 obj
-<</Type /StructElem /P 159 0 R /C /Normal /K [ <</Type /MCR /Pg 134 0 R /MCID 73>>] /S /Figure   >>
+<</Type /StructElem /P 159 0 R /C /Normal /K [ <</Type /MCR /Pg 134 0 R /MCID 73>>] /S /Figure   /Alt(Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2)>>
 % 163 0 obj
 <</Type /StructElem /P 159 0 R /C /Normal /K [ <</Type /MCR /Pg 134 0 R /MCID 74>>] /S /Caption   >>
 % 165 0 obj
-<</Type /StructElem /P 164 0 R /C /Normal /K [ <</Type /MCR /Pg 134 0 R /MCID 75>>] /S /Figure   /Alt(Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2)>>
+<</Type /StructElem /P 164 0 R /C /Normal /K [ <</Type /MCR /Pg 134 0 R /MCID 75>>] /S /Figure   /Alt(Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM)>>
 % 167 0 obj
 <</Type /StructElem /P 164 0 R /C /Normal /K [ <</Type /MCR /Pg 134 0 R /MCID 76>>] /S /Caption   >>
 % 164 0 obj
@@ -98451,7 +98451,7 @@ stream
 % 156 0 obj
 <</Type /StructElem /P 5 0 R /T (Example Screenshots)/C /Normal  /K [ 157 0 R 158 0 R 159 0 R] /S /Section>>
 % 169 0 obj
-<</Type /StructElem /P 168 0 R /C /Normal /K [ <</Type /MCR /Pg 134 0 R /MCID 77>>] /S /H   /Alt(Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM)>>
+<</Type /StructElem /P 168 0 R /C /Normal /K [ <</Type /MCR /Pg 134 0 R /MCID 77>>] /S /H   >>
 % 173 0 obj
 <</Type /StructElem /P 170 0 R /C /Normal /K [<</Type /MCR /Pg 134 0 R /MCID 80>> <</Type /OBJR /Obj 172 0 R>>] /S /Reference>>
 % 174 0 obj
@@ -98787,8 +98787,8 @@ endobj
 <<
 /Producer (pdfTeX-1.40.22)
 /Author(\376\377\000A\000d\000r\000i\000a\000n\000n\000a\000\040\000H\000o\000l\000d\000e\000n\000-\000G\000o\000u\000v\000e\000i\000a)/Title(\376\377\000F\000i\000l\000e\000\040\000C\000o\000m\000p\000r\000e\000s\000s\000i\000o\000n\000\040\000a\000n\000d\000\040\000A\000r\000c\000h\000i\000v\000e\000s\000\040\000L\000a\000b)/Subject(\376\377\000I\000n\000t\000r\000o\000d\000u\000c\000t\000i\000o\000n\000\040\000t\000o\000\040\000L\000i\000n\000u\000x\000\040\000-\000\040\000L\000a\000b\000\040\000A\000s\000s\000i\000g\000n\000m\000e\000n\000t)/Creator(LaTeX with hyperref)/Keywords(\376\377\000c\000o\000m\000p\000r\000e\000s\000s\000i\000o\000n\000,\000\040\000a\000r\000c\000h\000i\000v\000e\000s\000,\000\040\000t\000a\000r\000,\000\040\000g\000z\000i\000p)
-/CreationDate (D:20261208160933-05'00')
-/ModDate (D:20261208160933-05'00')
+/CreationDate (D:20261210162824-05'00')
+/ModDate (D:20261210162824-05'00')
 /Trapped /False
 /PTEX.Fullbanner (This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) kpathsea version 6.3.4/dev)
 >>
@@ -98798,7 +98798,7 @@ endobj
 /Type /ObjStm
 /N 9
 /First 70
-/Length 1285      
+/Length 1328      
 >>
 stream
 72 0 234 76 235 243 236 402 237 562 238 732 239 900 240 1001 241 1034
@@ -98847,7 +98847,7 @@ stream
 /Type /Catalog
 /Pages 72 0 R
 /Names 240 0 R
-/PageMode/UseOutlines/Lang(en-US)/StructTreeRoot 1 0 R/MarkInfo <</Marked true /LetterspaceFlags 0>>
+/PageMode/UseOutlines/ViewerPreferences<</DisplayDocTitle true>>/Lang(en-US)/StructTreeRoot 1 0 R/MarkInfo <</Marked true /LetterspaceFlags 0>>
 /OpenAction 2 0 R
 >>
 
@@ -98861,15 +98861,15 @@ endobj
 /W [1 3 1]
 /Root 241 0 R
 /Info 242 0 R
-/ID [<44415E48762E52D4B87EBD88377710AC> <44415E48762E52D4B87EBD88377710AC>]
+/ID [<819C2260383796C88437BAD6C6E9E6D1> <819C2260383796C88437BAD6C6E9E6D1>]
 /Length 1220      
 >>
 stream
    ÿ  vE    í   ,  vC                    -      
   	           +ÿ  .        "                        !      Kÿ  v  #  $  '  %  v  &  *  (  )  8  +  7  6     1  2  va  v`  v^  3  v_  vb  /  0  4  vc  5  é   :  9   yÿ  =  ;  <  @  >  ?  C  A  B  F  D  E  I  G  H  L  J  K  O  M  N  R  P  Q  U  S  T  X  V  W  [  Y  Z  ^  \  ]  a  _  `  v   b  c7p‡   v  v   ‡ÿ  v  v  v  v  v
-  v  v	  v  v  v  v#  v  v3   «ÿ  v" @]   v  v  v  v  v  v  v  v  v  v  v  v  v  v  v  v  v   v!  v,  v$  v%  v+  v& ri   v4  v'  v*  v("Ó   v)  vB  v-  v0   °ÿ  v5  v.  v/  v>   Àÿ  vH  v1  v2  v= e§   v8  v9  v:  v;  v<  v6  v7vm *r€   vA   Îÿ  vK  v?  vF  v@  vD  vG  vO68   vN  vI  vJ  vL  vM    ÿ  v\  vP  vQ  vR  v]  vS  vT  vU6>|   vV6\ö   vW6’2   vX6ÝÓ   vY7;   vZ7/…   v[7G3 7Nû 7Uø 7\ð 7cè 7j+ 7®Ò   é  é  é  é  é  é  é  é7ªË 7´0 
+  v  v	  v  v  v  v#  v  v3   «ÿ  v" @]   v  v  v  v  v  v  v  v  v  v  v  v  v  v  v  v  v   v!  v,  v$  v%  v+  v& ri   v4  v'  v*  v("Ó   v)  vB  v-  v0   °ÿ  v5  v.  v/  v>   Àÿ  vH  v1  v2  v= e§   v8  v9  v:  v;  v<  v6  v7vm *r€   vA   Îÿ  vK  v?  vF  v@  vD  vG  vO68   vN  vI  vJ  vL  vM    ÿ  v\  vP  vQ  vR  v]  vS  vT  vU6>|   vV6\ö   vW6’2   vX6ÝÓ   vY7;   vZ7/…   v[7G3 7Nû 7Uø 7\ð 7cè 7j+ 7®Ò   é  é  é  é  é  é  é  é7ªË 7´[ 
 endstream
 endobj
 startxref
-3650608
+3650651
 %%EOF

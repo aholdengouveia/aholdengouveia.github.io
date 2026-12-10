@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,13 +61,15 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
@@ -79,9 +79,12 @@
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -123,7 +128,7 @@
 
 <!--Home Automation Section of NavBar-->
   <li class="nav-item">
-    <a class="nav-link" href="/SmartHome/smarthomewelcome.html">Smart Home Project</a>
+    <a class="nav-link" href="/SmartHome/smarthomewelcome.html" aria-current="true">Smart Home Project</a>
   </li>
 
 
@@ -146,7 +151,7 @@
 
     <main id="main-content">
     <div class="smarthome-content">
-<main role="main">
+<div class="page-main">
     <!--Jumbotron for the page header -->
     <div class="jumbotron" style="background: url(/images/whaleShip.jpg) no-repeat center center fixed; -webkit-background-size: cover; -moz-background-size: cover; -o-background-size: cover; background-size: cover;">
         <div class="container image-overlay">
@@ -169,7 +174,7 @@
 <div class="container">
     <div class="row">
         <div class="col">
-            <div class="card" style="padding:15px; border:solid; border-color:#c4c1cc; border-radius:25px; background-color: #e7e6ef;">
+            <div class="card ratings">
             
             <p><h2>Docker Rating</h2>
                 <ul style="list-style: none;">
@@ -184,7 +189,7 @@
 
 
     <div class="col">
-        <div class="card"style="padding:15px; border:solid; border-color:#c4c1cc; border-radius: 25px;background-color: #e7e6ef;">
+        <div class="card ratings">
     
             <p><h2>Kubernetes Rating</h2>
                 <ul style="list-style: none;">
@@ -207,7 +212,7 @@
             <li>Familiarity with the command prompt</li>
 
         </ul>  
-        <p> NOTE: <a href="https://youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo">Need a refresh? Check out my YouTube playlist on how to use the Command Prompt</a> </p>
+        <p> NOTE: <a href="https://youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo" target="_blank" rel="noopener noreferrer">Need a refresh? Check out my YouTube playlist on how to use the Command Prompt<span class="sr-only">, opens in a new tab</span></a> </p>
 </div>
 
 <!--Supplies and Cost of the project
@@ -226,7 +231,7 @@
     </p>
 
     <p>
-        If you're not familiar with using the command prompt for Linux, or you've never used it before, I recommend a refresher. One option, you could take a class like <a href="https://necc.smartcatalogiq.com/en/2021-2022-Updated/Catalog/Courses/CIS-Computer-Information-Sciences/100/CIS117">Introduction to Linux</a> which will cover all the basics you need and also go beyond that into time saving extras like scripting.  If you want a quick refresher you can do at home, consider watching my <a href="https://youtube.com/playlist?list=PLQOmuLC45eoQy4ZDwPEpPDC1HvrszJbMK">Intro to Linux Playlist</a> and my <a href="https://youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo">Linux FAQ Playlist</a> where you'll see the general concepts of Linux and demos of how to use them.  In particular I recommend watching the <a href="https://youtu.be/CMapC4F2g7E">Command Line Basics</a> and <a href="https://youtu.be/AKXNB7XQwU8">Common Commands and Paths</a> videos. 
+        If you're not familiar with using the command prompt for Linux, or you've never used it before, I recommend a refresher. One option, you could take a class like <a href="https://necc.smartcatalogiq.com/en/2021-2022-Updated/Catalog/Courses/CIS-Computer-Information-Sciences/100/CIS117" target="_blank" rel="noopener noreferrer">Introduction to Linux<span class="sr-only">, opens in a new tab</span></a> which will cover all the basics you need and also go beyond that into time saving extras like scripting.  If you want a quick refresher you can do at home, consider watching my <a href="https://youtube.com/playlist?list=PLQOmuLC45eoQy4ZDwPEpPDC1HvrszJbMK" target="_blank" rel="noopener noreferrer">Intro to Linux Playlist<span class="sr-only">, opens in a new tab</span></a> and my <a href="https://youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo" target="_blank" rel="noopener noreferrer">Linux FAQ Playlist<span class="sr-only">, opens in a new tab</span></a> where you'll see the general concepts of Linux and demos of how to use them.  In particular I recommend watching the <a href="https://youtu.be/CMapC4F2g7E" target="_blank" rel="noopener noreferrer">Command Line Basics<span class="sr-only">, opens in a new tab</span></a> and <a href="https://youtu.be/AKXNB7XQwU8" target="_blank" rel="noopener noreferrer">Common Commands and Paths<span class="sr-only">, opens in a new tab</span></a> videos. 
     </p>
 
 
@@ -244,7 +249,7 @@
             Docker is an open source tool that allows us to have a consistent way to be able to run applications. It is considered isolated and it allows us to share resources. This means in terms of containers that we are able to have more containers on a single piece of hardware then we could have say for example virtual machines. Docker is technically open source, however that has been changing in recent years and they are starting to have some closed source options, so it is worth being careful of what you are installing what you are downloading and exactly how you're using it. For the uses that we are talking about it shouldn't be a problem, but if you continue to use it say at a job, you might see that you're going to need to start paying for some of it and some of it is going to be closed source. 
         </p>
         <p>    
-            One of the things that makes containerization and Docker really nice is that everything is considered encapsulated. That means we are able to keep the things that we are working on in their own areas and we can also share our container with others. So let's say for example I have a server, and I have a piece of software that I've put together that I think other people would love, if I create a container of this software I can easily share that exact container image with other people so that they don't have to do extra steps for the setup, the only thing they have to do is set up the place where their containers go and then give the instructions that I would give them on my container set up and the location of the container so they can basically just make a photocopy of it. Now Docker is considered container software, it stores code and the dependencies which means that it can actually run a little bit faster than if we had for example a dedicated virtual machine for this particular application. The docker engine can take the place of the guest operating systems on the machine so rather than having let's say five virtual machines with five operating systems, what we can have instead is the docker engine on top of a host operating system and then we are able to save all of that space that those operating systems would have taken, which is covered more in depth <a href="https://www.docker.com/resources/what-container/">in the docker docs and includes images</a>.
+            One of the things that makes containerization and Docker really nice is that everything is considered encapsulated. That means we are able to keep the things that we are working on in their own areas and we can also share our container with others. So let's say for example I have a server, and I have a piece of software that I've put together that I think other people would love, if I create a container of this software I can easily share that exact container image with other people so that they don't have to do extra steps for the setup, the only thing they have to do is set up the place where their containers go and then give the instructions that I would give them on my container set up and the location of the container so they can basically just make a photocopy of it. Now Docker is considered container software, it stores code and the dependencies which means that it can actually run a little bit faster than if we had for example a dedicated virtual machine for this particular application. The docker engine can take the place of the guest operating systems on the machine so rather than having let's say five virtual machines with five operating systems, what we can have instead is the docker engine on top of a host operating system and then we are able to save all of that space that those operating systems would have taken, which is covered more in depth <a href="https://www.docker.com/resources/what-container/" target="_blank" rel="noopener noreferrer">in the docker docs and includes images<span class="sr-only">, opens in a new tab</span></a>.
         </p>
         <p>
             Technically there are two pieces of docker, which are the docker desktop and the docker engine. Know here the docker desktop has recently come out for Windows and MacOS, and this is part of where the closed source software is, and this is part of how Docker has decided to make some money is by making corporations pay for usage so if you have too many things happening or sort of enterprise level usage they would like money, because people like money. Docker images are going to be how we are saying what's in the container so if we think of the container like a box, a Docker image is saying what's in the box, the docker container is the executable instance of our image, so it's a way of being able to say, hey I would like to actually make that copy not just think about maybe possibly making a copy at some point. Docker daemon is a background application that will take care of all of our images and containers. Docker client is the command line interface that will talk to the docker daemon. The docker registries are going to be where we're going to actually save these copies of our boxes and containers and where we can also more easily share copies of these boxes and containers.
@@ -263,20 +268,20 @@
 </div>
 <div class="container">
     <p><h2>How to install Docker on Ubuntu</h2>
-        To do this you'll login to your Linux server, either on the computer itself, or using SSH (<a href="https://youtu.be/w3yOQFZJMTo">Video: How to use SSH</a>) depending on your preferences. Personally I like to use SSH for a couple reasons, one it is easier to login to multiple computers at once from my laptop rather then move around the house.  Two, this gives me the ability to not use a monitor on my server and save the money from that power drain.  Three, I have dogs and they prefer I sit still and not get up too much.  
+        To do this you'll login to your Linux server, either on the computer itself, or using SSH (<a href="https://youtu.be/w3yOQFZJMTo" target="_blank" rel="noopener noreferrer">Video: How to use SSH<span class="sr-only">, opens in a new tab</span></a>) depending on your preferences. Personally I like to use SSH for a couple reasons, one it is easier to login to multiple computers at once from my laptop rather then move around the house.  Two, this gives me the ability to not use a monitor on my server and save the money from that power drain.  Three, I have dogs and they prefer I sit still and not get up too much.  
         
-        You can see for Ubuntu there is a document already created on how to install Docker,  <a href="https://docs.docker.com/engine/install/ubuntu/">the Docker Install Docs</a> and get a step by step tutorial for your system.  
+        You can see for Ubuntu there is a document already created on how to install Docker,  <a href="https://docs.docker.com/engine/install/ubuntu/" target="_blank" rel="noopener noreferrer">the Docker Install Docs<span class="sr-only">, opens in a new tab</span></a> and get a step by step tutorial for your system.  
         
         If you'd like a refresher on any of the topics listed, In my Linux course I do talk about how to do things in a general way, and I will link to the relevant module, You'll basically need to <a href="https://www.aholdengouveia.name/LinuxAdmin/installs.html">add the repository</a>, <a href="https://www.aholdengouveia.name/LinuxAdmin/dependencies.html">check the dependencies</a>, <a href="https://www.aholdengouveia.name/LinuxAdmin/Usermgmt.html">add your user to the docker group</a>, and then test the installation. 
     </p>
-        <p>A great resource besides the documentation linked above, <a href="https://discourse.ubuntu.com/t/install-and-configure-docker-engine-on-ubuntu/26182">is here</a> it's on the ubuntu official website and includes the step by step instructions for how to do the install, but also screenshots of each command so you can follow along easily. <!--I also have a section going more in depth on virtualization (link here) and containers (link here) if you're interested in more on the why, how and background of this topic, also includes some other handy time saving tools and where you can go next if you want to learn more about this.-->
+        <p>A great resource besides the documentation linked above, <a href="https://discourse.ubuntu.com/t/install-and-configure-docker-engine-on-ubuntu/26182" target="_blank" rel="noopener noreferrer">is here<span class="sr-only">, opens in a new tab</span></a> it's on the ubuntu official website and includes the step by step instructions for how to do the install, but also screenshots of each command so you can follow along easily. <!--I also have a section going more in depth on virtualization (link here) and containers (link here) if you're interested in more on the why, how and background of this topic, also includes some other handy time saving tools and where you can go next if you want to learn more about this.-->
     </p>
 
 </div>
 <!--What to do if not running Ubuntu-->
 <div class="container">
     <p><h2>What to do if you're not running Ubuntu</h2>
-        In general one of the first places to start is the docs, so I recommend going to the docs for <a href="https://docs.docker.com/engine/install/">Docker</a> and trying to find the machine you're using.  Let's say for example you wanted to be adventurous and try Fedora, good news! They have install instructions <a href="https://docs.docker.com/engine/install/fedora/">Just for Fedora</a> so you can follow those. It's going to look very similar to the Ubuntu instructions, just using a different package manager.
+        In general one of the first places to start is the docs, so I recommend going to the docs for <a href="https://docs.docker.com/engine/install/" target="_blank" rel="noopener noreferrer">Docker<span class="sr-only">, opens in a new tab</span></a> and trying to find the machine you're using.  Let's say for example you wanted to be adventurous and try Fedora, good news! They have install instructions <a href="https://docs.docker.com/engine/install/fedora/" target="_blank" rel="noopener noreferrer">Just for Fedora<span class="sr-only">, opens in a new tab</span></a> so you can follow those. It's going to look very similar to the Ubuntu instructions, just using a different package manager.
     </p>
 </div>
 
@@ -286,13 +291,13 @@
     <p>
         <h2>What is <a style="padding-top: 60px; margin-top: -40px;" id="Kubernetes">Kubernetes?</a></h2>
         <p>
-            <a href="https://kubernetes.io/docs/concepts/overview/">Kubernetes</a>, which is also known as k8, is an open source way of being able to automate a lot of the things that we do with containers. So if we go back to our box analogy, and we want to build lots of boxes or make small changes to these boxes or manage a lot of these boxes in a pile, we can use kubernetes to help us do that. So instead of for example me going in and building 100 boxes, I would be able to say, hey kubernetes I would like 50 boxes of this size and 50 boxes of that size, please build it for me, and then while you're at it make sure that you're keeping track of where they are and what's happening in them and I'll just check in on you later. Which is a lot easier to do than managing the boxes by yourself. Kubernetes is something that is a little bit newer so we are seeing that it addresses a lot of scalability problems, but it does have its own learning curve which is separate from docker.
+            <a href="https://kubernetes.io/docs/concepts/overview/" target="_blank" rel="noopener noreferrer">Kubernetes<span class="sr-only">, opens in a new tab</span></a>, which is also known as k8, is an open source way of being able to automate a lot of the things that we do with containers. So if we go back to our box analogy, and we want to build lots of boxes or make small changes to these boxes or manage a lot of these boxes in a pile, we can use kubernetes to help us do that. So instead of for example me going in and building 100 boxes, I would be able to say, hey kubernetes I would like 50 boxes of this size and 50 boxes of that size, please build it for me, and then while you're at it make sure that you're keeping track of where they are and what's happening in them and I'll just check in on you later. Which is a lot easier to do than managing the boxes by yourself. Kubernetes is something that is a little bit newer so we are seeing that it addresses a lot of scalability problems, but it does have its own learning curve which is separate from docker.
         </p>
         <p>
-            Some vocab we need to know, there are some <a href="https://kubernetes.io/docs/concepts/overview/components/">components</a> that Kubernetes works with, Kubernetes is going to create a cluster, this is going to have nodes (which is the computer we're running kubernetes on), a control plane (which is how we are managing our boxes), and pods (which we can think of like a wrapper around our box). There is ALOT more happening of course, and I encourage you to read their very thorough docs on their components and how it works for a more in depth explanation.
+            Some vocab we need to know, there are some <a href="https://kubernetes.io/docs/concepts/overview/components/" target="_blank" rel="noopener noreferrer">components<span class="sr-only">, opens in a new tab</span></a> that Kubernetes works with, Kubernetes is going to create a cluster, this is going to have nodes (which is the computer we're running kubernetes on), a control plane (which is how we are managing our boxes), and pods (which we can think of like a wrapper around our box). There is ALOT more happening of course, and I encourage you to read their very thorough docs on their components and how it works for a more in depth explanation.
         </p>
         <p>
-            And if you want help learning the concepts of what Kubernetes is, you can read <a href="https://www.cncf.io/phippy/the-childrens-illustrated-guide-to-kubernetes/">The Illustrated Children's Guide to Kubernetes</a> and read about phippy! It's fun for the whole family.
+            And if you want help learning the concepts of what Kubernetes is, you can read <a href="https://www.cncf.io/phippy/the-childrens-illustrated-guide-to-kubernetes/" target="_blank" rel="noopener noreferrer">The Illustrated Children's Guide to Kubernetes<span class="sr-only">, opens in a new tab</span></a> and read about phippy! It's fun for the whole family.
         </p>
         <h2>How is this different then Docker?</h2>
         <p>
@@ -312,16 +317,16 @@
 </div>
 <div class="container">
     <p><h2>How to install Kubernetes on Ubuntu </h2>
-        There is a new project called <a href="https://microk8s.io/">Microk8s</a> that is my recommendation for how you should install Kubernetes.  I have gone through the other installation options and they are much more difficult then this. Install should take less then 20 minutes. There are 6 steps to do the install and there are plug-ins for most things that were difficult to setup previously. There is an entire set of <a href="https://microk8s.io/tutorials">tutorials</a> for setup and how to use. 
+        There is a new project called <a href="https://microk8s.io/" target="_blank" rel="noopener noreferrer">Microk8s<span class="sr-only">, opens in a new tab</span></a> that is my recommendation for how you should install Kubernetes.  I have gone through the other installation options and they are much more difficult then this. Install should take less then 20 minutes. There are 6 steps to do the install and there are plug-ins for most things that were difficult to setup previously. There is an entire set of <a href="https://microk8s.io/tutorials" target="_blank" rel="noopener noreferrer">tutorials<span class="sr-only">, opens in a new tab</span></a> for setup and how to use. 
         <div class="video-wrapper">
             <iframe title="vimeo-player" src="https://player.vimeo.com/video/466106710?h=206809c045" width="640" height="360" frameborder="0" allowfullscreen></iframe>        </div>
         
 
-        NOTE: If you're using Microk8s on your server, you need to follow <a href="https://microk8s.io/docs/working-with-kubectl">these instructions</a> for setting up kubectl on your laptop that is interacting with your server. If you're interacting with your server directly instead of using another machine, you can use the Microk8s commands if you prefer.
+        NOTE: If you're using Microk8s on your server, you need to follow <a href="https://microk8s.io/docs/working-with-kubectl" target="_blank" rel="noopener noreferrer">these instructions<span class="sr-only">, opens in a new tab</span></a> for setting up kubectl on your laptop that is interacting with your server. If you're interacting with your server directly instead of using another machine, you can use the Microk8s commands if you prefer.
 
     <p>
         <h2>How to install Kubernetes on other Linux flavours?</h2>  
-        Use Microk8s!  There are instructions for installing Microk8s through snap <a href="https://microk8s.io/">here</a> and as long as your machine runs snap, you're set.  Install should take less then 20 minutes.
+        Use Microk8s!  There are instructions for installing Microk8s through snap <a href="https://microk8s.io/" target="_blank" rel="noopener noreferrer">here<span class="sr-only">, opens in a new tab</span></a> and as long as your machine runs snap, you're set.  Install should take less then 20 minutes.
 
 
 
@@ -332,7 +337,7 @@
             <p>
 
                 Kubectl is a tool that Kubernetes uses to be able to communicate with the cluster.  So if Kubernetes is the one holding the stack of boxes, kubectl allows us to interact with those boxes, not take them, not manage them, but move them around, add more, throw some away, and work with what's inside the boxes. 
-                You'll also want to make sure you <a href="https://kubernetes.io/docs/tasks/tools/">Install kubectl</a> on your computer.  Kubernetes goes on the Server, kubectl will go on any machine you want to use to talk to the server running Kubernetes.   
+                You'll also want to make sure you <a href="https://kubernetes.io/docs/tasks/tools/" target="_blank" rel="noopener noreferrer">Install kubectl<span class="sr-only">, opens in a new tab</span></a> on your computer.  Kubernetes goes on the Server, kubectl will go on any machine you want to use to talk to the server running Kubernetes.   
             </p>
 
         </p>
@@ -341,7 +346,7 @@
         <p><h2>How to install Kubectl on a Linux Machine</h2>
             <h3>Option 1: Command Line</h3>
             <p>
-            There are a couple options on how we can go about this install.  The documentation on a command line install  <a href="https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/">kubectl on a Linux Machine</a>. To do an install at the command prompt, we need to first make sure cURL is installed, you can check if you have cURL by trying  
+            There are a couple options on how we can go about this install.  The documentation on a command line install  <a href="https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/" target="_blank" rel="noopener noreferrer">kubectl on a Linux Machine<span class="sr-only">, opens in a new tab</span></a>. To do an install at the command prompt, we need to first make sure cURL is installed, you can check if you have cURL by trying  
             <pre>curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"</pre> 
             If you get an error or nothing happens, you first need to install cURL, if you have apt you can install cURL by saying <pre>sudo apt-get install curl</pre> 
             
@@ -352,7 +357,7 @@
 
         <p>
             <h3>Option 2: Snap Store on Ubuntu</h3>
-              We can actually use something called "snap" to do the install. So if we go to <a href="https://snapcraft.io/install/kubectl/ubuntu">Kubectl on the Snap Store</a> there is actually a button that says "install", you should be able to click that button on your Ubuntu version and it will install.  However, it is important to note, this needs a browser and a Graphical User Interface (GUI) so if you don't have that you must do the command line install from above. 
+              We can actually use something called "snap" to do the install. So if we go to <a href="https://snapcraft.io/install/kubectl/ubuntu" target="_blank" rel="noopener noreferrer">Kubectl on the Snap Store<span class="sr-only">, opens in a new tab</span></a> there is actually a button that says "install", you should be able to click that button on your Ubuntu version and it will install.  However, it is important to note, this needs a browser and a Graphical User Interface (GUI) so if you don't have that you must do the command line install from above. 
         </p>
         <p>
             Which ever one you pick after you're done make sure kubectl installed properly by doing <pre>kubectl version --client --output=yaml</pre><img src="/SmartHome/smarthomeimages/checkkubectlversion.png" class="img-fluid" alt ="image of checking the install and version of kubectl">
@@ -364,7 +369,7 @@
     </div>
 
     <div class="container">
-        <p>But what if you don't run Linux on your regular computer? That's ok!  Kubectl is available for Windows and Mac as well,  Kubectl instructions for <a href="https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/">Windows</a>, or <a href="https://kubernetes.io/docs/tasks/tools/install-kubectl-macos/">MacOS</a> machines.  And you'll use kubectl the same way by pulling up your PowerShell or terminal.
+        <p>But what if you don't run Linux on your regular computer? That's ok!  Kubectl is available for Windows and Mac as well,  Kubectl instructions for <a href="https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/" target="_blank" rel="noopener noreferrer">Windows<span class="sr-only">, opens in a new tab</span></a>, or <a href="https://kubernetes.io/docs/tasks/tools/install-kubectl-macos/" target="_blank" rel="noopener noreferrer">MacOS<span class="sr-only">, opens in a new tab</span></a> machines.  And you'll use kubectl the same way by pulling up your PowerShell or terminal.
         </p>
     </div>
 
@@ -372,11 +377,11 @@
         <p>
             <h2>How to use kubectl</h2>
             <p>
-                Kubectl will be used on any computer that can talk to your server that is running Kubernetes.  Think of it like a walkie-talkie to your magic robot.  We can check our walkie-talkie is working by doing <pre>kubectl cluster-info</pre> and if you see a result like the following you're set, if you don't you'll need to run a script to do your setup following <a href="https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/">these instructions</a>
+                Kubectl will be used on any computer that can talk to your server that is running Kubernetes.  Think of it like a walkie-talkie to your magic robot.  We can check our walkie-talkie is working by doing <pre>kubectl cluster-info</pre> and if you see a result like the following you're set, if you don't you'll need to run a script to do your setup following <a href="https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/" target="_blank" rel="noopener noreferrer">these instructions<span class="sr-only">, opens in a new tab</span></a>
                 <img src="/SmartHome/smarthomeimages/kubectlwalkietalkieworking.png" class="img-fluid" alt ="image of kubectl able to talk to the server"> 
             </p>
             <p class="two">
-                NOTE: Sometimes you'll see that people have created an alias (rename on their computer) for kubectl, it's common to see people using k instead of kubectl on demos, they are the same, you can <a href="https://web.archive.org/web/20220905011821/https://www.tecmint.com/create-alias-in-linux/">create an alias</a> if you want to. 
+                NOTE: Sometimes you'll see that people have created an alias (rename on their computer) for kubectl, it's common to see people using k instead of kubectl on demos, they are the same, you can <a href="https://web.archive.org/web/20220905011821/https://www.tecmint.com/create-alias-in-linux/" target="_blank" rel="noopener noreferrer">create an alias<span class="sr-only">, opens in a new tab</span></a> if you want to. 
             </p>
 
             <p>
@@ -423,9 +428,7 @@
     </div>
 </div>
 </div>
-
-
-
+</div>
 
 </div>
 
@@ -441,15 +444,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -469,6 +472,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

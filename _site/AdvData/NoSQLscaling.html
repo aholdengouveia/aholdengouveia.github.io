@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -164,7 +169,7 @@
                     <li><a href="/AdvData/BigData.html">Big Data</a></li> 
                     <li><a href="/AdvData/SQLscaling.html">SQL Scaling</a></li> 
                     <li><a href="/AdvData/NoSQLscaling.html">NoSQL Scaling</a></li> 
-                    <li><a href="/AdvData/Datavis.html">Data Visualizations</a></li> 
+                    <li><a href="/AdvData/Datavis.html">Data Visualization</a></li> 
                     <li><a href="/AdvData/Reporting.html">Reporting</a></li>  
                     <li><a href="/AdvData/Resources.html">Resources</a></li>  
                 </ul>
@@ -177,8 +182,10 @@
 <h1>NoSQL Scaling</h1>
 <p>Learning outcomes:
     <ul>
-        <li>Describe how to scale using NoSQL</li>
-        <li>List challenges created by using NoSQL</li>
+        <li>Describe how to scale using NoSQL, and the challenges it creates</li>
+        <li>Store and query data in a NoSQL document database</li>
+        <li>Explain the trade-offs of the CAP theorem for a business</li>
+        <li>Recommend a way to host a NoSQL database, including cost and vendor lock-in</li>
     </ul>
 </p>
 
@@ -190,12 +197,12 @@
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/AdvData/CIS 210 Week 12 NoSQL Scalability.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/AdvData/CIS 210 Week 12 NoSQL Scalability.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
     <ul>
-        <li><a href="https://web.archive.org/web/20241106155014/https://www.scaler.com/topics/how-do-sql-and-nosql-database-scale/">SQL vs NoSQL scaling</a></li>
+        <li><a href="https://web.archive.org/web/20241106155014/https://www.scaler.com/topics/how-do-sql-and-nosql-database-scale/" target="_blank" rel="noopener noreferrer">SQL vs NoSQL scaling<span class="sr-only">, opens in a new tab</span></a></li>
             <ul>
                 <li>SQL</li>
                     <ul>
@@ -203,7 +210,7 @@
                         <li>Relational</li>
                         <li>Strict Schema</li>
                     </ul>
-                <li><a href="https://web.archive.org/web/20240706203048/https://dzone.com/refcardz/nosql-and-data-scalability-20">NoSQL</a></li>
+                <li><a href="https://web.archive.org/web/20240706203048/https://dzone.com/refcardz/nosql-and-data-scalability-20" target="_blank" rel="noopener noreferrer">NoSQL<span class="sr-only">, opens in a new tab</span></a></li>
                     <ul>
                         <li>Horizontal scaling is easier to setup on NoSQL</li>
                         <li>Non-relational so there isn't relationships to keep track of</li>
@@ -233,7 +240,7 @@
                 </ul>
             <li>Once companies are big enough they need more from their data, have data analysts working, and will care more about things like downtime</li>
         </ul>
-        <li><a href="https://web.archive.org/web/20241106155533/https://alperenbayramoglu.com/posts/understanding-cap-theorem/">CAP Theorem</a></li> 
+        <li><a href="https://web.archive.org/web/20241106155533/https://alperenbayramoglu.com/posts/understanding-cap-theorem/" target="_blank" rel="noopener noreferrer">CAP Theorem<span class="sr-only">, opens in a new tab</span></a></li> 
         <ul>
             <li>NoSQL databases are scaled horizontally so they are considered distributed computing</li>
             <li>Distributed databases has an idea that says you can have Consistency, Availability or Partition tolerance, but you can't have all three at once</li>
@@ -244,7 +251,7 @@
                     <li>Because network communication is considered lossy, no one gives up partition tolerance, so you have to pick one of the other two to give up</li>
                     <li>SQL without scale is done on one node so no communication is lost</li>
                 </ul>
-            <li><a href="https://web.archive.org/web/20241007132751/https://jvns.ca/blog/2016/11/19/a-critique-of-the-cap-theorem/">"A Critique of the CAP Theorem"</a></li>    
+            <li><a href="https://web.archive.org/web/20241007132751/https://jvns.ca/blog/2016/11/19/a-critique-of-the-cap-theorem/" target="_blank" rel="noopener noreferrer">"A Critique of the CAP Theorem"<span class="sr-only">, opens in a new tab</span></a></li>    
         </ul>
         <li>Sharding</li> 
         <ul>
@@ -258,7 +265,7 @@
                     <li>Data can be copied to other shards equally since the shards are equal</li>
                 </ul>
         </ul>
-        <li><a href="https://web.archive.org/web/20241007195117/https://www.digitalocean.com/resources/articles/managed-vs-self-managed-databases">Cloud options and outsourcing</a></li> 
+        <li><a href="https://web.archive.org/web/20241007195117/https://www.digitalocean.com/resources/articles/managed-vs-self-managed-databases" target="_blank" rel="noopener noreferrer">Cloud options and outsourcing<span class="sr-only">, opens in a new tab</span></a></li> 
         <ul>
             <li>Database-as-a-Service (DBaaS)</li>
                 <ul>
@@ -271,7 +278,7 @@
                     <li>Several companies make their money hosting VMs for people</li>
                 </ul>
         </ul>
-        <li><a href="https://web.archive.org/web/20240518094410/https://www.opentext.com/what-is/database-as-a-service-dbaas">Database-as-a-Service</a></li> 
+        <li><a href="https://web.archive.org/web/20240518094410/https://www.opentext.com/what-is/database-as-a-service-dbaas" target="_blank" rel="noopener noreferrer">Database-as-a-Service<span class="sr-only">, opens in a new tab</span></a></li> 
             <ul>
                 <li>Turnkey options, this is a third party that takes care of your database needs</li>
                 <li>NoSQL vendors can get pricey fast. Consultants for the vendor can be a hidden cost. Consultants can cost several thousand a day</li>
@@ -294,7 +301,7 @@
 <!--Discussions and activities for the topic-->
 <p>Suggested Activities and Discussion Topics:
     <ul>
-        <li>Complete <a href="/AdvData/labs/wk12nosqlscaling.pdf">This PDF</a> (<a href="/AdvData/labs/wk12nosqlscaling.html">accessible HTML version</a>)</li>
+        <li>Complete <a href="/AdvData/labs/wk12nosqlscaling.pdf" target="_blank" rel="noopener noreferrer">This PDF<span class="sr-only">, opens in a new tab</span></a> (<a href="/AdvData/labs/wk12nosqlscaling.html">accessible HTML version</a>)</li>
 
     </ul>
 </p>
@@ -318,15 +325,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -346,6 +353,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

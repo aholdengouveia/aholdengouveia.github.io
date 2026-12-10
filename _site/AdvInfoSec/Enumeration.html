@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -171,10 +176,8 @@
                 <li><a href="/AdvInfoSec/SocialEngineering.html">Social Engineering</a></li>
                 <li><a href="/AdvInfoSec/SystemRecoveryCleanUp.html">Incident Recovery</a> </li>
                 <li><a href="/AdvInfoSec/HardeningSystems.html">Hardening</a> </li>
-                <!--
                 <li><a href="/AdvInfoSec/SecurityFrameworks.html">Security Frameworks</a> </li>
                 <li><a href="/AdvInfoSec/AdvSecNext.html">Where to go next</a></li>
-                -->
                 <li><a href="/AdvInfoSec/Resources.html">Links to other Resources</a></li>
             </ul>
         </div>
@@ -185,10 +188,10 @@
 <h1>Enumeration</h1>
 <p>Learning outcomes:
     <ul>
-        <li>Explain how to choose targets for the enumeration process</li>
-        <li>Explain the purpose of Social Engineering using Phishing and Spearphishing as examples</li>
-        <li>List techniques for avoiding detection during the enumeration processes</li>
-        <li>List some of the tools used for recording data gathered from enumeration including baselines</li>
+        <li>Explain how to choose people, hardware, and software targets during enumeration</li>
+        <li>Explain how attackers use phishing and spear phishing to target people</li>
+        <li>Identify techniques for avoiding detection during enumeration</li>
+        <li>Describe tools for recording enumeration data, including baselines</li>
     </ul>
 </p>
 
@@ -198,7 +201,7 @@
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/AdvInfoSec/CIS215 Week 3 - Enumeration.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="/AdvInfoSec/CIS215 Week 3 - Enumeration.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
@@ -206,8 +209,10 @@
         <li>What is enumeration</li>
             <ul>
                 <li>This is where we use the info gathered during the Recon process</li>
-                <li>Enumeration is capturing and tracking info on to help us make the battle plan</li>
+                <li>Enumeration is capturing and tracking info to help us make the battle plan</li>
                 <li>The data that is gathered is used during the next phase of the process, exploitation</li>
+                <li><strong>Safety reminder:</strong> enumeration is active. It touches the target's systems, so it is only allowed with written permission and within the rules of engagement. Only use the tools on the list you were given (see <a href="/AdvInfoSec/Recon.html">Reconnaissance</a> and the permission and law sections on the <a href="/AdvInfoSec/Ethics.html">Ethics</a> page).</li>
+                <li>Defenders track this activity too: MITRE ATT&amp;CK lists it as <a href="https://attack.mitre.org/techniques/T1595/" target="_blank" rel="noopener noreferrer">Active Scanning<span class="sr-only">, opens in a new tab</span></a> and <a href="https://attack.mitre.org/techniques/T1046/" target="_blank" rel="noopener noreferrer">Network Service Discovery<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
         <li>Choosing Targets</li> 
         <ul>
@@ -226,7 +231,7 @@
         <li>Layers of a battle plan</li> 
         <ul>
             <li>We don't want to put all our "eggs" in one basket</li>
-            <li>Prioritize based on liklihood of detection and work from least likely to be detected</li>
+            <li>Prioritize based on likelihood of detection and work from least likely to be detected</li>
             <li>Including time in your plan</li>
             <li>The deeper we go into the systems the more info is gathered</li>
             <li>It's important to look at what we're going after, how we're going after it, and how we cover our tracks along the way</li>
@@ -243,11 +248,16 @@
                     <li>Mumble attack (mumble and hope they give extra info)</li>
                     <li>Technical Jargon to convince you're ok</li>
                 </ul>
+            <li>AI makes phishing and vishing easier. The FBI warns that "criminals exploit generative artificial intelligence (AI) to commit fraud on a larger scale which increases the believability of their schemes," including AI-written spear phishing and "AI-generated audio clips" that copy a person's voice (<a href="https://www.ic3.gov/PSA/2024/PSA241203" target="_blank" rel="noopener noreferrer">FBI Internet Crime Complaint Center, December 3, 2024<span class="sr-only">, opens in a new tab</span></a>)</li>
             <li>Social media</li>
                 <ul>
-                    <li>People are unlikely to expect  attacks on their personal social media</li>
+                    <li>People are unlikely to expect attacks on their personal social media</li>
                     <li>It's easy to overshare on social media</li>
-                    <li>Attack surface mapper and Social Attacker by Jacob Wilkin (Written in Python)</li>
+                    <li><a href="https://github.com/superhedgy/AttackSurfaceMapper" target="_blank" rel="noopener noreferrer">Attack surface mapper<span class="sr-only">, opens in a new tab</span></a> and <a href="https://github.com/Greenwolf/social_mapper" target="_blank" rel="noopener noreferrer">Social Mapper<span class="sr-only">, opens in a new tab</span></a> by Jacob Wilkin (Written in Python)
+                        <ul>
+                            <li><strong>Historical note:</strong> Social Mapper "correlates profiles via facial recognition." Its page says "This tool is no longer actively maintained." Attack Surface Mapper, which Jacob Wilkin wrote with Andreas Georgiou, was last updated in April 2024. Still worth knowing because they show how much can be pieced together from public profiles, and facial recognition raises the same ethics questions covered on the <a href="/AdvInfoSec/Ethics.html">Ethics</a> page.</li>
+                        </ul>
+                    </li>
                 </ul>
         </ul>
         <li>Hardware/Software Targets</li> 
@@ -255,38 +265,59 @@
             <li>Servers</li>
                 <ul>
                     <li>Mapping</li>
-                    <li>Ping and open ports (nmap and zenmap</li>
+                    <li>Ping and open ports (<a href="https://nmap.org/" target="_blank" rel="noopener noreferrer">nmap<span class="sr-only">, opens in a new tab</span></a> and <a href="https://nmap.org/zenmap/" target="_blank" rel="noopener noreferrer">zenmap<span class="sr-only">, opens in a new tab</span></a>, "the official Nmap Security Scanner GUI")</li>
                 </ul>
             <li>Operating Systems</li>
                 <ul>
                     <li>Name and version of systems</li>
                     <li>Think beyond desktops, routers, printers, IoT, etc</li>
-                    <li>Banners - info about system, services and open ports.</li>  <li>Version of application and OS that's being run</li>
+                    <li>Banners - info about system, services and open ports. <a href="https://www.kali.org/tools/netcat/" target="_blank" rel="noopener noreferrer">netcat<span class="sr-only">, opens in a new tab</span></a> (nc) can grab a banner by connecting to a port.</li>  <li>Version of application and OS that's being run</li>
                     <li>Commonly open ports (such as 80, 21, 22, 25, etc)</li>
                 </ul>
             <li>Location of hardware</li>   
             <li>Network structure vs desktop vulnerabilities</li> 
             <li>Forgotten hardware (Printers, fax, unauthorized workarounds)</li>
+            <li>Web servers: <a href="https://cirt.net/Nikto2" target="_blank" rel="noopener noreferrer">Nikto<span class="sr-only">, opens in a new tab</span></a> checks web servers for known problems, and <a href="https://wpscan.com/" target="_blank" rel="noopener noreferrer">WPScan<span class="sr-only">, opens in a new tab</span></a> checks WordPress sites. Both are loud and easy to detect.</li>
+        </ul>
+        <li>Common services to enumerate</li>
+        <ul>
+            <li>File sharing (SMB/Samba): <a href="https://www.kali.org/tools/enum4linux/" target="_blank" rel="noopener noreferrer">enum4linux<span class="sr-only">, opens in a new tab</span></a> "Enumerates info from Windows and Samba systems," such as users and shared folders. Check for shares anyone can open without a password.</li>
+            <li>SNMP, used to monitor network devices: <a href="https://www.kali.org/tools/snmpcheck/" target="_blank" rel="noopener noreferrer">snmp-check<span class="sr-only">, opens in a new tab</span></a> lists what an SNMP device reports. Devices left on default community strings, which work like a shared password, can give away a lot.</li>
+            <li>Other services that often give away information: FTP, email (SMTP), directory services (LDAP), and databases left reachable from the network</li>
+            <li><strong>Safety reminder:</strong> these tools log in to or query the target's services. Only run them on systems you have written permission to test.</li>
         </ul>
         <li>Avoiding detection</li> 
         <ul>
             <li>Stealth mode and idle scanning</li>
                 <ul>
-                    <li>Nmap is LOUD has stealth options</li>
-                    <li>Syn/ack vs fin packets</li>
+                    <li>Nmap is LOUD has stealth options (<a href="https://nmap.org/book/man-bypass-firewalls-ids.html" target="_blank" rel="noopener noreferrer">Nmap: Firewall/IDS Evasion and Spoofing<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Syn/ack vs fin packets (<a href="https://nmap.org/book/man-port-scanning-techniques.html" target="_blank" rel="noopener noreferrer">Nmap: Port Scanning Techniques<span class="sr-only">, opens in a new tab</span></a>)</li>
                 </ul>
-            <li>Spoofing and Zombies</li>
+            <li>Spoofing and Zombies: an idle scan bounces the scan off a "zombie host," so "Intrusion detection system (IDS) reports will finger the innocent zombie as the attacker" (<a href="https://nmap.org/book/idlescan.html" target="_blank" rel="noopener noreferrer">Nmap: TCP Idle Scan<span class="sr-only">, opens in a new tab</span></a>)</li>
             <li>Forged packets</li>
             <li>Decoys and distractions</li>
             <li>Volume attacks</li>
             <li>Identify systems, triggers, and traps</li>
+            <li><a href="https://www.kali.org/tools/p0f/" target="_blank" rel="noopener noreferrer">p0f<span class="sr-only">, opens in a new tab</span></a> identifies operating systems "without sending any data," by watching traffic
+                <ul>
+                    <li><strong>Historical note:</strong> p0f's code was last updated in July 2019 (<a href="https://github.com/p0f/p0f" target="_blank" rel="noopener noreferrer">p0f on GitHub<span class="sr-only">, opens in a new tab</span></a>). Still worth knowing because passive fingerprinting is how you learn about a system without being seen.</li>
+                </ul>
+            </li>
         </ul>
-    </ul>   
+        <li>Recording what you find</li>
+        <ul>
+            <li>Record everything as you go: what you ran, when, against what, and what it showed. Add it to your report in <a href="https://dradisframework.com/ce/documentation/" target="_blank" rel="noopener noreferrer">Dradis<span class="sr-only">, opens in a new tab</span></a> (see <a href="/AdvInfoSec/Recon.html">Reconnaissance</a>) instead of trying to remember it later.</li>
+            <li>Save raw tool output, such as Nmap's saved scan files, so you can show your work and compare scans later</li>
+            <li>Baselines: a baseline is a record of what normal looks like. NIST defines a baseline configuration as "A set of specifications for a system, or Configuration Item (CI) within a system, that has been formally reviewed and agreed on at a given point in time, and which can be changed only through change control procedures." (<a href="https://csrc.nist.gov/glossary/term/baseline_configuration" target="_blank" rel="noopener noreferrer">NIST glossary: baseline configuration<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>For attackers, a first scan is a baseline to compare later scans against, so new open ports or services stand out</li>
+            <li>For defenders, a baseline of normal traffic and open ports is how they notice enumeration: a burst of connection attempts to many ports does not look normal</li>
+        </ul>
+</ul>   
 <!--Discussions and activities for the topic-->
 <p>Suggested Activities and Discussion Topics:
     <ul>
         <li>In pairs pick 2 people, jobs, devices or other items and give an evaluation of if they are a good target.  Make sure to include both pros and cons. </li>
-        <li>Activity: the Nmap project runs a test server, <a href="http://scanme.nmap.org/">scanme.nmap.org</a>, that you are allowed to scan. Run <code>nmap -sV scanme.nmap.org</code> and list every service and version it reports. <strong>Do not scan anything else</strong> without written permission.</li>
+        <li>Activity: the Nmap project runs a test server, <a href="http://scanme.nmap.org/" target="_blank" rel="noopener noreferrer">scanme.nmap.org<span class="sr-only">, opens in a new tab</span></a>, that you are allowed to scan. Run <code>nmap -sV scanme.nmap.org</code> and list every service and version it reports. <strong>Do not scan anything else</strong> without written permission.</li>
         <li>Activity: look at the <a href="/AdvInfoSec/Examples/EnumerationScanResults.html">example scan results</a>. List what an attacker has learned about this server, and decide which service you would investigate first and why.</li>
         <li>Discussion: how would you know if someone was enumerating your network? What would show up in your logs, and who would be watching for it?</li>
         <li>Discussion: settings like anonymous file shares and default SNMP community strings are well known risks. Why do you think they are still so common in real companies?</li>
@@ -312,15 +343,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -340,6 +371,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

@@ -2,6 +2,7 @@
 
 \usepackage{fontawesome}
 \usepackage{hyperref}
+\usepackage{xurl}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
@@ -14,7 +15,6 @@
     pdfsubject={Linux Administration - Lab Assignment},
     pdflang={en-US},
     pdfkeywords={sed, text processing, stream editor, Linux, scripting}
-
 }
 
 % Configure PDF bookmarks for navigation
@@ -27,7 +27,6 @@
 \setlist{nosep}
 
 
-
 \title{Sed}
 \author{
         Adrianna Holden-Gouveia \\
@@ -38,8 +37,6 @@
         \faGithub {: aholdengouveia} \\
         %\faTwitter {: aholdengouveia} \\
         }
-
-
 
 
 \begin{document}    
@@ -55,22 +52,31 @@
 \section*{Accessibility Notice}
 This document is also available in HTML format at:
 
-Link: \href{https://aholdengouveia.name/LinuxAdmin/labexcercises/sedlab.html}{\textbf{https://aholdengouveia.name/LinuxAdmin/labexcercises/sedlab.html}}
+Link: \href{https://aholdengouveia.name/LinuxAdmin/labexcercises/sedlab.html}{\textbf{\nolinkurl{https://aholdengouveia.name/LinuxAdmin/labexcercises/sedlab.html}}}
 
 The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.
 
-\section*{Objectives:}
+
+\section*{Ticket}
+\noindent\textbf{Ticket:} ACME-6054\\
+\textbf{Requested by:} HR\\
+\textbf{Systems:} Any one Linux system
+
+\section*{Background}
+Acme Corp's HR team needs some corrections and formatting changes made to their contact list before it's shared. Use sed on the SedLab file (linked under Resources) to make each change below.
+
+\textbf{Scope:} You only need to do this lab on one Linux system. These commands only work with the data file, so nothing on your servers changes.
+
+\section*{Learning Outcomes}
+By the end of this lab, you will be able to:
 \begin{itemize}
-    \item The objective of this lab is to introduce students to sed, the stream editor that enables powerful text transformation and automated file editing in Linux environments. Through hands-on exercises, students will learn to perform substitutions, deletions, insertions, and conditional operations on text files using sed's pattern matching and regular expressions, develop sed scripts for complex multi-step transformations, and master techniques essential for automated configuration management, log processing, and bulk text modifications in system administration.
+    \item Use sed to substitute, delete, insert, and append text
+    \item Use regular expressions with sed to find and change text without knowing it in advance
+    \item Write a sed script that makes several changes in one pass
 \end{itemize}
-\section*{Complete the following problems}
 
-References, a video and some notes are available at my website
-
-Link: \href{https://www.aholdengouveia.name/LinuxAdmin/Sed.html}{\textbf{https://www.aholdengouveia.name/LinuxAdmin/Sed.html}}
-
-\subsection*{Please include the command, a screenshot showing it works as intended, cite all sources you used, and give a short explanation of how the command works and why.}
-    \begin{enumerate}
+\section*{Requirements}
+\begin{enumerate}
         \item Change the name Jo to Josephine
         \item Delete the last 5 lines.
         \item Print lines 3-15.
@@ -78,23 +84,36 @@ Link: \href{https://www.aholdengouveia.name/LinuxAdmin/Sed.html}{\textbf{https:/
         \item Print all lines where the birthdays are in the first week of the month.  Be careful of the dates for birthdays, the format is MM/DD/YY
         \item Append three asterisks (*) to the end of lines starting with Sir
         \item Replace the line containing "Westley Pirate" with the phrase "As you wish."  Make sure you replace the whole line not just the name
-        \item Change Minerva McGonagall's birthday to 10/04/1935. Assume you don't know Minerva's original birthday. Use a regular expression to search for it.
+        \item Change Minerva McGonagall's birthday to 10/4/35. Assume you don't know Minerva's original birthday. Use a regular expression to search for it.
         \item Delete all blank lines.
         \item Write a sed script that will  (actual sed script, NOT just the commands on the command line)
         \begin{enumerate}
-            \item Insert above the first line the title  - Great Literary Characters -.
-            \item Print the contents of the file, but instead of the phone number starting with an area code, have it start with a 1+, then include the area code and number.  For example, (603)123-1234 would turn into 1+(603)123-1234
+            \item Insert above the first line the title - Great Literary Characters -.
+            \item Print the contents of the file, but instead of the phone number starting with an area code, have it start with a 1+, then include the area code and number.  For example, 603-123-1234 would turn into 1+603-123-1234
             \item Append at the end of the file "Happily Ever after. The End"
         \end{enumerate}
 
 
     \end{enumerate}
 
-
+\section*{Acceptance Criteria}
+\begin{itemize}
+    \item If you had to look anything up to figure out a command or your sed script, cite your source with a link to the reference. Your sed script can be covered by a single source, you don't need to cite every line.
+    \item For each problem, include the command, a screenshot that includes the command and a few results showing it works as intended, and a short explanation of how the command works and why.
+    \item Everything is in your own words. Think of each explanation as you walking someone through how to use sed when they haven't heard of it before.
+    \item Every terminal screenshot shows your prompt with your username and hostname, and either the output of \texttt{date} or a note beside the terminal with your name and the term.
+\end{itemize}
 
 \section*{Deliverables}
-A text document with the grep statements used to get each result.  Clearly labeled so I can see which answer goes to which question.
+\begin{itemize}
+    \item A text document with the sed statements used to get each result, clearly labeled so I can see which answer goes to which question, with your screenshots and explanations.
+\end{itemize}
 
+\section*{Resources}
+The data file for this lab, SedLab
+Link: \href{https://www.aholdengouveia.name/LinuxAdmin/labexcercises/SedLab}{\textbf{\nolinkurl{https://www.aholdengouveia.name/LinuxAdmin/labexcercises/SedLab}}}
 
-Please include the command, a screenshot that includes the command and a few results showing it works as intended, cite all sources you used, and give a short explanation of how the command works and why. Make sure everything is in your own words.  Think of the explanation as you trying to walk someone through how to use sed when they haven't heard of it before.
+References, a video and some notes are available at my website
+Link: \href{https://www.aholdengouveia.name/LinuxAdmin/Sed.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/LinuxAdmin/Sed.html}}}
+
 \end{document}

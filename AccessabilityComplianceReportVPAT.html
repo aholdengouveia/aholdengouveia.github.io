@@ -34,26 +34,27 @@ layout: default
     <dd>aholdengouveia.github.io — Personal and Educational Website (no version number; content is continuously updated)</dd>
 
     <dt><strong>Report Date:</strong></dt>
-    <dd>May 2026</dd>
+    <dd>December 2026</dd>
 
     <dt><strong>Product Description:</strong></dt>
-    <dd>An educational website created by CS educator Adrianna Holden-Gouveia at Northern Essex Community College. The site contains course materials for IT and computer science courses (Introduction to Linux, Introduction to Data, Introduction to Security, Advanced Security, Advanced Database Management, Linux Administration), how-to guides, smart home project documentation, a CV/about page, and social media links. Built with Jekyll and Bootstrap 4, served as a GitHub Pages static site. The site includes 379 HTML pages across multiple course sections plus standalone pages.</dd>
+    <dd>An educational website created by CS educator Adrianna Holden-Gouveia at Northern Essex Community College. The site contains course materials for IT and computer science courses (Introduction to Linux, Introduction to Data, Introduction to Security, Advanced Security, Advanced Database Management, Linux Administration), how-to guides, smart home project documentation, a CV/about page, and social media links. Built with Jekyll and Bootstrap 4, served as a GitHub Pages static site. The site includes 260 HTML pages across multiple course sections plus standalone pages.</dd>
 
     <dt><strong>Contact Information:</strong></dt>
     <dd><a href="mailto:admin@aholdengouveia.name">admin@aholdengouveia.name</a></dd>
 
     <dt><strong>Notes:</strong></dt>
     <dd>
-      <p>This report was produced using automated testing with pa11y (April 2026) across all 379 HTML pages, supplemented by manual source code review. Multiple accessibility improvements were implemented following the audit and are documented in the project repository in <code>ACCESSIBILITY_IMPROVEMENTS.md</code> and <code>WCAG_TODO.md</code>.</p>
-      <p>The site uses the Bootstrap 4 carousel on the homepage, which auto-advances slides. This creates partial compliance issues for criteria 2.2.1 (Timing Adjustable) and 2.2.2 (Pause, Stop, Hide) that are noted in the tables below.</p>
-      <p>No forms requiring user input are present anywhere on the site; all form-related criteria are therefore Not Applicable.</p>
+      <p>This report was produced using automated testing with pa11y (December 2026) across all 260 HTML pages in both light mode and dark mode, supplemented by manual source code review. Multiple accessibility improvements were implemented following the audit and are documented in the project repository in <code>ACCESSIBILITY_IMPROVEMENTS.md</code> and <code>WCAG_TODO.md</code>.</p>
+      <p>The site uses the Bootstrap 4 carousel on the homepage, which auto-advances slides. A Pause slideshow button below it stops the slides, and it starts paused on devices set to reduce motion.</p>
+      <p>Four practice tools (Paths Practice, Database Explorer, CSV to Database, Firewall Simulator) have input fields. All processing happens in the browser and nothing is submitted or stored.</p>
+      <p>Lab handouts are published as both an HTML page and a PDF, and each links to the other. The HTML page is the accessible version of each lab: it passes the automated WCAG 2 AAA checks in light and dark mode, and every picture has alt text. The PDFs are provided for printing and offline use. They are tagged, with the document title, the language (en-US), and alt text on the picture in labs that have one picture. They do not meet PDF/UA: headings use the generic H tag rather than H1 and H2, list items are not grouped into lists, the title block is tagged as a table, and in the 12 labs with more than one picture every picture is given the same description. The HTML version is recommended for screen readers and other assistive technology.</p>
       <p>No audio-only, video-only, or synchronized media content is hosted on the site; YouTube content is embedded via iframe as third-party platform content not under site control.</p>
     </dd>
 
     <dt><strong>Evaluation Methods Used:</strong></dt>
     <dd>
       <ul>
-        <li>Automated accessibility testing with <strong>pa11y</strong> (command-line, Puppeteer-based WCAG auditor) across all 379 HTML pages</li>
+        <li>Automated accessibility testing with <strong>pa11y</strong> (command-line, Puppeteer-based WCAG auditor) across all 260 HTML pages, tested in both light mode and dark mode (December 2026)</li>
         <li>Manual review of HTML, CSS, and Jekyll layout source code</li>
         <li>Color contrast verification using the WebAIM Contrast Checker</li>
         <li>Keyboard navigation testing (Tab, Shift+Tab, Enter, Space, Escape)</li>
@@ -121,7 +122,7 @@ layout: default
   <p>Note: When reporting on conformance with the WCAG 2.x Success Criteria, they are scoped for full pages, complete processes, and accessibility-supported ways of using technology as documented in the WCAG 2.0 Conformance Requirements.</p>
 
   <h3>Table 1: Success Criteria, Level A</h3>
-  <p>Notes: Criteria 2.2.1 and 2.2.2 are Partially Supports due to the homepage carousel lacking a keyboard-accessible pause or stop control.</p>
+  <p>Notes: None.</p>
 
   <table>
     <thead>
@@ -194,8 +195,8 @@ layout: default
       </tr>
       <tr>
         <th scope="row" id="vpat1-r10" headers="vpat1-crit vpat1-g5">2.1.1 Keyboard (Level A)</th>
-        <td headers="vpat1-level vpat1-g5 vpat1-r10">Partially Supports</td>
-        <td headers="vpat1-remarks vpat1-g5 vpat1-r10">All navigation links, buttons, and interactive controls are keyboard accessible and operable. The homepage Bootstrap 4 carousel can be navigated with Previous/Next buttons via keyboard. However, there is no keyboard-accessible mechanism to pause or stop the carousel auto-advance, meaning the timing and motion control cannot be operated by keyboard alone (related to 2.2.1 and 2.2.2).</td>
+        <td headers="vpat1-level vpat1-g5 vpat1-r10">Supports</td>
+        <td headers="vpat1-remarks vpat1-g5 vpat1-r10">All navigation links, buttons, and interactive controls are keyboard accessible and operable, including the homepage carousel's Previous, Next, and Pause slideshow buttons.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat1-r11" headers="vpat1-crit vpat1-g5">2.1.2 No Keyboard Trap (Level A)</th>
@@ -212,13 +213,13 @@ layout: default
       </tr>
       <tr>
         <th scope="row" id="vpat1-r13" headers="vpat1-crit vpat1-g6">2.2.1 Timing Adjustable (Level A)</th>
-        <td headers="vpat1-level vpat1-g6 vpat1-r13">Partially Supports</td>
-        <td headers="vpat1-remarks vpat1-g6 vpat1-r13">The homepage carousel auto-advances slides using Bootstrap's data-ride="carousel" attribute. There is no user control to turn off, adjust, or extend the timing of this animation. The carousel pauses on mouse hover, but this does not satisfy the requirement for users who cannot use a mouse. All other pages have no time limits.</td>
+        <td headers="vpat1-level vpat1-g6 vpat1-r13">Supports</td>
+        <td headers="vpat1-remarks vpat1-g6 vpat1-r13">The homepage carousel moves to the next slide every few seconds. A "Pause slideshow" button below the homepage carousel stops and restarts it, and works with a mouse, keyboard, or touch. It starts paused on devices set to reduce motion. All other pages have no time limits.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat1-r14" headers="vpat1-crit vpat1-g6">2.2.2 Pause, Stop, Hide (Level A)</th>
-        <td headers="vpat1-level vpat1-g6 vpat1-r14">Partially Supports</td>
-        <td headers="vpat1-remarks vpat1-g6 vpat1-r14">The homepage carousel moves automatically and does not include a dedicated pause/stop/hide button. The Bootstrap carousel provides Previous/Next navigation buttons but no control to permanently stop the auto-advancement. Keyboard users have no mechanism to pause the carousel. All other site content is static.</td>
+        <td headers="vpat1-level vpat1-g6 vpat1-r14">Supports</td>
+        <td headers="vpat1-remarks vpat1-g6 vpat1-r14">The homepage carousel is the only moving content. A "Pause slideshow" button below the homepage carousel stops and restarts it, and works with a mouse, keyboard, or touch. It starts paused on devices set to reduce motion. All other site content is static.</td>
       </tr>
       <tr>
         <th class="highlight-bg" id="vpat1-g7" colspan="3">Operable — Seizures and Physical Reactions</th>
@@ -293,7 +294,7 @@ layout: default
       <tr>
         <th scope="row" id="vpat1-r26" headers="vpat1-crit vpat1-g11">3.2.2 On Input (Level A)</th>
         <td headers="vpat1-level vpat1-g11 vpat1-r26">Supports</td>
-        <td headers="vpat1-remarks vpat1-g11 vpat1-r26">No forms are present on the site that could auto-submit or change context on input.</td>
+        <td headers="vpat1-remarks vpat1-g11 vpat1-r26">Changing a field or choosing a file updates the same page; nothing is submitted and no new window opens. In Database Explorer, choosing a CSV file moves keyboard focus to the next step, and a hint linked to the file field says so beforehand.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat1-r27" headers="vpat1-crit vpat1-g11">3.2.6 Consistent Help (Level A 2.2 only)</th>
@@ -305,18 +306,18 @@ layout: default
       </tr>
       <tr>
         <th scope="row" id="vpat1-r28" headers="vpat1-crit vpat1-g12">3.3.1 Error Identification (Level A)</th>
-        <td headers="vpat1-level vpat1-g12 vpat1-r28">Not Applicable</td>
-        <td headers="vpat1-remarks vpat1-g12 vpat1-r28">No forms requiring user input are present on the site.</td>
+        <td headers="vpat1-level vpat1-g12 vpat1-r28">Supports</td>
+        <td headers="vpat1-remarks vpat1-g12 vpat1-r28">The practice tools (Paths Practice, Database Explorer, CSV to Database, Firewall Simulator) describe errors in text, in a status area that screen readers announce.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat1-r29" headers="vpat1-crit vpat1-g12">3.3.2 Labels or Instructions (Level A)</th>
-        <td headers="vpat1-level vpat1-g12 vpat1-r29">Not Applicable</td>
-        <td headers="vpat1-remarks vpat1-g12 vpat1-r29">No forms requiring user input are present on the site.</td>
+        <td headers="vpat1-level vpat1-g12 vpat1-r29">Supports</td>
+        <td headers="vpat1-remarks vpat1-g12 vpat1-r29">Every input field in the practice tools has a label. Some fields also have a hint that gives the expected format.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat1-r30" headers="vpat1-crit vpat1-g12">3.3.7 Redundant Entry (Level A 2.2 only)</th>
-        <td headers="vpat1-level vpat1-g12 vpat1-r30">Not Applicable</td>
-        <td headers="vpat1-remarks vpat1-g12 vpat1-r30">No forms or multi-step processes requiring data entry are present.</td>
+        <td headers="vpat1-level vpat1-g12 vpat1-r30">Supports</td>
+        <td headers="vpat1-remarks vpat1-g12 vpat1-r30">The practice tools never ask for the same information twice.</td>
       </tr>
       <tr>
         <th class="highlight-bg" id="vpat1-g13" colspan="3">Robust — Compatible</th>
@@ -329,7 +330,7 @@ layout: default
       <tr>
         <th scope="row" id="vpat1-r32" headers="vpat1-crit vpat1-g13">4.1.2 Name, Role, Value (Level A)</th>
         <td headers="vpat1-level vpat1-g13 vpat1-r32">Supports</td>
-        <td headers="vpat1-remarks vpat1-g13 vpat1-r32">ARIA attributes are properly used throughout: the navbar toggler has aria-label, aria-controls, and aria-expanded; dropdown menus have aria-haspopup and aria-expanded on triggers and aria-labelledby on menu containers; carousel prev/next controls use aria-hidden="true" on decorative icons with adjacent sr-only text; icon-only social media links have aria-label. After the accessibility audit, all three navbar dropdown triggers were given unique IDs (WCAG_TODO item #3).</td>
+        <td headers="vpat1-remarks vpat1-g13 vpat1-r32">ARIA attributes are properly used throughout: the navbar toggler has aria-label, aria-controls, and aria-expanded; dropdown menus have aria-haspopup and aria-expanded on triggers and aria-labelledby on menu containers; carousel prev/next controls use aria-hidden="true" on decorative icons with adjacent sr-only text; icon-only social media links have aria-label. After the accessibility audit, all three navbar dropdown triggers were given unique IDs (WCAG_TODO item #3). Glossary terms open and close with buttons that use aria-expanded.</td>
       </tr>
     </tbody>
   </table>
@@ -370,7 +371,7 @@ layout: default
       <tr>
         <th scope="row" id="vpat2-r4" headers="vpat2-crit vpat2-g2">1.3.5 Identify Input Purpose (Level AA 2.1 and 2.2)</th>
         <td headers="vpat2-level vpat2-g2 vpat2-r4">Not Applicable</td>
-        <td headers="vpat2-remarks vpat2-g2 vpat2-r4">No forms with user input fields collecting personal information are present on the site.</td>
+        <td headers="vpat2-remarks vpat2-g2 vpat2-r4">The practice tools do not ask for any personal information.</td>
       </tr>
       <tr>
         <th class="highlight-bg" id="vpat2-g3" colspan="3">Perceivable — Distinguishable</th>
@@ -378,7 +379,7 @@ layout: default
       <tr>
         <th scope="row" id="vpat2-r5" headers="vpat2-crit vpat2-g3">1.4.3 Contrast (Minimum) (Level AA)</th>
         <td headers="vpat2-level vpat2-g3 vpat2-r5">Supports</td>
-        <td headers="vpat2-remarks vpat2-g3 vpat2-r5">All text meets or exceeds the 4.5:1 minimum contrast ratio. Body text (#000000 on #e7e6ef) achieves approximately 15.3:1. Link colors: unvisited #4e4068 = 7.5:1; visited #3d453f = 7.99:1 on #e7e6ef. Navbar text (#ffffff on #2c365e) = 11.7:1. Footer text (#222222 on #aab3aa) = 7.2:1. Sidebar links (#040404 on #b5b0c3) = 9.7:1. All ratios were verified and corrected during the accessibility audit.</td>
+        <td headers="vpat2-remarks vpat2-g3 vpat2-r5">All text meets or exceeds the 4.5:1 minimum contrast ratio. Body text (#000000 on #e7e6ef) achieves approximately 15.3:1. Link colors: unvisited #4e4068 = 7.5:1; visited #3d453f = 7.99:1 on #e7e6ef. Navbar text (#ffffff on #2c365e) = 11.7:1. Footer text (#222222 on #aab3aa) = 7.2:1. Sidebar links (#040404 on #b5b0c3) = 9.7:1. All ratios were verified and corrected during the accessibility audit. In dark mode (used when the device is set to dark mode): body text #e0e0e0 on #1a1a1a = 13.18:1; links #82baff = 8.63:1; visited links #c9b8ff = 9.77:1; footer text #ffffff on #3d453f = 9.90:1; text in boxes and cards = 10.87:1 or higher.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat2-r6" headers="vpat2-crit vpat2-g3">1.4.4 Resize text (Level AA)</th>
@@ -398,7 +399,7 @@ layout: default
       <tr>
         <th scope="row" id="vpat2-r9" headers="vpat2-crit vpat2-g3">1.4.11 Non-text Contrast (Level AA 2.1 and 2.2)</th>
         <td headers="vpat2-level vpat2-g3 vpat2-r9">Supports</td>
-        <td headers="vpat2-remarks vpat2-g3 vpat2-r9">Interactive UI components (buttons) have sufficient contrast against their backgrounds. The custom button style (#2c365e background with #e7e6ef text) meets the 3:1 minimum. Focus indicators are visible against their adjacent backgrounds.</td>
+        <td headers="vpat2-remarks vpat2-g3 vpat2-r9">Interactive UI components (buttons) have sufficient contrast against their backgrounds. The custom button style (#2c365e background with #e7e6ef text) meets the 3:1 minimum. Focus indicators are visible against their adjacent backgrounds. In dark mode, the rating box borders (#8f86b8) are 5.20:1 against the background.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat2-r10" headers="vpat2-crit vpat2-g3">1.4.12 Text Spacing (Level AA 2.1 and 2.2)</th>
@@ -472,13 +473,13 @@ layout: default
       </tr>
       <tr>
         <th scope="row" id="vpat2-r21" headers="vpat2-crit vpat2-g8">3.3.3 Error Suggestion (Level AA)</th>
-        <td headers="vpat2-level vpat2-g8 vpat2-r21">Not Applicable</td>
-        <td headers="vpat2-remarks vpat2-g8 vpat2-r21">No forms are present on the site.</td>
+        <td headers="vpat2-level vpat2-g8 vpat2-r21">Supports</td>
+        <td headers="vpat2-remarks vpat2-g8 vpat2-r21">Error messages in the practice tools say how to fix the problem, for example "Enter a port from 1 to 65535."</td>
       </tr>
       <tr>
         <th scope="row" id="vpat2-r22" headers="vpat2-crit vpat2-g8">3.3.4 Error Prevention (Legal, Financial, Data) (Level AA)</th>
         <td headers="vpat2-level vpat2-g8 vpat2-r22">Not Applicable</td>
-        <td headers="vpat2-remarks vpat2-g8 vpat2-r22">No forms with legal, financial, or personal data transactions are present.</td>
+        <td headers="vpat2-remarks vpat2-g8 vpat2-r22">The practice tools do not submit anything; there are no legal, financial, or personal data transactions.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat2-r23" headers="vpat2-crit vpat2-g8">3.3.8 Accessible Authentication (Minimum) (Level AA 2.2 only)</th>
@@ -497,7 +498,7 @@ layout: default
   </table>
 
   <h3>Table 3: Success Criteria, Level AAA</h3>
-  <p>Notes: Criteria 2.2.3 and 2.2.4 are Does Not Support due to the homepage carousel auto-advancement with no mechanism to turn off. Several criteria are Not Evaluated as permitted for AAA criteria. Multiple AAA criteria are Not Applicable due to the static, form-free nature of the site.</p>
+  <p>Notes: Criterion 2.2.3 is Partially Supports because the homepage carousel moves on a timer until it is paused. Several criteria are Not Evaluated as permitted for AAA criteria. Multiple AAA criteria are Not Applicable due to the static, form-free nature of the site.</p>
 
   <table>
     <thead>
@@ -545,7 +546,7 @@ layout: default
       <tr>
         <th scope="row" id="vpat3-r6" headers="vpat3-crit vpat3-g3">1.4.6 Contrast (Enhanced) (Level AAA)</th>
         <td headers="vpat3-level vpat3-g3 vpat3-r6">Supports</td>
-        <td headers="vpat3-remarks vpat3-g3 vpat3-r6">Multiple text/background combinations exceed the 7:1 AAA threshold. Body text achieves approximately 15.3:1. Unvisited link color (#4e4068) = 7.5:1. Visited link color (#3d453f) = 7.99:1. Navbar text (#ffffff on #2c365e) = 11.7:1. Footer text (#222222 on #aab3aa) = 7.2:1. All text contrast ratios were updated to AAA levels during accessibility improvements.</td>
+        <td headers="vpat3-remarks vpat3-g3 vpat3-r6">Multiple text/background combinations exceed the 7:1 AAA threshold. Body text achieves approximately 15.3:1. Unvisited link color (#4e4068) = 7.5:1. Visited link color (#3d453f) = 7.99:1. Navbar text (#ffffff on #2c365e) = 11.7:1. Footer text (#222222 on #aab3aa) = 7.2:1. All text contrast ratios were updated to AAA levels during accessibility improvements. In dark mode (used when the device is set to dark mode): body text #e0e0e0 on #1a1a1a = 13.18:1; links #82baff = 8.63:1; visited links #c9b8ff = 9.77:1; footer text #ffffff on #3d453f = 9.90:1; text in boxes and cards = 10.87:1 or higher.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat3-r7" headers="vpat3-crit vpat3-g3">1.4.7 Low or No Background Audio (Level AAA)</th>
@@ -555,7 +556,7 @@ layout: default
       <tr>
         <th scope="row" id="vpat3-r8" headers="vpat3-crit vpat3-g3">1.4.8 Visual Presentation (Level AAA)</th>
         <td headers="vpat3-level vpat3-g3 vpat3-r8">Partially Supports</td>
-        <td headers="vpat3-remarks vpat3-g3 vpat3-r8">The site uses a custom background color (#e7e6ef) and black body text with high contrast. The text column width is constrained for readability. However, the site does not provide user controls to select foreground/background color combinations; users must rely on browser or OS settings to override colors.</td>
+        <td headers="vpat3-remarks vpat3-g3 vpat3-r8">The site uses a custom background color (#e7e6ef) and black body text with high contrast. The text column width is constrained for readability. However, the site does not provide user controls to select foreground/background color combinations; The site follows the device's light or dark mode setting, but there is no on-page control for choosing colors.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat3-r9" headers="vpat3-crit vpat3-g3">1.4.9 Images of Text (No Exception) (Level AAA)</th>
@@ -567,21 +568,21 @@ layout: default
       </tr>
       <tr>
         <th scope="row" id="vpat3-r10" headers="vpat3-crit vpat3-g4">2.1.3 Keyboard (No Exception) (Level AAA)</th>
-        <td headers="vpat3-level vpat3-g4 vpat3-r10">Partially Supports</td>
-        <td headers="vpat3-remarks vpat3-g4 vpat3-r10">All content is keyboard accessible except for the carousel timing control (see 2.2.1). The carousel auto-advance cannot be paused or stopped via keyboard. All other functionality is fully keyboard operable.</td>
+        <td headers="vpat3-level vpat3-g4 vpat3-r10">Supports</td>
+        <td headers="vpat3-remarks vpat3-g4 vpat3-r10">All functionality is keyboard operable, including pausing the homepage carousel.</td>
       </tr>
       <tr>
         <th class="highlight-bg" id="vpat3-g5" colspan="3">Operable — Enough Time</th>
       </tr>
       <tr>
         <th scope="row" id="vpat3-r11" headers="vpat3-crit vpat3-g5">2.2.3 No Timing (Level AAA)</th>
-        <td headers="vpat3-level vpat3-g5 vpat3-r11">Does Not Support</td>
-        <td headers="vpat3-remarks vpat3-g5 vpat3-r11">The homepage carousel auto-advances slides on a timer. There is no mechanism for users to turn off this time limit. All other pages have no timing requirements.</td>
+        <td headers="vpat3-level vpat3-g5 vpat3-r11">Partially Supports</td>
+        <td headers="vpat3-remarks vpat3-g5 vpat3-r11">The homepage carousel moves on a timer unless it is paused with the Pause slideshow button, or the device is set to reduce motion. All other pages have no timing requirements.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat3-r12" headers="vpat3-crit vpat3-g5">2.2.4 Interruptions (Level AAA)</th>
-        <td headers="vpat3-level vpat3-g5 vpat3-r12">Does Not Support</td>
-        <td headers="vpat3-remarks vpat3-g5 vpat3-r12">The homepage carousel auto-advances without user initiation and cannot be postponed or suppressed by the user. All other site content is static and does not produce interruptions.</td>
+        <td headers="vpat3-level vpat3-g5 vpat3-r12">Supports</td>
+        <td headers="vpat3-remarks vpat3-g5 vpat3-r12">The homepage carousel can be stopped with the Pause slideshow button. All other site content is static and does not produce interruptions.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat3-r13" headers="vpat3-crit vpat3-g5">2.2.5 Re-authenticating (Level AAA)</th>
@@ -603,8 +604,8 @@ layout: default
       </tr>
       <tr>
         <th scope="row" id="vpat3-r16" headers="vpat3-crit vpat3-g6">2.3.3 Animation from Interactions (Level AAA 2.1 and 2.2)</th>
-        <td headers="vpat3-level vpat3-g6 vpat3-r16">Partially Supports</td>
-        <td headers="vpat3-remarks vpat3-g6 vpat3-r16">The homepage carousel uses CSS slide animation. The lab pages implement @media (prefers-reduced-motion: reduce) in accessible-lab.css to disable animations. However, the main site carousel does not implement a prefers-reduced-motion media query to disable auto-advancing and CSS transitions for users who have requested reduced motion.</td>
+        <td headers="vpat3-level vpat3-g6 vpat3-r16">Supports</td>
+        <td headers="vpat3-remarks vpat3-g6 vpat3-r16">On devices set to reduce motion, the homepage carousel starts paused and slides change without the sliding animation. The lab pages also turn off animations for reduced motion in accessible-lab.css.</td>
       </tr>
       <tr>
         <th class="highlight-bg" id="vpat3-g7" colspan="3">Operable — Navigable</th>
@@ -653,12 +654,12 @@ layout: default
       <tr>
         <th scope="row" id="vpat3-r24" headers="vpat3-crit vpat3-g9">3.1.3 Unusual Words (Level AAA)</th>
         <td headers="vpat3-level vpat3-g9 vpat3-r24">Not Evaluated</td>
-        <td headers="vpat3-remarks vpat3-g9 vpat3-r24">Technical course content contains IT and cybersecurity terminology (e.g., penetration testing, enumeration, SQL injection, OSINT). A comprehensive glossary or inline definitions for all unusual words and jargon have not been fully evaluated across all 379 pages.</td>
+        <td headers="vpat3-remarks vpat3-g9 vpat3-r24">Technical course content contains IT and cybersecurity terminology (e.g., penetration testing, enumeration, SQL injection, OSINT). A comprehensive glossary or inline definitions for all unusual words and jargon have not been fully evaluated across all 260 pages.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat3-r25" headers="vpat3-crit vpat3-g9">3.1.4 Abbreviations (Level AAA)</th>
         <td headers="vpat3-level vpat3-g9 vpat3-r25">Not Evaluated</td>
-        <td headers="vpat3-remarks vpat3-g9 vpat3-r25">Technical abbreviations are used throughout course materials (MFA, SQL, IoT, OSINT, CSIRT, etc.). Consistent inline expansion of abbreviations on first use across all 379 pages has not been fully evaluated.</td>
+        <td headers="vpat3-remarks vpat3-g9 vpat3-r25">Technical abbreviations are used throughout course materials (MFA, SQL, IoT, OSINT, CSIRT, etc.). Consistent inline expansion of abbreviations on first use across all 260 pages has not been fully evaluated.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat3-r26" headers="vpat3-crit vpat3-g9">3.1.5 Reading Level (Level AAA)</th>
@@ -689,7 +690,7 @@ layout: default
       <tr>
         <th scope="row" id="vpat3-r30" headers="vpat3-crit vpat3-g11">3.3.6 Error Prevention (All) (Level AAA)</th>
         <td headers="vpat3-level vpat3-g11 vpat3-r30">Not Applicable</td>
-        <td headers="vpat3-remarks vpat3-g11 vpat3-r30">No forms are present on the site.</td>
+        <td headers="vpat3-remarks vpat3-g11 vpat3-r30">The practice tools do not submit or store anything; all processing happens in the browser.</td>
       </tr>
       <tr>
         <th scope="row" id="vpat3-r31" headers="vpat3-crit vpat3-g11">3.3.9 Accessible Authentication (Enhanced) (Level AAA 2.2 only)</th>
@@ -700,6 +701,6 @@ layout: default
   </table>
 
   <h2>Legal Disclaimer</h2>
-  <p>This Accessibility Conformance Report reflects the accessibility status of aholdengouveia.github.io as evaluated in May 2026. The site is under continuous development and accessibility improvements are ongoing. This report represents a good-faith effort to accurately document conformance and known issues. "Voluntary Product Accessibility Template" and "VPAT" are registered service marks of the Information Technology Industry Council (ITI).</p>
+  <p>This Accessibility Conformance Report reflects the accessibility status of aholdengouveia.github.io as evaluated in December 2026. The site is under continuous development and accessibility improvements are ongoing. This report represents a good-faith effort to accurately document conformance and known issues. "Voluntary Product Accessibility Template" and "VPAT" are registered service marks of the Information Technology Industry Council (ITI).</p>
 
 </div>

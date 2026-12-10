@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -165,7 +170,7 @@
                         <a href="/IntroLinux/cmdsandwildcards.html">Wildcards & processes</a> 
                     </li>
                     <li>
-                        <a href="/IntroLinux/envvar.html">Environmental Variables</a> 
+                        <a href="/IntroLinux/envvar.html">Environment Variables</a> 
                     </li>
                     <li>
                         <a href="/IntroLinux/networking.html">Networking & file permissions</a>
@@ -201,20 +206,49 @@
         <div class="col course-topic">
             <br><br>
             <h1>Links to Resources</h1>
+
+<!--Places to learn Linux from the start-->
+<div class="container">
+    <h2>Learn Linux from the Start</h2>
+        <ul>
+            <li><a href="https://www.youtube.com/playlist?list=PLQOmuLC45eoQy4ZDwPEpPDC1HvrszJbMK" target="_blank" rel="noopener noreferrer">Videos: Adrianna's TLDR series on YouTube for Intro to Linux<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo" target="_blank" rel="noopener noreferrer">Videos: Adrianna's Linux FAQ playlist on YouTube<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://labex.io/linuxjourney" target="_blank" rel="noopener noreferrer">Linux Journey<span class="sr-only">, opens in a new tab</span></a>, short beginner lessons with practice, free with no sign-up</li>
+            <li><a href="https://ubuntu.com/tutorials/command-line-for-beginners" target="_blank" rel="noopener noreferrer">Ubuntu: The Linux command line for beginners<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://linuxcommand.org/tlcl.php" target="_blank" rel="noopener noreferrer">The Linux Command Line<span class="sr-only">, opens in a new tab</span></a>, a free book by William Shotts</li>
+            <li><a href="https://training.linuxfoundation.org/training/introduction-to-linux/" target="_blank" rel="noopener noreferrer">Linux Foundation: Introduction to Linux (LFS101)<span class="sr-only">, opens in a new tab</span></a>, a free course (you'll need a Linux Foundation account)</li>
+            <li><a href="https://explainshell.com/" target="_blank" rel="noopener noreferrer">explainshell.com<span class="sr-only">, opens in a new tab</span></a>, paste in a command and it explains every part</li>
+            <li><a href="https://tldr.sh/" target="_blank" rel="noopener noreferrer">tldr pages<span class="sr-only">, opens in a new tab</span></a>, short help for commands, with examples</li>
+            <li><a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener noreferrer">OverTheWire Bandit<span class="sr-only">, opens in a new tab</span></a>, a game for practicing Linux commands</li>
+            <li><a href="/IntroLinux/labs/paths-practice.html">Absolute and Relative Paths Practice</a>, my tool for practicing paths, used in the Week 3 and 4 labs</li>
+            <li><a href="/glossary.html">Glossary</a>, the terms from this class in plain language, with where each definition comes from</li>
+        </ul>
+</div>
+
+<!--Programs for connecting to a server and moving files-->
+<div class="container">
+    <h2>Connecting and moving files</h2>
+        <ul>
+            <li><a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/" target="_blank" rel="noopener noreferrer">PuTTY<span class="sr-only">, opens in a new tab</span></a>, a free program for connecting to a server with SSH from Windows</li>
+            <li><a href="https://winscp.net/eng/index.php" target="_blank" rel="noopener noreferrer">WinSCP<span class="sr-only">, opens in a new tab</span></a>, a free program for moving files to and from a server on Windows</li>
+            <li><a href="https://filezilla-project.org/" target="_blank" rel="noopener noreferrer">FileZilla<span class="sr-only">, opens in a new tab</span></a>, a free program for moving files to and from a server on Windows, Mac, or Linux</li>
+            <li><a href="https://www.openssh.com/manual.html" target="_blank" rel="noopener noreferrer">OpenSSH manual pages<span class="sr-only">, opens in a new tab</span></a>, the official help for ssh and scp</li>
+        </ul>
+</div>
+
 <!--Some general documentation links for linux tips and tricks-->
 
 
 <div class="container">
     <h2>Linux tips, tricks and ways to help you do things faster</h2>
         <ul>
-            <li><a href="https://web.archive.org/web/20220804144558/https://www.endpointdev.com/blog/2015/11/favourite-unix-command-line-tools/">15 useful command line tools and tricks</a></li>
-            <li><a href="https://web.archive.org/web/20220804144703/https://www.tecmint.com/cool-linux-commandline-tools-for-terminal/">10 command line tools</a></li>
-            <li><a href="https://web.archive.org/web/20220804150444/https://www.networkworld.com/article/3284105/linux-control-sequence-tricks.html">Linux Control Sequence tricks</a></li>
-            <li><a href="https://web.archive.org/web/20220804150549/https://www.networkworld.com/article/3305811/linux-tricks-that-even-you-can-love.html">Tricks to help you master the command line on Linux</a></li>
-            <li><a href="https://web.archive.org/web/20220804150326/https://www.networkworld.com/article/3268768/finding-what-you-re-looking-for-on-linux.html">7 commands to help you find things on Linux</a></li>
-            <li><a href="https://web.archive.org/web/20220804151142/https://www.networkworld.com/article/3219684/half-a-dozen-clever-linux-command-line-tricks.html">6 command line tricks to do less work</a></li>
-            <li><a href="https://github.com/anordal/shellharden/blob/master/how_to_do_things_safely_in_bash.md">Safe ways to do things in bash
-            </a></li>
+            <li><a href="https://web.archive.org/web/20220804144558/https://www.endpointdev.com/blog/2015/11/favourite-unix-command-line-tools/" target="_blank" rel="noopener noreferrer">15 useful command line tools and tricks<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20220804144703/https://www.tecmint.com/cool-linux-commandline-tools-for-terminal/" target="_blank" rel="noopener noreferrer">10 command line tools<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20220804150444/https://www.networkworld.com/article/3284105/linux-control-sequence-tricks.html" target="_blank" rel="noopener noreferrer">Linux Control Sequence tricks<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20220804150549/https://www.networkworld.com/article/3305811/linux-tricks-that-even-you-can-love.html" target="_blank" rel="noopener noreferrer">Tricks to help you master the command line on Linux<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20220804150326/https://www.networkworld.com/article/3268768/finding-what-you-re-looking-for-on-linux.html" target="_blank" rel="noopener noreferrer">7 commands to help you find things on Linux<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20220804151142/https://www.networkworld.com/article/3219684/half-a-dozen-clever-linux-command-line-tricks.html" target="_blank" rel="noopener noreferrer">6 command line tricks to do less work<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://github.com/anordal/shellharden/blob/master/how_to_do_things_safely_in_bash.md" target="_blank" rel="noopener noreferrer">Safe ways to do things in bash<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
 </div>
 
@@ -224,19 +258,22 @@
 <div class="container">
     <h2>Tool/Command specific help</h2>
         <ul>
-            <li>Video: <a href="https://www.computerworld.com/video/94367/how-to-run-command-loops-linux-tip">How to run command loops </a></li>
-            <li>Video: <a href="https://www.computerworld.com/video/89095/linux-tip-how-to-use-the-find-command">How to use the find command</a></li>
-            <li>Video: <a href="https://www.computerworld.com/video/88397/2-minute-linux-tip-how-to-use-the-top-command">How to use the top command</a></li>
-            <li>Video: <a href="https://www.computerworld.com/video/86820/2-minute-linux-tip-learn-how-to-use-the-alias-command">How to use the alias command</a></li>
-            <li>Video: <a href="https://www.computerworld.com/video/86695/2-minute-linux-tip-learn-how-to-use-the-history-command">How to use the history command</a></li>
-            <li>Video: <a href="https://www.networkworld.com/video/97227/how-to-use-the-wc-command-2-minute-linux-tips">How to use the wc command</a></li>
-            <li>Video: <a href="https://www.computerworld.com/video/86896/2-minute-linux-tip-how-to-terminate-processes">How to terminate a process</a></li>
-            <li>Video: <a href="https://www.computerworld.com/video/95669/how-to-use-the-nslookup-command-2-minute-linux-tip">How to use the nslookup command</a></li>
-            <li><a href="https://www.geeksforgeeks.org/linux-unix/groups-command-in-linux-with-examples/">How to use the groups command</a></li>
-            <li><a href="https://web.archive.org/web/20220804150150/https://www.networkworld.com/article/3256279/linux-command-history-choosing-what-to-remember-and-how.html">Linux Command line history</a></li>
-            <li><a href="https://web.archive.org/web/20220804151016/https://opensource.com/article/19/7/master-ls-command">How to use the ls command</a></li>
-            <li><a href="https://web.archive.org/web/20210122041102/https://www.networkworld.com/article/3224897/whats-behind-the-linux-umask.html">How to use umask</a></li>
-            <li><a href="https://web.archive.org/web/20220831175701/https://www.networkworld.com/article/3236499/some-tricks-for-using-sudo.html">5 tricks for using the sudo command</a></li>
+            <li><a href="https://man7.org/linux/man-pages/" target="_blank" rel="noopener noreferrer">Linux man pages online<span class="sr-only">, opens in a new tab</span></a>, every manual page, for when you're not at a Linux machine</li>
+            <li><a href="https://www.gnu.org/software/bash/manual/" target="_blank" rel="noopener noreferrer">GNU Bash manual<span class="sr-only">, opens in a new tab</span></a>, the official guide to bash, including scripting and the prompt</li>
+            <li><a href="https://www.shellcheck.net/" target="_blank" rel="noopener noreferrer">ShellCheck<span class="sr-only">, opens in a new tab</span></a>, paste in a script and it points out mistakes, to help you debug</li>
+            <li>Video: <a href="https://www.computerworld.com/video/509076/how-to-run-command-loops-linux-tip.html" target="_blank" rel="noopener noreferrer">How to run command loops<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Video: <a href="https://www.computerworld.com/video/509187/linux-tip-how-to-use-the-find-command.html" target="_blank" rel="noopener noreferrer">How to use the find command<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Video: <a href="https://www.computerworld.com/video/509210/2-minute-linux-tip-how-to-use-the-top-command.html" target="_blank" rel="noopener noreferrer">How to use the top command<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Video: <a href="https://www.computerworld.com/video/509254/2-minute-linux-tip-learn-how-to-use-the-alias-command.html" target="_blank" rel="noopener noreferrer">How to use the alias command<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Video: <a href="https://www.computerworld.com/video/509261/2-minute-linux-tip-learn-how-to-use-the-history-command.html" target="_blank" rel="noopener noreferrer">How to use the history command<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Video: <a href="https://www.csoonline.com/video/508986/how-to-use-the-wc-command-2-minute-linux-tips.html" target="_blank" rel="noopener noreferrer">How to use the wc command<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Video: <a href="https://www.computerworld.com/video/509249/2-minute-linux-tip-how-to-terminate-processes.html" target="_blank" rel="noopener noreferrer">How to terminate a process<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Video: <a href="https://www.computerworld.com/video/509036/how-to-use-the-nslookup-command-2-minute-linux-tip.html" target="_blank" rel="noopener noreferrer">How to use the nslookup command<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.geeksforgeeks.org/linux-unix/groups-command-in-linux-with-examples/" target="_blank" rel="noopener noreferrer">How to use the groups command<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20220804150150/https://www.networkworld.com/article/3256279/linux-command-history-choosing-what-to-remember-and-how.html" target="_blank" rel="noopener noreferrer">Linux Command line history<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20220804151016/https://opensource.com/article/19/7/master-ls-command" target="_blank" rel="noopener noreferrer">How to use the ls command<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20210122041102/https://www.networkworld.com/article/3224897/whats-behind-the-linux-umask.html" target="_blank" rel="noopener noreferrer">How to use umask<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20220831175701/https://www.networkworld.com/article/3236499/some-tricks-for-using-sudo.html" target="_blank" rel="noopener noreferrer">5 tricks for using the sudo command<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
 </div>
 
@@ -259,15 +296,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -287,6 +324,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

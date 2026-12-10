@@ -414,8 +414,8 @@ endobj
 <<
 /Type /ObjStm
 /N 100
-/First 802
-/Length 11162     
+/First 804
+/Length 11326     
 >>
 stream
 2 0 7 41 11 139 10 242 14 316 13 450 12 594 17 668 16 771 19 845
@@ -426,8 +426,8 @@ stream
 68 5217 54 5271 52 5396 70 5500 51 5603 72 5715 73 5821 71 5929 75 6011 76 6117
 74 6225 78 6307 79 6413 77 6521 81 6603 82 6709 80 6817 84 6899 85 7005 83 7113
 87 7195 88 7301 86 7409 90 7491 91 7597 89 7705 93 7787 94 7893 92 8001 96 8083
-100 8189 101 8326 95 8463 47 8538 103 8722 104 8828 106 8932 110 9044 53 9157 99 9297
-124 9502 125 9707 113 9912 114 9968 115 10024 116 10080 117 10136 118 10192 119 10248 120 10304
+100 8189 101 8326 95 8463 47 8538 103 8722 104 8828 106 8932 110 9206 53 9319 99 9459
+124 9664 125 9869 113 10074 114 10130 115 10186 116 10242 117 10298 118 10354 119 10410 120 10466
 % 2 0 obj
 << /S /GoTo /D [4 0 R /Fit] >>
 % 7 0 obj
@@ -641,7 +641,7 @@ stream
 % 104 0 obj
 <</Type /StructElem /P 102 0 R /C /Normal /K [ <</Type /MCR /Pg 53 0 R /MCID 55>>] /S /P >>
 % 106 0 obj
-<</Type /StructElem /P 105 0 R /C /Normal /K [ <</Type /MCR /Pg 107 0 R /MCID 56>>] /S /Figure   >>
+<</Type /StructElem /P 105 0 R /C /Normal /K [ <</Type /MCR /Pg 107 0 R /MCID 56>>] /S /Figure   /Alt(Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2)>>
 % 110 0 obj
 <</Type /StructElem /P 105 0 R /C /Normal /K [ <</Type /MCR /Pg 107 0 R /MCID 57>>] /S /Caption   >>
 % 53 0 obj
@@ -98259,8 +98259,8 @@ endobj
 <<
 /Producer (pdfTeX-1.40.22)
 /Author(\376\377\000A\000d\000r\000i\000a\000n\000n\000a\000\040\000H\000o\000l\000d\000e\000n\000-\000G\000o\000u\000v\000e\000i\000a)/Title(\376\377\000C\000o\000m\000m\000o\000n\000\040\000c\000o\000m\000m\000a\000n\000d\000s\000,\000\040\000l\000o\000g\000g\000i\000n\000g\000\040\000i\000n\000t\000o\000\040\000a\000\040\000s\000e\000r\000v\000e\000r\000,\000\040\000a\000n\000d\000\040\000s\000h\000a\000r\000i\000n\000g\000\040\000f\000i\000l\000e\000s)/Subject(\376\377\000I\000n\000t\000r\000o\000d\000u\000c\000t\000i\000o\000n\000\040\000t\000o\000\040\000L\000i\000n\000u\000x\000\040\000-\000\040\000L\000a\000b\000\040\000A\000s\000s\000i\000g\000n\000m\000e\000n\000t)/Creator(LaTeX with hyperref)/Keywords(\376\377\000l\000a\000b\000\040\000a\000s\000s\000i\000g\000n\000m\000e\000n\000t\000,\000\040\000C\000o\000m\000m\000o\000n\000\040\000c\000o\000m\000m\000a\000n\000d\000s\000,\000\040\000l\000o\000g\000g\000i\000n\000g\000\040\000i\000n\000t\000o\000\040\000a\000\040\000s\000e\000r\000v\000e\000r\000,\000\040\000a\000n\000d\000\040\000s\000h\000a\000r\000i\000n\000g\000\040\000f\000i\000l\000e\000s)
-/CreationDate (D:20261208170022-05'00')
-/ModDate (D:20261208170022-05'00')
+/CreationDate (D:20261210162822-05'00')
+/ModDate (D:20261210162822-05'00')
 /Trapped /False
 /PTEX.Fullbanner (This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) kpathsea version 6.3.4/dev)
 >>
@@ -98270,17 +98270,17 @@ endobj
 /Type /ObjStm
 /N 75
 /First 669
-/Length 13284     
+/Length 13165     
 >>
 stream
-121 0 122 56 123 112 126 168 111 224 129 314 131 588 132 701 134 806 137 1056
-133 1169 128 1269 105 1377 102 1493 107 1607 109 1728 142 1834 143 1891 144 1948 140 2005
-139 2120 150 2534 151 2674 147 2814 155 2937 156 3077 152 3217 160 3304 161 3444 157 3584
-138 3671 5 3790 162 3905 1 4266 135 4406 163 4595 149 4863 169 5068 170 5273 154 5478
-171 5693 172 5908 159 6123 166 6307 167 6364 168 6421 164 6478 176 6604 177 6624 178 7100
-180 7434 181 7452 182 8053 184 8705 186 8926 188 9194 190 9649 192 9901 194 10253 175 10469
-179 10529 60 10589 62 10770 59 10927 58 11083 63 11239 67 11396 69 11574 201 11650 202 11812
-203 11975 204 12142 205 12308 206 12401 207 12434
+121 0 122 56 123 112 126 168 111 224 129 314 131 564 132 677 134 782 137 1165
+133 1278 128 1378 105 1486 102 1602 107 1716 109 1837 142 1943 143 2000 144 2057 140 2114
+139 2229 150 2372 151 2512 147 2652 155 2775 156 2915 152 3055 160 3142 161 3282 157 3422
+138 3509 5 3628 162 3743 1 4104 135 4244 163 4433 149 4701 169 4906 170 5111 154 5316
+171 5531 172 5746 159 5961 166 6145 167 6202 168 6259 164 6316 176 6442 177 6462 178 6938
+180 7272 181 7290 182 7891 184 8543 186 8764 188 9032 190 9487 192 9739 194 10091 175 10307
+179 10367 60 10427 62 10608 59 10765 58 10921 63 11077 67 11234 69 11412 201 11488 202 11650
+203 11813 204 11980 205 12146 206 12239 207 12272
 % 121 0 obj
 <<
 /D [53 0 R /XYZ 110.854 427.514 null]
@@ -98303,13 +98303,13 @@ stream
 /ProcSet [ /PDF /Text ]
 >>
 % 129 0 obj
-<</Type /StructElem /P 128 0 R /C /Normal /K [ <</Type /MCR /Pg 107 0 R /MCID 59>>] /S /Figure   /Alt(Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2)>>
+<</Type /StructElem /P 128 0 R /C /Normal /K [ <</Type /MCR /Pg 107 0 R /MCID 59>>] /S /Figure   /Alt(Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM)>>
 % 131 0 obj
 <</Type /StructElem /P 128 0 R /C /Normal /K [ <</Type /MCR /Pg 107 0 R /MCID 60>>] /S /Caption   >>
 % 132 0 obj
 <</Type /StructElem /P 128 0 R /C /Normal /K [ <</Type /MCR /Pg 107 0 R /MCID 61>>] /S /P >>
 % 134 0 obj
-<</Type /StructElem /P 133 0 R /C /Normal /K [ <</Type /MCR /Pg 135 0 R /MCID 62>>] /S /Figure   /Alt(Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM)>>
+<</Type /StructElem /P 133 0 R /C /Normal /K [ <</Type /MCR /Pg 135 0 R /MCID 62>>] /S /Figure   /Alt(Example screenshot: the Paths Practice tool with the absolute path /var/old/backup.tar and the relative path ../var/old/backup.tar typed in, both marked Correct, and the message Both are right. Nice work! A small text editor window beside it says YOUR NAME and TERM)>>
 % 137 0 obj
 <</Type /StructElem /P 133 0 R /C /Normal /K [ <</Type /MCR /Pg 135 0 R /MCID 63>>] /S /Caption   >>
 % 133 0 obj
@@ -98351,7 +98351,7 @@ stream
 /ProcSet [ /PDF /Text /ImageC ]
 >>
 % 139 0 obj
-<</Type /StructElem /P 138 0 R /C /Normal /K [ <</Type /MCR /Pg 135 0 R /MCID 64>> <</Type /MCR /Pg 135 0 R /MCID 65>>] /S /H   /Alt(Example screenshot: the Paths Practice tool with the absolute path /var/old/backup.tar and the relative path ../var/old/backup.tar typed in, both marked Correct, and the message Both are right. Nice work! A small text editor window beside it says YOUR NAME and TERM)>>
+<</Type /StructElem /P 138 0 R /C /Normal /K [ <</Type /MCR /Pg 135 0 R /MCID 64>> <</Type /MCR /Pg 135 0 R /MCID 65>>] /S /H   >>
 % 150 0 obj
 <</Type /StructElem /P 147 0 R /C /Normal /K [<</Type /MCR /Pg 135 0 R /MCID 68>> <</Type /OBJR /Obj 149 0 R>>] /S /Reference>>
 % 151 0 obj
@@ -98677,7 +98677,7 @@ stream
 /Type /Catalog
 /Pages 69 0 R
 /Names 206 0 R
-/PageMode/UseOutlines/Lang(en-US)/StructTreeRoot 1 0 R/MarkInfo <</Marked true /LetterspaceFlags 0>>
+/PageMode/UseOutlines/ViewerPreferences<</DisplayDocTitle true>>/Lang(en-US)/StructTreeRoot 1 0 R/MarkInfo <</Marked true /LetterspaceFlags 0>>
 /OpenAction 2 0 R
 >>
 
@@ -98691,15 +98691,15 @@ endobj
 /W [1 3 1]
 /Root 207 0 R
 /Info 208 0 R
-/ID [<2ECE7DC9E4EB1DA902BB5A9498B79FB6> <2ECE7DC9E4EB1DA902BB5A9498B79FB6>]
+/ID [<B4B40AD9B7C77C3CCA8072DDB8DF7FFF> <B4B40AD9B7C77C3CCA8072DDB8DF7FFF>]
 /Length 1050      
 >>
 stream
    ÿ  !    7Ô   )                      *      
-  	           .ÿ  +        %                        "     !  $  #   aÿ  S  &  '  (  6  4  X  3     .  /  @  ?  =  0  >  A  ,  -  1  B  2  C  5  9  7  8  <  :  ;  ?  =  >  B  @  A  E  C  D  H  F  G  K  I  J  N  L  M  R  O   bÿ   ”ÿ  Y  P  Q    T  U    V   ià     W   î   \  ]  ^  _  `  a  b  c         Z  [  €s§     J       
-    "6:®   	       cÈ       mä *i÷      ™ÿ  $         žÿ  '         ®ÿ  *         #  .6/–   +  ,  -  %  &  (  )lû—     ÿ  ;  /  0  1  <  2  3  4<J   5ZÄ   6‹9   7Û°   8€®   9€-8   :€Dæ €L® €S« €Z£ €a› €gÞ   D  E  F  G  H  I  J€n: €§æ 
+  	           .ÿ  +        %                        "     !  $  #   aÿ  S  &  '  (  6  4  X  3     .  /  @  ?  =  0  >  A  ,  -  1  B  2  C  5  9  7  8  <  :  ;  ?  =  >  B  @  A  E  C  D  H  F  G  K  I  J  N  L  M  R  O   bÿ   ”ÿ  Y  P  Q    T  U    V   j„     W   î   \  ]  ^  _  `  a  b  c         Z  [  €tK     î       
+    "6;R   	       dl       nˆ *j›      ™ÿ  $         žÿ  '         ®ÿ  *         #  .60:   +  ,  -  %  &  (  )lü;     ÿ  ;  /  0  1  <  2  3  4<î   5[h   6‹Ý   7ÜT   8€R   9€-Ü   :€EŠ €MR €TO €[G €b? €h‚   D  E  F  G  H  I  J€nÞ €¨ 
 endstream
 endobj
 startxref
-8431590
+8431635
 %%EOF

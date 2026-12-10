@@ -17,7 +17,7 @@
   gtag('config', 'G-Q9SWNFD6DB');
 </script>
 
-    <title>Alias, history, _bash, prompt</title>
+    <title>Power Up Your Prompt</title>
 
     <link rel="canonical" href="https://getbootstrap.com/docs/4.0/examples/carousel/">
 
@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -165,7 +170,7 @@
                         <a href="/IntroLinux/cmdsandwildcards.html">Wildcards & processes</a> 
                     </li>
                     <li>
-                        <a href="/IntroLinux/envvar.html">Environmental Variables</a> 
+                        <a href="/IntroLinux/envvar.html">Environment Variables</a> 
                     </li>
                     <li>
                         <a href="/IntroLinux/networking.html">Networking & file permissions</a>
@@ -201,81 +206,83 @@
         <div class="col course-topic">
             <br><br>
             <!--Learning Outcomes for this topic-->
-<h1>Alias, history, _bash, prompt</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Show how to use alias to substitute for a command string</li>
-        <li>Describe the _bash files and their uses</li>
-        <li>Show how to modify the user prompt</li>
-    </ul>
-</p>
+<h1>Power Up Your Prompt</h1>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Show how to use alias to substitute for a command string</li>
+    <li>Describe the .bash files and their uses</li>
+    <li>Show how to modify the user prompt</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/9VmlDKiMNig?si=Uk6IsMEl8QH9heSC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/9VmlDKiMNig?si=Uk6IsMEl8QH9heSC" title="TLDR CIS 117 Week 13" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="Week 13 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="Week 13 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li><a href="https://web.archive.org/web/20240229112116/https://linuxize.com/post/how-to-create-bash-aliases/">Alias</a></li>
-            <ul>
-                <li>Shortcut or synonym for frequently used commands</li>
-                <li>Easy way to use complex command structures (lots of switches, pipes etc.)</li>
-                <li>To create an alias use <pre>alias</pre> to delete <pre>unalias</pre></li>
-                <li>To make permanent add alias to .bashrc DANGER HERE easy to mess up the .bashrc file use caution</li>
-            </ul>
-        <li>Hidden bash config files</li> 
+<ul>
+    <li><a href="https://web.archive.org/web/20240229112116/https://linuxize.com/post/how-to-create-bash-aliases/" target="_blank" rel="noopener noreferrer">Alias<span class="sr-only">, opens in a new tab</span></a>
         <ul>
-            <li>Use the switch -a to see them, <pre>ls -a</pre> shows hidden files
-            <li>Also referred to as <a href="https://web.archive.org/web/20240226080939/https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_03_01.html">Bash Initialization files</a></li>
-            <li>.bash_profile</li>
+            <li>Shortcut or synonym for frequently used commands</li>
+            <li>Easy way to use complex command structures (lots of switches, pipes etc.)</li>
+            <li>To create an alias use <code>alias</code> to delete <code>unalias</code></li>
+            <li>To make permanent add alias to .bashrc (or .bash_profile on some systems) DANGER HERE easy to mess up the .bashrc file use caution</li>
+        </ul>
+    </li>
+    <li>Hidden bash <a class="glossary-term" href="/glossary.html#configuration-file" data-term="configuration file" data-definition="A file full of settings that tells a program how to behave. Change the file, change how the program acts. Most system-wide ones live in /etc.">config files</a>
+        <ul>
+            <li>Use the switch -a to see them, <code>ls -a</code> shows hidden files</li>
+            <li>Also referred to as <a href="https://web.archive.org/web/20240226080939/https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_03_01.html" target="_blank" rel="noopener noreferrer">Bash Initialization files<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>.bashrc Runs when bash starts as a regular (non-login) shell, which is what usually happens when you open a terminal window on a Linux desktop. When you log in, for example over SSH, bash runs .bash_profile instead, and on most systems .bash_profile runs .bashrc too.</li>
+            <li>.bash_profile (some systems use .profile instead)
                 <ul>
                     <li>Runs on log in</li>
                     <li>Used to set paths</li>
                     <li>Changes you want to happen at log in</li>
                 </ul>
-            <li>.bash-history Records all commands used</li>    
+            </li>
+            <li>.bash_history Records the commands you've typed. It's saved when you log out or close the terminal, and it only keeps the most recent ones.</li>
         </ul>
-        <li>Prompts</li> 
+    </li>
+    <li>Prompts
         <ul>
-            <li>User prompt is environmental variable</li>
+            <li>The user prompt is stored in a variable called PS1
                 <ul>
-                    <li>Show: echo $PS1</li>
-                    <li>Change: PS1=newprompt</li>
+                    <li>Show: <code>echo $PS1</code></li>
+                    <li>Change: <code>PS1=newprompt</code></li>
                 </ul>
-            <li>Permanent change by changing .bash_profile DANGER!! Can mess yourself up very easily and very badly</li>
-            <li><a href="https://web.archive.org/web/20240229150805/https://ioflood.com/blog/bash-prompt/">Customizing the Bash Prompt: Terminal Layout Guide</a></li>
-            <li><a href="https://web.archive.org/web/20240229150019/https://www.baeldung.com/linux/customize-bash-prompt">Customizing Bash Prompt
-            </a></li>
+            </li>
+            <li>Permanent change by adding it to .bashrc (or .bash_profile on some systems) DANGER!! Can mess yourself up very easily and very badly</li>
+            <li><a href="https://web.archive.org/web/20240229150805/https://ioflood.com/blog/bash-prompt/" target="_blank" rel="noopener noreferrer">Customizing the Bash Prompt: Terminal Layout Guide<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20240229150019/https://www.baeldung.com/linux/customize-bash-prompt" target="_blank" rel="noopener noreferrer">Customizing Bash Prompt<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-        <li>Potentially useful prompts</li> 
+    </li>
+    <li>Potentially useful prompts
         <ul>
             <li>Show last command run</li>
             <li>Change color if last command run was successful</li>
             <li>Show working directory</li>
             <li>Show directory info</li>
-            <li><a href="https://bash-prompt-generator.org/">$ _ Bash Prompt Generator</a></li>
-            <li><a href="https://robotmoon.com/bash-prompt-generator/">Bash prompt generator with colours</a></li>
-            <li><a href="https://web.archive.org/web/20240220162206/https://www.maketecheasier.com/8-useful-and-interesting-bash-prompts/">8 Useful and Interesting Bash Prompts
-            </a></li>
+            <li><a href="https://bash-prompt-generator.org/" target="_blank" rel="noopener noreferrer">$ _ Bash Prompt Generator<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://robotmoon.com/bash-prompt-generator/" target="_blank" rel="noopener noreferrer">Bash prompt generator with colors<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20240220162206/https://www.maketecheasier.com/8-useful-and-interesting-bash-prompts/" target="_blank" rel="noopener noreferrer">8 Useful and Interesting Bash Prompts<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/aliasesandothers.pdf">PDF version</a> (<a href="labs/aliasesandothers.html">accessible HTML version</a>)</li>
-        <li>Go to <a href="https://github.com/awesome-lists/awesome-bash">this GitHub "A curated list of delightful Bash scripts and resources."</a> and pick one the resources to try.  Which one did you pick? Why?</li>
-    <li>Activity: Listen to <a href="podcasts/Mastering_Your_Linux_Terminal__Unleash_Hidden_Power_with_AliaseCIS117Wk13.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk13.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk13.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk13.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+    </li>
+</ul>
 
-    </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/aliasesandothers.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/aliasesandothers.html">accessible HTML version</a>)</li>
+    <li>Go to <a href="https://github.com/awesome-lists/awesome-bash" target="_blank" rel="noopener noreferrer">this GitHub "A curated list of delightful Bash scripts and resources."<span class="sr-only">, opens in a new tab</span></a> and pick one of the resources to try. Which one did you pick? Why?</li>
+    <li>Activity: Listen to <a href="podcasts/Mastering_Your_Linux_Terminal__Unleash_Hidden_Power_with_AliaseCIS117Wk13.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk13.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk13.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk13.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
 <p>Would you like to see some more classes?  
@@ -296,15 +303,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -324,6 +331,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -171,10 +176,8 @@
                 <li><a href="/AdvInfoSec/SocialEngineering.html">Social Engineering</a></li>
                 <li><a href="/AdvInfoSec/SystemRecoveryCleanUp.html">Incident Recovery</a> </li>
                 <li><a href="/AdvInfoSec/HardeningSystems.html">Hardening</a> </li>
-                <!--
                 <li><a href="/AdvInfoSec/SecurityFrameworks.html">Security Frameworks</a> </li>
                 <li><a href="/AdvInfoSec/AdvSecNext.html">Where to go next</a></li>
-                -->
                 <li><a href="/AdvInfoSec/Resources.html">Links to other Resources</a></li>
             </ul>
         </div>
@@ -185,14 +188,10 @@
 <h1>Disaster Recovery</h1>
 <p>Learning outcomes:
     <ul>
-        <li>Describe the need for disaster planning
-        </li>
-        <li>List concerns and prioritize
-        </li>
-        <li>Describe disaster planning testing processes
-        </li>
-        <li>Describe the responsibilities of the various roles in a disaster planning team
-        </li>
+        <li>Explain why organizations need a disaster recovery plan</li>
+        <li>Identify risks, and prioritize them in a plan</li>
+        <li>Describe the roles and responsibilities on a disaster recovery team</li>
+        <li>Explain how disaster recovery and business continuity plans are tested, including checklists</li>
     </ul>
 </p>
 
@@ -203,22 +202,29 @@
 
 <!--Download PowerPoint-->
 <p>
-    <a href="/AdvInfoSec/CIS215 Week 9 - Disaster Recovery.pptx"> Would you like to download my PowerPoint to follow along?</a>
+    <a href="/AdvInfoSec/CIS215 Week 9 - Disaster Recovery.pptx" target="_blank" rel="noopener noreferrer"> Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
 <p>
     <ul>
         <li>What is Disaster Recovery</li>
             <ul>
-                <li>Disasters such as accidents, acts of nature etc. Need to have a plan in place to recovery from that
+                <li>Disasters such as accidents, acts of nature etc. Need to have a plan in place to recover from that
                 </li>
                 <li>Assume nothing will work, you can't rely on your current system, communication, phone or anything
                 </li>    
                 <li>Think about natural disasters such as snow storms, hurricanes and what the plan is if your company is in the path of that</li>
+                <li>A disaster can also be a bad software update. In July 2024, a faulty CrowdStrike security update crashed Windows computers around the world. In Microsoft's words, quoted directly: "We currently estimate that CrowdStrike’s update affected 8.5 million Windows devices, or less than one percent of all Windows machines." (<a href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/" target="_blank" rel="noopener noreferrer">Microsoft, July 20, 2024<span class="sr-only">, opens in a new tab</span></a>)</li>
+                <li>Or a cloud service you depend on. On November 12 and 13, 2026, Outlook went down and parts of Teams and other Microsoft 365 services were disrupted around the world, hitting businesses, governments, courts, and police departments. Microsoft's explanation, quoted directly: "The incident was introduced by an issue during an earlier network capacity upgrade that surfaced following a recent network change." Recovery was slow because of the load. Microsoft said, quoted directly: "Given the scale of demand, we restored services gradually, validating stability at each stage." During recovery Microsoft also said, quoted directly, "capacity has not yet fully returned to baseline." (<a href="https://www.nbcnews.com/tech/tech-news/live-blog/microsoft-outage-outlook-teams-updates-fix-rcna609118" target="_blank" rel="noopener noreferrer">NBC News<span class="sr-only">, opens in a new tab</span></a>; <a href="https://www.cnn.com/2026/11/12/business/live-news/microsoft-global-outage-intl-hnk" target="_blank" rel="noopener noreferrer">CNN<span class="sr-only">, opens in a new tab</span></a>)
+                    <ul>
+                        <li>What this means for your plan: a disaster recovery plan needs to cover capacity, not just backups. If your main system fails, can your backup systems handle the full load? And when service comes back, can it handle everyone reconnecting at once?</li>
+                        <li>If you rely on one cloud provider for email and chat, you need a backup way to communicate (see the backup communication plan in <a href="/AdvInfoSec/cert.html">CERT/CSIRT</a>)</li>
+                    </ul>
+                </li>
             </ul>
         <li>Who Makes this plan</li> 
         <ul>
-            <li>C Suite people
+            <li>C Suite people</li>
             <li>IT people</li>
             <li>Sales</li>
             <li>Accounting and finance</li>
@@ -231,9 +237,8 @@
                 <ul>
                     <li>What if the hardware disappears (fire, flood, etc)</li>
                     <li>Onsite vs Offsite</li>
-                    <li>Rentable disaster recovery hardware
-                    <li>Companies making agreements with other companies as backups
-                    </li>
+                    <li>Rentable disaster recovery hardware</li>
+                    <li>Companies making agreements with other companies as backups</li>
                 </ul>
             <li>Software</li>
             <ul>
@@ -242,7 +247,7 @@
                 <li>Different backups at different times</li>
                     <ul>
                         <li>Such as once a day back up new data, once a week back up new data and programs, once a month back up everything byte by byte.</li>
-                        <li>Backup what you're not willing to lose and set your backup to happen as often as you are willing to redo work (you're willing to redo a day of work? Backup once a day, willing to lose an hours' worth? Back up every hour</li>
+                        <li>Backup what you're not willing to lose and set your backup to happen as often as you are willing to redo work (you're willing to redo a day of work? Backup once a day, willing to lose an hours' worth? Back up every hour)</li>
                     </ul>
             </ul>
             <li>Backups</li>
@@ -250,7 +255,9 @@
                     <li>What medium are you using for the backup?</li>
                     <li>How long does that medium last?</li>
                     <li>How long do you need to keep your backup?</li>
-                    <li>How is it protected/encrypted?</li>
+                    <li>How is it protected/encrypted?
+                        <ul><li>CISA, quoted directly: "Maintain offline, encrypted backups of critical data, and regularly test the availability and integrity of backups in a disaster recovery scenario." CISA explains why, quoted directly: "It is important that backups are maintained offline, as many ransomware variants attempt to find and subsequently delete or encrypt accessible backups to make restoration impossible unless the ransom is paid." (<a href="https://www.cisa.gov/stopransomware/ransomware-guide" target="_blank" rel="noopener noreferrer">CISA #StopRansomware Guide<span class="sr-only">, opens in a new tab</span></a>)</li></ul>
+                    </li>
                     <li>Who has access?</li>
                     <li>How is it verified and tested?</li>
                     <li>Do you back up your backups?
@@ -260,6 +267,14 @@
                 </ul>
             <li>Testing</li>
             <li>Who watches the watchers?</li>
+        </ul>
+        <li>Prioritizing: which systems come back first?</li>
+        <ul>
+            <li>Business impact analysis (BIA), NIST's definition quoted directly: "Process of analyzing operational functions and the effect that a disruption might have on them" (<a href="https://csrc.nist.gov/glossary/term/business_impact_analysis" target="_blank" rel="noopener noreferrer">NIST glossary<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>Recovery time objective (RTO), NIST's definition quoted directly: "The overall length of time an information system’s components can be in the recovery phase before negatively impacting the organization’s mission or mission/business processes." In plain words: how long can this system be down? (<a href="https://csrc.nist.gov/glossary/term/recovery_time_objective" target="_blank" rel="noopener noreferrer">NIST glossary<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>Recovery point objective (RPO), NIST's definition quoted directly: "The point in time to which data must be recovered after an outage." In plain words: how much work can you afford to lose? This is the same idea as backing up as often as you're willing to redo work. (<a href="https://csrc.nist.gov/glossary/term/recovery_point_objective" target="_blank" rel="noopener noreferrer">NIST glossary<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>The systems with the shortest RTO and RPO get the most attention and money in the plan</li>
+            <li>NIST's full guide: <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
         <li><b>Note: We can have issues if everything isn't documented well and the person/people who made the agreements and plans aren't there or forget to pass along the message</b></li>
         <li>People</li> 
@@ -272,7 +287,7 @@
         </ul>
         <li>Business Continuity planning</li> 
         <ul>
-            <li> <a href="https://web.archive.org/web/20220421151228/https://www.ready.gov/business-continuity-plan"> Read an example of how to do a Business Continuity Plan here</a></li>
+            <li> <a href="https://web.archive.org/web/20220421151228/https://www.ready.gov/business-continuity-plan" target="_blank" rel="noopener noreferrer"> Read an example of how to do a Business Continuity Plan here<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
         <li>Testing</li> 
         <ul>
@@ -285,16 +300,16 @@
         </ul>
         <li>Checklists</li>
         <ul>
-            <li> <a href="https://web.archive.org/web/20220120170010/http://www.cisco.com/en/US/technologies/collateral/tk869/tk769/white_paper_c11-453495.pdf">Example of Disaster Recovery Best practices from Cisco </a></li>
-            <li><a href="https://web.archive.org/web/20220421150822/https://www.ibm.com/docs/en/i/7.2?topic=procedures-disaster-action-checklist"> Example of Disaster Recovery Checklist from IBM</a></li>
+            <li> <a href="https://web.archive.org/web/20220120170010/http://www.cisco.com/en/US/technologies/collateral/tk869/tk769/white_paper_c11-453495.pdf" target="_blank" rel="noopener noreferrer">Example of Disaster Recovery Best practices from Cisco <span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20220421150822/https://www.ibm.com/docs/en/i/7.2?topic=procedures-disaster-action-checklist" target="_blank" rel="noopener noreferrer"> Example of Disaster Recovery Checklist from IBM<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
     </ul>   
 <!--Discussions and activities for the topic-->
 <p>Suggested Activities and Discussion Topics:
     <ul>
         <li>In a group of 2-4 Come up with a Disaster Recovery plan for a local small Business following the documentation and best practices provided.</li>
-        <li>As a small group read pick a recent (within the last year) company disaster of some variety and discuss how they did in relation to the Cisco Best Practices Example</li>
-        <li>Write a Disaster Recovery Plan for yourself and your household.  Remember to include <em>all</em> your assets and risks. This is likely to look different then a large company so you are going to have a shorter plan and no teams, but you can still put together a small checklist and plan for yourself/household</li>
+        <li>As a small group pick a recent (within the last year) company disaster of some variety and discuss how they did in relation to the Cisco Best Practices Example</li>
+        <li>Write a Disaster Recovery Plan for yourself and your household.  Remember to include <em>all</em> your assets and risks. This is likely to look different than a large company so you are going to have a shorter plan and no teams, but you can still put together a small checklist and plan for yourself/household</li>
         <li>Discussion: which is worse for a small business, a fire that destroys the office or ransomware that encrypts every file? Think about what each one takes away and how long recovery would take.</li>
         <li>Tabletop exercise: a burst pipe floods the server closet of a 20 person accounting firm on the Monday before the tax deadline. In small groups, walk through the first 24 hours. Who do you call first? What do you need to keep working? What do you wish you had planned for?</li>
     </ul>
@@ -319,15 +334,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -347,6 +362,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

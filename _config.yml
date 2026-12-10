@@ -68,3 +68,12 @@ exclude:
   - vendor/gems/
   - vendor/ruby/
   - "LMS files"
+  # Working files for the site, kept in the repo but not published
+  - scrap.md
+  - scrap.txt
+  - pandoc-test
+  - ROADMAP.md
+  - WCAG_TODO.md
+  - lablinks.txt
+  - slides_to_html.py
+  - everything.code-workspace

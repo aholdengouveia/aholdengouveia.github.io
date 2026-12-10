@@ -47,9 +47,7 @@
 
 
 
-<!--Nav bar area at the top of the page -->
-    
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!--Nav bar area at the top of the page --><nav class="navbar navbar-expand-lg navbar-dark fixed-top">
   <a class="navbar-brand" href="/index.html">Welcome!</a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
    <span class="navbar-toggler-icon"></span>
@@ -63,25 +61,30 @@
          Socials
        </a>
        <div class="dropdown-menu" aria-labelledby="navSocialsDropdown">
-         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA">YouTube</a>
-         <a class="dropdown-item" href="https://github.com/aholdengouveia">GitHub </a>
-         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs">Thingiverse</a>
-         <a class="dropdown-item" rel="me" href="https://fosstodon.org/@aholdengouveia">Mastodon</a>
-         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia">LinkedIn</a>
-         <a class="dropdown-item" href="https://g.dev/aholdengouveia">Google Developer</a>
-         <a class="dropdown-item" href="https://oercommons.org/profile/429418">OER Commons Profile</a>         
+         <a class="dropdown-item" href="/socials.html">All social links</a>
+         <div class="dropdown-divider"></div>
+         <a class="dropdown-item" href="https://www.youtube.com/channel/UCebdI1gT84U7PBtJFUTrIQA" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://github.com/aholdengouveia" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.thingiverse.com/aholdengouveia/designs" target="_blank" rel="noopener noreferrer">Thingiverse<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" rel="me noopener noreferrer" href="https://fosstodon.org/@aholdengouveia" target="_blank">Mastodon<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://www.linkedin.com/in/aholdengouveia" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://g.dev/aholdengouveia" target="_blank" rel="noopener noreferrer">Google Developer<span class="sr-only">, opens in a new tab</span></a>
+         <a class="dropdown-item" href="https://oercommons.org/profile/429418" target="_blank" rel="noopener noreferrer">OER Commons Profile<span class="sr-only">, opens in a new tab</span></a>         
         </div>
      </li>
 
 <!--Classes menu section of NavBar-->
      <li class="nav-item dropdown">
-       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+       <a class="nav-link dropdown-toggle" href="/classes.html" id="navClassesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-current="true">
          Classes
        </a>
        <div class="dropdown-menu" aria-labelledby="navClassesDropdown">
+         <a class="dropdown-item" href="/classes.html">All classes</a>
+         <div class="dropdown-divider"></div>
          <a class="dropdown-item" href="/introlinux.html">Introduction to Linux</a>
          <a class="dropdown-item" href="/introdata.html">Introduction to Data</a>
          <a class="dropdown-item" href="/introinfosec.html">Introduction to Security</a>
+         <a class="dropdown-item" href="/operatingsystems.html">Introduction to Operating Systems</a>
          <!-- <a class="dropdown-item" href="/introit.html">Introduction to IT</a>
          <a class="dropdown-item" href="/intropython.html">Introduction to Python</a>
          -->
@@ -97,6 +100,8 @@
         How to ...
       </a>
       <div class="dropdown-menu" aria-labelledby="navHowtoDropdown">
+        <a class="dropdown-item" href="/HowTo.html">All How to guides</a>
+        <div class="dropdown-divider"></div>
         <a class="dropdown-item" href="/Howtos/AskForHelp/AskForHelp.html">Ask for Help</a>
         <a class="dropdown-item" href="/Howtos/ProfessionalCommunication/Communication.html">Communicate Professionally</a>
         <a class="dropdown-item" href="/Howtos/Documentation/HowToDocument.html">Documentation</a>
@@ -165,7 +170,7 @@
                         <a href="/IntroLinux/cmdsandwildcards.html">Wildcards & processes</a> 
                     </li>
                     <li>
-                        <a href="/IntroLinux/envvar.html">Environmental Variables</a> 
+                        <a href="/IntroLinux/envvar.html">Environment Variables</a> 
                     </li>
                     <li>
                         <a href="/IntroLinux/networking.html">Networking & file permissions</a>
@@ -202,78 +207,95 @@
             <br><br>
             <!--Learning Outcomes for this topic-->
 <h1>Shellscripts with variables</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Use a script to demonstrate the use of a positional parameter</li>
-        <li>Show how to get user input for a script using read</li>
-        <li>Explain the use of set with backticks</li>
-    </ul>
-</p>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Use a script to demonstrate the use of a positional parameter</li>
+    <li>Show how to get user input for a script using read</li>
+    <li>Explain the use of set with backticks</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/V2yiB-0Y-sY?si=5Zna3ztEQOFoaxoQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/V2yiB-0Y-sY?si=5Zna3ztEQOFoaxoQ" title="TLDR CIS 117 Week 9" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="Week 9 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="Week 9 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li>Shell Scripting with inputs and variables</li>
-            <ul>
-                <li>Variables</li>
-                    <ul>
-                        <li>Variables in Linux are untyped</li>
-                        <li>Any word (that isn't reserved) can be a variable</li>
-                        <li>Use $  to use variable</li>
-                    </ul>
-                <li>Small script asking for name and then saying hello, try out the code below yourself!</li>
-                <li>Example:</li>
-                    <pre>
-                    #!/bin/bash
-
-                    Echo "What's your name?"
-                    
-                    Read name
-                    
-                    Echo "Hello $name"</pre></li>
-
-            </ul>
-        <li>Positional parameters</li> 
+<ul>
+    <li>Shell Scripting with inputs and variables
+        <ul>
+            <li>Variables
+                <ul>
+                    <li><a class="glossary-term" href="/glossary.html#variable" data-term="variable" data-definition="A name that holds a value so you can use it later. Put a $ in front to use it.">Variables</a> in Linux are untyped</li>
+                    <li>Any word (that isn't reserved, like if, then, or done) can be a variable, with a few <a href="https://www.geeksforgeeks.org/linux-unix/shell-scripting-rules-for-naming-variable-name/" target="_blank" rel="noopener noreferrer">rules for naming variables<span class="sr-only">, opens in a new tab</span></a>:
+                        <ul>
+                            <li>Letters, numbers, and underscores only, so <code>user-name</code> won't work</li>
+                            <li>It can't start with a number</li>
+                            <li>No spaces, in the name or around the =: <code>first_name="Sam"</code> works, <code>name = "Sam"</code> doesn't</li>
+                            <li>Capitals matter: <code>name</code> and <code>NAME</code> are two different variables</li>
+                        </ul>
+                    </li>
+                    <li>Some good habits:
+                        <ul>
+                            <li>Use lowercase for your own variables. All-caps names like PATH and HOME are used for environment variables, so lowercase keeps yours from clashing with them</li>
+                            <li>Use names that say what they hold, like <code>first_name</code> instead of <code>x</code></li>
+                            <li>Use underscores between words, like <code>first_name</code></li>
+                        </ul>
+                    </li>
+                    <li>Use $ to use variable</li>
+                </ul>
+            </li>
+            <li>Small script asking for name and then saying hello, try out the code below yourself!</li>
+            <li>Example:
+<pre><code>#!/bin/bash
+echo "What's your name?"
+read name
+echo "Hello $name"</code></pre>
+            </li>
+        </ul>
+    </li>
+    <li><a class="glossary-term" href="/glossary.html#positional-parameter" data-term="positional parameter" data-definition="Info you hand a script when you run it. The first one is $1, the second is $2, and so on.">Positional parameters</a>
         <ul>
             <li>Used to pass info to a script when executed instead of using an input method such as "read"</li>
-            <li>Numbered starting at 1 with some special parameters (such as $* and $? to get all or some of the contents of the temp variables)</li>
+            <li>Numbered starting at 1, with some special parameters like <code>$*</code> (all of them) and <code>$#</code> (how many there are)</li>
             <li>Example to put Jane as $1:
-                <pre>
-                    ./testscript.sh Jane</pre>
-                echo "hello $1" #should say hello Jane</li>
-            <li>Example to put Jane as $1 and Doe $2 
-                <pre>
-                    ./testscript.sh Jane Doe</pre>
-                echo "hello $1 $2" # should say hello Jane Doe</li>
+                <ul>
+                    <li>In the script: <code>echo "hello $1"</code></li>
+                    <li>Run it: <code>./testscript.sh Jane</code></li>
+                    <li>It prints: <code>hello Jane</code></li>
+                </ul>
+            </li>
+            <li>Example to put Jane as $1 and Doe as $2:
+                <ul>
+                    <li>In the script: <code>echo "hello $1 $2"</code></li>
+                    <li>Run it: <code>./testscript.sh Jane Doe</code></li>
+                    <li>It prints: <code>hello Jane Doe</code></li>
+                </ul>
+            </li>
         </ul>
-        <li>Positional parameters and backticks</li> 
-            <ul>
-                <li>use set `date` (backticks not single quote) Puts the results in positional parameters, an example can be found <a href="https://web.archive.org/web/20240129205529/https://www.learnlinux.org.za/courses/build/shell-scripting/ch05s04">here</a></li>
-                <li><a href="https://bash.cyberciti.biz/guide/Set_command">An example of the set command</a></li>
-                <li><a href="https://web.archive.org/web/20230217090635/https://www.geeksforgeeks.org/shell-scripting-set-command/">Set command in shell scripting</a></li>
-                <li><a href="https://web.archive.org/web/20240129072428/https://www.geeksforgeeks.org/set-variable-in-bash/">Set - $VARIABLE” in bash</a></li>
-            </ul>
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/shellvar.pdf">PDF version</a> (<a href="labs/shellvar.html">accessible HTML version</a>)</li>
-        <li>Watch <a href="https://youtu.be/59bAJiMzgVY?si=1WP2afGWAa923_IY">this video</a> and follow along to create a shell script.</li>
-         <li>Activity: Listen to <a href="podcasts/Beyond_the_Basics__Giving_Your_Shell_Scripts_a_Voice_with_InterCIS117Wk9.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk09.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk09.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk09.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+    </li>
+    <li>Positional parameters and backticks
+        <ul>
+            <li>use set `date` (backticks not single quote) Puts the results in positional parameters, so $1 is the day of the week, $2 the day, $3 the month, and so on. Your system may show them in a different order. An example can be found <a href="https://web.archive.org/web/20240129205529/https://www.learnlinux.org.za/courses/build/shell-scripting/ch05s04" target="_blank" rel="noopener noreferrer">here<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://man7.org/linux/man-pages/man1/set.1p.html" target="_blank" rel="noopener noreferrer">set manual page: set or unset options and positional parameters<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20230217090635/https://www.geeksforgeeks.org/shell-scripting-set-command/" target="_blank" rel="noopener noreferrer">Set command in shell scripting<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20240129072428/https://www.geeksforgeeks.org/set-variable-in-bash/" target="_blank" rel="noopener noreferrer">Set - $VARIABLE" in bash<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+</ul>
 
-    </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/shellvar.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/shellvar.html">accessible HTML version</a>)</li>
+    <li>Watch <a href="https://youtu.be/59bAJiMzgVY?si=1WP2afGWAa923_IY" target="_blank" rel="noopener noreferrer">this video<span class="sr-only">, opens in a new tab</span></a> and follow along to create a shell script.</li>
+    <li>Activity: Listen to <a href="podcasts/Beyond_the_Basics__Giving_Your_Shell_Scripts_a_Voice_with_InterCIS117Wk9.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk09.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk09.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk09.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
 <p>Would you like to see some more classes?  
@@ -294,15 +316,15 @@
         </footer>
         -->
          <footer class="footer">
-          <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:60px; padding:0 15px; line-height:normal;">
-            <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
-            <!-- <p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">CC Attribution-NonCommercial 4.0 International License</a></p> -->
+          <div class="footer-inner">
+            <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /><span class="sr-only">, opens in a new tab</span></a>
+            <!-- <p>This work is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC Attribution-NonCommercial 4.0 International License<span class="sr-only">, opens in a new tab</span></a></p> -->
             <span class="text-muted text-center">
               Contact me: <a href="mailto:admin@aholdengouveia.name">Email</a>
               &nbsp;&middot;&nbsp;<a href="/cv.html">About me</a>
               &nbsp;&middot;&nbsp;<a href="/AccessabilityComplianceReportVPAT.html">Accessibility Statement</a>
             </span>
-            <a href="#top" style="text-align:right;">Back to top</a>
+            <a href="#top" class="back-to-top">Back to top</a>
           </div>
         </footer>
 
@@ -322,6 +344,7 @@
     crossorigin="anonymous"></script>
 
 
+  <script src="/js/glossary.js"></script>
   </body>
 
 </html>

@@ -1,206 +1,117 @@
 # WCAG Accessibility TODO
 
-Results from a full WCAG 2.1 AAA audit of all 379 HTML files (pa11y, 2026-04-20).
-
-**379 files checked — 114 passed, 265 failed**
-
-Issues are grouped by root cause so each fix resolves many instances at once.
+Last full check: **10 December 2026**. The VPAT (`AccessabilityComplianceReportVPAT.html`) matches these results.
 
 ---
 
-## Summary of Issues
+## Current results (December 2026)
 
-| # | Issue | Instances | Fix location |
-|---|-------|-----------|--------------|
-| 1 | Contrast ratio below 7:1 (AAA) | 4,167 | `css/stylesheet.css` |
-| 2 | Heading structure not logically nested | 448 | `_layouts/*.html` |
-| 3 | Duplicate `id="navbarDropdownMenuLink"` | 250 | `_layouts/default.html` |
-| 4 | Missing `lang` attribute on `<html>` | 130 | Raw HTML pages |
-| 5 | Missing `<title>` element | 130 | Raw HTML pages |
-| 6 | Skip link target `#main-content` not found | 35 | `_layouts/default.html` |
-| 7 | Duplicate `id="one"` / `id="two"` | 22 | `css/stylesheet.css` usage |
-| 8 | Anchor element with no link content | 14 | Individual pages |
-| 9 | `<iframe>` missing `title` attribute | 6 | Individual pages |
+All 260 HTML pages were checked at WCAG 2 AAA, once in light mode and once in dark mode.
 
----
+| | Light mode | Dark mode |
+|---|---|---|
+| Pages checked | 260 | 260 |
+| Pages with real errors | 3 | 3 |
+| After fixes | 0 | 0 |
 
-## Open Items
+Errors found and fixed:
 
-*None — all items resolved. See completed section below.*
+- [x] **Duplicate IDs on two threat model labs** (`InfoSec/labs/threatmodel-leaving.html`, `threatmodel-streamer.html`). Table captions had the same ID as the section heading above them ("document-control", "threat-register"), so the in-page links and section labels were ambiguous. Fixed in `~/AccessibilityTools/tex-to-html.py`: table caption IDs now start with `table-`. Both pages rebuilt. `InfoSec/labs/cipherrace.html` was changed the same way.
+- [x] **Heading on `Howtos/Study/Howtotakenotes.html`.** The page started with an h3 inside a `<p>`. Now an h1.
+- [x] **Database Explorer moved focus without warning** (3.2.2). Choosing a CSV file moves keyboard focus to Set up your table. A hint under the file field now says so, linked with `aria-describedby` so screen readers read it.
+- [x] **Homepage carousel pause button** (2.2.1, 2.2.2, 2.2.4, 2.1.1). A "Pause slideshow" button sits below the slideshow (not on the picture, where it overlapped the Previous arrow). The slideshow is started from a script in `index.html` instead of `data-ride`, because Bootstrap restarted it after a pause. On devices set to reduce motion it starts paused and slides change without animation (2.3.3). 2.2.3 stays Partially Supports: the slides still move on a timer until paused.
+- [x] **Converter bug found along the way.** `tex-to-html.py` turned empty spacer rows like `\multicolumn{14}{c}{}` into empty header rows. They are now dropped. No published page had them.
 
----
+### Known false positives
 
-## Completed Items
-
-### 1. Contrast — `css/stylesheet.css` ✅
-**Instances: 4,167 | Priority: High**
-
-- [x] `a:link` → `#4e4068` (7.5:1 on `#e7e6ef`)
-- [x] `a:visited` → `#3d453f` (7.99:1 on `#e7e6ef`)
-- [x] Sidebar background → `#b5b0c3`, links → `#040404` (9.7:1 AAA)
-- [x] Footer background → `#aab3aa`, links → `#040404`; `.text-muted` → `#222222` (7.2:1 AAA)
-- [x] Navbar links → `#ffffff` (11.7:1 on `#2c365e`)
+- **"NaN:1" contrast on banners (61 results, same in both modes).** The checker can't measure text that sits on a see-through panel over a photo. The dark panels (`rgba(0, 0, 0, 0.75)` behind white text) keep it at 10.37:1 or more, and in dark mode the light panels turn dark (`rgba(26, 26, 26, 0.85)`). Ignore these.
 
 ---
 
-### 2. Heading Structure — `_layouts/*.html` ✅
-**Instances: 448 | Priority: High**
+## Open items
 
-Several layouts use `<h3>` as the first/primary heading on the page. Screen readers
-and WCAG require headings to be logically nested starting from `<h1>`.
+These are known and listed in the VPAT. None show up in the automated scan.
 
-- [x] Audit each layout file in `_layouts/` for the first heading element used
-- [x] Change primary page headings from `<h3>` / `<h2>` to `<h1>` where appropriate
-- [x] Ensure heading levels increment without skipping (h1 → h2 → h3, not h1 → h3)
+- [ ] **Fixed navbar and footer can cover focused items** near the top or bottom of the window (2.4.11).
+- [ ] **Lab PDFs fail PDF/UA.** The HTML versions pass, and the VPAT Notes say the HTML page is the accessible version of each lab and list what the PDFs do and don't do (December 2026).
+  - Fixed 10 December 2026: every lab PDF now shows its title, and `\alt{}` now goes before the picture in all 64 .tex files, so labs with one picture get the right alt text.
+  - Can't be fixed with the LaTeX `accessibility` package: generic H headings, list items not in lists, title block tagged as a table, and in the 12 labs with more than one picture every Figure tag points at the same picture with the same description.
+  - Tried 10 December 2026: TeX Live 2026 built-in tagging passed veraPDF (UA-1 and UA-2) but Brightspace's Panorama checker still reported no headings, then empty tags. Not worth switching for now.
+- [ ] **Not yet evaluated:** 3.1.3 Unusual Words and 3.1.4 Abbreviations (AAA). The glossary (`/glossary.html`) is a start on 3.1.3.
 
-Fixed in: `introlinux.html`, `introdata.html`, `introinfosec.html`, `introit.html`, `intropython.html`, `advlinux.html`, `AdvSec.html`, `AdvData.html`, `advdata.html`, `AdvDataOverview.html`, `TopicTemplate.html`
-- Page titles: `<h2>` → `<h1>`
-- Sub-sections (Learning Objectives, Activities): `<h5>` → `<h2>`
-- TopicTemplate: `<h3>` → `<h1>`
+Worth knowing, not failing: in dark mode, table cell borders (#444444 on #1a1a1a) are 1.79:1. Borders that aren't needed to understand the table don't have to meet 3:1, but if a table ever depends on its borders, raise this.
 
 ---
 
-### 3. Duplicate ID on Navbar Dropdowns — `_layouts/default.html` ✅
-**Instances: 250 | Priority: High**
+## Colours
 
-All three navbar dropdowns share `id="navbarDropdownMenuLink"`. IDs must be unique
-per page — Bootstrap's `aria-labelledby` on the dropdown menus points to the wrong
-element on all but the first dropdown.
+Ratios calculated with the WCAG formula. Text needs 7:1 (AAA). Borders and focus outlines need 3:1.
 
-- [x] Give each dropdown a unique id:
-  - `id="navSocialsDropdown"`
-  - `id="navClassesDropdown"`
-  - `id="navHowtoDropdown"`
-- [x] Update the matching `aria-labelledby` and `data-target` on each dropdown `<div>`
+| What | Light mode | Dark mode |
+|---|---|---|
+| Body text | #000000 on #e7e6ef | #e0e0e0 on #1a1a1a, 13.18:1 |
+| Text in boxes and cards | | #e0e0e0 on #242424 / #2a2a2a, 11.76:1 / 10.87:1 |
+| Links | #4e4068, 7.5:1 | #82baff, 8.63:1 (7.70:1 on boxes) |
+| Visited links | #3d453f, 7.99:1 | #c9b8ff, 9.77:1 |
+| Link hover | #382e4b on #c5c6ca, 7.41:1 | #8fb9ff on #242424, 7.80:1 |
+| Glossary buttons | | #8fb9ff on #1a1a1a, 8.74:1 |
+| Grey text and captions | | #d4d4d4, 11.74:1 (9.68:1 on cards) |
+| Navbar | #ffffff on #2c365e, 11.7:1 | same |
+| Footer | #222222 on #aab3aa, 7.2:1 | #ffffff on #3d453f, 9.90:1 |
+| Sidebar links | #040404 on #b5b0c3, 9.7:1 | #e0e0e0 on #2a2a2a, 10.87:1 |
+| Rating box border | | #8f86b8, 5.20:1 |
 
----
-
-### 4 & 5. Missing `lang` and `<title>` on Raw HTML Pages ✅
-**Instances: 130 each | Priority: Medium**
-
-**Already resolved:** All non-Jekyll HTML files are lab pages generated by `tex-to-html.py`,
-which already outputs `<html lang="en-US">` and a `<title>` in every file. Jekyll pages
-get `<html lang="en">` from `_layouts/default.html`. No files were actually missing these.
+Dark mode follows the device setting (`@media (prefers-color-scheme: dark)` at the end of `css/stylesheet.css`). Light mode is unchanged by it.
 
 ---
 
-### 6. Skip Link Target Missing — `_layouts/default.html` ✅
-**Instances: 35 | Priority: Medium**
+## How to run the full scan
 
-`default.html` includes `<a href="#main-content" class="skip-link">Skip to main content</a>`
-but no element in the layout has `id="main-content"`, so the skip link goes nowhere.
+pa11y can't switch to dark mode, so the full scan uses the same checker pa11y uses (HTML_CodeSniffer) through a small script, `~/AccessibilityTools/wcag-fullscan.js`.
 
-- [x] Added `<main id="main-content">` wrapping `{{ content }}` in `default.html`
-- [x] Removed orphaned `</main>` that was misplaced after the footer
-- [x] Course layouts already had `id="main-content"` on their content div
+1. Start the local site: `bundle exec jekyll serve --port 4000`
+2. Make the page list:
+   ```
+   find . -name '*.html' -not -path './_site/*' -not -path './LMS files/*' -not -path './node_modules/*' -not -path './_layouts/*' -not -path './_includes/*' | sed 's|^\./||' | sort > pages.txt
+   ```
+3. Run both modes:
+   ```
+   node ~/AccessibilityTools/wcag-fullscan.js light pages.txt scan-light.json
+   node ~/AccessibilityTools/wcag-fullscan.js dark pages.txt scan-dark.json
+   ```
+4. Each JSON file lists the errors for every page. Skip any message containing "NaN:1" (see Known false positives).
 
----
-
-### 7. Duplicate Section IDs (`#one`, `#two`) ✅
-**Instances: 22 | Priority: Low**
-
-- [x] Converted `id="one"`, `id="two"`, `id="three"` to `class="one"`, `class="two"`, `class="three"` in all 9 affected pages
-- [x] Updated `stylesheet.css` selectors from `#one`/`#two`/`#three` to `.one`/`.two`/`.three`
-- [x] Visual appearance unchanged
-
----
-
-### 8. Anchor Elements With No Link Content ✅
-**Instances: 14 | Priority: Low**
-
-- [x] Found 3 instances (original count of 14 included duplicates from rendered pages)
-- [x] `AdvData/Reporting.html` — 2 empty anchors: link text was outside the `<a>` tag, moved inside
-- [x] `LinuxAdmin/virtualization.html` — 1 empty anchor: same fix applied
+For one page in light mode, plain pa11y still works:
+`pa11y --standard WCAG2AAA http://localhost:4000/path/to/page.html`
 
 ---
 
-### 9. `<iframe>` Missing `title` Attribute ✅
-**Instances: 6 | Priority: Low**
+## History
 
-- [x] Audited all iframes — all YouTube embeds already have `title="YouTube video player"`
-- [x] Fixed `cv.html`: added `title="Adrianna Holden-Gouveia Curriculum Vitae (PDF)"` to the resume PDF embed
+### April 2026 audit (379 files, 114 passed, 265 failed). All fixed by May 2026.
 
----
+| # | Issue | Fix |
+|---|---|---|
+| 1 | Contrast below 7:1 (4,167 results) | New link, sidebar, footer and navbar colours in `css/stylesheet.css` |
+| 2 | Headings not nested (448) | Course layouts: page titles h2 to h1, sub-sections h5 to h2 |
+| 3 | Duplicate navbar dropdown IDs (250) | Unique IDs: `navSocialsDropdown`, `navClassesDropdown`, `navHowtoDropdown` |
+| 4, 5 | Missing `lang` and `<title>` (130 each) | Already fine: the converter and `default.html` add both |
+| 6 | Skip link target missing (35) | `<main id="main-content">` added to `default.html` |
+| 7 | Duplicate `id="one"` / `id="two"` (22) | Changed to classes |
+| 8 | Empty links (14, really 3) | Link text moved inside the `<a>` in `AdvData/Reporting.html` and `LinuxAdmin/virtualization.html` |
+| 9 | iframe without a title (6) | `cv.html` PDF embed given a title |
+| 10 | Duplicate `id="main-content"` (90) | Removed from the 7 course layouts |
+| 11 | NaN:1 on navbar dropdowns and skip link (~500) | Colours moved from inline styles into CSS. Re-scan December 2026: gone. The NaN results left are the banner false positives above. |
+| 12 | Search button contrast (124) | Override added. The search box has since been removed (no search backend). |
+| 13 | SmartHome heading structure (~22) | New `smarthome` layout |
+| 14 | Footer and sidebar contrast (~200) | Colours moved into CSS |
+| 15 | Duplicate ID on `IntroLinux/labs/filesandpaths.html` | Section renamed to References |
 
-### 10. Duplicate `id="main-content"` — `_layouts/*.html` ✅
-**Instances: 90 | Priority: High (self-introduced)**
+Other fixes from that time: navbar link contrast, lab page dark mode link colour (`#82baff` in `css/accessible-lab.css`), broken internal and external links, `<pre>` wrapping on small screens, nested `<a>` tags in `InfoSec/labs/enccomm.html`.
 
-Adding `<main id="main-content">` to `default.html` (fix for issue #6) created a
-duplicate because all 7 course layouts also had `id="main-content"` on their content `<div>`.
+### Since then
 
-- [x] Removed `id="main-content"` from the content `<div>` in all 7 course layouts:
-  `introLinux.html`, `AdvSec.html`, `AdvData.html`, `AdvLinux.html`, `infosec1.html`,
-  `introdata.html`, `topictemplate.html`
-- [x] Skip link still works — `<main id="main-content">` in `default.html` remains
-
----
-
-### 11. NaN:1 Contrast — Navbar Dropdowns and Skip Link ✅
-**Instances: ~500 | Priority: High**
-
-pa11y (Puppeteer) reports `NaN:1` when it can't compute contrast because an element's
-`background-color` is `transparent` and the ancestor background is set via an inline
-style (which Puppeteer doesn't reliably traverse).
-
-- [x] Moved navbar background from inline `style="background-color: #2c365e"` on `<nav>`
-  to `nav.navbar { background-color: #2c365e !important; }` in `stylesheet.css`
-- [x] Changed `.skip-link` from `background: #000` (shorthand) to `background-color: #000000`
-  (explicit property) and `color: #fff` → `color: #ffffff` (fully explicit values)
-- [x] Same explicit values applied to `.skip-link:focus`
-- [ ] Re-scan to confirm NaN resolves *(fixes applied, re-scan not yet run)*
-
----
-
-### 12. Search Button Contrast — `_layouts/default.html` ✅
-**Instances: 124 | Priority: High**
-
-The navbar search `<button class="btn btn-outline-success">` used Bootstrap's green
-outline style (`#28a745`) which gave 3.73:1 on the `#2c365e` navbar background.
-
-- [x] Added `.navbar .btn-outline-success` override to `stylesheet.css`:
-  white text/border (11.7:1 on `#2c365e`) in default state; inverts to navy-on-white
-  on hover/focus
-
----
-
-### 13. Heading Structure — SmartHome Pages ✅
-**Instances: ~22 | Priority: Medium**
-
-- [x] Created `_layouts/smarthome.html` (thin wrapper: `layout: default` + wraps content in `<div class="smarthome-content">`)
-- [x] Switched all 16 SmartHome content pages from `layout: default` to `layout: smarthome`
-- [x] Added `.smarthome-content h2 { text-align: center; }` to `stylesheet.css`
-- [x] All 17 SmartHome pages now have logically nested headings (no skipped levels)
-
----
-
-### 14. Footer and Sidebar Contrast ✅
-**Instances: ~200 | Priority: Medium**
-
-Originally a Puppeteer rendering issue where contrast couldn't be computed. Resolved
-by moving colours out of inline styles and into `stylesheet.css`, and by selecting
-colours that pass AAA with the chosen text colours.
-
-- [x] Sidebar: `#b5b0c3` background + `#040404` text = 9.7:1 (AAA)
-- [x] Footer: `#aab3aa` background + `#040404` links = high contrast; `.text-muted` → `#222222` = 7.2:1 (AAA)
-- [x] Navbar background moved from inline style to CSS so Puppeteer can compute contrast
-
----
-
-### 15. Duplicate `id="complete-the-following-problems"` — `IntroLinux/labs/filesandpaths.html` ✅
-**Instances: 1 file | Priority: Low**
-
-- [x] Renamed the `.tex` section from `\section*{Complete the following problems}` to `\section*{References}`
-- [x] Updated the generated HTML to match: `id="references"`, heading text "References", `aria-labelledby="references"` on the wrapping section
-
----
-
-## Additional Fixes (This Session)
-
-- [x] **Navbar link contrast** — `.navbar-dark .nav-link` overridden to `#ffffff` (11.7:1 on `#2c365e`)
-- [x] **Lab page contrast (WCAG AAA)** — `css/accessible-lab.css`: dark mode link color updated from `#6ba3ff` to `#82baff`; breadcrumb dark mode override added
-- [x] **Lab page breadcrumb** — dark mode current-page color updated from `#999` to `#aaaaaa`
-- [x] **Broken internal links** — 7 internal broken links fixed across `HowTo.html`, `shellloop.html/.tex`, `AdvInfoSec/`, `AdvData/labs/week3.html/.tex`
-- [x] **Broken external links** — dead links replaced or removed across 10+ pages
-- [x] **`<pre>` overflow on small screens** — added `white-space: pre-wrap; word-wrap: break-word` to fix video layout issue on `IntroData/sql2.html` and `sql3.html`
-- [x] **`shellscripting.tex` accessibility warning** — added `\usepackage[english]{babel}` to resolve "language not supported" warning from the `accessibility` package
-- [x] **Malformed nested `<a>` tags** — fixed in `InfoSec/labs/enccomm.html`
+- Dark mode for the whole site, matching the lab colours (2026).
+- Glossary terms are buttons with `aria-expanded`.
+- Links that open a new tab say so to screen readers ("opens in a new tab").
+- Code boxes: `pre > code` set to `display: block` so padding no longer hides lines under the glossary boxes.
