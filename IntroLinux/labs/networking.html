@@ -13,7 +13,7 @@
         <div class="author">
             <p>Adrianna Holden-Gouveia</p>
             <p>Website: <a href="https://aholdengouveia.name">https://aholdengouveia.name</a></p>
-            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile">aholdengouveia</a></p>
+            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile, opens in a new tab" target="_blank" rel="noopener noreferrer">aholdengouveia</a></p>
         </div>
     </header>
 
@@ -28,7 +28,7 @@
     <main role="main" id="main-content">
         <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
             <h2 id="pdf-version-notice">PDF Version Available</h2>
-            <p>This document is also available in PDF format: <a href="networking.pdf">networking.pdf</a></p>
+            <p>This document is also available in PDF format: <a href="networking.pdf" target="_blank" rel="noopener noreferrer">networking.pdf<span class="sr-only">, opens in a new tab</span></a></p>
             <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
         </section>
 
@@ -39,6 +39,7 @@
                 <li><a href="#learning-outcomes">Learning Outcomes</a></li>
                 <li><a href="#lab-instructions">Lab Instructions</a></li>
                 <li><a href="#deliverables">Deliverables</a></li>
+                <li><a href="#example-screenshots">Example Screenshots</a></li>
                 <li><a href="#resources">Resources</a></li>
             </ul>
         </nav>
@@ -59,7 +60,7 @@
 
 <ul>
 <li>Use ping to test network connectivity</li>
-<li>View network settings using ip a or ifconfig</li>
+<li>View network settings using ip a (or ifconfig)</li>
 <li>Set file permissions using chmod</li>
 <li>Explain file permissions in your own words</li>
 </ul>
@@ -72,12 +73,12 @@
 
 <section role="region" aria-labelledby="networking">
 <h2 id="networking">Networking</h2>
-<p>You are going to use two basic commands: ping, and ifconfig or ip a. On Linux, ping keeps running until you stop it, so press Ctrl+C to stop it.</p>
+<p>You are going to use two basic commands: ping, and ip a. On Linux, ping keeps running until you stop it, so press Ctrl+C to stop it. Each of the 3 steps below needs a screenshot.</p>
 
 <ol>
 <li>Run ping Google.com. Was ping successful? What was the result? Take a screenshot.</li>
 <li>Run ping CNN.com. Was ping successful? What was the result? Take a screenshot.</li>
-<li>Use ifconfig or ip a. What does it show you? Use man to see what other useful things one of those can do</li>
+<li>Run ip a. If your system doesn't have ip, use ifconfig instead (it's legacy and may not be installed on newer systems). What does it show you? Use man to find one other useful thing it can do. Take a screenshot.</li>
 </ol>
 
 </section>
@@ -86,7 +87,7 @@
 <h2 id="file-permissions">File Permissions</h2>
 <p>Create a subdirectory for this lab and put several files in it either using cp or touch</p>
 
-<p>Use chmod to create files with the following permissions:</p>
+<p>Use chmod to create files with the following permissions. For each one, type out the chmod command you used next to its number in your report.</p>
 
 <ol>
 <li>Everyone can read and write but not execute</li>
@@ -96,7 +97,7 @@
 <li>Owner can read and execute but not write, everyone else can read</li>
 </ol>
 
-<p>Use ls -l to show results, take a screenshot and include in report</p>
+<p>Then run ls -l so all 5 files show at once, and take a screenshot. This shows your chmod commands actually worked.</p>
 
 <p>Pick one file and explain the permissions in your own words in the lab report</p>
 
@@ -107,10 +108,27 @@
 <p>One file with your name, date, and lab title at the top and all the answers.</p>
 
 <ul>
-<li>You should have screenshots for each ping, your ifconfig or ip a, and showing your file permissions</li>
-<li>Make sure to include labels for each screenshot so it's clear what you're turning in. Your screenshots must show your prompt with your username, or a note with your name and the term.</li>
-<li>Don't forget to include the answers to each question asked as well.</li>
+<li>Answers to each networking question.</li>
+<li>The chmod command you used for each of the 5 file permissions, numbered to match.</li>
+<li>Your explanation of one file's permissions in your own words.</li>
+<li>4 screenshots, each labeled: Networking 1 (ping Google.com), Networking 2 (ping CNN.com), Networking 3 (ip a or ifconfig), and File Permissions (ls -l showing all 5 files). Your screenshots must show your username in the CIS server prompt, or a note with your name and the term if you're using another Linux machine. See the example screenshots below.</li>
 </ul>
+
+</section>
+
+<section role="region" aria-labelledby="example-screenshots">
+<h2 id="example-screenshots">Example Screenshots</h2>
+<p>Here is an example of each kind of screenshot.</p>
+
+<figure>
+<img src="ExampleScreenshot-server-username.png" alt="Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2">
+<figcaption>Example screenshot with your username in the CIS server prompt</figcaption>
+</figure>
+
+<figure>
+<img src="ExampleScreenshot-terminal-note.png" alt="Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM">
+<figcaption>Example screenshot with a note showing your name and the term</figcaption>
+</figure>
 
 </section>
 
@@ -118,7 +136,7 @@
 <h2 id="resources">Resources</h2>
 <p>References, a video, a PowerPoint and some notes are available at my website Link: <a href="https://www.aholdengouveia.name/IntroLinux/networking.html"><strong>https://www.aholdengouveia.name/IntroLinux/networking.html</strong></a></p>
 
-<p>My FAQ Linux playlist on YouTube, with demos of many of the commands and scripts in this class Link: <a href="https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo"><strong>https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo</strong></a></p>
+<p>My FAQ Linux playlist on YouTube, with demos of many of the commands and scripts in this class Link: <a href="https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo" target="_blank" rel="noopener noreferrer"><strong>https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
 </section>
 

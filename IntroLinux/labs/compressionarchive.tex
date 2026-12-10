@@ -3,6 +3,8 @@
 \usepackage{fontawesome}
 \usepackage{hyperref}
 \usepackage{xurl}
+\usepackage{float}
+\usepackage{graphicx}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
@@ -106,8 +108,23 @@ One file with the lab title, your name, and the date at the top.
 \begin{itemize}
     \item Each answer should be numbered to match the question.
     \item Make sure to list each command and the result.
-    \item Make sure to take a screenshot of each successful command, labeled with which problem it solved. Your screenshots must show your prompt with your username, or a note with your name and the term.
+    \item Make sure to take a screenshot of each successful command, labeled with which problem it solved. Your screenshots must show your username in the CIS server prompt, or a note with your name and the term if you're using another Linux machine. See the example screenshots below.
 \end{itemize}
+
+\section*{Example Screenshots}
+Here is an example of each kind of screenshot.
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=0.75\linewidth]{ExampleScreenshot-server-username.png}}
+    \caption{Example screenshot with your username in the CIS server prompt}
+    \alt{Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2}
+    \end{figure}
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=\linewidth]{ExampleScreenshot-terminal-note.png}}
+    \caption{Example screenshot with a note showing your name and the term}
+    \alt{Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM}
+    \end{figure}
 
 \section*{Resources}
 References, a video, a PowerPoint and some notes are available at my website

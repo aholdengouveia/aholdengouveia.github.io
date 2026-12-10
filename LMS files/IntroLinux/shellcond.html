@@ -1,0 +1,92 @@
+<h1>Scripts with conditionals</h1>
+
+<p>Shellscripting: Conditionals - Teaches how to write scripts that make decisions using conditional statements and how to debug them. This matters because conditional logic is what makes a script smart enough to respond to different situations.</p>
+
+<p><strong>Note:</strong> This is a copy of <a href="https://www.aholdengouveia.name/IntroLinux/shellcond.html" target="_blank" rel="noopener noreferrer">this topic page on my website<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, so everything for the week is right here in Brightspace. If anything looks different, the website version is the most up to date.</p>
+
+<div class="video-wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/Mctd8Fq7VOU?si=MT_WTvTTY6Dh7RYQ" title="TLDR CIS 117 Week 11" width="560"></iframe>
+</div>
+
+<p>
+<a href="https://www.aholdengouveia.name/IntroLinux/Week%2011%20CIS117.pptx" rel="noopener noreferrer" target="_blank">Would you like to download my PowerPoint to follow along?<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+</p>
+
+<ul>
+<li>Basic If-Then-Else
+        <ul>
+<li><a href="https://www.aholdengouveia.name/glossary.html#conditional" rel="noopener noreferrer" target="_blank">Conditionals<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> mean you have choices in a path, this is not the same as a loop
+<pre><code>echo "Master Yoda: You must unlearn what you have learned."
+echo "Luke Skywalker: All right. I’ll give it a try."
+echo "Master Yoda: No. Try not."
+echo "Do… or do not. There is no try."
+echo "(type do or do not)"
+read answer
+if [ "$answer" = "do" ]
+then
+    echo "The greatest teacher, failure is."
+else
+    echo "That is why you fail."
+fi</code></pre>
+</li>
+<li><code>if [ "$answer" = "do" ]</code> Brackets do test (can also use the test command)</li>
+<li>There are some required pieces of syntax such as "then" that are needed for an if statement</li>
+<li><code>echo "The greatest teacher, failure is."</code> If condition is true (can be multiple statements)</li>
+<li><code>echo "That is why you fail."</code> If condition is false (can be multiple statements)</li>
+<li>fi End of conditional (if backwards) is used to indicate the if statement has ended</li>
+<li>if statements can also be nested if you wish to have multiple paths, be careful though! A nested if is NOT the same as two if statements next to each other.</li>
+<li>A <a href="https://www.aholdengouveia.name/glossary.html#nested-if" rel="noopener noreferrer" target="_blank">nested if<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> is an if statement inside another if statement. The inside one only runs if the outside one goes that way:
+<pre><code>echo "A red shirt shows up on the bridge."
+echo "How are you today?"
+read mood
+if [ "$mood" = "good" ]
+then
+    echo "Want to go on an adventure with the away team? (type yes or no)"
+    read adventure
+    if [ "$adventure" = "yes" ]
+    then
+        echo "The red shirt beams down, saves the whole away team, dies heroically."
+    else
+        echo "The red shirt stays on the ship, trips over a tribble and somehow dies."
+    fi
+else
+    echo "Crushed by a rock that falls out of the sky"
+fi</code></pre>
+</li>
+<li><a href="https://web.archive.org/web/20240128013417/https://ioflood.com/blog/bash-if-statement/" rel="noopener noreferrer" target="_blank">if statements in bash in more detail with some examples<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li>Case Statements
+        <ul>
+<li>Another kind of conditional. This is still a way of indicating paths and choices, not loops, but has different syntax.</li>
+<li>If statements can be used to evaluate if one thing has happened, or if you include if-then-else two choices, but they can also include multiple choices by using if-elif-elif...-else</li>
+<li><a href="https://web.archive.org/web/20231207115828/https://www.warp.dev/terminus/bash-case-statement" rel="noopener noreferrer" target="_blank">Case statement example in bash with a comparison to if-else statements<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li>Conditional statement options
+        <ul>
+<li>Tests for string comparison use "=": <code>string = string</code></li>
+<li>Test for numbers (-eq -le -ge -gt -lt): <code>14 -eq 14</code></li>
+<li>You can also have <a href="https://web.archive.org/web/20240206005354/https://tldp.org/LDP/abs/html/fto.html" rel="noopener noreferrer" target="_blank">file test operators<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> such as -e and -s: <code>-e /path/path/file</code></li>
+<li><a href="https://web.archive.org/web/20240206005006/https://tldp.org/LDP/abs/html/comparison-ops.html" rel="noopener noreferrer" target="_blank">Examples of both string and number test operators including sample code<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li><a href="https://www.aholdengouveia.name/glossary.html#debugging" rel="noopener noreferrer" target="_blank">Debugging<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> and common mistakes
+        <ul>
+<li>Space matters (there and not there, can be picky)</li>
+<li>Make sure the condition is right type (-eq vs = vs -f)</li>
+<li>Watch for closing fi</li>
+<li>Put quotes around variables, like <code>"$answer"</code>, so an empty answer doesn't break the test</li>
+<li><a href="https://web.archive.org/web/20240212213439/https://learn.openwaterfoundation.org/owf-learn-linux-shell/troubleshooting/troubleshooting/" rel="noopener noreferrer" target="_blank">Some troubleshooting tips<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+</ul>
+
+<p>Study Ideas:</p>
+<ul>
+
+<li>Watch <a href="https://youtu.be/0N0tgZJLHZc?si=m3vRMSap8BIT8KjH" rel="noopener noreferrer" target="_blank">This Video<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> on conditionals with scripting and follow along</li>
+<li>Activity: Listen to <a href="https://www.aholdengouveia.name/IntroLinux/podcasts/Building_Interactive_Shell_Scripts__Master_Conditionals_%26_DecisCIS117Wk11.mp4" rel="noopener noreferrer" target="_blank">This Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="https://www.aholdengouveia.name/IntroLinux/podcasts/PodcastTranscriptwk11.txt" rel="noopener noreferrer" target="_blank"> Transcript for the Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+<li>Go through <a href="https://www.aholdengouveia.name/IntroLinux/studyguides/StudyGuidewk11.txt" rel="noopener noreferrer" target="_blank">This AI generated study guide<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+<li>Go through <a href="https://www.aholdengouveia.name/IntroLinux/studyguides/briefingdocwk11.txt" rel="noopener noreferrer" target="_blank">This AI generated briefing document<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>

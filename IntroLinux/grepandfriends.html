@@ -1,81 +1,91 @@
 ---
-title: Grep, pipes, filters, top, redirection and append
+title: Grep and Friends
 layout: introLinux
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Grep and friends - Introduces grep for filtering text, redirection for
+  managing output, and tools like head, tail, and diff. This matters because
+  filtering, comparing, and redirecting output are everyday tasks on any Linux
+  system.
 ---
 <!--Learning Outcomes for this topic-->
-<h1>Grep, pipes, filters, top, redirection and append</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Demonstrate the use of grep to filter a text file</li>
-        <li>Use redirection (or append) in a command and explain what is happening</li>
-        <li>Show the use of head, tail and diff</li>
-    </ul>
-</p>
+<h1>Grep and Friends</h1>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Demonstrate the use of grep to filter a text file</li>
+    <li>Use redirection (or append) in a command and explain what is happening</li>
+    <li>Show the use of head, tail and diff</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/DeJt51UQzag?si=TrkaVa-xTHXkRCld" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/DeJt51UQzag?si=TrkaVa-xTHXkRCld" title="TLDR CIS 117 Week 10" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="Week 10 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="Week 10 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li><a href="https://web.archive.org/web/20231018015446/https://linuxize.com/post/how-to-use-grep-command-to-search-files-in-linux/">Grep</a></li>
-            <ul>
-                <li>grep is a command to filter lines that contain specific text</li>
-                <li>Examples</li>
-                    <ul>
-                        <li>cat /etc/passwd</li>
-                        <li>cat /etc/passwd  | grep Jane</li>
-                        <li>cat /etc/passwd |  grep Jane |wc -l</li>
-                        <li>cat /etc/passwd | grep -v Jane</li>
-                    </ul>
-            </ul>
-        <li><a href="https://web.archive.org/web/20240204095849/https://www.gnu.org/software/bash/manual/html_node/Redirections.html">Redirect and append</a></li> 
+<ul>
+    <li><a href="https://web.archive.org/web/20231018015446/https://linuxize.com/post/how-to-use-grep-command-to-search-files-in-linux/" target="_blank" rel="noopener noreferrer">Grep<span class="sr-only">, opens in a new tab</span></a>
         <ul>
-            <li>Redirect ></li>
-            <li>Append >></li>
+            <li>{% include term.html id="grep" %} is a command to filter lines that contain specific text</li>
+            <li>Examples
+                <ul>
+                    <li>cat /etc/passwd</li>
+                    <li>cat /etc/passwd | grep Jane</li>
+                    <li>cat /etc/passwd | grep Jane | wc -l</li>
+                    <li>cat /etc/passwd | grep -v Jane</li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+    <li><a href="https://web.archive.org/web/20240204095849/https://www.gnu.org/software/bash/manual/html_node/Redirections.html" target="_blank" rel="noopener noreferrer">Redirect and append<span class="sr-only">, opens in a new tab</span></a>
+        <ul>
+            <li>Redirect &gt;</li>
+            <li>Append &gt;&gt;</li>
             <li>What's the difference? Redirect erases the file contents, append puts the results at the end of the file</li>
         </ul>
-        <li>Display file options</li> 
+    </li>
+    <li>Display file options
         <ul>
-            <li><a href="https://web.archive.org/web/20230604235646/https://linuxhint.com/cat-command-bash/">cat</a> Used to display a file</li>
-            <li>Alternatives <a href="https://web.archive.org/web/20231209020919/https://linuxhint.com/bash_head_tail_command/">head, tail</a> and od</li>
+            <li><a href="https://web.archive.org/web/20230604235646/https://linuxhint.com/cat-command-bash/" target="_blank" rel="noopener noreferrer">cat<span class="sr-only">, opens in a new tab</span></a> Used to display a file</li>
+            <li>Alternatives <a href="https://web.archive.org/web/20231209020919/https://linuxhint.com/bash_head_tail_command/" target="_blank" rel="noopener noreferrer">head, tail<span class="sr-only">, opens in a new tab</span></a> and od
                 <ul>
                     <li>head displays top (default 10) lines</li>
                     <li>tail displays end (defaults to 10) lines</li>
-                    <li><a href="https://web.archive.org/web/20231206045441/https://linux.101hacks.com/unix/od-command-examples/">od</a> displays any file by showing hex code</li>
+                    <li><a href="https://web.archive.org/web/20231206045441/https://linux.101hacks.com/unix/od-command-examples/" target="_blank" rel="noopener noreferrer">od<span class="sr-only">, opens in a new tab</span></a> displays any file as numbers (octal by default; <code>od -x</code> for hex, <code>od -c</code> to see each character)</li>
                 </ul>
+            </li>
         </ul>
-        <li>File comparison</li> 
-            <ul>
-                <li>Use <a href="https://web.archive.org/web/20230322154324/https://ss64.com/bash/diff.html">diff</a> to compare files</li>
-                <li>By default the output is designed to be read by computer not human</li>
-                <li><a href="https://web.archive.org/web/20230930033621/https://linuxize.com/post/diff-command-in-linux/">diff command with examples</a></li>
-            </ul>
-        <li><a href="https://web.archive.org/web/20231208163834/https://ss64.com/bash/tar.html">Tar</a></li> 
+    </li>
+    <li>File comparison
         <ul>
-            <li>What is a tarball? It means tape archive</li>
-            <li>Why are the used? To archive files, so they can be easily moved around and worked with</li>
-            <li>How do you use one?<pre>tar -cvf ~/name.tar /home/user/directory</pre></li>
-            <li><a href="https://web.archive.org/web/20240128215756/https://linuxize.com/post/gzip-command-in-linux/">Gzip</a> is also used to compress into a gzip instead of archive. To use add z to the options (-cvzf) also change the extension to .tar.gz or .tgz</li>
+            <li>Use <a href="https://web.archive.org/web/20230322154324/https://ss64.com/bash/diff.html" target="_blank" rel="noopener noreferrer">diff<span class="sr-only">, opens in a new tab</span></a> to compare files</li>
+            <li>By default the output is designed to be read by computer not human</li>
+            <li><a href="https://web.archive.org/web/20230930033621/https://linuxize.com/post/diff-command-in-linux/" target="_blank" rel="noopener noreferrer">diff command with examples<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/grepandfriends.pdf">PDF version</a> (<a href="labs/grepandfriends.html">accessible HTML version</a>)</li>
-        <li>Follow along with me on <a href="https://youtu.be/x0EK6PmKRCU?si=DdRIvFB9LbZZxbpC">This video</a> on how to use tar</li>
-    <li>Activity: Listen to <a href="podcasts/Digital_Detective_s_Toolkit__Mastering_Linux_Commands_for_Data_CIS117Wk10.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk10.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk10.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk10.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+    </li>
+    <li><a href="https://web.archive.org/web/20231208163834/https://ss64.com/bash/tar.html" target="_blank" rel="noopener noreferrer">Tar<span class="sr-only">, opens in a new tab</span></a>
+        <ul>
+            <li>What is a {% include term.html id="tarball" %}? It means tape archive</li>
+            <li>Why are they used? To archive files, so they can be easily moved around and worked with</li>
+            <li>How do you use one? <code>tar -cvf ~/name.tar /home/user/directory</code></li>
+            <li><a href="https://web.archive.org/web/20240128215756/https://linuxize.com/post/gzip-command-in-linux/" target="_blank" rel="noopener noreferrer">Gzip<span class="sr-only">, opens in a new tab</span></a> is also used to compress into a gzip instead of archive. To use add z to the options (-cvzf) also change the extension to .tar.gz or .tgz</li>
+        </ul>
+    </li>
+</ul>
 
-    </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/grepandfriends.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/grepandfriends.html">accessible HTML version</a>)</li>
+    <li>Follow along with me on <a href="https://youtu.be/x0EK6PmKRCU?si=DdRIvFB9LbZZxbpC" target="_blank" rel="noopener noreferrer">This video<span class="sr-only">, opens in a new tab</span></a> on how to use tar</li>
+    <li>Activity: Listen to <a href="podcasts/Digital_Detective_s_Toolkit__Mastering_Linux_Commands_for_Data_CIS117Wk10.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk10.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk10.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk10.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
 <p>Would you like to see some more classes?  

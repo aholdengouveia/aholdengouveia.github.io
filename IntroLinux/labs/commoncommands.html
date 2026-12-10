@@ -13,7 +13,7 @@
         <div class="author">
             <p>Adrianna Holden-Gouveia</p>
             <p>Website: <a href="https://aholdengouveia.name">https://aholdengouveia.name</a></p>
-            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile">aholdengouveia</a></p>
+            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile, opens in a new tab" target="_blank" rel="noopener noreferrer">aholdengouveia</a></p>
         </div>
     </header>
 
@@ -28,7 +28,7 @@
     <main role="main" id="main-content">
         <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
             <h2 id="pdf-version-notice">PDF Version Available</h2>
-            <p>This document is also available in PDF format: <a href="commoncommands.pdf">commoncommands.pdf</a></p>
+            <p>This document is also available in PDF format: <a href="commoncommands.pdf" target="_blank" rel="noopener noreferrer">commoncommands.pdf<span class="sr-only">, opens in a new tab</span></a></p>
             <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
         </section>
 
@@ -62,6 +62,7 @@
 <li>Create files and directories on the server using touch and mkdir</li>
 <li>Transfer files between your computer and the server</li>
 <li>View files and directories using ls and cat</li>
+<li>Write the absolute and relative path to a file</li>
 </ul>
 
 </section>
@@ -82,16 +83,34 @@
 <li>Test by logging off and logging in again</li>
 <li>Use ls and ls -a to see what is in your home directory. Make three empty files called foo1 foo2 and foo3 using touch and use ls again. Take a screenshot.</li>
 <li>Create a sub-directory called Lab0 and cd to the subdirectory and create three more files using touch called bar1 bar2 and bar3. Use ls and take a screenshot</li>
-<li>Create three text files in the local system using a text editor such as Notepad or TextEdit, call them localfoo1, localfoo2 and localfoo3. Put different texts in each file. Add your name and date to the top of each file</li>
-<li>Using WinSCP, FileZilla or other SCP client of your choice in the local system move the three localfoo files to the CIS server. Take a screenshot.</li>
+<li>Create three text files in the local system using a text editor such as Notepad or TextEdit, call them localfoo1, localfoo2 and localfoo3. These need to be plain text (.txt) files. Put different texts in each file. Add your name and date to the top of each file</li>
+<li>Using WinSCP, FileZilla, the scp command, or another file transfer program of your choice in the local system, move the three localfoo files to the CIS server. Take a screenshot.</li>
 <li>Use ls on the CIS server to show that the files are on the server; use cat to display one of the files and take a screenshot.</li>
+<li>Open the Absolute and Relative Paths Practice tool and solve one challenge. A challenge is solved when both your absolute path and your relative path say Correct. Take a screenshot of it. The tool runs in your browser, not on the CIS server, so this screenshot needs a note with your name and the term. Link: <a href="https://aholdengouveia.name/IntroLinux/labs/paths-practice.html"><strong>https://aholdengouveia.name/IntroLinux/labs/paths-practice.html</strong></a></li>
 </ol>
 
 </section>
 
 <section role="region" aria-labelledby="deliverables">
 <h2 id="deliverables">Deliverables</h2>
-<p>One file should be submitted, it should have the lab title, your name and date, and include each of the screenshots with a one sentence description of what is in the screenshot. Your screenshots must show your prompt with your username, or a note with your name and the term.</p>
+<p>One file should be submitted, it should have the lab title, your name and date, and include each of the screenshots with a one sentence description of what is in the screenshot. Your screenshots must show your username in the CIS server prompt, or a note with your name and the term if you're using another Linux machine. Here are examples of each:</p>
+
+<figure>
+<img src="ExampleScreenshot-server-username.png" alt="Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2">
+<figcaption>Example screenshot with your username in the CIS server prompt</figcaption>
+</figure>
+
+<figure>
+<img src="ExampleScreenshot-terminal-note.png" alt="Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM">
+<figcaption>Example screenshot with a note showing your name and the term</figcaption>
+</figure>
+
+<p>Here is what a solved challenge in the Paths Practice tool looks like, with the note showing your name and the term:</p>
+
+<figure>
+<img src="ExampleScreenshot-paths-practice.png" alt="Example screenshot: the Paths Practice tool with the absolute path /var/old/backup.tar and the relative path ../var/old/backup.tar typed in, both marked Correct, and the message Both are right. Nice work! A small text editor window beside it says YOUR NAME and TERM">
+<figcaption>Example screenshot of a solved Paths Practice challenge</figcaption>
+</figure>
 
 </section>
 
@@ -99,9 +118,9 @@
 <h2 id="resources">Resources</h2>
 <p>References, a video, a PowerPoint and some notes are available at my website Link: <a href="https://www.aholdengouveia.name/IntroLinux/commoncommands.html"><strong>https://www.aholdengouveia.name/IntroLinux/commoncommands.html</strong></a></p>
 
-<p>My FAQ Linux playlist on YouTube, with demos of many of the commands and scripts in this class Link: <a href="https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo"><strong>https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo</strong></a></p>
+<p>My FAQ Linux playlist on YouTube, with demos of many of the commands and scripts in this class Link: <a href="https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo" target="_blank" rel="noopener noreferrer"><strong>https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
-<p>My video on how to use SSH and SCP, SCP? SSH-ut the front door! Link: <a href="https://www.youtube.com/watch?v=w3yOQFZJMTo"><strong>https://www.youtube.com/watch?v=w3yOQFZJMTo</strong></a></p>
+<p>My video on how to use SSH and SCP, SCP? SSH-ut the front door! Link: <a href="https://www.youtube.com/watch?v=w3yOQFZJMTo" target="_blank" rel="noopener noreferrer"><strong>https://www.youtube.com/watch?v=w3yOQFZJMTo</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
 </section>
 

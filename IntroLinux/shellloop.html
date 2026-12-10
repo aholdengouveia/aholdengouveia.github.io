@@ -1,72 +1,80 @@
 ---
 title: Scripts with loops
 layout: introLinux
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Shellscripting: Loops - Covers how to use loops in shell scripts to repeat
+  actions and how to debug looping logic. This matters because loops allow a
+  script to process many items automatically, turning minutes of manual work
+  into seconds.
 ---
 <!--Learning Outcomes for this topic-->
 <h1>Scripts with loops</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Use a script with a loop to explain how loops works</li>
-        <li>Demonstrate how to debug a script with a loop</li>
-    </ul>
-</p>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Use a script with a loop to explain how loops work</li>
+    <li>Demonstrate how to debug a script with a loop</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/dJms9TOlm8k?si=xLbQf_cfVRO8FuoD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/dJms9TOlm8k?si=xLbQf_cfVRO8FuoD" title="TLDR CIS 117 Week 12" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="Week 12 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="Week 12 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li>What is a loop</li>
-            <ul>
-                <li>Loop takes care of repetitive tasks</li>
-                <li>Not the same as if/else or case statements</li>
-                <li>Use Cases</li> 
-                    <ul>
-                        <li>Move or delete files over a certain size/age/attribute</li>
-                        <li>Number manipulation (such as increase all numbers by 1)</li>
-                        <li>Changing whole folders of files (such as adding time stamps or changing permissions)</li>
-                        <li>Searching for a value</li>
-                        <li>Check computer status (such as is the server up)</li>
-                    </ul>
-                <li><a href="https://web.archive.org/web/20240129140625/https://ryanstutorials.net/bash-scripting-tutorial/bash-loops.php">Tutorial on Bash Scripting with code examples</a></li>    
-            </ul>
-        <li>While loops</li> 
+<ul>
+    <li>What is a {% include term.html id="loop" %}
+        <ul>
+            <li>Loop takes care of repetitive tasks</li>
+            <li>Not the same as if/else or case statements</li>
+            <li>Use Cases
+                <ul>
+                    <li>Move or delete files over a certain size/age/attribute</li>
+                    <li>Number manipulation (such as increase all numbers by 1)</li>
+                    <li>Changing whole folders of files (such as adding time stamps or changing permissions)</li>
+                    <li>Searching for a value</li>
+                    <li>Check computer status (such as is the server up)</li>
+                </ul>
+            </li>
+            <li><a href="https://web.archive.org/web/20240129140625/https://ryanstutorials.net/bash-scripting-tutorial/bash-loops.php" target="_blank" rel="noopener noreferrer">Tutorial on Bash Scripting with code examples<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+    <li>While loops
         <ul>
             <li>While runs as long as condition is successfully executing, stops when condition is false</li>
             <li>Some example use cases might be counting, or reading input</li>
-            <li><a href="https://web.archive.org/web/20240112214245/https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_09_02.html">While loop documentation with example code</a></li>
+            <li><a href="https://web.archive.org/web/20240112214245/https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_09_02.html" target="_blank" rel="noopener noreferrer">While loop documentation with example code<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-        <li>For loops</li> 
+    </li>
+    <li>For loops
         <ul>
             <li>Also called a for-each</li>
-            <li>Some example use cases might be if you needed to process a sequence or list of items,or work with items from another command such as cat or ls</li>
-            <li><a href="https://web.archive.org/web/20240112211346/https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_09_01.html">For loop documentation with example code</a></li>
+            <li>Some example use cases might be if you needed to process a sequence or list of items, or work with items from another command such as cat or ls</li>
+            <li><a href="https://web.archive.org/web/20240112211346/https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_09_01.html" target="_blank" rel="noopener noreferrer">For loop documentation with example code<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-        <li>Until loops</li> 
+    </li>
+    <li>Until loops
         <ul>
             <li>Similar to the while loop, but the thing happens until the condition is met</li>
             <li>Some use cases might be if you needed a sequence or specific input</li>
-            <li><a href="https://web.archive.org/web/20240112195053/https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_09_03.html">Until loop documentation with example code</a></li>
+            <li><a href="https://web.archive.org/web/20240112195053/https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_09_03.html" target="_blank" rel="noopener noreferrer">Until loop documentation with example code<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/shellloop.pdf">PDF version</a> (<a href="labs/shellloop.html">accessible HTML version</a>)</li>
-        <li>Watch <a href="https://youtu.be/YcP3J4i2hfU?si=1LRkLoIbQXZC3_zL">This Video</a> and follow along.</li>
-    <li>Activity: Listen to <a href="podcasts/Shell_Scripting_Loops__Automate_Your_Repetitive_Tasks_and_MasteCIS117wk12.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk12.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk12.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk12.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+    </li>
+</ul>
 
-    </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/shellloop.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/shellloop.html">accessible HTML version</a>)</li>
+    <li>Watch <a href="https://youtu.be/YcP3J4i2hfU?si=1LRkLoIbQXZC3_zL" target="_blank" rel="noopener noreferrer">This Video<span class="sr-only">, opens in a new tab</span></a> and follow along.</li>
+    <li>Activity: Listen to <a href="podcasts/Shell_Scripting_Loops__Automate_Your_Repetitive_Tasks_and_MasteCIS117wk12.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk12.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk12.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk12.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
 <p>Would you like to see some more classes?  

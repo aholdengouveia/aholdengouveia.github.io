@@ -1,0 +1,70 @@
+<h1>Distros, file/directory structure (basics)</h1>
+
+<p>File structure & paths - Introduces Linux distributions, the file system hierarchy, and how to navigate it using the command line. This matters because everything in Linux is a file, and navigating the file system correctly is prerequisite to every other task.</p>
+
+<p><strong>Note:</strong> This is a copy of <a href="https://www.aholdengouveia.name/IntroLinux/filesandpaths.html" target="_blank" rel="noopener noreferrer">this topic page on my website<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, so everything for the week is right here in Brightspace. If anything looks different, the website version is the most up to date.</p>
+
+<div class="video-wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/IZrPIHPgiFQ?si=X8ToG-v4qrZq2Xc6" title="TLDR CIS 117 Week 2" width="560"></iframe>
+</div>
+
+<p>
+<a href="https://www.aholdengouveia.name/IntroLinux/Week%202%20CIS%20117.pptx" rel="noopener noreferrer" target="_blank">Would you like to download my PowerPoint to follow along?<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+</p>
+
+<ul>
+<li>Linux Families
+        <ul>
+<li><a href="https://web.archive.org/web/20240112171113/https://distrowatch.com/dwres.php?resource=family-tree" rel="noopener noreferrer" target="_blank">Visual of the Linux family trees<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://ubuntu.com/desktop/flavours" rel="noopener noreferrer" target="_blank">Ubuntu Family Tree<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>Linux Family Resemblance</li>
+</ul>
+</li>
+<li>Linux Users
+        <ul>
+<li><a href="https://documentation.ubuntu.com/server/how-to/security/user-management/#where-is-root" rel="noopener noreferrer" target="_blank">Root Account<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://documentation.ubuntu.com/server/how-to/security/user-management/#add-a-user" rel="noopener noreferrer" target="_blank">Creating user accounts<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li>How to try out Linux
+        <ul>
+<li><a href="https://distrosea.com/" rel="noopener noreferrer" target="_blank">Distrosea: Click here to try different distros online<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://www.webminal.org/" rel="noopener noreferrer" target="_blank">Webminal: free account needed to try Linux in your browser<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://bellard.org/jslinux/" rel="noopener noreferrer" target="_blank">JSLinux: try Linux in your browser, no account needed<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> </li>
+</ul>
+</li>
+<li>Some folders you'll find on any Linux system
+        <ul>
+<li><code>/etc</code>: system settings and <a href="https://www.aholdengouveia.name/glossary.html#configuration-file" rel="noopener noreferrer" target="_blank">configuration files<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><code>/tmp</code>: temporary files, don't keep anything important here</li>
+<li><code>/var</code>: files that change a lot, like <a href="https://www.aholdengouveia.name/glossary.html#log" rel="noopener noreferrer" target="_blank">logs<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><code>/dev</code>: <a href="https://www.aholdengouveia.name/glossary.html#device" rel="noopener noreferrer" target="_blank">devices<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> like disks and USB drives, shown as files</li>
+<li>These locations come from the <a href="https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch03s02.html" rel="noopener noreferrer" target="_blank">Filesystem Hierarchy Standard<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, which most distros follow</li>
+</ul>
+</li>
+<li><a href="https://tldp.org/LDP/abs/html/basic.html" rel="noopener noreferrer" target="_blank">Some first commands to try<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li><a href="https://linuxcommandlibrary.com/man/ls" rel="noopener noreferrer" target="_blank">ls<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://linuxcommandlibrary.com/man/touch" rel="noopener noreferrer" target="_blank">touch<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://linuxcommandlibrary.com/man/rm" rel="noopener noreferrer" target="_blank">rm<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://linuxcommandlibrary.com/man/cp" rel="noopener noreferrer" target="_blank">cp<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://linuxcommandlibrary.com/man/mkdir" rel="noopener noreferrer" target="_blank">mkdir<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li>Where to go for help
+        <ul>
+<li><a href="https://ubuntu.com/tutorials/command-line-for-beginners#1-overview" rel="noopener noreferrer" target="_blank">The Linux command line for beginners by Ubuntu<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://linuxize.com/post/basic-linux-commands/" rel="noopener noreferrer" target="_blank">Basic Linux Commands<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://fosswire.com/post/2007/08/unixlinux-command-cheat-sheet/" rel="noopener noreferrer" target="_blank">Linux Commands Cheat Sheet by FossWire<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+</ul>
+
+<p>Study Ideas:</p>
+<ul>
+
+<li>Activity: Watch <a href="https://youtu.be/CMapC4F2g7E?si=OYvEZTIrZLZNCVsa" rel="noopener noreferrer" target="_blank">this YouTube video<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> and follow along with me</li>
+<li>Activity: Listen to <a href="https://www.aholdengouveia.name/IntroLinux/podcasts/Your_Essential_Guide_to_Linux__Unpacking_Distros%2C_Commands%2C_andCIS117wk2.mp4" rel="noopener noreferrer" target="_blank">This Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> that was created using AI from these materials.  <a href="https://www.aholdengouveia.name/IntroLinux/podcasts/PodcastTranscriptwk02.txt" rel="noopener noreferrer" target="_blank"> Transcript for the Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+<li>Go through <a href="https://www.aholdengouveia.name/IntroLinux/studyguides/StudyGuidewk02.txt" rel="noopener noreferrer" target="_blank">This AI generated study guide<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+<li>Go through <a href="https://www.aholdengouveia.name/IntroLinux/studyguides/briefingdocwk02.txt" rel="noopener noreferrer" target="_blank">This AI generated briefing document<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>

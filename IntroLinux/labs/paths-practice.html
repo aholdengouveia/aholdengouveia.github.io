@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Absolute and Relative Paths Practice</title>
+    <link href="../../css/accessible-lab.css" rel="stylesheet" type="text/css">
+    <style>
+        .tree, .tree ul { list-style: none; margin: 0; padding-left: 1.6rem; }
+        .tree { padding-left: 0; font-family: "Courier New", Courier, monospace; font-size: 1.05rem; }
+        .tree li { position: relative; margin: 0.15rem 0; }
+        .tree ul li::before { content: ""; position: absolute; left: -1.1rem; top: 0.8rem; width: 0.8rem; border-top: 1px solid #555; }
+        .tree ul { border-left: 1px solid #555; margin-left: 0.4rem; }
+        .tree .here { background: #e7e6ef; padding: 0 0.3rem; font-weight: bold; }
+        .tree .target { outline: 2px dashed #333; outline-offset: 1px; padding: 0 0.3rem; font-weight: bold; }
+        .marker { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-style: italic; font-weight: normal; margin-left: 0.4rem; }
+        .practice-form label { display: block; font-weight: bold; margin-top: 1rem; }
+        .practice-form input[type="text"] { font-family: "Courier New", Courier, monospace; font-size: 1.05rem; padding: 0.4rem; width: 28rem; max-width: 100%; }
+        .practice-form .hint { margin: 0.2rem 0 0; font-size: 0.95rem; }
+        button { font-size: 1rem; min-height: 44px; padding: 0.5rem 1rem; margin: 1rem 0.4rem 0 0; cursor: pointer; }
+        .status { padding: 0.8rem; margin-top: 1rem; border-left: 4px solid currentColor; }
+        .status p { margin: 0.4rem 0; }
+        .verdict { font-weight: bold; }
+        .challenge-box { border: 1px solid #555; padding: 0.8rem 1rem; margin-top: 1rem; }
+        .challenge-box p { margin: 0.4rem 0; }
+        .score { font-weight: bold; }
+        @media (prefers-color-scheme: dark) {
+            .tree ul, .tree ul li::before { border-color: #aaa; }
+            .tree .here { background: #3a3550; color: #e0e0e0; }
+            .tree .target { outline-color: #e0e0e0; }
+            .challenge-box { border-color: #aaa; }
+            .practice-form input[type="text"] { background: #2a2a2a; color: #e0e0e0; border: 1px solid #aaa; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header role="banner">
+        <h1>Absolute and Relative Paths Practice</h1>
+        <div class="author">
+            <p>Adrianna Holden-Gouveia</p>
+            <p>Website: <a href="https://aholdengouveia.name">https://aholdengouveia.name</a></p>
+        </div>
+    </header>
+
+    <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+        <ol class="breadcrumb">
+            <li><a href="/">Home</a></li>
+            <li><a href="/introlinux.html">Introduction to Linux</a></li>
+            <li aria-current="page">Paths Practice</li>
+        </ol>
+    </nav>
+
+    <main role="main" id="main-content">
+        <section aria-labelledby="how-heading">
+            <h2 id="how-heading">How it works</h2>
+            <p>You get a small file tree, a folder you're in, and a file to find. Type the path to that file two ways, then select Check answers.</p>
+            <ul>
+                <li><strong>Absolute path:</strong> starts at the root. It works the same no matter where you are.</li>
+                <li><strong>Relative path:</strong> starts from the folder you're in right now. Use <code>..</code> to go up one folder and <code>.</code> for the folder you're in.</li>
+            </ul>
+            <p>The file tree is made up for practice, and a new one is made for every challenge. Your own system will look different. Nothing you type is saved or sent anywhere.</p>
+            <p>Need a refresher? See the <a href="/IntroLinux/commoncommands.html">Week 3 topic page on common commands</a>.</p>
+        </section>
+
+        <section aria-labelledby="challenge-heading">
+            <h2 id="challenge-heading" tabindex="-1">Your challenge</h2>
+            <div class="challenge-box">
+                <p>You are in: <code id="cwd-text"></code> (this is what <code>pwd</code> would show)</p>
+                <p>Find this file: <code id="target-name"></code></p>
+            </div>
+
+            <h3 id="tree-heading">The file tree</h3>
+            <p class="hint">Folders end with a <code>/</code>, the same way <code>ls -F</code> shows them.</p>
+            <ul class="tree" id="tree" aria-labelledby="tree-heading"></ul>
+
+            <form id="practice" class="practice-form" novalidate>
+                <label for="abs-input">Absolute path to the file</label>
+                <input type="text" id="abs-input" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+                <label for="rel-input">Relative path to the file, from where you are</label>
+                <input type="text" id="rel-input" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+                <div>
+                    <button type="submit">Check answers</button>
+                    <button type="button" id="show-answer">Show an answer</button>
+                    <button type="button" id="new-challenge">New challenge</button>
+                </div>
+            </form>
+
+            <div id="results" role="status" aria-live="polite"></div>
+            <p class="score" id="score">Challenges solved this visit: 0</p>
+        </section>
+
+        <section aria-labelledby="more-heading">
+            <h2 id="more-heading">More tools</h2>
+            <p>See the other practice tools on the <a href="/tools.html">Tools page</a>.</p>
+        </section>
+    </main>
+
+    <script>
+    (function () {
+        "use strict";
+
+        // Top-level folders found on every Linux system (FHS). The folders and files
+        // inside them are made up for practice.
+        var TOP = ["etc", "opt", "srv", "tmp", "usr", "var"];
+        var DIRS = ["projects", "reports", "backups", "notes", "scripts", "logs", "archive", "drafts", "data", "website", "music", "photos", "old", "shared"];
+        var FILES = ["notes.txt", "report.txt", "todo.txt", "backup.tar", "cleanup.sh", "books.csv", "readme.txt", "settings.conf", "error.log", "index.html", "list.txt", "photo.png"];
+
+        var root, cwd, target, solved = 0, countedThis = false, answerShown = false;
+
+        function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+        function pickSome(list, min, max) {
+            var copy = list.slice(), out = [];
+            var n = min + Math.floor(Math.random() * (max - min + 1));
+            while (out.length < n && copy.length) { out.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]); }
+            return out;
+        }
+        function node(name, type, parent) {
+            var n = { name: name, type: type, parent: parent, children: [] };
+            if (parent) { parent.children.push(n); }
+            return n;
+        }
+        function fill(dir, depth) {
+            var subs = depth === 1 ? pickSome(DIRS, 1, 2) : depth === 2 ? pickSome(DIRS, 0, 1) : [];
+            subs.forEach(function (name) { fill(node(name, "dir", dir), depth + 1); });
+            pickSome(FILES, subs.length ? 0 : 1, depth === 1 ? 1 : 2).forEach(function (name) { node(name, "file", dir); });
+        }
+        function all(n, type, out) {
+            out = out || [];
+            if (n.type === type) { out.push(n); }
+            n.children.forEach(function (c) { all(c, type, out); });
+            return out;
+        }
+        function depth(n) { var d = 0; while (n.parent) { d++; n = n.parent; } return d; }
+        function pathOf(n) {
+            if (!n.parent) { return "/"; }
+            var parts = [];
+            while (n.parent) { parts.unshift(n.name); n = n.parent; }
+            return "/" + parts.join("/");
+        }
+        function relativePath(from, to) {
+            var a = [], b = [], n;
+            for (n = from; n; n = n.parent) { a.unshift(n); }
+            for (n = to; n; n = n.parent) { b.unshift(n); }
+            var i = 0;
+            while (i < a.length && i < b.length && a[i] === b[i]) { i++; }
+            var ups = a.length - i, parts = [];
+            for (var u = 0; u < ups; u++) { parts.push(".."); }
+            b.slice(i).forEach(function (x) { parts.push(x.name); });
+            return parts.join("/");
+        }
+
+        function makeChallenge() {
+            for (var tries = 0; tries < 50; tries++) {
+                root = node("/", "dir", null);
+                pickSome(TOP, 3, 3).sort().forEach(function (name) { fill(node(name, "dir", root), 1); });
+                var dirs = all(root, "dir").filter(function (d) { return d.parent; });
+                cwd = pick(dirs);
+                var files = all(root, "file").filter(function (f) { return f.parent !== cwd; });
+                if (files.length) { target = pick(files); return; }
+            }
+        }
+
+        function draw(n, list) {
+            n.children.slice().sort(function (x, y) {
+                if (x.type !== y.type) { return x.type === "dir" ? -1 : 1; }
+                return x.name < y.name ? -1 : 1;
+            }).forEach(function (c) {
+                var li = document.createElement("li");
+                var label = document.createElement("span");
+                label.textContent = c.type === "dir" ? c.name + "/" : c.name;
+                li.appendChild(label);
+                if (c === cwd) { label.className = "here"; addMarker(li, "you are here"); }
+                if (c === target) { label.className = "target"; addMarker(li, "find this file"); }
+                if (c.type === "dir" && c.children.length) {
+                    var ul = document.createElement("ul");
+                    draw(c, ul);
+                    li.appendChild(ul);
+                }
+                list.appendChild(li);
+            });
+        }
+        function addMarker(li, text) {
+            var m = document.createElement("span");
+            m.className = "marker";
+            m.textContent = "(" + text + ")";
+            li.appendChild(m);
+        }
+
+        function show() {
+            document.getElementById("cwd-text").textContent = pathOf(cwd);
+            document.getElementById("target-name").textContent = target.name;
+            var tree = document.getElementById("tree");
+            tree.innerHTML = "";
+            var li = document.createElement("li");
+            var label = document.createElement("span");
+            label.textContent = "/";
+            li.appendChild(label);
+            addMarker(li, "the root");
+            var ul = document.createElement("ul");
+            draw(root, ul);
+            li.appendChild(ul);
+            tree.appendChild(li);
+            document.getElementById("abs-input").value = "";
+            document.getElementById("rel-input").value = "";
+            document.getElementById("results").innerHTML = "";
+            countedThis = false;
+            answerShown = false;
+        }
+
+        // Follow a typed path through the tree, the way the shell would.
+        function follow(text, start) {
+            if (text.indexOf("\\") !== -1) { return { error: "Linux uses a forward slash (/) between names, not a backslash (\\)." }; }
+            if (text.charAt(0) === "~") { return { error: "~ is a shortcut for your own home folder, which isn't part of this tree." }; }
+            var n = text.charAt(0) === "/" ? root : start;
+            var parts = text.split("/");
+            for (var i = 0; i < parts.length; i++) {
+                var p = parts[i];
+                if (p === "" || p === ".") { continue; }
+                if (p === "..") { n = n.parent || n; continue; }
+                if (n.type === "file") { return { error: n.name + " is a file, not a folder, so nothing can come after it." }; }
+                var found = null, close = null;
+                n.children.forEach(function (c) {
+                    if (c.name === p) { found = c; }
+                    else if (c.name.toLowerCase() === p.toLowerCase()) { close = c; }
+                });
+                if (!found) {
+                    if (close) { return { error: "There's no " + p + " inside " + pathOf(n) + ", but there is " + close.name + ". Linux cares about capital letters, so those are different names." }; }
+                    return { error: "There's no folder or file called " + p + " inside " + pathOf(n) + "." };
+                }
+                n = found;
+            }
+            if (n.type === "file" && /\/$/.test(text)) { return { error: "A / at the end means a folder, but " + n.name + " is a file." }; }
+            return { node: n };
+        }
+
+        function checkAbsolute(text) {
+            if (!text) { return { ok: false, msg: "This one is empty." }; }
+            if (text.charAt(0) !== "/") { return { ok: false, msg: "That isn't an absolute path. Think about where an absolute path starts." }; }
+            var r = follow(text, cwd);
+            if (r.error) { return { ok: false, msg: r.error }; }
+            if (r.node !== target) { return { ok: false, msg: "That path goes to " + pathOf(r.node) + ", not to " + target.name + "." }; }
+            if (text !== pathOf(target)) { return { ok: true, msg: "It works. The shortest way to write it is " + pathOf(target) + "." }; }
+            return { ok: true, msg: "" };
+        }
+        function checkRelative(text) {
+            if (!text) { return { ok: false, msg: "This one is empty." }; }
+            if (text.charAt(0) === "/") { return { ok: false, msg: "That isn't a relative path. Think about where a relative path starts." }; }
+            var r = follow(text, cwd);
+            if (r.error) { return { ok: false, msg: r.error + " Remember, you start in " + pathOf(cwd) + "." }; }
+            if (r.node !== target) { return { ok: false, msg: "Starting from " + pathOf(cwd) + ", that path goes to " + pathOf(r.node) + ", not to " + target.name + "." }; }
+            var best = relativePath(cwd, target);
+            if (text !== best && text !== "./" + best) { return { ok: true, msg: "It works. The shortest way to write it is " + best + "." }; }
+            return { ok: true, msg: "" };
+        }
+
+        function line(box, label, typed, result) {
+            var p = document.createElement("p");
+            var b = document.createElement("span");
+            b.className = "verdict";
+            b.textContent = label + ": " + (result.ok ? "Correct." : "Not yet.");
+            p.appendChild(b);
+            p.appendChild(document.createTextNode(" You typed: "));
+            var c = document.createElement("code");
+            c.textContent = typed || "(nothing)";
+            p.appendChild(c);
+            if (result.msg) { p.appendChild(document.createTextNode(" " + result.msg)); }
+            box.appendChild(p);
+        }
+
+        document.getElementById("practice").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var absText = document.getElementById("abs-input").value.trim();
+            var relText = document.getElementById("rel-input").value.trim();
+            var a = checkAbsolute(absText), r = checkRelative(relText);
+            var box = document.createElement("div");
+            box.className = "status";
+            line(box, "Absolute path", absText, a);
+            line(box, "Relative path", relText, r);
+            var sum = document.createElement("p");
+            if (a.ok && r.ok) {
+                if (answerShown) {
+                    sum.textContent = "Both are right. Since the answer was shown, this one doesn't count toward your total. Select New challenge to try another.";
+                } else {
+                    if (!countedThis) { solved++; countedThis = true; }
+                    sum.textContent = "Both are right. Nice work! Select New challenge to try another.";
+                }
+            } else {
+                sum.textContent = (a.ok || r.ok) ? "Fix the one marked Not yet, then check again." : "Fix the ones marked Not yet, then check again.";
+            }
+            box.appendChild(sum);
+            var results = document.getElementById("results");
+            results.innerHTML = "";
+            results.appendChild(box);
+            document.getElementById("score").textContent = "Challenges solved this visit: " + solved;
+        });
+
+        document.getElementById("show-answer").addEventListener("click", function () {
+            answerShown = true;
+            var box = document.createElement("div");
+            box.className = "status";
+            var p1 = document.createElement("p");
+            p1.appendChild(document.createTextNode("One absolute path: "));
+            var c1 = document.createElement("code"); c1.textContent = pathOf(target); p1.appendChild(c1);
+            var p2 = document.createElement("p");
+            p2.appendChild(document.createTextNode("One relative path from " + pathOf(cwd) + ": "));
+            var c2 = document.createElement("code"); c2.textContent = relativePath(cwd, target); p2.appendChild(c2);
+            var p3 = document.createElement("p");
+            p3.textContent = "Since the answer was shown, this challenge won't count toward your total.";
+            box.appendChild(p1); box.appendChild(p2); box.appendChild(p3);
+            var results = document.getElementById("results");
+            results.innerHTML = "";
+            results.appendChild(box);
+        });
+
+        document.getElementById("new-challenge").addEventListener("click", function () {
+            makeChallenge();
+            show();
+            document.getElementById("challenge-heading").focus();
+        });
+
+        makeChallenge();
+        show();
+    })();
+    </script>
+</body>
+</html>

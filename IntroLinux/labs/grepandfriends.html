@@ -3,17 +3,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Grep, and friends</title>
+    <title>Grep and Friends</title>
     <link href="../../css/accessible-lab.css" rel="stylesheet" type="text/css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <header role="banner">
-        <h1>Grep, and friends</h1>
+        <h1>Grep and Friends</h1>
         <div class="author">
             <p>Adrianna Holden-Gouveia</p>
             <p>Website: <a href="https://aholdengouveia.name">https://aholdengouveia.name</a></p>
-            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile">aholdengouveia</a></p>
+            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile, opens in a new tab" target="_blank" rel="noopener noreferrer">aholdengouveia</a></p>
         </div>
     </header>
 
@@ -21,14 +21,14 @@
             <ol class="breadcrumb">
                 <li><a href="/">Home</a></li>
                 <li><a href="/IntroLinux/">Introduction to Linux</a></li>
-                <li aria-current="page">Grep, and friends</li>
+                <li aria-current="page">Grep and Friends</li>
             </ol>
         </nav>
 
     <main role="main" id="main-content">
         <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
             <h2 id="pdf-version-notice">PDF Version Available</h2>
-            <p>This document is also available in PDF format: <a href="grepandfriends.pdf">grepandfriends.pdf</a></p>
+            <p>This document is also available in PDF format: <a href="grepandfriends.pdf" target="_blank" rel="noopener noreferrer">grepandfriends.pdf<span class="sr-only">, opens in a new tab</span></a></p>
             <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
         </section>
 
@@ -39,6 +39,7 @@
                 <li><a href="#learning-outcomes">Learning Outcomes</a></li>
                 <li><a href="#lab-instructions">Lab Instructions</a></li>
                 <li><a href="#deliverables">Deliverables</a></li>
+                <li><a href="#example-screenshots">Example Screenshots</a></li>
                 <li><a href="#resources">Resources</a></li>
             </ul>
         </nav>
@@ -60,15 +61,19 @@
 <ul>
 <li>Use grep to find lines that contain specific text</li>
 <li>Use grep switches to number, count, and exclude matching lines</li>
-<li>Display all or part of a file in different ways using head, tail, less, more, and od</li>
-<li>Use redirection to save output to a file and to append to it</li>
+<li>Display part of a file using head and tail, and compare two files with diff</li>
+<li>Use redirection to save output to a file, and append to add to it</li>
 </ul>
 
 </section>
 
 <section role="region" aria-labelledby="lab-instructions">
 <h2 id="lab-instructions">Lab Instructions</h2>
-<p>We will use the /etc/passwd file for our example text file.</p>
+<p>For each problem, you'll need the command you typed, written out as text, and a screenshot showing it worked, so take them as you go.</p>
+
+<p>We will use the /etc/passwd file for our example text file for the grep problems. You will also need your Introduction file from the Environment Variables lab. If you don't have it any more, the lab is here so you can make another copy:</p>
+
+<p>Link: <a href="https://www.aholdengouveia.name/IntroLinux/labs/envvar.html"><strong>https://www.aholdengouveia.name/IntroLinux/labs/envvar.html</strong></a></p>
 
 <p>Grep can be used in many ways, but the two ways we'll work with are using a pipe or just passing arguments.</p>
 
@@ -78,31 +83,59 @@
 
 </section>
 
-<section role="region" aria-labelledby="problems-to-solve">
-<h2 id="problems-to-solve">Problems to solve</h2>
+<section role="region" aria-labelledby="part-1-grep-on-etc-passwd">
+<h2 id="part-1-grep-on-etc-passwd">Part 1: Grep on /etc/passwd</h2>
 <ol>
 <li>Find lines with your name</li>
 <li>Find lines with the name of your teacher (aholdengouveia). This one must be done on the CIS server, using the login information you were given.</li>
 <li>Find any lines containing daemon</li>
 <li>Use the -n switch to display the number of the line, and find nologin</li>
-<li>Use the -c switch to count how many times daemon shows up</li>
-<li>Count the number of bash appearances</li>
+<li>Use the -c switch to count how many lines have daemon in them</li>
+<li>Count the number of lines with bash in them</li>
 <li>Use the -v switch (and -c) to count the number of lines without bash</li>
-<li>Display the file using head</li>
-<li>Do it again showing 15 lines</li>
-<li>Display the last 10 lines</li>
-<li>Display the last 20</li>
-<li>Use both more and less to display /etc/passwd</li>
-<li>Use od to show the start of /etc/passwd as an octal dump, piped to head so only the first 10 lines show: <code>od -c /etc/passwd | head</code> (the -c switch shows the characters, so you can still spot the text from the file)</li>
-<li>Use head and redirect to send the first 10 lines of /etc/passwd to a new file called file1. Your screenshot must show the command, including the redirect.</li>
-<li>Use tail and append to add the last 10 lines of /etc/passwd to the end of file1. Your screenshot must show the command, including the append.</li>
+</ol>
+
+</section>
+
+<section role="region" aria-labelledby="part-2-and-friends-with-your-introduction-file">
+<h2 id="part-2-and-friends-with-your-introduction-file">Part 2: And friends, with your Introduction file</h2>
+<p>Use your Introduction file from the Environment Variables lab for these problems.</p>
+
+<ol start="8">
+<li>Use head to display the first 3 lines of Introduction.</li>
+<li>Use tail to display the last 3 lines of Introduction.</li>
+<li>Use echo and redirect to put your name into a new file called myname. Use cat to show myname.</li>
+<li>Use echo and append to add your name to the end of Introduction. Use cat to show Introduction.</li>
+<li>Copy Introduction to a new file called Introduction2. Open Introduction2 in vi, change one word, and save. Use diff to compare Introduction and Introduction2.</li>
 </ol>
 
 </section>
 
 <section role="region" aria-labelledby="deliverables">
 <h2 id="deliverables">Deliverables</h2>
-<p>Turn in one file that includes all answers as text and screenshots for all 15 questions. All clearly labeled and numbered with which question your answer is for. Make sure to include screenshots for each answer, each screenshot should be clearly focused on the solution to the question asked. Your screenshots must show your prompt with your username, or a note with your name and the term.</p>
+<p>You can use the template for this lab if you'd like:</p>
+
+<p>Word version Link: <a href="https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week10-GrepAndFriends-Template.docx" target="_blank" rel="noopener noreferrer"><strong>https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week10-GrepAndFriends-Template.docx</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+<p>LibreOffice version Link: <a href="https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week10-GrepAndFriends-Template.odt"><strong>https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week10-GrepAndFriends-Template.odt</strong></a></p>
+
+<p>Turn in one file that includes, for all 12 problems, the command you typed, written out as text, and a screenshot. All clearly labeled and numbered with which problem your answer is for. Each screenshot should be clearly focused on the solution to the problem asked. Your screenshots must show your username in the CIS server prompt, or a note with your name and the term if you're using another Linux machine. See the example screenshots below.</p>
+
+</section>
+
+<section role="region" aria-labelledby="example-screenshots">
+<h2 id="example-screenshots">Example Screenshots</h2>
+<p>Here is an example of each kind of screenshot.</p>
+
+<figure>
+<img src="ExampleScreenshot-server-username.png" alt="Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2">
+<figcaption>Example screenshot with your username in the CIS server prompt</figcaption>
+</figure>
+
+<figure>
+<img src="ExampleScreenshot-terminal-note.png" alt="Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM">
+<figcaption>Example screenshot with a note showing your name and the term</figcaption>
+</figure>
 
 </section>
 
@@ -110,17 +143,17 @@
 <h2 id="resources">Resources</h2>
 <p>References, a video, a PowerPoint and some notes are available at my website Link: <a href="https://www.aholdengouveia.name/IntroLinux/grepandfriends.html"><strong>https://www.aholdengouveia.name/IntroLinux/grepandfriends.html</strong></a></p>
 
-<p>My FAQ Linux playlist on YouTube, with demos of many of the commands and scripts in this class Link: <a href="https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo"><strong>https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo</strong></a></p>
+<p>My FAQ Linux playlist on YouTube, with demos of many of the commands and scripts in this class Link: <a href="https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo" target="_blank" rel="noopener noreferrer"><strong>https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
-<p>Manual pages for grep and od, from the Linux man-pages project Link: <a href="https://man7.org/linux/man-pages/man1/grep.1.html"><strong>https://man7.org/linux/man-pages/man1/grep.1.html</strong></a></p>
+<p>Manual pages for grep and od, from the Linux man-pages project Link: <a href="https://man7.org/linux/man-pages/man1/grep.1.html" target="_blank" rel="noopener noreferrer"><strong>https://man7.org/linux/man-pages/man1/grep.1.html</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
-<p>Link: <a href="https://man7.org/linux/man-pages/man1/od.1.html"><strong>https://man7.org/linux/man-pages/man1/od.1.html</strong></a></p>
+<p>Link: <a href="https://man7.org/linux/man-pages/man1/od.1.html" target="_blank" rel="noopener noreferrer"><strong>https://man7.org/linux/man-pages/man1/od.1.html</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
-<p>GNU grep manual, with examples Link: <a href="https://www.gnu.org/software/grep/manual/grep.html"><strong>https://www.gnu.org/software/grep/manual/grep.html</strong></a></p>
+<p>GNU grep manual, with examples Link: <a href="https://www.gnu.org/software/grep/manual/grep.html" target="_blank" rel="noopener noreferrer"><strong>https://www.gnu.org/software/grep/manual/grep.html</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
-<p>LinuxCommand.org, Learning the Shell, Lesson 7: I/O Redirection, which explains redirecting and appending Link: <a href="https://linuxcommand.org/lc3_lts0070.php"><strong>https://linuxcommand.org/lc3_lts0070.php</strong></a></p>
+<p>LinuxCommand.org, Learning the Shell, Lesson 7: I/O Redirection, which explains redirecting and appending Link: <a href="https://linuxcommand.org/lc3_lts0070.php" target="_blank" rel="noopener noreferrer"><strong>https://linuxcommand.org/lc3_lts0070.php</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
-<p>My video with more examples of what you can do with grep, Grep: re-GREPable, ohh so re-GREPable... Link: <a href="https://www.youtube.com/watch?v=Iif-DjWYoWY"><strong>https://www.youtube.com/watch?v=Iif-DjWYoWY</strong></a></p>
+<p>My video with more examples of what you can do with grep, Grep: re-GREPable, ohh so re-GREPable... Link: <a href="https://www.youtube.com/watch?v=Iif-DjWYoWY" target="_blank" rel="noopener noreferrer"><strong>https://www.youtube.com/watch?v=Iif-DjWYoWY</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
 </section>
 

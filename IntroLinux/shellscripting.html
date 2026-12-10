@@ -1,53 +1,66 @@
 ---
 title: Introduction to Shellscripting
 layout: introLinux
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Intro to Shellscripting - Introduces shell scripting fundamentals including
+  the shebang line, comments, and echo statements. This matters because even
+  simple scripts can automate repetitive tasks and save significant time over
+  a career.
 ---
 <!--Learning Outcomes for this topic-->
 <h1>Introduction to Shellscripting</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Create and use a basic shellscript that includes a shebang line, comment and echo</li>
-        <li>Explain the different quotes and their uses</li>
-        <li>Modify a script using a text editor</li>
-    </ul>
-</p>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Create and use a basic shellscript that includes a shebang line, comment and echo</li>
+    <li>Explain the different quotes and their uses</li>
+    <li>Modify a script using a text editor</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/t-nB7OPzoHQ?si=sECecEuG6yP8JBgD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/t-nB7OPzoHQ?si=sECecEuG6yP8JBgD" title="TLDR CIS117 Week 8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="Week 8 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="Week 8 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li>What is a script and why do we care?</li>
-            <ul>
-                <li>Small programs that can be used for multiple things including repetitive tasks and repeated activities</li>
-                <li>A text file with 1 command per line</li>
-                <li>Scripts are also good for Complicated things you don't use often, If you need to figure it out once, why not make a script so you don't have to do it again?</li>
-                <li>Comments use a #</li>
-                <li>Always start with shbang to specify shell type, it's not required, but it makes it more clear what kind of script you're writing</li>
-                <li>An example tutorial for scripting can be found <a href="https://www.shellscript.sh/">here</a> includes some history of scripting and BASH as well</li>
-            </ul>
-        <li>Types of text in scripts/li> 
+<ul>
+    <li>What is a {% include term.html id="script" %} and why do we care?
         <ul>
-            <li>Plain (no quotes) <pre>echo hello</pre></li>
-            <li>Semi-opaque (double quotes, expands variables) <pre>echo "hello $name"</pre></li>
-            <li>Opaque (single quote, shows exactly what's in quotes)<pre> echo 'hello $name'</pre></li>
+            <li>Small programs that can be used for multiple things including repetitive tasks and repeated activities</li>
+            <li>A text file with 1 command per line</li>
+            <li>Scripts are also good for complicated things you don't use often. If you need to figure it out once, why not make a script so you don't have to do it again?</li>
+            <li>{% include term.html id="comment" text="Comments" %} use a #</li>
+            <li>Always start with shbang to specify shell type, it's not required, but it makes it more clear what kind of script you're writing</li>
+            <li>An example tutorial for scripting can be found <a href="https://www.shellscript.sh/" target="_blank" rel="noopener noreferrer">here<span class="sr-only">, opens in a new tab</span></a> includes some history of scripting and BASH as well</li>
         </ul>
-        <li>Important things to know</li> 
+    </li>
+    <li>Types of text in scripts
         <ul>
-            <li><a href="https://web.archive.org/web/20240129205529/https://www.learnlinux.org.za/courses/build/shell-scripting/ch05s04">Backticks</a><pre>`this is an example of a backtick`</pre></li>
-            <li><a href="https://web.archive.org/web/20240104183154/https://byby.dev/bash-shebang">Shbang line</a> <pre>#!/bin/sh</pre></li>
-            <li>To run, file must be executable (it's not by default so you will need to change the <a href="networking.html">file permissions</a> There is a video example of me showing how to do that <a href="https://youtu.be/7rY9OVA_7VQ?si=_Tn75G6Mhjvy9WHB">here</a>)</li>
-            <li>To run you need to use the path of your script (unless in PATH)</li>
-            <li>It is important to <a href="https://web.archive.org/web/20231204082603/https://dev.to/flippedcoding/its-important-to-test-your-code-3lid">TEST YOUR CODE</a></li>
+            <li>Plain (no quotes) <code>echo hello</code></li>
+            <li>Semi-opaque (double quotes, expands variables) <code>echo "hello $name"</code></li>
+            <li>Opaque (single quote, shows exactly what's in quotes) <code>echo 'hello $name'</code></li>
         </ul>
-        <li>Sequence of a successful script</li> 
+    </li>
+    <li>Important things to know
+        <ul>
+            <li><a href="https://web.archive.org/web/20240129205529/https://www.learnlinux.org.za/courses/build/shell-scripting/ch05s04" target="_blank" rel="noopener noreferrer">Backticks<span class="sr-only">, opens in a new tab</span></a> look like this: <code>`date`</code> (on most US keyboards, the backtick is the key to the left of 1). {% include term.html id="backticks" text="Backticks" %} run the command inside them and put its output in its place. Try it: <code>echo "Today is `date`"</code>. The newer way to write the same thing is <code>$(date)</code>, so <code>echo "Today is $(date)"</code> does the same job. You'll see both in scripts, and either one works for this class.</li>
+            <li><a href="https://web.archive.org/web/20240104183154/https://byby.dev/bash-shebang" target="_blank" rel="noopener noreferrer">Shbang line<span class="sr-only">, opens in a new tab</span></a> (also called the {% include term.html id="shebang" %}, both are commonly used, and you may also see hashbang). It's the first line of the script and says which shell runs it:
+                <ul>
+                    <li><code>#!/bin/bash</code> runs your script with bash</li>
+                    <li><code>#!/bin/sh</code> runs it with sh, the basic shell every Linux system has. On some systems, like Ubuntu, sh is a smaller shell, so a few bash-only features won't work</li>
+                    <li>For this class, either one is fine</li>
+                </ul>
+            </li>
+            <li>To run, file must be executable (it's not by default so you will need to change the <a href="networking.html">file permissions</a>, for example <code>chmod u+x myscript.sh</code>, or the number (octal) way, <code>chmod 744 myscript.sh</code>, which gives you (the owner) read, write, and execute, and everyone else read only. There is a video example of me showing how to do that <a href="https://youtu.be/7rY9OVA_7VQ?si=_Tn75G6Mhjvy9WHB" target="_blank" rel="noopener noreferrer">here<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>To run you need to use the path of your script (unless in PATH), for example <code>./myscript.sh</code></li>
+            <li>It is important to <a href="https://web.archive.org/web/20231204082603/https://dev.to/flippedcoding/its-important-to-test-your-code-3lid" target="_blank" rel="noopener noreferrer">TEST YOUR CODE<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+    <li>Sequence of a successful script
         <ul>
             <li>Test commands at command prompt</li>
             <li>Create and edit the file in an editor (VIM)</li>
@@ -58,18 +71,18 @@ layout: introLinux
             <li>Test!!</li>
             <li>Rinse and repeat</li>
         </ul>
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/shellscripting.pdf">PDF version</a> (<a href="labs/shellscripting.html">accessible HTML version</a>)</li>
-        <li>Watch <a href="https://youtu.be/59bAJiMzgVY?si=1WP2afGWAa923_IY">this video</a> and follow along to create a shell script.</li>
-     <li>Activity: Listen to <a href="podcasts/Shell_Scripting_Unpacked__Automate_Your_Digital_Life_with_ConfiCIS117wk8.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk08.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk08.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk08.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+    </li>
+</ul>
 
-    </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/shellscripting.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/shellscripting.html">accessible HTML version</a>)</li>
+    <li>Watch <a href="https://youtu.be/59bAJiMzgVY?si=1WP2afGWAa923_IY" target="_blank" rel="noopener noreferrer">this video<span class="sr-only">, opens in a new tab</span></a> and follow along to create a shell script.</li>
+    <li>Activity: Listen to <a href="podcasts/Shell_Scripting_Unpacked__Automate_Your_Digital_Life_with_ConfiCIS117wk8.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk08.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk08.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk08.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
 <p>Would you like to see some more classes?  

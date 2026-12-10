@@ -1,61 +1,69 @@
 ---
-title: Environmental variables, PATH. vi (vim)
+title: Environment variables, PATH, vi (vim)
 layout: introLinux
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Environment Variables & vi - Introduces the vi text editor and environment
+  variables such as HOME and PATH, including how to create, edit, and save a
+  file in vi and move it from a Linux machine to your computer. This matters
+  because vi is on almost every Linux system, and PATH controls where the
+  computer looks for the programs you run.
 ---
 <!--Learning Outcomes for this topic-->
-<h1>Environmental variables, PATH. vi (vim)</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Show the use of vi to create, edit and save a text file</li>
-        <li>Explain how the environmental variable PATH is displayed and why it is important</li>
-        <li>Describe two  environmental variables other than PATH</li>
-    </ul>
-</p>
+<h1>Environment variables, PATH, vi (vim)</h1>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Show the use of vi to create, edit and save a text file</li>
+    <li>Explain how the environment variable PATH is displayed and why it is important</li>
+    <li>Describe the HOME environment variable and what it is used for</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/hdgPUPUhwLc?si=E1h6zM5Kx9NNbe4k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/hdgPUPUhwLc?si=E1h6zM5Kx9NNbe4k" title="TLDR CIS 117 Week 5" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="Week 5 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="Week 5 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li>VI</li>
-            <ul>
-                <li>Modal editor, which means you need to be in the correct mode to change the file, and a different one to save the file</li>
-                <li><a href="https://web.archive.org/web/20240118122320/https://www.howtogeek.com/102468/a-beginners-guide-to-editing-text-files-with-vi/">A Beginner's Guide to Editing Text Files With Vi</a></li>
-                <li>Learn VI through <a href="https://vim-adventures.com">VIM adventures</a></li>
-                <li><a href="https://web.archive.org/web/20240112151010/https://ryanstutorials.net/linuxtutorial/cheatsheetvi.php">VI Cheat Sheet</a></li>
-            </ul>
-        <li>Environmental Variables</li> 
+<ul>
+    <li>VI, a {% include term.html id="text-editor" %}
+        <ul>
+            <li>{% include term.html id="modal-editor" text="Modal editor" %}, which means you need to be in the correct mode to change the file, and a different one to save the file</li>
+            <li><a href="https://web.archive.org/web/20240118122320/https://www.howtogeek.com/102468/a-beginners-guide-to-editing-text-files-with-vi/" target="_blank" rel="noopener noreferrer">A Beginner's Guide to Editing Text Files With Vi<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Learn VI through <a href="https://vim-adventures.com" target="_blank" rel="noopener noreferrer">VIM adventures<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20240112151010/https://ryanstutorials.net/linuxtutorial/cheatsheetvi.php" target="_blank" rel="noopener noreferrer">VI Cheat Sheet<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+    <li>{% include term.html id="environment-variable" text="Environment Variables" %}
         <ul>
             <li>Used to keep track of things on system</li>
-            <li>Global variables are all upper case</li>
+            <li>Environment variables are written in all capital letters by convention
                 <ul>
-                    <li>PATH places to look for files</li>
+                    <li>{% include term.html id="path-variable" %}: the folders the shell searches to find commands, like /usr/bin</li>
                     <li>HOME the home directory</li>
                 </ul>
-            <li>printenv displays environmental variables</li>
-            <li>set can change values, DANGER HERE Linux will let you be stupid and not give warnings</li>    
-            <li><a href="https://web.archive.org/web/20230610012234/https://www.rosehosting.com/blog/guide-to-linux-environment-variables/">Guide to Linux Environment Variables</a></li>
-            <li><a href="https://web.archive.org/web/20240117121018/https://www.digitalocean.com/community/tutorials/how-to-read-and-set-environmental-and-shell-variables-on-linux">How To Read and Set Environmental and Shell Variables on Linux</a></li>
+            </li>
+            <li><code>echo $PATH</code> shows PATH, and printenv displays all the environment variables</li>
+            <li>set can change values, DANGER HERE Linux will let you be stupid and not give warnings</li>
+            <li><code>NAME=value</code> sets a variable, and <code>export NAME</code> makes it an environment variable. Same DANGER here: <code>PATH=/somewhere</code> replaces your whole PATH with no warning, and commands stop working until you log out and back in.</li>
+            <li><a href="https://web.archive.org/web/20230610012234/https://www.rosehosting.com/blog/guide-to-linux-environment-variables/" target="_blank" rel="noopener noreferrer">Guide to Linux Environment Variables<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20240117121018/https://www.digitalocean.com/community/tutorials/how-to-read-and-set-environmental-and-shell-variables-on-linux" target="_blank" rel="noopener noreferrer">How To Read and Set Environmental and Shell Variables on Linux<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/envvar.pdf">PDF version</a> (<a href="labs/envvar.html">accessible HTML version</a>)</li>
-        <li>Activity: Watch <a href="https://www.youtube.com/watch?v=GlrS0dOCecY">my video on YouTube for VI</a> and follow along with me</li>
-    <li>Activity: Listen to <a href="podcasts/Unlocking_Linux__Mastering_Vi_and_Environmental_Variables_for_DCIS114wk5.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk05.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk05.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk05.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+    </li>
+</ul>
 
-    </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/envvar.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/envvar.html">accessible HTML version</a>)</li>
+    <li>Activity: Watch <a href="https://www.youtube.com/watch?v=GlrS0dOCecY" target="_blank" rel="noopener noreferrer">my video on YouTube for VI<span class="sr-only">, opens in a new tab</span></a> and follow along with me</li>
+    <li>Activity: Listen to <a href="podcasts/Unlocking_Linux__Mastering_Vi_and_Environmental_Variables_for_DCIS114wk5.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk05.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk05.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk05.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
 <p>Would you like to see some more classes?  

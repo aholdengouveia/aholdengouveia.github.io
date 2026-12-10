@@ -3,6 +3,8 @@
 \usepackage{fontawesome}
 \usepackage{hyperref}
 \usepackage{xurl}
+\usepackage{float}
+\usepackage{graphicx}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
@@ -27,7 +29,7 @@
 \setlist{nosep}
 
 
-\title{Grep, and friends}
+\title{Grep and Friends}
 \author{
         Adrianna Holden-Gouveia \\
         Website: \href{https://aholdengouveia.name}{aholdengouveia.name}\\ 
@@ -63,13 +65,17 @@ By the end of this lab, you will be able to:
 \begin{itemize}
     \item Use grep to find lines that contain specific text
     \item Use grep switches to number, count, and exclude matching lines
-    \item Display all or part of a file in different ways using head, tail, less, more, and od
-    \item Use redirection to save output to a file and to append to it
+    \item Display part of a file using head and tail, and compare two files with diff
+    \item Use redirection to save output to a file, and append to add to it
 \end{itemize}
 \section*{Lab Instructions}
 
 
-We will use the /etc/passwd file for our example text file.
+For each problem, you'll need the command you typed, written out as text, and a screenshot showing it worked, so take them as you go.
+
+We will use the /etc/passwd file for our example text file for the grep problems. You will also need your Introduction file from the Environment Variables lab. If you don't have it any more, the lab is here so you can make another copy:
+
+Link: \href{https://www.aholdengouveia.name/IntroLinux/labs/envvar.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroLinux/labs/envvar.html}}}
 
 
 Grep can be used in many ways, but the two ways we'll work with are using a pipe or just passing arguments.
@@ -85,28 +91,52 @@ Basic form: \\
 Use man (for example, \verb|man grep|) to see what switches are available. The Resources section at the end of this lab has more references.
 
 
-\subsection*{Problems to solve}
+\subsection*{Part 1: Grep on /etc/passwd}
     \begin{enumerate}
-        \item  Find lines with your name
-        \item  Find lines with the name of your teacher (aholdengouveia). This one must be done on the CIS server, using the login information you were given.
-        \item  Find any lines containing daemon
-        \item  Use the -n switch to display the number of the line, and find nologin
-        \item  Use the -c switch to count how many times daemon shows up
-        \item  Count the number of bash appearances
-        \item  Use the -v switch (and -c) to count the number of lines without bash
-        \item  Display the file using head
-        \item  Do it again showing 15 lines
-        \item  Display the last 10 lines
-        \item  Display the last 20
-        \item  Use both more and less to display /etc/passwd
-        \item  Use od to show the start of /etc/passwd as an octal dump, piped to head so only the first 10 lines show: \verb!od -c /etc/passwd | head! (the -c switch shows the characters, so you can still spot the text from the file)
-        \item  Use head and redirect to send the first 10 lines of /etc/passwd to a new file called file1. Your screenshot must show the command, including the redirect.
-        \item  Use tail and append to add the last 10 lines of /etc/passwd to the end of file1. Your screenshot must show the command, including the append.
+        \item Find lines with your name
+        \item Find lines with the name of your teacher (aholdengouveia). This one must be done on the CIS server, using the login information you were given.
+        \item Find any lines containing daemon
+        \item Use the -n switch to display the number of the line, and find nologin
+        \item Use the -c switch to count how many lines have daemon in them
+        \item Count the number of lines with bash in them
+        \item Use the -v switch (and -c) to count the number of lines without bash
+    \end{enumerate}
+
+\subsection*{Part 2: And friends, with your Introduction file}
+Use your Introduction file from the Environment Variables lab for these problems.
+
+    \begin{enumerate}[start=8]
+        \item Use head to display the first 3 lines of Introduction.
+        \item Use tail to display the last 3 lines of Introduction.
+        \item Use echo and redirect to put your name into a new file called myname. Use cat to show myname.
+        \item Use echo and append to add your name to the end of Introduction. Use cat to show Introduction.
+        \item Copy Introduction to a new file called Introduction2. Open Introduction2 in vi, change one word, and save. Use diff to compare Introduction and Introduction2.
     \end{enumerate}
 
 
 \section*{Deliverables}
-Turn in one file that includes all answers as text and screenshots for all 15 questions. All clearly labeled and numbered with which question your answer is for. Make sure to include screenshots for each answer, each screenshot should be clearly focused on the solution to the question asked. Your screenshots must show your prompt with your username, or a note with your name and the term.
+You can use the template for this lab if you'd like:
+
+Word version Link: \href{https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week10-GrepAndFriends-Template.docx}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week10-GrepAndFriends-Template.docx}}}
+
+LibreOffice version Link: \href{https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week10-GrepAndFriends-Template.odt}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week10-GrepAndFriends-Template.odt}}}
+
+Turn in one file that includes, for all 12 problems, the command you typed, written out as text, and a screenshot. All clearly labeled and numbered with which problem your answer is for. Each screenshot should be clearly focused on the solution to the problem asked. Your screenshots must show your username in the CIS server prompt, or a note with your name and the term if you're using another Linux machine. See the example screenshots below.
+\section*{Example Screenshots}
+Here is an example of each kind of screenshot.
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=0.75\linewidth]{ExampleScreenshot-server-username.png}}
+    \caption{Example screenshot with your username in the CIS server prompt}
+    \alt{Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2}
+    \end{figure}
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=\linewidth]{ExampleScreenshot-terminal-note.png}}
+    \caption{Example screenshot with a note showing your name and the term}
+    \alt{Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM}
+    \end{figure}
+
 \section*{Resources}
 References, a video, a PowerPoint and some notes are available at my website
 Link: \href{https://www.aholdengouveia.name/IntroLinux/grepandfriends.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroLinux/grepandfriends.html}}}

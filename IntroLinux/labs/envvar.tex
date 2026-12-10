@@ -3,6 +3,8 @@
 \usepackage{fontawesome}
 \usepackage{hyperref}
 \usepackage{xurl}
+\usepackage{float}
+\usepackage{graphicx}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
@@ -62,9 +64,9 @@ The HTML version provides enhanced accessibility features including keyboard nav
 By the end of this lab, you will be able to:
 \begin{itemize}
     \item Create, save, and close a file using vi
-    \item Insert, delete, and change text in vi
-    % Environment variables are covered in week 13 (aliasesandothers). Uncomment to bring back:
-    %\item Display environment variables such as HOME and PATH, and explain what they are used for
+    \item Insert and delete text in vi
+    \item Display environment variables such as HOME and PATH, and explain what they are used for
+    \item Transfer a file from a Linux machine to your computer
 \end{itemize}
 
 
@@ -75,47 +77,62 @@ Practice using Link: \href{https://vim-adventures.com/}{\textbf{\nolinkurl{https
 
 VI is a modal editor, and as such it doesn't work the same as other text editing programs you might have used. Make sure you have gone through the learning module before attempting this lab if you've never used VI or VIM before. 
 
-\subsection*{What to Include}
+\subsection*{Part 1: Editing a file in vi}
     \begin{enumerate}
         \item Using vi, create a file named Introduction that contains the following text (don’t worry about indenting just type the text or learn to paste in the terminal): 
         \begin{enumerate}[label=---,leftmargin=2em]
-        \item vi (pronounce: ``vee eye'', not ``six'', not ``vye'') is an editor. An editor is a program to edit files. Goodbye.
-
-            Although other stories exist, the true one tells that vi was originally written by Bill Joy in 1976. Bill took the sources of ed and ex, two horrendous programs for Unix that try to enable a human being to edit files, and created Vi. A truly remarkable, and somewhat paradoxical, event. Read the interview with Bill Joy for a more accurate history of Vi.
-
-            People got attached to Vi, and eventually it got included in System V. From there on history has covered its traces and now Vi has evolved in many different versions for many, many platforms. The basic concept of Vi, however, has not changed over the years.
+        \item nano? REAL PROGRAMMERS USE emacs\\
+        HEY. REAL PROGRAMMERS USE vim.\\
+        WELL, REAL PROGRAMMERS USE ed.\\
+        NO, REAL PROGRAMMERS USE cat.\\
+        REAL PROGRAMMERS USE A MAGNETIZED NEEDLE AND A STEADY HAND.\\
+        EXCUSE ME, BUT REAL PROGRAMMERS USE BUTTERFLIES.\\
+        (\textit{xkcd \#378, Real Programmers.} Link: \href{https://xkcd.com/378/}{\textbf{\nolinkurl{https://xkcd.com/378/}}})
+        \item Q: How do you generate a random string? A: Put a Windows user in front of vi, and tell them to exit.
     \end{enumerate}
 
-
-        \item Close and save the file.
-        \item Re-open the file and add your name and the date at the top.
-        \item Append to the bottom of the file the following text: 
+        \item Save and close the file.
+        \item Open the file in vi again and add your name and the date at the top. Take a screenshot with the file open in vi, showing your name and the date. Save and close the file.
+        \item Open the file in vi a third time and append to the bottom of the file the following text: 
             \begin{enumerate}[label=---,leftmargin=2em]
-                \item"It's a vi thing - you wouldn't understand."
-                
-                Yes, vi is a religion. More than that, it's a cult religion. It started out as a UNIX editor and has now become a Ubiquitous editor. Unlike, say, Microsoft Word, it can also give the illusion of magic. Watching a vi guru doing some heavy editing on a file, as her fingers fly over the keys and textual transformations sweep across the screen, one could believe that one is in the presence of supernatural powers. "Awesome", the audience murmur to themselves. Maybe. \\
+                \item I've been using Vim for about 2 years now, mostly because I can't figure out how to exit it.
             \end{enumerate}
-
-
+        Save and close the file.
+        \item Open the file in vi again and delete the line that starts with WELL. Take a screenshot with the file open in vi, showing the line is gone. Save and close the file.
+        \item Use cat Introduction to show the finished file. Take a screenshot.
+        \item Using WinSCP, FileZilla, the scp command, or another file transfer program of your choice, copy the Introduction file from the Linux machine you used to the computer you'll turn your lab in from. Take a screenshot showing the transfer. This is the file you turn in with your lab. It must be the actual file you made in vi, moved with a file transfer program. Don't copy and paste the text into a new file.
     \end{enumerate}
 
 Be sure you know how to: edit files, insert text, delete text, save and exit
 
-% Environment variables are covered in week 13 (aliasesandothers). Uncomment to bring back:
-%\subsection*{Environment Variables}
-%    \begin{enumerate}
-%        \item Run echo \$HOME. What does it show, and what is HOME used for? Take a screenshot.
-%        \item Run echo \$PATH. What does it show, and what is PATH used for? Take a screenshot.
-%    \end{enumerate}
-
+\subsection*{Part 2: Environment Variables}
+    \begin{enumerate}
+        \item Run echo \$HOME. What does it show, and what is HOME used for? Take a screenshot.
+        \item Run echo \$PATH. What does it show, and what is PATH used for? Take a screenshot.
+    \end{enumerate}
 
 
 \section*{Deliverables}
-\begin{itemize}
-    % With environment variables: A document with clearly labeled screenshots of your file open in vi, and your echo \$HOME and echo \$PATH results, along with your answers to the environment variable questions.
-    \item A clearly labeled screenshot of your file open in vi. Your screenshots must show your prompt with your username, or a note with your name and the term.
-    \item The actual Introduction file you created.
-\end{itemize}
+Turn in two files:
+\begin{enumerate}
+    \item A document with your answers to the two environment variable questions and 6 screenshots, each labeled with its part and step number: Part 1 step 3 (your file open in vi with your name and the date), Part 1 step 5 (your file open in vi with the WELL line deleted), Part 1 step 6 (the finished file shown with cat), Part 1 step 7 (the file transfer), Part 2 step 1 (echo \$HOME), and Part 2 step 2 (echo \$PATH). Your screenshots must show your username in the CIS server prompt, or a note with your name and the term if you're using another Linux machine. See the example screenshots below.
+    \item The actual Introduction file you created in vi, moved from your Linux machine with a file transfer program (not copied and pasted into a new file).
+\end{enumerate}
+
+\section*{Example Screenshots}
+Here is an example of each kind of screenshot.
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=0.75\linewidth]{ExampleScreenshot-server-username.png}}
+    \caption{Example screenshot with your username in the CIS server prompt}
+    \alt{Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2}
+    \end{figure}
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=\linewidth]{ExampleScreenshot-terminal-note.png}}
+    \caption{Example screenshot with a note showing your name and the term}
+    \alt{Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM}
+    \end{figure}
 
 \section*{Resources}
 References, a video, a PowerPoint and some notes are available at my website

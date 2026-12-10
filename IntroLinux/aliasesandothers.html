@@ -1,83 +1,91 @@
 ---
-title: Alias, history, _bash, prompt
+title: Power Up Your Prompt
 layout: introLinux
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Power up your prompt - Explores aliases, bash configuration files, and how to
+  customize the shell prompt for efficiency. This matters because a customized
+  shell environment reduces friction and makes you faster and more accurate at
+  the command line.
 ---
 <!--Learning Outcomes for this topic-->
-<h1>Alias, history, _bash, prompt</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Show how to use alias to substitute for a command string</li>
-        <li>Describe the _bash files and their uses</li>
-        <li>Show how to modify the user prompt</li>
-    </ul>
-</p>
+<h1>Power Up Your Prompt</h1>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Show how to use alias to substitute for a command string</li>
+    <li>Describe the .bash files and their uses</li>
+    <li>Show how to modify the user prompt</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/9VmlDKiMNig?si=Uk6IsMEl8QH9heSC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/9VmlDKiMNig?si=Uk6IsMEl8QH9heSC" title="TLDR CIS 117 Week 13" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="Week 13 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="Week 13 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li><a href="https://web.archive.org/web/20240229112116/https://linuxize.com/post/how-to-create-bash-aliases/">Alias</a></li>
-            <ul>
-                <li>Shortcut or synonym for frequently used commands</li>
-                <li>Easy way to use complex command structures (lots of switches, pipes etc.)</li>
-                <li>To create an alias use <pre>alias</pre> to delete <pre>unalias</pre></li>
-                <li>To make permanent add alias to .bashrc DANGER HERE easy to mess up the .bashrc file use caution</li>
-            </ul>
-        <li>Hidden bash config files</li> 
+<ul>
+    <li><a href="https://web.archive.org/web/20240229112116/https://linuxize.com/post/how-to-create-bash-aliases/" target="_blank" rel="noopener noreferrer">Alias<span class="sr-only">, opens in a new tab</span></a>
         <ul>
-            <li>Use the switch -a to see them, <pre>ls -a</pre> shows hidden files
-            <li>Also referred to as <a href="https://web.archive.org/web/20240226080939/https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_03_01.html">Bash Initialization files</a></li>
-            <li>.bash_profile</li>
+            <li>Shortcut or synonym for frequently used commands</li>
+            <li>Easy way to use complex command structures (lots of switches, pipes etc.)</li>
+            <li>To create an alias use <code>alias</code> to delete <code>unalias</code></li>
+            <li>To make permanent add alias to .bashrc (or .bash_profile on some systems) DANGER HERE easy to mess up the .bashrc file use caution</li>
+        </ul>
+    </li>
+    <li>Hidden bash {% include term.html id="configuration-file" text="config files" %}
+        <ul>
+            <li>Use the switch -a to see them, <code>ls -a</code> shows hidden files</li>
+            <li>Also referred to as <a href="https://web.archive.org/web/20240226080939/https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_03_01.html" target="_blank" rel="noopener noreferrer">Bash Initialization files<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>.bashrc Runs when bash starts as a regular (non-login) shell, which is what usually happens when you open a terminal window on a Linux desktop. When you log in, for example over SSH, bash runs .bash_profile instead, and on most systems .bash_profile runs .bashrc too.</li>
+            <li>.bash_profile (some systems use .profile instead)
                 <ul>
                     <li>Runs on log in</li>
                     <li>Used to set paths</li>
                     <li>Changes you want to happen at log in</li>
                 </ul>
-            <li>.bash-history Records all commands used</li>    
+            </li>
+            <li>.bash_history Records the commands you've typed. It's saved when you log out or close the terminal, and it only keeps the most recent ones.</li>
         </ul>
-        <li>Prompts</li> 
+    </li>
+    <li>Prompts
         <ul>
-            <li>User prompt is environmental variable</li>
+            <li>The user prompt is stored in a variable called PS1
                 <ul>
-                    <li>Show: echo $PS1</li>
-                    <li>Change: PS1=newprompt</li>
+                    <li>Show: <code>echo $PS1</code></li>
+                    <li>Change: <code>PS1=newprompt</code></li>
                 </ul>
-            <li>Permanent change by changing .bash_profile DANGER!! Can mess yourself up very easily and very badly</li>
-            <li><a href="https://web.archive.org/web/20240229150805/https://ioflood.com/blog/bash-prompt/">Customizing the Bash Prompt: Terminal Layout Guide</a></li>
-            <li><a href="https://web.archive.org/web/20240229150019/https://www.baeldung.com/linux/customize-bash-prompt">Customizing Bash Prompt
-            </a></li>
+            </li>
+            <li>Permanent change by adding it to .bashrc (or .bash_profile on some systems) DANGER!! Can mess yourself up very easily and very badly</li>
+            <li><a href="https://web.archive.org/web/20240229150805/https://ioflood.com/blog/bash-prompt/" target="_blank" rel="noopener noreferrer">Customizing the Bash Prompt: Terminal Layout Guide<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20240229150019/https://www.baeldung.com/linux/customize-bash-prompt" target="_blank" rel="noopener noreferrer">Customizing Bash Prompt<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-        <li>Potentially useful prompts</li> 
+    </li>
+    <li>Potentially useful prompts
         <ul>
             <li>Show last command run</li>
             <li>Change color if last command run was successful</li>
             <li>Show working directory</li>
             <li>Show directory info</li>
-            <li><a href="https://bash-prompt-generator.org/">$ _ Bash Prompt Generator</a></li>
-            <li><a href="https://robotmoon.com/bash-prompt-generator/">Bash prompt generator with colours</a></li>
-            <li><a href="https://web.archive.org/web/20240220162206/https://www.maketecheasier.com/8-useful-and-interesting-bash-prompts/">8 Useful and Interesting Bash Prompts
-            </a></li>
+            <li><a href="https://bash-prompt-generator.org/" target="_blank" rel="noopener noreferrer">$ _ Bash Prompt Generator<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://robotmoon.com/bash-prompt-generator/" target="_blank" rel="noopener noreferrer">Bash prompt generator with colors<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20240220162206/https://www.maketecheasier.com/8-useful-and-interesting-bash-prompts/" target="_blank" rel="noopener noreferrer">8 Useful and Interesting Bash Prompts<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/aliasesandothers.pdf">PDF version</a> (<a href="labs/aliasesandothers.html">accessible HTML version</a>)</li>
-        <li>Go to <a href="https://github.com/awesome-lists/awesome-bash">this GitHub "A curated list of delightful Bash scripts and resources."</a> and pick one the resources to try.  Which one did you pick? Why?</li>
-    <li>Activity: Listen to <a href="podcasts/Mastering_Your_Linux_Terminal__Unleash_Hidden_Power_with_AliaseCIS117Wk13.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk13.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk13.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk13.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+    </li>
+</ul>
 
-    </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/aliasesandothers.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/aliasesandothers.html">accessible HTML version</a>)</li>
+    <li>Go to <a href="https://github.com/awesome-lists/awesome-bash" target="_blank" rel="noopener noreferrer">this GitHub "A curated list of delightful Bash scripts and resources."<span class="sr-only">, opens in a new tab</span></a> and pick one of the resources to try. Which one did you pick? Why?</li>
+    <li>Activity: Listen to <a href="podcasts/Mastering_Your_Linux_Terminal__Unleash_Hidden_Power_with_AliaseCIS117Wk13.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk13.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk13.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk13.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
 <p>Would you like to see some more classes?  

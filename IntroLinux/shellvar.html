@@ -1,81 +1,104 @@
 ---
 title: Shellscripts with variables
 layout: introLinux
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Shellscripting: Variables - Extends scripting skills with positional
+  parameters, user input via read, and command substitution. This matters
+  because variables and user input make scripts flexible and reusable rather
+  than one-off tools.
 ---
 <!--Learning Outcomes for this topic-->
 <h1>Shellscripts with variables</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Use a script to demonstrate the use of a positional parameter</li>
-        <li>Show how to get user input for a script using read</li>
-        <li>Explain the use of set with backticks</li>
-    </ul>
-</p>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Use a script to demonstrate the use of a positional parameter</li>
+    <li>Show how to get user input for a script using read</li>
+    <li>Explain the use of set with backticks</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/V2yiB-0Y-sY?si=5Zna3ztEQOFoaxoQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/V2yiB-0Y-sY?si=5Zna3ztEQOFoaxoQ" title="TLDR CIS 117 Week 9" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="Week 9 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="Week 9 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li>Shell Scripting with inputs and variables</li>
-            <ul>
-                <li>Variables</li>
-                    <ul>
-                        <li>Variables in Linux are untyped</li>
-                        <li>Any word (that isn't reserved) can be a variable</li>
-                        <li>Use $  to use variable</li>
-                    </ul>
-                <li>Small script asking for name and then saying hello, try out the code below yourself!</li>
-                <li>Example:</li>
-                    <pre>
-                    #!/bin/bash
-
-                    Echo "What's your name?"
-                    
-                    Read name
-                    
-                    Echo "Hello $name"</pre></li>
-
-            </ul>
-        <li>Positional parameters</li> 
+<ul>
+    <li>Shell Scripting with inputs and variables
+        <ul>
+            <li>Variables
+                <ul>
+                    <li>{% include term.html id="variable" text="Variables" %} in Linux are untyped</li>
+                    <li>Any word (that isn't reserved, like if, then, or done) can be a variable, with a few <a href="https://www.geeksforgeeks.org/linux-unix/shell-scripting-rules-for-naming-variable-name/" target="_blank" rel="noopener noreferrer">rules for naming variables<span class="sr-only">, opens in a new tab</span></a>:
+                        <ul>
+                            <li>Letters, numbers, and underscores only, so <code>user-name</code> won't work</li>
+                            <li>It can't start with a number</li>
+                            <li>No spaces, in the name or around the =: <code>first_name="Sam"</code> works, <code>name = "Sam"</code> doesn't</li>
+                            <li>Capitals matter: <code>name</code> and <code>NAME</code> are two different variables</li>
+                        </ul>
+                    </li>
+                    <li>Some good habits:
+                        <ul>
+                            <li>Use lowercase for your own variables. All-caps names like PATH and HOME are used for environment variables, so lowercase keeps yours from clashing with them</li>
+                            <li>Use names that say what they hold, like <code>first_name</code> instead of <code>x</code></li>
+                            <li>Use underscores between words, like <code>first_name</code></li>
+                        </ul>
+                    </li>
+                    <li>Use $ to use variable</li>
+                </ul>
+            </li>
+            <li>Small script asking for name and then saying hello, try out the code below yourself!</li>
+            <li>Example:
+<pre><code>#!/bin/bash
+echo "What's your name?"
+read name
+echo "Hello $name"</code></pre>
+            </li>
+        </ul>
+    </li>
+    <li>{% include term.html id="positional-parameter" text="Positional parameters" %}
         <ul>
             <li>Used to pass info to a script when executed instead of using an input method such as "read"</li>
-            <li>Numbered starting at 1 with some special parameters (such as $* and $? to get all or some of the contents of the temp variables)</li>
+            <li>Numbered starting at 1, with some special parameters like <code>$*</code> (all of them) and <code>$#</code> (how many there are)</li>
             <li>Example to put Jane as $1:
-                <pre>
-                    ./testscript.sh Jane</pre>
-                echo "hello $1" #should say hello Jane</li>
-            <li>Example to put Jane as $1 and Doe $2 
-                <pre>
-                    ./testscript.sh Jane Doe</pre>
-                echo "hello $1 $2" # should say hello Jane Doe</li>
+                <ul>
+                    <li>In the script: <code>echo "hello $1"</code></li>
+                    <li>Run it: <code>./testscript.sh Jane</code></li>
+                    <li>It prints: <code>hello Jane</code></li>
+                </ul>
+            </li>
+            <li>Example to put Jane as $1 and Doe as $2:
+                <ul>
+                    <li>In the script: <code>echo "hello $1 $2"</code></li>
+                    <li>Run it: <code>./testscript.sh Jane Doe</code></li>
+                    <li>It prints: <code>hello Jane Doe</code></li>
+                </ul>
+            </li>
         </ul>
-        <li>Positional parameters and backticks</li> 
-            <ul>
-                <li>use set `date` (backticks not single quote) Puts the results in positional parameters, an example can be found <a href="https://web.archive.org/web/20240129205529/https://www.learnlinux.org.za/courses/build/shell-scripting/ch05s04">here</a></li>
-                <li><a href="https://bash.cyberciti.biz/guide/Set_command">An example of the set command</a></li>
-                <li><a href="https://web.archive.org/web/20230217090635/https://www.geeksforgeeks.org/shell-scripting-set-command/">Set command in shell scripting</a></li>
-                <li><a href="https://web.archive.org/web/20240129072428/https://www.geeksforgeeks.org/set-variable-in-bash/">Set - $VARIABLE” in bash</a></li>
-            </ul>
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/shellvar.pdf">PDF version</a> (<a href="labs/shellvar.html">accessible HTML version</a>)</li>
-        <li>Watch <a href="https://youtu.be/59bAJiMzgVY?si=1WP2afGWAa923_IY">this video</a> and follow along to create a shell script.</li>
-         <li>Activity: Listen to <a href="podcasts/Beyond_the_Basics__Giving_Your_Shell_Scripts_a_Voice_with_InterCIS117Wk9.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk09.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk09.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk09.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+    </li>
+    <li>Positional parameters and backticks
+        <ul>
+            <li>use set `date` (backticks not single quote) Puts the results in positional parameters, so $1 is the day of the week, $2 the day, $3 the month, and so on. Your system may show them in a different order. An example can be found <a href="https://web.archive.org/web/20240129205529/https://www.learnlinux.org.za/courses/build/shell-scripting/ch05s04" target="_blank" rel="noopener noreferrer">here<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://man7.org/linux/man-pages/man1/set.1p.html" target="_blank" rel="noopener noreferrer">set manual page: set or unset options and positional parameters<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20230217090635/https://www.geeksforgeeks.org/shell-scripting-set-command/" target="_blank" rel="noopener noreferrer">Set command in shell scripting<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20240129072428/https://www.geeksforgeeks.org/set-variable-in-bash/" target="_blank" rel="noopener noreferrer">Set - $VARIABLE" in bash<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+</ul>
 
-    </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/shellvar.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/shellvar.html">accessible HTML version</a>)</li>
+    <li>Watch <a href="https://youtu.be/59bAJiMzgVY?si=1WP2afGWAa923_IY" target="_blank" rel="noopener noreferrer">this video<span class="sr-only">, opens in a new tab</span></a> and follow along to create a shell script.</li>
+    <li>Activity: Listen to <a href="podcasts/Beyond_the_Basics__Giving_Your_Shell_Scripts_a_Voice_with_InterCIS117Wk9.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk09.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk09.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk09.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
 <p>Would you like to see some more classes?  

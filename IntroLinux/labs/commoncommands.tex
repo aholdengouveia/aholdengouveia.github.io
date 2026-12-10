@@ -3,6 +3,8 @@
 \usepackage{fontawesome}
 \usepackage{hyperref}
 \usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{float}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
@@ -65,6 +67,7 @@ By the end of this lab, you will be able to:
     \item Create files and directories on the server using touch and mkdir
     \item Transfer files between your computer and the server
     \item View files and directories using ls and cat
+    \item Write the absolute and relative path to a file
 \end{itemize}
 \section*{Lab Instructions}
 
@@ -81,14 +84,37 @@ If you are my current student, Resources for the CIS server can be found from th
         \item Test by  logging off and logging in again
         \item Use ls and ls -a to see what is in your home directory. Make three empty files called foo1 foo2 and foo3 using touch and use ls again. Take a screenshot.
         \item Create a sub-directory called Lab0 and cd to the subdirectory and create three more files using touch called bar1 bar2 and bar3.  Use ls and take a screenshot
-        \item Create three text files in the local system using a text editor such as Notepad or TextEdit, call them localfoo1, localfoo2 and localfoo3.  Put different texts in each file. Add your name and date to the top of each file
-        \item Using WinSCP, FileZilla or other SCP client of your choice in the local system move the three localfoo files to the CIS server. Take a screenshot.
+        \item Create three text files in the local system using a text editor such as Notepad or TextEdit, call them localfoo1, localfoo2 and localfoo3. These need to be plain text (.txt) files. Put different texts in each file. Add your name and date to the top of each file
+        \item Using WinSCP, FileZilla, the scp command, or another file transfer program of your choice in the local system, move the three localfoo files to the CIS server. Take a screenshot.
         \item Use ls on the CIS server to show that the files are on the server; use cat to display one of the files and take a screenshot.
+        \item Open the Absolute and Relative Paths Practice tool and solve one challenge. A challenge is solved when both your absolute path and your relative path say Correct. Take a screenshot of it. The tool runs in your browser, not on the CIS server, so this screenshot needs a note with your name and the term.
+
+        Link: \href{https://aholdengouveia.name/IntroLinux/labs/paths-practice.html}{\textbf{\nolinkurl{https://aholdengouveia.name/IntroLinux/labs/paths-practice.html}}}
     \end{enumerate}
 
 
 \section*{Deliverables}
-One file should be submitted, it should have the lab title, your name and date, and include each of the screenshots with a one sentence description of what is in the screenshot. Your screenshots must show your prompt with your username, or a note with your name and the term.
+One file should be submitted, it should have the lab title, your name and date, and include each of the screenshots with a one sentence description of what is in the screenshot. Your screenshots must show your username in the CIS server prompt, or a note with your name and the term if you're using another Linux machine. Here are examples of each:
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=0.75\linewidth]{ExampleScreenshot-server-username.png}}
+    \caption{Example screenshot with your username in the CIS server prompt}
+    \alt{Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2}
+    \end{figure}
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=\linewidth]{ExampleScreenshot-terminal-note.png}}
+    \caption{Example screenshot with a note showing your name and the term}
+    \alt{Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM}
+    \end{figure}
+
+Here is what a solved challenge in the Paths Practice tool looks like, with the note showing your name and the term:
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=\linewidth]{ExampleScreenshot-paths-practice.png}}
+    \caption{Example screenshot of a solved Paths Practice challenge}
+    \alt{Example screenshot: the Paths Practice tool with the absolute path /var/old/backup.tar and the relative path ../var/old/backup.tar typed in, both marked Correct, and the message Both are right. Nice work! A small text editor window beside it says YOUR NAME and TERM}
+    \end{figure}
 \section*{Resources}
 References, a video, a PowerPoint and some notes are available at my website
 Link: \href{https://www.aholdengouveia.name/IntroLinux/commoncommands.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroLinux/commoncommands.html}}}

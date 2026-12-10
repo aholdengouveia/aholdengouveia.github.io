@@ -1,63 +1,70 @@
 ---
-title: Basic Linux Networking
+title: Networking and File Permissions
 layout: introLinux
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Networking & file permissions - Covers how to view network information with
+  ping and ip, and how to read and change file permissions with ls -l and
+  chmod, including the number (octal) way. This matters because mismanaged
+  permissions and network settings are among the most common sources of
+  security vulnerabilities on Linux systems.
 ---
 <!--Learning Outcomes for this topic-->
-<h1>Basic Linux Networking</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Demonstrate how to display network information such as IP address</li>
-        <li>Explain how file permissions work and how to change them</li>
-        <li>Describe the uses of accounts and groups to control usage on the system</li>
-    </ul>
-</p>
+<h1>Networking and File Permissions</h1>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Demonstrate how to display network information such as IP address</li>
+    <li>Explain how file permissions work and how to change them</li>
+    <li>Describe how owner, group, and everyone else permissions control who can use a file</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/jakFVMAKUzA?si=QPnpvT4XV3UTdj3c" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/jakFVMAKUzA?si=QPnpvT4XV3UTdj3c" title="TLDR CIS 117 Week 6" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="Week 6 CIS117.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="Week 6 CIS117.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li>Networking</li>
-            <ul>
-                <li>Networking is the ability of the computer to connect to other computers</li>
-                <li><a href="https://web.archive.org/web/20230208061916/https://itsfoss.com/basic-linux-networking-commands/">21 Basic Linux Networking Commands You Should Know</a></li>
-                <li>Some important commands:</li>
-                    <ul>
-                        <li><a href="https://www.unix.com/man-page/hpux/1m/ping/">ping</a></li>
-                        <li><a href="https://www.unix.com/man-page/osx/8/ifconfig/">ifconfig</a> (legacy)</li>
-                        <li><a href="https://linuxcommandlibrary.com/man/ip">ip</a></li>
-                    </ul>
-            </ul>
-        <li>File Permissions</li> 
-            <ul>
-                <li>File permissions in Linux can be done through GUI or Command Line</li>
-                <li>See permissions using <pre>ls -l</pre> </li>
-                <li>Change using chmod</li>
-                <li><a href="https://web.archive.org/web/20231206195055/https://www.guru99.com/file-permissions.html">File Permissions in Linux / Unix: How to Read, Write & Change?</a></li>
-                <li><a href="https://web.archive.org/web/20231220100502/http://linuxcommand.org/lc3_lts0090.php">How to do File Permissions in Linux with examples</a></li>
-            </ul>
+<ul>
+    <li>Networking
+        <ul>
+            <li>Networking is the ability of the computer to connect to other computers</li>
+            <li><a href="https://web.archive.org/web/20230208061916/https://itsfoss.com/basic-linux-networking-commands/" target="_blank" rel="noopener noreferrer">21 Basic Linux Networking Commands You Should Know<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Some important commands:
+                <ul>
+                    <li>{% include term.html id="ping" %} (<a href="https://man7.org/linux/man-pages/man8/ping.8.html" target="_blank" rel="noopener noreferrer">ping manual page<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li><a href="https://linuxcommandlibrary.com/man/ip" target="_blank" rel="noopener noreferrer">ip<span class="sr-only">, opens in a new tab</span></a> (use <code>ip a</code> to see your network info, like your {% include term.html id="ip-address" %}, this is the one to use)</li>
+                    <li><a href="https://man7.org/linux/man-pages/man8/ifconfig.8.html" target="_blank" rel="noopener noreferrer">ifconfig<span class="sr-only">, opens in a new tab</span></a> (legacy, and may not be installed on newer systems, so use <code>ip a</code> instead)</li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+    <li>File {% include term.html id="permissions" text="Permissions" %}
+        <ul>
+            <li>File permissions in Linux can be done through GUI or Command Line</li>
+            <li>See permissions using <code>ls -l</code></li>
+            <li>Change using {% include term.html id="chmod" %}</li>
+            <li>The number (octal) way: each digit is {% include term.html id="owner" %}, {% include term.html id="group" %}, and everyone else, and r = 4, w = 2, x = 1. Add them up for each digit, so <code>chmod 754 file</code> gives the owner rwx (4+2+1), the group r-x (4+1), and everyone else r-- (4). <code>ls -l</code> then shows <code>-rwxr-xr--</code></li>
+            <li><a href="https://web.archive.org/web/20231206195055/https://www.guru99.com/file-permissions.html" target="_blank" rel="noopener noreferrer">File Permissions in Linux / Unix: How to Read, Write &amp; Change?<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://web.archive.org/web/20231220100502/http://linuxcommand.org/lc3_lts0090.php" target="_blank" rel="noopener noreferrer">How to do File Permissions in Linux with examples<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+</ul>
 
-    </ul>   
 <!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/networking.pdf">PDF version</a> (<a href="labs/networking.html">accessible HTML version</a>)</li>
-        <li>Activity: Follow along with <a href="https://www.youtube.com/watch?v=7rY9OVA_7VQ">my YouTube video on File Permissions</a></li>
-    <li>Activity: Listen to <a href="podcasts/Unlocking_Linux__Your_Deep_Dive_into_Networking_and_File_PermisCIS117Wk6.mp4">This Podcast</a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk06.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-    <li>Go through <a href="studyguides/StudyGuidewk06.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-    <li>Go through <a href="studyguides/briefingdocwk06.txt">This AI generated briefing document</a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
-
-    </ul>
-</p> 
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/networking.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/networking.html">accessible HTML version</a>)</li>
+    <li>Activity: Follow along with <a href="https://www.youtube.com/watch?v=7rY9OVA_7VQ" target="_blank" rel="noopener noreferrer">my YouTube video on File Permissions<span class="sr-only">, opens in a new tab</span></a></li>
+    <li>Activity: Listen to <a href="podcasts/Unlocking_Linux__Your_Deep_Dive_into_Networking_and_File_PermisCIS117Wk6.mp4" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="podcasts/PodcastTranscriptwk06.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+    <li>Go through <a href="studyguides/StudyGuidewk06.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+    <li>Go through <a href="studyguides/briefingdocwk06.txt" target="_blank" rel="noopener noreferrer">This AI generated briefing document<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>
 
 <!--Link to my classes page-->
-<p>Would you  like to see some more classes?  
+<p>Would you like to see some more classes?  
     <a href="/classes.html">Click here </a>
 </p>

@@ -1,0 +1,72 @@
+<h1>Power Up Your Prompt</h1>
+
+<p>Power up your prompt - Explores aliases, bash configuration files, and how to customize the shell prompt for efficiency. This matters because a customized shell environment reduces friction and makes you faster and more accurate at the command line.</p>
+
+<p><strong>Note:</strong> This is a copy of <a href="https://www.aholdengouveia.name/IntroLinux/aliasesandothers.html" target="_blank" rel="noopener noreferrer">this topic page on my website<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, so everything for the week is right here in Brightspace. If anything looks different, the website version is the most up to date.</p>
+
+<div class="video-wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/9VmlDKiMNig?si=Uk6IsMEl8QH9heSC" title="TLDR CIS 117 Week 13" width="560"></iframe>
+</div>
+
+<p>
+<a href="https://www.aholdengouveia.name/IntroLinux/Week%2013%20CIS117.pptx" rel="noopener noreferrer" target="_blank">Would you like to download my PowerPoint to follow along?<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+</p>
+
+<ul>
+<li><a href="https://web.archive.org/web/20240229112116/https://linuxize.com/post/how-to-create-bash-aliases/" rel="noopener noreferrer" target="_blank">Alias<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>Shortcut or synonym for frequently used commands</li>
+<li>Easy way to use complex command structures (lots of switches, pipes etc.)</li>
+<li>To create an alias use <code>alias</code> to delete <code>unalias</code></li>
+<li>To make permanent add alias to .bashrc (or .bash_profile on some systems) DANGER HERE easy to mess up the .bashrc file use caution</li>
+</ul>
+</li>
+<li>Hidden bash <a href="https://www.aholdengouveia.name/glossary.html#configuration-file" rel="noopener noreferrer" target="_blank">config files<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>Use the switch -a to see them, <code>ls -a</code> shows hidden files</li>
+<li>Also referred to as <a href="https://web.archive.org/web/20240226080939/https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_03_01.html" rel="noopener noreferrer" target="_blank">Bash Initialization files<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>.bashrc Runs when bash starts as a regular (non-login) shell, which is what usually happens when you open a terminal window on a Linux desktop. When you log in, for example over SSH, bash runs .bash_profile instead, and on most systems .bash_profile runs .bashrc too.</li>
+<li>.bash_profile (some systems use .profile instead)
+                <ul>
+<li>Runs on log in</li>
+<li>Used to set paths</li>
+<li>Changes you want to happen at log in</li>
+</ul>
+</li>
+<li>.bash_history Records the commands you've typed. It's saved when you log out or close the terminal, and it only keeps the most recent ones.</li>
+</ul>
+</li>
+<li>Prompts
+        <ul>
+<li>The user prompt is stored in a variable called PS1
+                <ul>
+<li>Show: <code>echo $PS1</code></li>
+<li>Change: <code>PS1=newprompt</code></li>
+</ul>
+</li>
+<li>Permanent change by adding it to .bashrc (or .bash_profile on some systems) DANGER!! Can mess yourself up very easily and very badly</li>
+<li><a href="https://web.archive.org/web/20240229150805/https://ioflood.com/blog/bash-prompt/" rel="noopener noreferrer" target="_blank">Customizing the Bash Prompt: Terminal Layout Guide<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://web.archive.org/web/20240229150019/https://www.baeldung.com/linux/customize-bash-prompt" rel="noopener noreferrer" target="_blank">Customizing Bash Prompt<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li>Potentially useful prompts
+        <ul>
+<li>Show last command run</li>
+<li>Change color if last command run was successful</li>
+<li>Show working directory</li>
+<li>Show directory info</li>
+<li><a href="https://bash-prompt-generator.org/" rel="noopener noreferrer" target="_blank">$ _ Bash Prompt Generator<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://robotmoon.com/bash-prompt-generator/" rel="noopener noreferrer" target="_blank">Bash prompt generator with colors<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://web.archive.org/web/20240220162206/https://www.maketecheasier.com/8-useful-and-interesting-bash-prompts/" rel="noopener noreferrer" target="_blank">8 Useful and Interesting Bash Prompts<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+</ul>
+
+<p>Study Ideas:</p>
+<ul>
+
+<li>Go to <a href="https://github.com/awesome-lists/awesome-bash" rel="noopener noreferrer" target="_blank">this GitHub "A curated list of delightful Bash scripts and resources."<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> and pick one of the resources to try. Which one did you pick? Why?</li>
+<li>Activity: Listen to <a href="https://www.aholdengouveia.name/IntroLinux/podcasts/Mastering_Your_Linux_Terminal__Unleash_Hidden_Power_with_AliaseCIS117Wk13.mp4" rel="noopener noreferrer" target="_blank">This Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="https://www.aholdengouveia.name/IntroLinux/podcasts/PodcastTranscriptwk13.txt" rel="noopener noreferrer" target="_blank"> Transcript for the Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+<li>Go through <a href="https://www.aholdengouveia.name/IntroLinux/studyguides/StudyGuidewk13.txt" rel="noopener noreferrer" target="_blank">This AI generated study guide<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+<li>Go through <a href="https://www.aholdengouveia.name/IntroLinux/studyguides/briefingdocwk13.txt" rel="noopener noreferrer" target="_blank">This AI generated briefing document<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>

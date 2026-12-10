@@ -13,7 +13,7 @@
         <div class="author">
             <p>Adrianna Holden-Gouveia</p>
             <p>Website: <a href="https://aholdengouveia.name">https://aholdengouveia.name</a></p>
-            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile">aholdengouveia</a></p>
+            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile, opens in a new tab" target="_blank" rel="noopener noreferrer">aholdengouveia</a></p>
         </div>
     </header>
 
@@ -28,7 +28,7 @@
     <main role="main" id="main-content">
         <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
             <h2 id="pdf-version-notice">PDF Version Available</h2>
-            <p>This document is also available in PDF format: <a href="shellcond.pdf">shellcond.pdf</a></p>
+            <p>This document is also available in PDF format: <a href="shellcond.pdf" target="_blank" rel="noopener noreferrer">shellcond.pdf<span class="sr-only">, opens in a new tab</span></a></p>
             <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
         </section>
 
@@ -39,6 +39,7 @@
                 <li><a href="#learning-outcomes">Learning Outcomes</a></li>
                 <li><a href="#lab-instructions">Lab Instructions</a></li>
                 <li><a href="#deliverables">Deliverables</a></li>
+                <li><a href="#example-screenshots">Example Screenshots</a></li>
                 <li><a href="#resources">Resources</a></li>
             </ul>
         </nav>
@@ -58,7 +59,7 @@
 <p>By the end of this lab, you will be able to:</p>
 
 <ul>
-<li>Write bash scripts that use if, if/else, and if/elif/else statements</li>
+<li>Write bash scripts that use if and if/else statements (elif is optional)</li>
 <li>Nest if statements so a script responds differently to different user input</li>
 <li>Build a script in steps, starting from a simple working version</li>
 <li>Test every path through a script, including correct and incorrect input, and explain what each line does by writing comments</li>
@@ -68,43 +69,68 @@
 
 <section role="region" aria-labelledby="lab-instructions">
 <h2 id="lab-instructions">Lab Instructions</h2>
-<p>This lab has 2 scripts. Each one must be a separate script. For each script, include two versions, clearly labelled: your first version with a single working if statement, and your finished version with both if statements nested together. Submissions that don't have both versions will be given a 0.</p>
+<p>This lab has 2 scripts. Each one must be a separate script. For each script, include two versions, clearly labeled: your first version with a single working if statement, and your finished version with your if statements nested, one inside the other. Submissions that don't have both versions will be given a 0.</p>
+
+<p>At the top of each finished script, add a comment describing one thing that didn't work while you were building it, and how you fixed it.</p>
 
 </section>
 
 <section role="region" aria-labelledby="script-1-knock-knock-joke">
 <h2 id="script-1-knock-knock-joke">Script 1: Knock Knock Joke</h2>
-<p>Write a script to tell a knock knock joke. Make sure the user is giving the correct input in the correct spot. This will require a nested if statement that will only finish the joke if the correct response is given. Test that each option works! Include test runs showing the correct and incorrect answers.</p>
+<p>Write a script to tell a knock knock joke. Make sure the user is giving the correct input in the correct spot. This will require a nested if statement that will only finish the joke if the correct response is given. Test that each option works! For your finished version, include 3 test runs: the full joke with the correct answers, a wrong first answer, and a wrong second answer.</p>
 
 </section>
 
 <section role="region" aria-labelledby="script-2-choose-your-own-adventure">
 <h2 id="script-2-choose-your-own-adventure">Script 2: Choose Your Own Adventure</h2>
-<p>Write a script to do a choose your own adventure story about our school mascot. If you don't know what an adventure story is, look it up or ask me. You need to have 2 conditional statements that are nested together. So for example you could have a paragraph of story and then an A or B choice, each one would lead to another paragraph and another choice. You also need to include endings. Be creative. Do not have more than the 2 nested if statements. Include test runs showing every ending of your story. A great example of an adventure story is at Link: <a href="https://xkcd.com/1350/"><strong>https://xkcd.com/1350/</strong></a></p>
+<p>Write a script to do a choose your own adventure story about our school mascot. If you don't know what an adventure story is, look it up or ask me. A great example of an adventure story is at Link: <a href="https://xkcd.com/1350/" target="_blank" rel="noopener noreferrer"><strong>https://xkcd.com/1350/</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+<p>Your story needs at least 2 choices, but no more than 4. Start your first version with a few sentences of story that lead to one choice, such as opening a door or not opening a door, and include a test run of it. Then, in your finished version, you have to have at least one more choice nested inside one of those paths. You also need to include endings. Be creative, and include a test run of each ending.</p>
 
 </section>
 
 <section role="region" aria-labelledby="tips">
 <h2 id="tips">Tips</h2>
-<p>It's better to start simple and work your way up. I have a video on my Linux FAQ playlist on YouTube (linked under Resources) if you need help. Don't try to do the whole nested statements all at once, start with the basics, use my example if you want, and make small changes.</p>
+<ul>
+<li>It's better to start simple and work your way up. I have a video on my Linux FAQ playlist on YouTube (linked under Resources) if you need help. Don't try to do the whole nested statements all at once, start with the basics, use my example if you want, and make small changes. My example is on the topic page for this week: Link: <a href="https://www.aholdengouveia.name/IntroLinux/shellcond.html"><strong>https://www.aholdengouveia.name/IntroLinux/shellcond.html</strong></a></li>
+<li>Put quotes around your variable.</li>
+</ul>
 
 </section>
 
 <section role="region" aria-labelledby="deliverables">
 <h2 id="deliverables">Deliverables</h2>
-<p>One file that includes all the requested information with your name, the date, and the lab title.</p>
+<p>One file with your name, the date, and the lab title, with both scripts and their test runs. You can use the template for this lab if you'd like:</p>
+
+<p>Word version Link: <a href="https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week11-ShellConditionals-Template.docx" target="_blank" rel="noopener noreferrer"><strong>https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week11-ShellConditionals-Template.docx</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+<p>LibreOffice version Link: <a href="https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week11-ShellConditionals-Template.odt"><strong>https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week11-ShellConditionals-Template.odt</strong></a></p>
 
 </section>
 
 <section role="region" aria-labelledby="how-to-turn-in-your-scripts">
 <h2 id="how-to-turn-in-your-scripts">How to turn in your scripts</h2>
-<p>Follow the format in the sample submission Link: <a href="https://www.aholdengouveia.name/IntroLinux/labs/CIS%20117%20shell%20sample.docx"><strong>https://www.aholdengouveia.name/IntroLinux/labs/CIS%20117%20shell%20sample.docx</strong></a></p>
-
 <ol>
 <li>Submit a copy of your code as actual text. NO screenshots of code are allowed.</li>
-<li>Submit a screenshot or the results of your test run, so that I can see a successful run of your code. Every script should be tested. A script that doesn't run is worth 0 points. Your screenshots must show your prompt with your username, or a note with your name and the term.</li>
+<li>Submit a screenshot of your test run, so that I can see a successful run of your code. Every script should be tested. A script that doesn't run is worth 0 points. Your screenshots must show your username in the CIS server prompt, or a note with your name and the term if you're using another Linux machine. See the example screenshots below.</li>
 <li>Comments should be done on EVERY line of code, (this is very bad practice in the real world, never do this for a job) so that I can see that you understand the code that you are submitting. Every line should have an explanation of what that line does. Comments are worth 5 points per script.</li>
 </ol>
+
+</section>
+
+<section role="region" aria-labelledby="example-screenshots">
+<h2 id="example-screenshots">Example Screenshots</h2>
+<p>Here is an example of each kind of screenshot.</p>
+
+<figure>
+<img src="ExampleScreenshot-server-username.png" alt="Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2">
+<figcaption>Example screenshot with your username in the CIS server prompt</figcaption>
+</figure>
+
+<figure>
+<img src="ExampleScreenshot-terminal-note.png" alt="Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM">
+<figcaption>Example screenshot with a note showing your name and the term</figcaption>
+</figure>
 
 </section>
 
@@ -112,7 +138,7 @@
 <h2 id="resources">Resources</h2>
 <p>References, a video, a PowerPoint and some notes are available at my website Link: <a href="https://www.aholdengouveia.name/IntroLinux/shellcond.html"><strong>https://www.aholdengouveia.name/IntroLinux/shellcond.html</strong></a></p>
 
-<p>My FAQ Linux playlist on YouTube, with demos of many of the commands and scripts in this class Link: <a href="https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo"><strong>https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo</strong></a></p>
+<p>My FAQ Linux playlist on YouTube, with demos of many of the commands and scripts in this class Link: <a href="https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo" target="_blank" rel="noopener noreferrer"><strong>https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
 </section>
 

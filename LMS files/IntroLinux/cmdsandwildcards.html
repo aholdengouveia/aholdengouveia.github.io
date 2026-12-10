@@ -1,0 +1,82 @@
+<h1>More commands and switches</h1>
+
+<p>Wildcards & processes - Expands command-line skills with wildcard searches, recursive file finding, and managing running processes. This matters because efficiently finding files and managing processes are core skills for working productively in Linux.</p>
+
+<p><strong>Note:</strong> This is a copy of <a href="https://www.aholdengouveia.name/IntroLinux/cmdsandwildcards.html" target="_blank" rel="noopener noreferrer">this topic page on my website<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, so everything for the week is right here in Brightspace. If anything looks different, the website version is the most up to date.</p>
+
+<div class="video-wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/t_Osref_Ntc?si=GzBOBGrjU9y3Etjm" title="TLDR CIS 117 Week 4" width="560"></iframe>
+</div>
+
+<p>
+<a href="https://www.aholdengouveia.name/IntroLinux/Week%204%20CIS117.pptx" rel="noopener noreferrer" target="_blank">Would you like to download my PowerPoint to follow along?<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+</p>
+
+<ul>
+<li>Using <a href="https://www.aholdengouveia.name/glossary.html#switch" rel="noopener noreferrer" target="_blank">Switches<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>Commands have their own sentence structure</li>
+<li>The basic pattern is "Command Switch <a href="https://www.aholdengouveia.name/glossary.html#argument" rel="noopener noreferrer" target="_blank">Argument<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>"</li>
+<li>Switches give us the ability to get more details and power from commands</li>
+</ul>
+</li>
+<li>the find command
+        <ul>
+<li>Search using find (or locate, which isn't installed on every system)</li>
+<li>find -name myfile (basic)</li>
+<li>find /etc -name passwd (within a folder)</li>
+<li>find -name "*.txt" (search by extension)</li>
+<li>find -name is case sensitive by default, so testfile and Testfile are two different files</li>
+<li>Groups, user, file type, directory, empty files, date, last access etc.</li>
+<li>Video: <a href="https://www.youtube.com/watch?v=JYR_s4TIWSM" rel="noopener noreferrer" target="_blank">How to use the find command<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li>Wildcards
+        <ul>
+<li>* any number of characters</li>
+<li>? Single character</li>
+<li>[aA] sets</li>
+<li><a href="https://fosspost.org/linux-command-line-basics-examples/#Common_BashLinux_Command_Line_Symbols" rel="noopener noreferrer" target="_blank">Some examples of Symbols<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li><a href="https://www.aholdengouveia.name/glossary.html#process" rel="noopener noreferrer" target="_blank">Processes<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>What is <a href="https://web.archive.org/web/20230521153719/https://www.geeksforgeeks.org/processes-in-linuxunix/" rel="noopener noreferrer" target="_blank">Processes in Linux<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><code>ps</code> and <code>ps -a</code> list running processes, with the <a href="https://www.aholdengouveia.name/glossary.html#pid" rel="noopener noreferrer" target="_blank">PID (process ID)<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> for each</li>
+<li><code>ps -fu username</code> lists the processes for one user</li>
+<li><code>kill PID</code> sends a <a href="https://www.aholdengouveia.name/glossary.html#signal" rel="noopener noreferrer" target="_blank">signal<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> asking the process to stop. Try this first.</li>
+<li><code>kill -9 PID</code> forces it to stop, for when it won't</li>
+<li>Try it: start a sleep process and stop it
+                <ol>
+<li><code>sleep 300 &amp;</code> starts a process that waits for 300 seconds (5 minutes). The <code>&amp;</code> runs it in the background, so you get your prompt back right away. The shell prints a job number and the PID, something like <code>[1] 4321</code>. Your numbers will be different.</li>
+<li><code>ps</code> lists your processes. Find the line that ends in <code>sleep</code>. The number at the start of that line is its PID.</li>
+<li><code>kill 4321</code>, using your own PID, asks sleep to stop.</li>
+<li><code>ps</code> again. The sleep line should be gone. You may also see a message like <code>[1]+  Terminated  sleep 300</code>.</li>
+<li>Still there? Use <code>kill -9</code> with the same PID.</li>
+</ol>
+</li>
+<li>How to <a href="https://web.archive.org/web/20240109042115/https://www.linuxfoundation.org/blog/blog/classic-sysadmin-how-to-kill-a-process-from-the-command-line" rel="noopener noreferrer" target="_blank">Kill a Process from the Linux Command Line<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>Monzy's <a href="https://www.youtube.com/watch?v=IuGjtlsKo4s" rel="noopener noreferrer" target="_blank">kill -9 rap video<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+</ul>
+
+<p>Study Ideas:</p>
+<ul>
+
+<li>Activity: Go to a Linux Emulator or Linux machine and try to solve the following problems using wildcards:
+        <ul>
+<li>All files including hidden files</li>
+<li>Files that start with “f”</li>
+<li>Files that start with “f” or “F”</li>
+<li>Files that have “f” or “F” anywhere in the name</li>
+<li>Files that have a digit in the name</li>
+<li>Files that start with a through d</li>
+<li>Files that end with 1 or 2</li>
+<li>Experiment with the find command. Include going to your home directory and using find.</li>
+</ul>
+</li>
+<li>Activity: Listen to <a href="https://www.aholdengouveia.name/IntroLinux/podcasts/Mastering_the_Linux_Command_Line__Unlocking_Strategic_Control_aCIS117wk4.mp4" rel="noopener noreferrer" target="_blank">This Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="https://www.aholdengouveia.name/IntroLinux/podcasts/PodcastTranscriptwk04.txt" rel="noopener noreferrer" target="_blank"> Transcript for the Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+<li>Go through <a href="https://www.aholdengouveia.name/IntroLinux/studyguides/StudyGuidewk04.txt" rel="noopener noreferrer" target="_blank">This AI generated study guide<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+<li>Go through <a href="https://www.aholdengouveia.name/IntroLinux/studyguides/briefingdocwk04.txt" rel="noopener noreferrer" target="_blank">This AI generated briefing document<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>

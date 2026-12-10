@@ -1,0 +1,48 @@
+<h1>Networking and File Permissions</h1>
+
+<p>Networking & file permissions - Covers how to view network information with ping and ip, and how to read and change file permissions with ls -l and chmod, including the number (octal) way. This matters because mismanaged permissions and network settings are among the most common sources of security vulnerabilities on Linux systems.</p>
+
+<p><strong>Note:</strong> This is a copy of <a href="https://www.aholdengouveia.name/IntroLinux/networking.html" target="_blank" rel="noopener noreferrer">this topic page on my website<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, so everything for the week is right here in Brightspace. If anything looks different, the website version is the most up to date.</p>
+
+<div class="video-wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/jakFVMAKUzA?si=QPnpvT4XV3UTdj3c" title="TLDR CIS 117 Week 6" width="560"></iframe>
+</div>
+
+<p>
+<a href="https://www.aholdengouveia.name/IntroLinux/Week%206%20CIS117.pptx" rel="noopener noreferrer" target="_blank">Would you like to download my PowerPoint to follow along?<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+</p>
+
+<ul>
+<li>Networking
+        <ul>
+<li>Networking is the ability of the computer to connect to other computers</li>
+<li><a href="https://web.archive.org/web/20230208061916/https://itsfoss.com/basic-linux-networking-commands/" rel="noopener noreferrer" target="_blank">21 Basic Linux Networking Commands You Should Know<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>Some important commands:
+                <ul>
+<li><a href="https://www.aholdengouveia.name/glossary.html#ping" rel="noopener noreferrer" target="_blank">ping<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> (<a href="https://man7.org/linux/man-pages/man8/ping.8.html" rel="noopener noreferrer" target="_blank">ping manual page<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>)</li>
+<li><a href="https://linuxcommandlibrary.com/man/ip" rel="noopener noreferrer" target="_blank">ip<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> (use <code>ip a</code> to see your network info, like your <a href="https://www.aholdengouveia.name/glossary.html#ip-address" rel="noopener noreferrer" target="_blank">IP address<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, this is the one to use)</li>
+<li><a href="https://man7.org/linux/man-pages/man8/ifconfig.8.html" rel="noopener noreferrer" target="_blank">ifconfig<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> (legacy, and may not be installed on newer systems, so use <code>ip a</code> instead)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>File <a href="https://www.aholdengouveia.name/glossary.html#permissions" rel="noopener noreferrer" target="_blank">Permissions<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>File permissions in Linux can be done through GUI or Command Line</li>
+<li>See permissions using <code>ls -l</code></li>
+<li>Change using <a href="https://www.aholdengouveia.name/glossary.html#chmod" rel="noopener noreferrer" target="_blank">chmod<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>The number (octal) way: each digit is <a href="https://www.aholdengouveia.name/glossary.html#owner" rel="noopener noreferrer" target="_blank">owner<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, <a href="https://www.aholdengouveia.name/glossary.html#group" rel="noopener noreferrer" target="_blank">group<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, and everyone else, and r = 4, w = 2, x = 1. Add them up for each digit, so <code>chmod 754 file</code> gives the owner rwx (4+2+1), the group r-x (4+1), and everyone else r-- (4). <code>ls -l</code> then shows <code>-rwxr-xr--</code></li>
+<li><a href="https://web.archive.org/web/20231206195055/https://www.guru99.com/file-permissions.html" rel="noopener noreferrer" target="_blank">File Permissions in Linux / Unix: How to Read, Write &amp; Change?<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://web.archive.org/web/20231220100502/http://linuxcommand.org/lc3_lts0090.php" rel="noopener noreferrer" target="_blank">How to do File Permissions in Linux with examples<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+</ul>
+
+<p>Study Ideas:</p>
+<ul>
+
+<li>Activity: Follow along with <a href="https://www.youtube.com/watch?v=7rY9OVA_7VQ" rel="noopener noreferrer" target="_blank">my YouTube video on File Permissions<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>Activity: Listen to <a href="https://www.aholdengouveia.name/IntroLinux/podcasts/Unlocking_Linux__Your_Deep_Dive_into_Networking_and_File_PermisCIS117Wk6.mp4" rel="noopener noreferrer" target="_blank">This Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="https://www.aholdengouveia.name/IntroLinux/podcasts/PodcastTranscriptwk06.txt" rel="noopener noreferrer" target="_blank"> Transcript for the Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+<li>Go through <a href="https://www.aholdengouveia.name/IntroLinux/studyguides/StudyGuidewk06.txt" rel="noopener noreferrer" target="_blank">This AI generated study guide<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+<li>Go through <a href="https://www.aholdengouveia.name/IntroLinux/studyguides/briefingdocwk06.txt" rel="noopener noreferrer" target="_blank">This AI generated briefing document<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>

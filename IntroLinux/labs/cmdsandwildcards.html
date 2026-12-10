@@ -13,7 +13,7 @@
         <div class="author">
             <p>Adrianna Holden-Gouveia</p>
             <p>Website: <a href="https://aholdengouveia.name">https://aholdengouveia.name</a></p>
-            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile">aholdengouveia</a></p>
+            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile, opens in a new tab" target="_blank" rel="noopener noreferrer">aholdengouveia</a></p>
         </div>
     </header>
 
@@ -28,7 +28,7 @@
     <main role="main" id="main-content">
         <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
             <h2 id="pdf-version-notice">PDF Version Available</h2>
-            <p>This document is also available in PDF format: <a href="cmdsandwildcards.pdf">cmdsandwildcards.pdf</a></p>
+            <p>This document is also available in PDF format: <a href="cmdsandwildcards.pdf" target="_blank" rel="noopener noreferrer">cmdsandwildcards.pdf<span class="sr-only">, opens in a new tab</span></a></p>
             <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
         </section>
 
@@ -39,6 +39,7 @@
                 <li><a href="#learning-outcomes">Learning Outcomes</a></li>
                 <li><a href="#lab-instructions">Lab Instructions</a></li>
                 <li><a href="#deliverables">Deliverables</a></li>
+                <li><a href="#example-screenshots">Example Screenshots</a></li>
                 <li><a href="#resources">Resources</a></li>
             </ul>
         </nav>
@@ -61,6 +62,8 @@
 <li>Use wildcards with ls to list files that match a pattern, including hidden files</li>
 <li>Use find to locate files</li>
 <li>Explain the difference between ls and find for locating files</li>
+<li>Write the absolute and relative path to a file from a given folder</li>
+<li>Find a running process with ps and stop it with kill</li>
 </ul>
 
 </section>
@@ -85,7 +88,7 @@
 
 <section role="region" aria-labelledby="problems-to-solve">
 <h2 id="problems-to-solve">Problems to solve</h2>
-<p>Use wildcards and the ls command to answer the following.</p>
+<p>Use wildcards and the ls command to answer problems 1 through 8. Problems 9 through 11 tell you what to use.</p>
 
 <ol>
 <li>All files</li>
@@ -97,6 +100,8 @@
 <li>Files that start with a through d</li>
 <li>Files that end with 1 or 2</li>
 <li>Experiment with the find command by solving one of the above questions using find instead of ls.</li>
+<li>Start a process with sleep 300 &amp;, then use ps to find it and its PID (process ID). Stop it with kill, then use ps again to show it's gone. Take a screenshot showing the sleep process in the ps list before, and gone after. One screenshot with both is fine.</li>
+<li>Open the Absolute and Relative Paths Practice tool and solve two challenges. A challenge is solved when both your absolute path and your relative path say Correct. Take a screenshot of each one. The tool runs in your browser, not on the CIS server, so these two screenshots need a note with your name and the term. Link: <a href="https://aholdengouveia.name/IntroLinux/labs/paths-practice.html"><strong>https://aholdengouveia.name/IntroLinux/labs/paths-practice.html</strong></a></li>
 </ol>
 
 </section>
@@ -107,10 +112,33 @@
 
 <ul>
 <li>Each problem given should be numbered to match the question</li>
-<li>Make sure to list each command and the result.</li>
+<li>Make sure to list each command and the result. For problem 11, list the absolute and relative paths you typed instead.</li>
 <li>Make sure to take a screenshot of each successful command.</li>
-<li>Don't use one screenshot for everything, make sure each screenshot is labeled with which problem it solved. Your screenshots must show your prompt with your username, or a note with your name and the term.</li>
+<li>Don't use one screenshot for everything, make sure each screenshot is labeled with which problem it solved. Your screenshots must show your username in the CIS server prompt, or a note with your name and the term if you're using another Linux machine. Problem 11 needs two Paths Practice screenshots, one for each solved challenge, and they always need the note. See the example screenshots below.</li>
 </ul>
+
+</section>
+
+<section role="region" aria-labelledby="example-screenshots">
+<h2 id="example-screenshots">Example Screenshots</h2>
+<p>Here is an example of each kind of screenshot.</p>
+
+<figure>
+<img src="ExampleScreenshot-server-username.png" alt="Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2">
+<figcaption>Example screenshot with your username in the CIS server prompt</figcaption>
+</figure>
+
+<figure>
+<img src="ExampleScreenshot-terminal-note.png" alt="Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM">
+<figcaption>Example screenshot with a note showing your name and the term</figcaption>
+</figure>
+
+<p>Here is what a solved challenge in the Paths Practice tool looks like, with the note showing your name and the term:</p>
+
+<figure>
+<img src="ExampleScreenshot-paths-practice.png" alt="Example screenshot: the Paths Practice tool with the absolute path /var/old/backup.tar and the relative path ../var/old/backup.tar typed in, both marked Correct, and the message Both are right. Nice work! A small text editor window beside it says YOUR NAME and TERM">
+<figcaption>Example screenshot of a solved Paths Practice challenge</figcaption>
+</figure>
 
 </section>
 
@@ -118,7 +146,7 @@
 <h2 id="resources">Resources</h2>
 <p>References, a video, a PowerPoint and some notes are available at my website Link: <a href="https://www.aholdengouveia.name/IntroLinux/cmdsandwildcards.html"><strong>https://www.aholdengouveia.name/IntroLinux/cmdsandwildcards.html</strong></a></p>
 
-<p>My FAQ Linux playlist on YouTube, with demos of many of the commands and scripts in this class Link: <a href="https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo"><strong>https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo</strong></a></p>
+<p>My FAQ Linux playlist on YouTube, with demos of many of the commands and scripts in this class Link: <a href="https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo" target="_blank" rel="noopener noreferrer"><strong>https://www.youtube.com/playlist?list=PLQOmuLC45eoQlIMH7oCNL6yFP7kWQubBo</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
 </section>
 

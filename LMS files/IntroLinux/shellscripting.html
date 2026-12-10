@@ -1,0 +1,69 @@
+<h1>Introduction to Shellscripting</h1>
+
+<p>Intro to Shellscripting - Introduces shell scripting fundamentals including the shebang line, comments, and echo statements. This matters because even simple scripts can automate repetitive tasks and save significant time over a career.</p>
+
+<p><strong>Note:</strong> This is a copy of <a href="https://www.aholdengouveia.name/IntroLinux/shellscripting.html" target="_blank" rel="noopener noreferrer">this topic page on my website<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, so everything for the week is right here in Brightspace. If anything looks different, the website version is the most up to date.</p>
+
+<div class="video-wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/t-nB7OPzoHQ?si=sECecEuG6yP8JBgD" title="TLDR CIS117 Week 8" width="560"></iframe>
+</div>
+
+<p>
+<a href="https://www.aholdengouveia.name/IntroLinux/Week%208%20CIS117.pptx" rel="noopener noreferrer" target="_blank">Would you like to download my PowerPoint to follow along?<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+</p>
+
+<ul>
+<li>What is a <a href="https://www.aholdengouveia.name/glossary.html#script" rel="noopener noreferrer" target="_blank">script<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> and why do we care?
+        <ul>
+<li>Small programs that can be used for multiple things including repetitive tasks and repeated activities</li>
+<li>A text file with 1 command per line</li>
+<li>Scripts are also good for complicated things you don't use often. If you need to figure it out once, why not make a script so you don't have to do it again?</li>
+<li><a href="https://www.aholdengouveia.name/glossary.html#comment" rel="noopener noreferrer" target="_blank">Comments<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> use a #</li>
+<li>Always start with shbang to specify shell type, it's not required, but it makes it more clear what kind of script you're writing</li>
+<li>An example tutorial for scripting can be found <a href="https://www.shellscript.sh/" rel="noopener noreferrer" target="_blank">here<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> includes some history of scripting and BASH as well</li>
+</ul>
+</li>
+<li>Types of text in scripts
+        <ul>
+<li>Plain (no quotes) <code>echo hello</code></li>
+<li>Semi-opaque (double quotes, expands variables) <code>echo "hello $name"</code></li>
+<li>Opaque (single quote, shows exactly what's in quotes) <code>echo 'hello $name'</code></li>
+</ul>
+</li>
+<li>Important things to know
+        <ul>
+<li><a href="https://web.archive.org/web/20240129205529/https://www.learnlinux.org.za/courses/build/shell-scripting/ch05s04" rel="noopener noreferrer" target="_blank">Backticks<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> look like this: <code>`date`</code> (on most US keyboards, the backtick is the key to the left of 1). <a href="https://www.aholdengouveia.name/glossary.html#backticks" rel="noopener noreferrer" target="_blank">Backticks<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> run the command inside them and put its output in its place. Try it: <code>echo "Today is `date`"</code>. The newer way to write the same thing is <code>$(date)</code>, so <code>echo "Today is $(date)"</code> does the same job. You'll see both in scripts, and either one works for this class.</li>
+<li><a href="https://web.archive.org/web/20240104183154/https://byby.dev/bash-shebang" rel="noopener noreferrer" target="_blank">Shbang line<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> (also called the <a href="https://www.aholdengouveia.name/glossary.html#shebang" rel="noopener noreferrer" target="_blank">shebang (shbang)<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, both are commonly used, and you may also see hashbang). It's the first line of the script and says which shell runs it:
+                <ul>
+<li><code>#!/bin/bash</code> runs your script with bash</li>
+<li><code>#!/bin/sh</code> runs it with sh, the basic shell every Linux system has. On some systems, like Ubuntu, sh is a smaller shell, so a few bash-only features won't work</li>
+<li>For this class, either one is fine</li>
+</ul>
+</li>
+<li>To run, file must be executable (it's not by default so you will need to change the <a href="https://www.aholdengouveia.name/IntroLinux/networking.html" rel="noopener noreferrer" target="_blank">file permissions<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, for example <code>chmod u+x myscript.sh</code>, or the number (octal) way, <code>chmod 744 myscript.sh</code>, which gives you (the owner) read, write, and execute, and everyone else read only. There is a video example of me showing how to do that <a href="https://youtu.be/7rY9OVA_7VQ?si=_Tn75G6Mhjvy9WHB" rel="noopener noreferrer" target="_blank">here<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>)</li>
+<li>To run you need to use the path of your script (unless in PATH), for example <code>./myscript.sh</code></li>
+<li>It is important to <a href="https://web.archive.org/web/20231204082603/https://dev.to/flippedcoding/its-important-to-test-your-code-3lid" rel="noopener noreferrer" target="_blank">TEST YOUR CODE<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li>Sequence of a successful script
+        <ul>
+<li>Test commands at command prompt</li>
+<li>Create and edit the file in an editor (VIM)</li>
+<li>Start script with shbang line ( such as: #!/bin/bash)</li>
+<li>Add comment with function, name and date</li>
+<li>Save</li>
+<li>Change permissions</li>
+<li>Test!!</li>
+<li>Rinse and repeat</li>
+</ul>
+</li>
+</ul>
+
+<p>Study Ideas:</p>
+<ul>
+
+<li>Watch <a href="https://youtu.be/59bAJiMzgVY?si=1WP2afGWAa923_IY" rel="noopener noreferrer" target="_blank">this video<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> and follow along to create a shell script.</li>
+<li>Activity: Listen to <a href="https://www.aholdengouveia.name/IntroLinux/podcasts/Shell_Scripting_Unpacked__Automate_Your_Digital_Life_with_ConfiCIS117wk8.mp4" rel="noopener noreferrer" target="_blank">This Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> That was created using AI from these materials.  <a href="https://www.aholdengouveia.name/IntroLinux/podcasts/PodcastTranscriptwk08.txt" rel="noopener noreferrer" target="_blank"> Transcript for the Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+<li>Go through <a href="https://www.aholdengouveia.name/IntroLinux/studyguides/StudyGuidewk08.txt" rel="noopener noreferrer" target="_blank">This AI generated study guide<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+<li>Go through <a href="https://www.aholdengouveia.name/IntroLinux/studyguides/briefingdocwk08.txt" rel="noopener noreferrer" target="_blank">This AI generated briefing document<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? Was there anything it missed? Do you know all the vocab used? </li>
+</ul>

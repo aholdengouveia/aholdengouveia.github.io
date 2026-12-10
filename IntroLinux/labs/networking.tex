@@ -3,6 +3,8 @@
 \usepackage{fontawesome}
 \usepackage{hyperref}
 \usepackage{xurl}
+\usepackage{float}
+\usepackage{graphicx}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
@@ -62,7 +64,7 @@ The HTML version provides enhanced accessibility features including keyboard nav
 By the end of this lab, you will be able to:
 \begin{itemize}
     \item Use ping to test network connectivity
-    \item View network settings using ip a or ifconfig
+    \item View network settings using ip a (or ifconfig)
     \item Set file permissions using chmod
     \item Explain file permissions in your own words
 \end{itemize}
@@ -70,12 +72,12 @@ By the end of this lab, you will be able to:
 
 
 \subsection*{Networking}
-You are going to use two basic commands: ping, and ifconfig or ip a. On Linux, ping keeps running until you stop it, so press Ctrl+C to stop it.
+You are going to use two basic commands: ping, and ip a. On Linux, ping keeps running until you stop it, so press Ctrl+C to stop it. Each of the 3 steps below needs a screenshot.
 
     \begin{enumerate}
         \item Run ping Google.com. Was ping successful? What was the result? Take a screenshot.
         \item Run ping CNN.com. Was ping successful? What was the result? Take a screenshot.
-        \item Use ifconfig or ip a. What does it show you? Use man to see what other useful things one of those can do
+        \item Run ip a. If your system doesn't have ip, use ifconfig instead (it's legacy and may not be installed on newer systems). What does it show you? Use man to find one other useful thing it can do. Take a screenshot.
     \end{enumerate}
 
 \subsection*{File Permissions}
@@ -83,7 +85,7 @@ You are going to use two basic commands: ping, and ifconfig or ip a. On Linux, p
 Create a subdirectory for this lab and put several files in it either using cp or touch
 
 
-Use chmod to create files with the following permissions:
+Use chmod to create files with the following permissions. For each one, type out the chmod command you used next to its number in your report.
     \begin{enumerate}
         \item Everyone can read and write but not execute
         \item Owner has full permissions but everyone else can only read
@@ -93,7 +95,7 @@ Use chmod to create files with the following permissions:
     \end{enumerate}
 
 
-Use ls -l to show results, take a screenshot and include in report
+Then run ls -l so all 5 files show at once, and take a screenshot. This shows your chmod commands actually worked.
 
 Pick one file and explain the permissions in your own words in the lab report
 
@@ -101,10 +103,26 @@ Pick one file and explain the permissions in your own words in the lab report
 \section*{Deliverables}
  One file with your name, date, and lab title at the top and all the answers. 
  \begin{itemize}
-        \item You should have screenshots for each ping, your ifconfig or ip a, and showing your file permissions
-        \item Make sure to include labels for each screenshot so it's clear what you're turning in. Your screenshots must show your prompt with your username, or a note with your name and the term.
-        \item Don't forget to include the answers to each question asked as well. 
+        \item Answers to each networking question.
+        \item The chmod command you used for each of the 5 file permissions, numbered to match.
+        \item Your explanation of one file's permissions in your own words.
+        \item 4 screenshots, each labeled: Networking 1 (ping Google.com), Networking 2 (ping CNN.com), Networking 3 (ip a or ifconfig), and File Permissions (ls -l showing all 5 files). Your screenshots must show your username in the CIS server prompt, or a note with your name and the term if you're using another Linux machine. See the example screenshots below.
 \end{itemize}
+\section*{Example Screenshots}
+Here is an example of each kind of screenshot.
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=0.75\linewidth]{ExampleScreenshot-server-username.png}}
+    \caption{Example screenshot with your username in the CIS server prompt}
+    \alt{Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2}
+    \end{figure}
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=\linewidth]{ExampleScreenshot-terminal-note.png}}
+    \caption{Example screenshot with a note showing your name and the term}
+    \alt{Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM}
+    \end{figure}
+
 \section*{Resources}
 References, a video, a PowerPoint and some notes are available at my website
 Link: \href{https://www.aholdengouveia.name/IntroLinux/networking.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroLinux/networking.html}}}

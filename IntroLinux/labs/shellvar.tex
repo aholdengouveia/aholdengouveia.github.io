@@ -3,6 +3,8 @@
 \usepackage{fontawesome}
 \usepackage{hyperref}
 \usepackage{xurl}
+\usepackage{float}
+\usepackage{graphicx}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
@@ -63,20 +65,20 @@ By the end of this lab, you will be able to:
 \begin{itemize}
     \item Use positional parameters, such as \$1 and \$2, to work with pieces of information in a script
     \item Read input from the user and use it in a script
-    \item Use backticks to capture the output of a command, such as the date from the server
+    \item Use backticks to capture the output of a command, such as the date from the system
     \item Test a script to show a successful run, and explain what each line does by writing comments
 \end{itemize}
 \section*{Lab Instructions}
 This lab has 3 scripts. Each one must be a separate script.
 
 \subsection*{Script 1: Dated File}
-Write a script that will create a file with the date appended to the name. Date should come from the system, not typed in by you.  The name of the file should include your username on the CIS server and the name or nickname of a building on one of our campuses, for example: yourusername-buildingname-date.
+Write a script that will create a file with the date appended to the name. Date should come from the system, not typed in by you. (Hint: the date has spaces in it, so you'll need to find a way to format it without spaces. Research the date command, and consider reading its manual.) The name of the file should include your username on the CIS server and the name or nickname of a building on one of our campuses, for example: yourusername-buildingname-date.
 
 \subsection*{Script 2: Greeting}
-Write a script that will ask the user for their name and then echo out a greeting with their name.  Include a comment with a hello and your name
+Write a script that will ask the user for their name and then echo out a greeting with their name. Include a comment with a hello and your name.
 
 \subsection*{Script 3: Madlib}
-Write a script that will create a madlib about a place in the state our school is in that you've actually visited. Link: \href{https://en.wikipedia.org/wiki/Mad_Libs}{\textbf{\nolinkurl{https://en.wikipedia.org/wiki/Mad_Libs}}}  The user should be asked for the words that you want to insert, you must come up with the paragraph. The paragraph needs to be at least 3 lines. Madlib shouldn't have more than 5 blanks to fill in.
+Write a script that will create a madlib about a place in the state our school is in that you've actually visited. Link: \href{https://en.wikipedia.org/wiki/Mad_Libs}{\textbf{\nolinkurl{https://en.wikipedia.org/wiki/Mad_Libs}}} The user should be asked for the words that you want to insert, you must come up with the paragraph. The paragraph needs to be at least 3 lines. Madlib shouldn't have more than 5 blanks to fill in.
 
 Your script must also include these two comments, written as comments inside the script itself (not just in your submission document):
 \begin{itemize}
@@ -85,15 +87,33 @@ Your script must also include these two comments, written as comments inside the
 \end{itemize}
 
 \section*{Deliverables}
-One file that includes all the requested information with your name, the date, and the lab title.
+One file with your name, the date, and the lab title, with all 3 scripts and their test runs. You can use the template for this lab if you'd like:
+
+Word version Link: \href{https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week9-ShellVariables-Template.docx}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week9-ShellVariables-Template.docx}}}
+
+LibreOffice version Link: \href{https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week9-ShellVariables-Template.odt}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroLinux/labs/CIS117-Week9-ShellVariables-Template.odt}}}
 
 \subsection*{How to turn in your scripts}
-Follow the format in the sample submission Link: \href{https://www.aholdengouveia.name/IntroLinux/labs/CIS\%20117\%20shell\%20sample.docx}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroLinux/labs/CIS\%20117\%20shell\%20sample.docx}}}
     \begin{enumerate}
         \item Submit a copy of your code as actual text. NO screenshots of code are allowed.
-        \item Submit a screenshot or the results of your test run, so that I can see a successful run of your code. Every script should be tested.  A script that doesn't run is worth 0 points. Your screenshots must show your prompt with your username, or a note with your name and the term.
+        \item Submit a screenshot of your test run, so that I can see a successful run of your code. Every script should be tested. A script that doesn't run is worth 0 points. Your screenshots must show your username in the CIS server prompt, or a note with your name and the term if you're using another Linux machine. See the example screenshots below.
         \item Comments should be done on EVERY line of code, (this is very bad practice in the real world, never do this for a job) so that I can see that you understand the code that you are submitting. Every line should have an explanation of what that line does.  Comments are worth 5 points per script.
 \end{enumerate}
+
+\section*{Example Screenshots}
+Here is an example of each kind of screenshot.
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=0.75\linewidth]{ExampleScreenshot-server-username.png}}
+    \caption{Example screenshot with your username in the CIS server prompt}
+    \alt{Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2}
+    \end{figure}
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=\linewidth]{ExampleScreenshot-terminal-note.png}}
+    \caption{Example screenshot with a note showing your name and the term}
+    \alt{Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM}
+    \end{figure}
 
 \section*{Resources}
 References, a video, a PowerPoint and some notes are available at my website

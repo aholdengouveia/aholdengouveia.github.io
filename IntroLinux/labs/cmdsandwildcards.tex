@@ -3,6 +3,8 @@
 \usepackage{fontawesome}
 \usepackage{hyperref}
 \usepackage{xurl}
+\usepackage{float}
+\usepackage{graphicx}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
@@ -64,6 +66,8 @@ By the end of this lab, you will be able to:
     \item Use wildcards with ls to list files that match a pattern, including hidden files
     \item Use find to locate files
     \item Explain the difference between ls and find for locating files
+    \item Write the absolute and relative path to a file from a given folder
+    \item Find a running process with ps and stop it with kill
 \end{itemize}
 \section*{Lab Instructions}
 
@@ -78,7 +82,7 @@ We are going to create a test directory with files, and then use wildcards and f
     \item A demo of how to use ls is in my FAQ Linux playlist, linked under Resources.
 \end{itemize}
 \subsection*{Problems to solve}
-Use wildcards and the ls command to answer the following. 
+Use wildcards and the ls command to answer problems 1 through 8. Problems 9 through 11 tell you what to use.
     \begin{enumerate}
         \item All files
         \item All files including hidden files.
@@ -89,7 +93,10 @@ Use wildcards and the ls command to answer the following.
         \item Files that start with a through d
         \item Files that end with 1 or 2
         \item Experiment with the find command by solving one of the above questions using find instead of ls.
+        \item Start a process with \texttt{sleep 300 \&}, then use ps to find it and its PID (process ID). Stop it with kill, then use ps again to show it's gone. Take a screenshot showing the sleep process in the ps list before, and gone after. One screenshot with both is fine.
+        \item Open the Absolute and Relative Paths Practice tool and solve two challenges. A challenge is solved when both your absolute path and your relative path say Correct. Take a screenshot of each one. The tool runs in your browser, not on the CIS server, so these two screenshots need a note with your name and the term.
 
+        Link: \href{https://aholdengouveia.name/IntroLinux/labs/paths-practice.html}{\textbf{\nolinkurl{https://aholdengouveia.name/IntroLinux/labs/paths-practice.html}}}
     \end{enumerate}
 
 
@@ -97,9 +104,33 @@ Use wildcards and the ls command to answer the following.
 One file that has the lab title, name and date and the answers.  
 \begin{itemize}
     \item Each problem given should be numbered to match the question
-    \item Make sure to list each command and the result.  \item Make sure to take a screenshot of each successful command.  
-    \item Don't use one screenshot for everything, make sure each screenshot is labeled with which problem it solved. Your screenshots must show your prompt with your username, or a note with your name and the term.
+    \item Make sure to list each command and the result. For problem 11, list the absolute and relative paths you typed instead.
+    \item Make sure to take a screenshot of each successful command.  
+    \item Don't use one screenshot for everything, make sure each screenshot is labeled with which problem it solved. Your screenshots must show your username in the CIS server prompt, or a note with your name and the term if you're using another Linux machine. Problem 11 needs two Paths Practice screenshots, one for each solved challenge, and they always need the note. See the example screenshots below.
 \end{itemize}
+\section*{Example Screenshots}
+Here is an example of each kind of screenshot.
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=0.75\linewidth]{ExampleScreenshot-server-username.png}}
+    \caption{Example screenshot with your username in the CIS server prompt}
+    \alt{Example screenshot: the CIS server terminal with the prompt aholdengouveia at CIS in SampleFolder, after running ls, which lists samplefile1 and samplefile2}
+    \end{figure}
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=\linewidth]{ExampleScreenshot-terminal-note.png}}
+    \caption{Example screenshot with a note showing your name and the term}
+    \alt{Example screenshot: a terminal showing the output of ls, with a small text editor window in front of it that says YOUR NAME and TERM}
+    \end{figure}
+
+Here is what a solved challenge in the Paths Practice tool looks like, with the note showing your name and the term:
+
+\begin{figure}[H]
+    \centerline{\includegraphics[width=\linewidth]{ExampleScreenshot-paths-practice.png}}
+    \caption{Example screenshot of a solved Paths Practice challenge}
+    \alt{Example screenshot: the Paths Practice tool with the absolute path /var/old/backup.tar and the relative path ../var/old/backup.tar typed in, both marked Correct, and the message Both are right. Nice work! A small text editor window beside it says YOUR NAME and TERM}
+    \end{figure}
+
 \section*{Resources}
 References, a video, a PowerPoint and some notes are available at my website
 Link: \href{https://www.aholdengouveia.name/IntroLinux/cmdsandwildcards.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroLinux/cmdsandwildcards.html}}}
