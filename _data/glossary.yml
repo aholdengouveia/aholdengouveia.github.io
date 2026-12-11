@@ -5,6 +5,7 @@
 #   definition:    plain-language definition (approved by Adrianna before use)
 #   example:       optional, a short example shown under the definition
 #   example_links: optional list of bullets under the example, each a label and its links
+#   see_also:      optional, the id of a related glossary entry (shown as "See also")
 #   quote:         optional, copied exactly from the source
 #   source_title:  where the definition or quote comes from
 #   source_url:    primary or official source where possible
@@ -24,6 +25,16 @@ absolute-path:
     directory is the root directory of the calling process.
   source_title: "path_resolution(7), Linux manual page"
   source_url: "https://man7.org/linux/man-pages/man7/path_resolution.7.html"
+
+anomaly:
+  term: anomaly
+  definition: >-
+    Something that is not the usual or expected.
+  quote: >-
+    a person or thing that is different from what is usual, or not in agreement
+    with something else and therefore not satisfactory
+  source_title: "anomaly, Cambridge Dictionary"
+  source_url: "https://dictionary.cambridge.org/dictionary/english/anomaly"
 
 argument:
   term: argument
@@ -50,6 +61,17 @@ backticks:
     itself. There are two standard forms: $(command) or (deprecated) `command`.
   source_title: "bash(1), Linux manual page, Command Substitution"
   source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#EXPANSION"
+
+c-suite:
+  term: C-Suite
+  definition: >-
+    The top bosses of a company. Their job titles usually start with Chief,
+    like CEO (Chief Executive Officer) or CFO (Chief Financial Officer).
+  quote: >-
+    the group of people with the most important positions in a company, whose
+    job titles usually begin with C meaning "chief"
+  source_title: "C-suite, Cambridge Dictionary"
+  source_url: "https://dictionary.cambridge.org/dictionary/english/c-suite"
 
 chmod:
   term: chmod
@@ -101,6 +123,37 @@ configuration-file:
   source_title: "Filesystem Hierarchy Standard 3.0, 3.7 /etc"
   source_url: "https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch03s07.html"
 
+continuous-data:
+  term: continuous data
+  definition: >-
+    Range of values beyond what you can count such as weight or time
+  quote: >-
+    Continuous data, in contrast, can take on any value within a defined range
+    or interval.
+  source_title: "Discrete vs. Continuous Data: A Guide for Beginners (Coursera)"
+  source_url: "https://www.coursera.org/articles/discrete-vs-continuous-data"
+
+correlation:
+  term: correlation
+  definition: >-
+    When there is a relationship between bits of data. Correlation is not the
+    same as causation!
+  quote: >-
+    a connection or relationship between two or more facts, numbers, etc.
+  source_title: "correlation, Cambridge Dictionary"
+  source_url: "https://dictionary.cambridge.org/dictionary/english/correlation"
+
+csv:
+  term: CSV
+  definition: >-
+    Comma Separated Values, a file where we can keep our data in plain text but
+    organized.
+  quote: >-
+    Within the header and each record, there may be one or more fields,
+    separated by commas.
+  source_title: "RFC 4180, Common Format and MIME Type for Comma-Separated Values (CSV) Files"
+  source_url: "https://www.rfc-editor.org/rfc/rfc4180"
+
 data:
   term: data
   definition: >-
@@ -109,6 +162,28 @@ data:
     Data is defined as a collection of individual facts or statistics.
   source_title: "Data vs Information: What’s the Difference? (Bloomfire, archived 2023)"
   source_url: "https://web.archive.org/web/20230609024132/https://bloomfire.com/blog/data-vs-information/"
+
+data-retention:
+  term: data retention
+  definition: >-
+    How long you keep data.
+  quote: >-
+    A data retention policy, or records retention policy, is an organization's
+    established protocol for retaining information for operational or
+    regulatory compliance needs.
+  source_title: "What is a data retention policy? (TechTarget, February 17, 2026)"
+  source_url: "https://www.techtarget.com/searchstorage/definition/data-retention"
+
+database:
+  term: database
+  definition: >-
+    A collection of information. Databases store and organize data so you can
+    get to it easier.
+  quote: >-
+    A database is an organized collection of structured information, or data,
+    typically stored electronically in a computer system.
+  source_title: "What is a database? (Oracle, archived)"
+  source_url: "https://web.archive.org/web/20240103085618/https://www.oracle.com/database/what-is-database/"
 
 debugging:
   term: debugging
@@ -120,6 +195,16 @@ debugging:
     to remove bugs (= mistakes) from a computer program
   source_title: "Cambridge Dictionary, debug"
   source_url: "https://dictionary.cambridge.org/dictionary/english/debug"
+
+delimiter:
+  term: delimiter
+  definition: >-
+    The symbol used to separate out the values, such as a comma, tab, space,
+    semicolon or colon.
+  quote: >-
+    A one-character string used to separate fields.
+  source_title: "csv, CSV File Reading and Writing (Python documentation)"
+  source_url: "https://docs.python.org/3/library/csv.html"
 
 device:
   term: device
@@ -153,6 +238,17 @@ directory:
     same directory have the same name.
   source_title: "The Open Group Base Specifications, Issue 8 (POSIX.1-2024), 3.103 Directory"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_103"
+
+discrete-data:
+  term: discrete data
+  definition: >-
+    Stuff you can count like how many books you have, or how many tickets sold.
+  quote: >-
+    The key component of discrete data is a gap between adjacent values with no
+    possible middle values. For example, a shoe size could be 8 or 8.5, but it
+    could not be 8.25.
+  source_title: "Discrete vs. Continuous Data: A Guide for Beginners (Coursera)"
+  source_url: "https://www.coursera.org/articles/discrete-vs-continuous-data"
 
 distribution:
   term: distribution
@@ -346,6 +442,17 @@ operating-system:
   source_title: "About Debian, Debian Project"
   source_url: "https://www.debian.org/intro/about"
 
+outlier:
+  term: outlier
+  definition: >-
+    Data that's not the norm.
+  see_also: anomaly
+  quote: >-
+    a fact, figure, piece of data, etc. that is very different from all the
+    others in a set and does not seem to fit the same pattern
+  source_title: "outlier, Cambridge Business English Dictionary"
+  source_url: "https://dictionary.cambridge.org/dictionary/english/outlier"
+
 owner:
   term: owner
   definition: >-
@@ -440,6 +547,55 @@ process:
   source_title: "POSIX.1-2024, 3.189 Live Process"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_189"
 
+proprietary:
+  term: proprietary
+  definition: >-
+    When someone owns the thing and wants to control it.
+  example_links:
+    - label: "Apple's Lightning charger only worked with Apple devices, until iPhones switched to USB-C in 2023:"
+      links:
+        - title: "NBC News: Apple rolls out a new iPhone — and embraces USB-C (September 2023)"
+          url: "https://www.nbcnews.com/tech/apple/apple-rolls-new-iphone-embraces-usb-c-rcna104674"
+    - label: "Some HP printers block ink and toner cartridges that aren't made by HP:"
+      links:
+        - title: "The Register: HP settles lawsuit after killing first responder's printers (March 2025)"
+          url: "https://www.theregister.com/2025/03/19/hp_printer_lawsuit_settled/"
+  quote: >-
+    owned and legally controlled by a particular company
+  source_title: "proprietary, Cambridge Academic Content Dictionary"
+  source_url: "https://dictionary.cambridge.org/dictionary/english/proprietary"
+
+qualitative-data:
+  term: qualitative data
+  definition: >-
+    Asking open ended questions such as how do you feel.
+  quote: >-
+    Qualitative data are data about categorical variables (e.g. what type).
+  source_title: "Quantitative and qualitative data, Australian Bureau of Statistics"
+  source_url: "https://www.abs.gov.au/statistics/understanding-statistics/statistical-terms-and-concepts/quantitative-and-qualitative-data"
+
+quantitative-data:
+  term: quantitative data
+  definition: >-
+    Asking questions that can be answered with a number such as how do you feel
+    on a scale of 1-10.
+  quote: >-
+    Data collected about a numeric variable will always be quantitative and
+    data collected about a categorical variable will always be qualitative.
+  source_title: "Quantitative and qualitative data, Australian Bureau of Statistics"
+  source_url: "https://www.abs.gov.au/statistics/understanding-statistics/statistical-terms-and-concepts/quantitative-and-qualitative-data"
+
+r-and-d:
+  term: R&D
+  definition: >-
+    Short for research and development: the part of a company that works on
+    new products and on making the ones it already has better.
+  quote: >-
+    abbreviation for research and development: the part of a business that
+    tries to find ways to improve existing products, and to develop new ones
+  source_title: "R and D, Cambridge Dictionary"
+  source_url: "https://dictionary.cambridge.org/dictionary/english/r-and-d"
+
 recursive:
   term: recursive
   definition: >-
@@ -449,6 +605,16 @@ recursive:
     GNU find searches the directory tree rooted at each given starting-point …
   source_title: "find(1), Linux manual page"
   source_url: "https://man7.org/linux/man-pages/man1/find.1.html#DESCRIPTION"
+
+relational-database:
+  term: relational database
+  definition: >-
+    A way to organize data into tables that have connections to other tables.
+  quote: >-
+    A relational database is a type of database that stores and provides access
+    to data points that are related to one another.
+  source_title: "What is a relational database? (Oracle, archived)"
+  source_url: "https://web.archive.org/web/20231208195441/https://www.oracle.com/database/what-is-a-relational-database/"
 
 relative-path:
   term: relative path
@@ -509,6 +675,28 @@ signal:
   source_title: "POSIX.1-2024, 3.336 Signal"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_336"
 
+sql:
+  term: SQL
+  definition: >-
+    Structured Query Language. It's one way to interact with a database, not the
+    only way, just one option.
+  quote: >-
+    Developed by IBM in 1974, structured query language (SQL) is the
+    programming language used to manage structured data.
+  source_title: "Structured vs. Unstructured Data: What’s the Difference? (IBM Blog, archived)"
+  source_url: "https://web.archive.org/web/20231225235633/https://www.ibm.com/blog/structured-vs-unstructured-data/"
+
+structured-data:
+  term: structured data
+  definition: >-
+    Data that's organized and formatted. It's generally found in spreadsheets
+    and databases.
+  quote: >-
+    Structured data — typically categorized as quantitative data — is highly
+    organized and easily decipherable by machine learning algorithms.
+  source_title: "Structured vs. Unstructured Data: What’s the Difference? (IBM Blog, archived)"
+  source_url: "https://web.archive.org/web/20231225235633/https://www.ibm.com/blog/structured-vs-unstructured-data/"
+
 switch:
   term: switch (option)
   definition: >-
@@ -543,6 +731,27 @@ text-editor:
     writing and editing plain text.
   source_title: "The Linux Information Project (LINFO), Text Editor Definition"
   source_url: "https://linfo.org/text_editor.html"
+
+unstructured-data:
+  term: unstructured data
+  definition: >-
+    Data that's not organized or formatted.
+  quote: >-
+    Unstructured data, typically categorized as qualitative data, cannot be
+    processed and analyzed via conventional data tools and methods.
+  source_title: "Structured vs. Unstructured Data: What’s the Difference? (IBM Blog, archived)"
+  source_url: "https://web.archive.org/web/20231225235633/https://www.ibm.com/blog/structured-vs-unstructured-data/"
+
+validity:
+  term: validity
+  definition: >-
+    Does this data make sense? We asked for a name and got a date, or we asked
+    for a birthday and got a colour.
+  quote: >-
+    Validity is defined as the extent to which the data conforms to the
+    expected format, type, and range.
+  source_title: "Meet the data quality dimensions (UK Government Data Quality Hub, GOV.UK, June 24, 2021)"
+  source_url: "https://www.gov.uk/government/news/meet-the-data-quality-dimensions"
 
 variable:
   term: variable

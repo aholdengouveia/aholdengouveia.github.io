@@ -1,0 +1,117 @@
+<h1>Introduction to Databases</h1>
+
+<p>Intro to Databases - Introduces the fundamental concepts of databases and how they differ from simpler data storage like spreadsheets. This matters because databases are how virtually all organizations store and manage structured information at scale.</p>
+
+<p><strong>Note:</strong> This is a copy of <a href="https://www.aholdengouveia.name/IntroData/introdatabases.html" target="_blank" rel="noopener noreferrer">this topic page on my website<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, so everything for the week is right here in Brightspace. If anything looks different, the website version is the most up to date.</p>
+
+<div class="video-wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/B4BPTQhQndk" title="CIS 113 - Week 4 Databases" width="560"></iframe>
+</div>
+
+<p>
+<a href="https://www.aholdengouveia.name/IntroData/CIS%20113%20-%20Week%204.pptx" rel="noopener noreferrer" target="_blank">Would you like to download my PowerPoint to follow along?<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+</p>
+
+<ul>
+<li>What is a <a href="https://web.archive.org/web/20240103085618/https://www.oracle.com/database/what-is-database/" rel="noopener noreferrer" target="_blank">database<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>A <a href="https://www.aholdengouveia.name/glossary.html#database" rel="noopener noreferrer" target="_blank">database<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> is a collection of information</li>
+<li>Databases store and organize data so you can get to it easier</li>
+<li>Databases are good for larger amounts of data</li>
+<li>Some examples of where a database might be useful
+                    <ul>
+<li>Customer information</li>
+<li>Product or store information</li>
+<li>Item collection information (Pokémon, Movies, Books)</li>
+<li>Patient records</li>
+<li>Student records</li>
+</ul></li>
+</ul></li>
+<li>How is a database different than a spreadsheet
+            <ul>
+<li>Both are tools to store and organize data</li>
+<li>Spreadsheets are better for calculations and data entry</li>
+<li>Databases are better for manipulating data, running reports and updating data</li>
+<li>Databases can also handle larger amounts of data more easily than a spreadsheet</li>
+<li>Databases are also better if there are multiple people that need access to the data, especially if the access needs are simultaneous</li>
+<li><a href="https://web.archive.org/web/20230208113056/https://www.geeksforgeeks.org/difference-between-spreadsheet-and-database/" rel="noopener noreferrer" target="_blank">Spreadsheet vs Database<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>SPREADSHEETS ARE NOT DATABASES</li>
+</ul></li>
+<li><a href="https://web.archive.org/web/20231225235633/https://www.ibm.com/blog/structured-vs-unstructured-data/" rel="noopener noreferrer" target="_blank">Structured vs Unstructured data<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li><a href="https://www.aholdengouveia.name/glossary.html#structured-data" rel="noopener noreferrer" target="_blank">Structured Data<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>Organized and formatted</li>
+<li>Version control can be applied in multiple ways and over parts of the data</li>
+<li>Queries are permitted</li>
+</ul></li>
+<li><a href="https://www.aholdengouveia.name/glossary.html#unstructured-data" rel="noopener noreferrer" target="_blank">Unstructured Data<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>Not organized or formatted</li>
+<li>Version control can only be done as a whole</li>
+<li>Only text queries can be used</li>
+</ul></li>
+<li>Why structured data is important
+                    <ul>
+<li>Structured data is typically quantitative and is formatted in specific ways to be more readable for humans and machines.</li>
+<li>Structured data is easier to run ML (Machine Learning) Algorithms against</li>
+<li>Easier for people to manipulate and analyze the data without needing to understand much about data types</li>
+<li>More tools are available for structured data</li>
+<li>Structured data is generally found in spreadsheets and databases</li>
+</ul></li>
+</ul></li>
+<li>What is CSV and why do we use it
+            <ul>
+<li><a href="https://www.aholdengouveia.name/glossary.html#csv" rel="noopener noreferrer" target="_blank">CSV<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> means Comma-Separated Values</li>
+<li><a href="https://en.wikipedia.org/wiki/Comma-separated_values" rel="noopener noreferrer" target="_blank">CSV by Wikipedia<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>There are other ways to separate out the data such as tab, space, semicolon or colon, the symbol used to separate out the values is called a <a href="https://www.aholdengouveia.name/glossary.html#delimiter" rel="noopener noreferrer" target="_blank">delimiter<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>It's a text file that allows us to send data in plain text while keeping it organized into tables</li>
+<li>CSVs are very useful for getting data from one place to another, such as from a spreadsheet into a database</li>
+<li>CSV is not <a href="https://www.aholdengouveia.name/glossary.html#proprietary" rel="noopener noreferrer" target="_blank">proprietary<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> so it's also a good way to share data between programs that use proprietary formats</li>
+<li>Several programs also use CSV for long term data storage as it's fast, readable, and comparatively small</li>
+</ul></li>
+<li>Why we have databases
+            <ul>
+<li>Databases allow us to store more data easier than other formats, they also allow us to organize the data in lots of ways</li>
+<li>Organized data allows us to run reports and queries more easily, so we can answer certain questions about our data, such as What is the email address for the customer? How many units did they buy last month? Last year? How much product have we sold last month? Last year?</li>
+<li>Databases allow us to store and process our data, but also allow multiple people to store and process data at the same time</li>
+<li>Centralized locations for data to ensure everyone is using the same data and has access to it allows for better business practices</li>
+</ul></li>
+<li>Examples of <a href="https://web.archive.org/web/20230427112320/https://www.geeksforgeeks.org/types-of-databases/" rel="noopener noreferrer" target="_blank">kinds of databases<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li><a href="https://www.aholdengouveia.name/glossary.html#relational-database" rel="noopener noreferrer" target="_blank">Relational<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>NoSQL (non-relational)</li>
+<li>Hierarchical</li>
+<li>Network</li>
+<li>Object-oriented</li>
+</ul></li>
+<li><a href="https://web.archive.org/web/20231208195441/https://www.oracle.com/database/what-is-a-relational-database/" rel="noopener noreferrer" target="_blank">Relational Databases<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>Organizes data in rows and columns to form tables</li>
+<li>Data is structured across multiple tables</li>
+<li>Tables are connected (or relate) to each other using keys: a foreign key in one table points to a primary key in another</li>
+<li> We can have multiple relationships or connections between the tables</li>
+<li>For example, if you have a customer table, and a products table, and a sales table, you may be able to ask who purchased what, how much, and when</li>
+<li>This is where we'll be focusing</li>
+</ul></li>
+<li><a href="https://web.archive.org/web/20240118203009/https://www.geeksforgeeks.org/sql-vs-mysql/" rel="noopener noreferrer" target="_blank">SQL and MySQL<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li><a href="https://www.aholdengouveia.name/glossary.html#sql" rel="noopener noreferrer" target="_blank">SQL<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> or Structured Query Language is one way you interact with a relational database</li>
+<li>SQL is the language</li>
+<li>MySQL is the database</li>
+<li>Might hear S Q L</li>
+<li>Might hear See-quil (or sequel)</li>
+<li>The language is used to ask questions of your database</li>
+</ul></li>
+</ul>
+
+<p>Study Ideas:</p>
+<ul>
+<li>Discussion: Databases are hiding behind a lot of the apps and websites you use. Pick one you use a lot, like a music app, a game, or an online store. What information do you think it keeps about you and everything else? If you had to guess, what tables would it have, and how would they connect?</li>
+<li>Discussion: Your friend tracks their card collection in a spreadsheet. It started with 20 cards, and now it has 3,000, and two other friends want to help keep it updated. At what point should they switch to a database? What problems would they run into if they don't?</li>
+<li>Activity: Try my <a href="https://www.aholdengouveia.name/IntroData/labs/database-explorer.html" rel="noopener noreferrer" target="_blank">Database Explorer<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>: turn a CSV file into a real database, and see how it's different from a spreadsheet. Practice files are on its Start tab.</li>
+
+<li>Activity: Listen to <a href="https://www.aholdengouveia.name/IntroData/Podcasts/Unpacking_Databases__The_Silent_Engine_of_Our_Digital_WorldCIS113WK4.m4a" rel="noopener noreferrer" target="_blank">This Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> that was created using AI from these materials. <a href="https://www.aholdengouveia.name/IntroData/Podcasts/TranscriptCIS113WK4.txt" rel="noopener noreferrer" target="_blank">Transcript for the Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?</li>
+<li>Activity: Go through <a href="https://www.aholdengouveia.name/IntroData/studymaterials/week4studyguide.txt" rel="noopener noreferrer" target="_blank">This AI-generated study guide<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used?</li>
+<li>Discussion: Pick one of these ideas: <a href="https://www.aholdengouveia.name/IntroData/Activities/Wk4DiscussionIdea1.txt" rel="noopener noreferrer" target="_blank">The Breaking Point: Spreadsheet or Database?<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, <a href="https://www.aholdengouveia.name/IntroData/Activities/Wk4DiscussionIdea2.txt" rel="noopener noreferrer" target="_blank">Structuring the Unstructured<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, or <a href="https://www.aholdengouveia.name/IntroData/Activities/Wk4DiscussionIdea3.txt" rel="noopener noreferrer" target="_blank">Designing with Multiple Tables<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>

@@ -1,138 +1,135 @@
 ---
 title: Introduction to Databases
 layout: introdata
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Intro to Databases - Introduces the fundamental concepts of databases and how
+  they differ from simpler data storage like spreadsheets. This matters because
+  databases are how virtually all organizations store and manage structured
+  information at scale.
 ---
 <!--Learning Outcomes for this topic-->
 <h1>Introduction to Databases</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>List differences between a spreadsheet and a database</li>
-        <li>List the main characteristics of a database</li>
-        <li>Describe how a database is used differently than a table of data in a word document</li>
-    </ul>
-</p>
+<p>Learning outcomes:</p>
+<ul>
+    <li>List differences between a spreadsheet and a database</li>
+    <li>List the main characteristics of a database</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/B4BPTQhQndk?si=gpi2g7r-UYlU9DgZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/B4BPTQhQndk" title="CIS 113 - Week 4 Databases" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="CIS 113 - Week 4.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="CIS 113 - Week 4.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
     <ul>
-        <li>What is a <a href="https://web.archive.org/web/20240103085618/https://www.oracle.com/database/what-is-database/">database</a></li>
+        <li>What is a <a href="https://web.archive.org/web/20240103085618/https://www.oracle.com/database/what-is-database/" target="_blank" rel="noopener noreferrer">database<span class="sr-only">, opens in a new tab</span></a>
             <ul>
-                <li>A database is a collection of information</li>
+                <li>A {% include term.html id="database" text="database" %} is a collection of information</li>
                 <li>Databases store and organize data so you can get to it easier</li>
                 <li>Databases are good for larger amounts of data</li>
-                <li>Some examples of where a database might be useful</li>
+                <li>Some examples of where a database might be useful
                     <ul>
                         <li>Customer information</li>
                         <li>Product or store information</li>
                         <li>Item collection information (Pokémon, Movies, Books)</li>
                         <li>Patient records</li>
                         <li>Student records</li>
-                    </ul>
-            </ul>
-        <li>How is a database different then a spreadsheet</li>
+                    </ul></li>
+            </ul></li>
+        <li>How is a database different than a spreadsheet
             <ul>
                 <li>Both are tools to store and organize data</li>
                 <li>Spreadsheets are better for calculations and data entry</li>
                 <li>Databases are better for manipulating data, running reports and updating data</li>
                 <li>Databases can also handle larger amounts of data more easily than a spreadsheet</li>
                 <li>Databases are also better if there are multiple people that need access to the data, especially if the access needs are simultaneous</li>
-                <li><a href="https://web.archive.org/web/20230208113056/https://www.geeksforgeeks.org/difference-between-spreadsheet-and-database/">Spreadsheet vs Database</a></li>
+                <li><a href="https://web.archive.org/web/20230208113056/https://www.geeksforgeeks.org/difference-between-spreadsheet-and-database/" target="_blank" rel="noopener noreferrer">Spreadsheet vs Database<span class="sr-only">, opens in a new tab</span></a></li>
                 <li>SPREADSHEETS ARE NOT DATABASES</li>
-            </ul>
-        <li><a href="https://web.archive.org/web/20231225235633/https://www.ibm.com/blog/structured-vs-unstructured-data/">Structured vs Unstructured data</a></li> 
+            </ul></li>
+        <li><a href="https://web.archive.org/web/20231225235633/https://www.ibm.com/blog/structured-vs-unstructured-data/" target="_blank" rel="noopener noreferrer">Structured vs Unstructured data<span class="sr-only">, opens in a new tab</span></a> 
             <ul>  
-                <li>Structured Data</li>
+                <li>{% include term.html id="structured-data" text="Structured Data" %}
                     <ul>
                         <li>Organized and formatted</li>
-                        <li>Version control can be applied in multiples ways and over parts of the data</li>
+                        <li>Version control can be applied in multiple ways and over parts of the data</li>
                         <li>Queries are permitted</li>
-                    </ul>
-                <li>Unstructured Data</li>
+                    </ul></li>
+                <li>{% include term.html id="unstructured-data" text="Unstructured Data" %}
                     <ul>
                         <li>Not organized or formatted</li>
                         <li>Version control can only be done as a whole</li>
                         <li>Only text queries can be used</li>
-                    </ul>
-                <li>Why structured data is important</li>
+                    </ul></li>
+                <li>Why structured data is important
                     <ul>
                         <li>Structured data is typically quantitative and is formatted in specific ways to be more readable for humans and machines.</li>
                         <li>Structured data is easier to run ML (Machine Learning) Algorithms against</li>
                         <li>Easier for people to manipulate and analyze the data without needing to understand much about data types</li>
                         <li>More tools are available for structured data</li>
                         <li>Structured data is generally found in spreadsheets and databases</li>
-                    </ul>
-            </ul> 
-        <li>What is CSV and why do we use it</li>
+                    </ul></li>
+            </ul></li> 
+        <li>What is CSV and why do we use it
             <ul>
-                <li>CSV means Comma Separate values</li>
-                <li><a href="https://en.wikipedia.org/wiki/Comma-separated_values">CSV by Wikipedia</a></li>
-                <li>There are other ways to sperate out the data such as tab, space, semicolon or colon, the symbol used to separate out the values is called a delimiter</li>
+                <li>{% include term.html id="csv" text="CSV" %} means Comma-Separated Values</li>
+                <li><a href="https://en.wikipedia.org/wiki/Comma-separated_values" target="_blank" rel="noopener noreferrer">CSV by Wikipedia<span class="sr-only">, opens in a new tab</span></a></li>
+                <li>There are other ways to separate out the data such as tab, space, semicolon or colon, the symbol used to separate out the values is called a {% include term.html id="delimiter" text="delimiter" %}</li>
                 <li>It's a text file that allows us to send data in plain text while keeping it organized into tables</li>
                 <li>CSVs are very useful for getting data from one place to another, such as from a spreadsheet into a database</li>
-                <li>CSV is not proprietary so it's also a good way to share data between programs that use proprietary formats</li>
+                <li>CSV is not {% include term.html id="proprietary" %} so it's also a good way to share data between programs that use proprietary formats</li>
                 <li>Several programs also use CSV for long term data storage as it's fast, readable, and comparatively small</li>
-            </ul>
-        <li>Why we have databases</li>
+            </ul></li>
+        <li>Why we have databases
             <ul>
                 <li>Databases allow us to store more data easier than other formats, they also allow us to organize the data in lots of ways</li>
                 <li>Organized data allows us to run reports and queries more easily, so we can answer certain questions about our data, such as What is the email address for the customer? How many units did they buy last month? Last year? How much product have we sold last month? Last year?</li>
-                <li>Databases allow us to store and process our data, but also allow multiple simulations other people to also store and process data</li>
+                <li>Databases allow us to store and process our data, but also allow multiple people to store and process data at the same time</li>
                 <li>Centralized locations for data to ensure everyone is using the same data and has access to it allows for better business practices</li>
-            </ul>
-        <li>Examples of <a href="https://web.archive.org/web/20230427112320/https://www.geeksforgeeks.org/types-of-databases/">kinds of databases</a></li>
+            </ul></li>
+        <li>Examples of <a href="https://web.archive.org/web/20230427112320/https://www.geeksforgeeks.org/types-of-databases/" target="_blank" rel="noopener noreferrer">kinds of databases<span class="sr-only">, opens in a new tab</span></a>
             <ul>
-                <li>Relational</li>
-                <li>Non-relational</li>
+                <li>{% include term.html id="relational-database" text="Relational" %}</li>
+                <li>NoSQL (non-relational)</li>
                 <li>Hierarchical</li>
-                <li>3D</li>
-                <li>Geographic</li>
-                <li>Object Oriented</li>
-            </ul>
-        <li><a href="https://web.archive.org/web/20231208195441/https://www.oracle.com/database/what-is-a-relational-database/">Relational Databases</a></li>
+                <li>Network</li>
+                <li>Object-oriented</li>
+            </ul></li>
+        <li><a href="https://web.archive.org/web/20231208195441/https://www.oracle.com/database/what-is-a-relational-database/" target="_blank" rel="noopener noreferrer">Relational Databases<span class="sr-only">, opens in a new tab</span></a>
             <ul>
                 <li>Organizes data in rows and columns to form tables</li>
                 <li>Data is structured across multiple tables</li>
-                <li>Tables are connected (or relate) to each other using primary or foreign keys</li>
+                <li>Tables are connected (or relate) to each other using keys: a foreign key in one table points to a primary key in another</li>
                 <li> We can have multiple relationships or connections between the tables</li>
                 <li>For example, if you have a customer table, and a products table, and a sales table, you may be able to ask who purchased what, how much, and when</li>
                 <li>This is where we'll be focusing</li>
-            </ul>
-        <li><a href="https://web.archive.org/web/20240118203009/https://www.geeksforgeeks.org/sql-vs-mysql/">SQL and mySQL</a></li>
+            </ul></li>
+        <li><a href="https://web.archive.org/web/20240118203009/https://www.geeksforgeeks.org/sql-vs-mysql/" target="_blank" rel="noopener noreferrer">SQL and MySQL<span class="sr-only">, opens in a new tab</span></a>
             <ul>
-                <li>SQL or Structured Query Language is how you interact with a relational database</li>
+                <li>{% include term.html id="sql" text="SQL" %} or Structured Query Language is one way you interact with a relational database</li>
                 <li>SQL is the language</li>
                 <li>MySQL is the database</li>
                 <li>Might hear S Q L</li>
                 <li>Might hear See-quil (or sequel)</li>
                 <li>The language is used to ask questions of your database</li>
-            </ul>
+            </ul></li>
 
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Discussion or short paper, explore the practical applications of databases in real-world scenarios. Students will discuss the importance of databases, their role in various industries, and the challenges associated with managing and utilizing databases effectively.In small groups or pairs, Consider the following questions:
-            <ul>
-                <li>Share an example from your own experience or research where a database played a crucial role. It could be a scenario from your workplace, a case study, or a notable application you've come across.</li>
-                <li>Discuss the specific ways in which a well-designed database contributed to efficiency, organization, or decision-making in that context.</li>
-                <li>Consider the evolving landscape of technology and databases. Research and share a current or emerging trend in database management.</li>
-            </ul>
-        <li>Complete <a href="labs/introdatabases.pdf">this PDF</a> (<a href="labs/introdatabases.html">accessible HTML version</a>)</li>
-        <li>Activity: Listen to <a href="Podcasts/Unpacking_Databases__The_Silent_Engine_of_Our_Digital_WorldCIS113WK4.m4a">This Podcast</a> That was created using AI from these materials.  <a href="Podcasts/TranscriptCIS113WK4.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-        <li>Go through <a href="studymaterials/week4studyguide.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-     <li>Discussion ideas: Idea 1<a href="Activities/Wk4DiscussionIdea1.txt">The Breaking point, Spreadsheet or Database?</a>, Idea 2 <a href="Activities/Wk4DiscussionIdea2.txt">Structuring the Unstructured</a>, Idea 3 <a href="Activities/Wk4DiscussionIdea3.txt">Designing with Multiple Tables</a></li>
     </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+    <ul>
+        <li>Discussion: Databases are hiding behind a lot of the apps and websites you use. Pick one you use a lot, like a music app, a game, or an online store. What information do you think it keeps about you and everything else? If you had to guess, what tables would it have, and how would they connect?</li>
+        <li>Discussion: Your friend tracks their card collection in a spreadsheet. It started with 20 cards, and now it has 3,000, and two other friends want to help keep it updated. At what point should they switch to a database? What problems would they run into if they don't?</li>
+        <li>Activity: Try my <a href="labs/database-explorer.html">Database Explorer</a>: turn a CSV file into a real database, and see how it's different from a spreadsheet. Practice files are on its Start tab.</li>
+        <li>Lab assignment: <a href="labs/introdatabases.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/introdatabases.html">accessible HTML version</a>)</li>
+        <li>Activity: Listen to <a href="Podcasts/Unpacking_Databases__The_Silent_Engine_of_Our_Digital_WorldCIS113WK4.m4a">This Podcast</a> that was created using AI from these materials. <a href="Podcasts/TranscriptCIS113WK4.txt" target="_blank" rel="noopener noreferrer">Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?</li>
+        <li>Activity: Go through <a href="studymaterials/week4studyguide.txt" target="_blank" rel="noopener noreferrer">This AI-generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used?</li>
+     <li>Discussion: Pick one of these ideas: <a href="Activities/Wk4DiscussionIdea1.txt" target="_blank" rel="noopener noreferrer">The Breaking Point: Spreadsheet or Database?<span class="sr-only">, opens in a new tab</span></a>, <a href="Activities/Wk4DiscussionIdea2.txt" target="_blank" rel="noopener noreferrer">Structuring the Unstructured<span class="sr-only">, opens in a new tab</span></a>, or <a href="Activities/Wk4DiscussionIdea3.txt" target="_blank" rel="noopener noreferrer">Designing with Multiple Tables<span class="sr-only">, opens in a new tab</span></a></li>
+    </ul>
 
 <!--Link to my classes page-->
 <p>Would you like to see some more classes?  
