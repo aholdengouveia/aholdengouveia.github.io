@@ -19,12 +19,12 @@
         @media (prefers-color-scheme: dark) {
             :root {
                 --box-fill: #262626;
-                --box-head: #4b5a94;
+                --box-head: #3f4c80;   /* white text 8.21:1 */
                 --box-head-text: #ffffff;
                 --box-line: #cccccc;
                 --link-line: #82baff;
-                --pick: #6b5600;
-                --target: #1f5a2a;
+                --pick: #ffe08a;       /* same light highlights as light mode, with black text on them */
+                --target: #c8f0c8;
                 --panel: #242424;
             }
         }
@@ -50,6 +50,10 @@
         .record-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.5rem 0; }
         .keytag { font-size: 0.85rem; font-weight: bold; border: 1px solid currentColor; border-radius: 4px; padding: 0 0.3rem; margin-left: 0.3rem; }
         #sql-log { max-height: 18rem; overflow: auto; white-space: pre-wrap; }
+        .sql-example { white-space: pre-wrap; overflow-x: auto; padding: 0.5rem; background: var(--panel); }
+        .side-by-side { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+        .side-by-side table { width: auto; margin: 0; }
+        .side-by-side table caption { text-align: left; font-weight: bold; padding-bottom: 0.3rem; }
         .diagram-wrap { border: 2px solid var(--box-line); overflow: auto; background: var(--panel); }
         #diagram { display: block; touch-action: none; }
         #diagram .box rect.body { fill: var(--box-fill); stroke: var(--box-line); stroke-width: 1.5; }
@@ -63,7 +67,15 @@
         #diagram .colrow rect { fill: transparent; }
         #diagram .colrow.picked rect { fill: var(--pick); }
         #diagram .colrow.target rect { fill: var(--target); }
+        #diagram .colrow.picked text, #diagram .colrow.target text { fill: #000000; }
         #diagram path.link { fill: none; stroke: var(--link-line); stroke-width: 2.5; }
+        #diagram .box .headarea { cursor: pointer; }
+        #edit-panel .panel-head h3 { margin: 0; font-size: 1.1em; color: inherit; }
+        #edit-panel .panel-head button { font-size: 0.95rem; }
+        #edit-panel h4 { margin: 1rem 0 0.4rem; }
+        .colcard { border: 1px solid var(--box-line); border-radius: 6px; padding: 0.5rem 0.7rem; margin: 0.5rem 0; background: var(--panel); }
+        .colcard .new-cols-row { margin: 0.2rem 0; }
+        .danger { border: 2px solid currentColor; border-radius: 6px; padding: 0.6rem 0.8rem; margin-top: 1rem; }
         .new-cols-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; margin: 0.4rem 0; }
         .new-cols-row .field { margin: 0; }
         fieldset { margin: 1rem 0; padding: 0.8rem 1rem; }
@@ -81,8 +93,8 @@
         .card .field input[type="text"], .card .field select { width: 100%; }
         .sample { font-size: 0.9rem; margin: 0 0 0.4rem; overflow-wrap: anywhere; }
         .badge { display: inline-block; border-radius: 999px; padding: 0 0.55rem; font-size: 0.85rem; font-weight: bold; border: 1px solid currentColor; margin: 0.1rem 0.25rem 0.1rem 0; white-space: nowrap; }
-        .badge-key { background: var(--pick); }
-        .badge-fk { background: var(--target); }
+        .badge-key { background: var(--pick); color: #000000; }
+        .badge-fk { background: var(--target); color: #000000; }
         .colline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 0.6rem; padding: 0.4rem 0.7rem; border-bottom: 1px solid var(--box-line); }
         .colline:last-child { border-bottom: none; }
         .colline .colname { font-weight: bold; }
@@ -120,6 +132,16 @@
             <h2 id="about-heading">About this tool</h2>
             <p>The Database Explorer turns your CSV file into a real database, so you can see how a database is different from a spreadsheet. You choose the rules for each column, work with one record at a time, link tables together, and see the SQL behind everything you do.</p>
             <p>Everything happens in your browser. Your file isn't uploaded anywhere, and you don't need to install anything or make an account. <strong>Nothing is saved for you.</strong> Use Save database to download your work, and open that file again next time.</p>
+            <h3>How to use this tool</h3>
+            <p>Work through the numbered buttons in order. Your lab tells you which ones you need each week.</p>
+            <ol>
+                <li><strong>1. Start:</strong> make a database from your CSV file, or open one you saved before. You choose the rules for each column and the primary key. If a choice doesn't fit your data, you'll get a warning that explains why, so you can try again.</li>
+                <li><strong>2. Structure:</strong> see how your database is built. Select <strong>Edit this table</strong> to rename it, or change, add, or delete columns.</li>
+                <li><strong>3. Records:</strong> look at your records one at a time, and add, change, delete, or find them.</li>
+                <li><strong>4. Relationships:</strong> see your tables in a diagram. Select a column to link it to another table, or select a table's name to edit it.</li>
+                <li><strong>5. Normalize:</strong> move data that repeats into its own table, so each fact is stored once.</li>
+            </ol>
+            <p><strong>Stuck?</strong> Read the message the tool gives you: it says what went wrong and why. After you've tried, select <strong>Get a hint</strong> for a nudge. Every change you make shows up in <strong>The SQL behind it</strong>, at the bottom of the page. Select <strong>Save database</strong> often.</p>
         </section>
 
         <div class="savebar" id="savebar" hidden>
@@ -134,6 +156,7 @@
             <button type="button" id="tab-structure" aria-controls="panel-structure" aria-pressed="false" disabled>2. Structure</button>
             <button type="button" id="tab-records" aria-controls="panel-records" aria-pressed="false" disabled>3. Records</button>
             <button type="button" id="tab-relationships" aria-controls="panel-relationships" aria-pressed="false" disabled>4. Relationships</button>
+            <button type="button" id="tab-normalize" aria-controls="panel-normalize" aria-pressed="false" disabled>5. Normalize</button>
         </nav>
 
         <!-- START -->
@@ -143,7 +166,8 @@
             <p>Your CSV needs <strong>100 to 1,000 rows</strong> of data and <strong>at least 7 columns</strong>, with column names in the first row.</p>
             <div class="field">
                 <label for="csv-file">CSV file</label>
-                <input type="file" id="csv-file" accept=".csv,text/csv">
+                <input type="file" id="csv-file" accept=".csv,text/csv" aria-describedby="csv-file-hint">
+                <p class="hint" id="csv-file-hint">After you choose a file, the page moves you to the next step, Set up your table.</p>
             </div>
             <p class="hint">Don't have a CSV? In Google Sheets, select File, then Download, then Comma Separated Values (.csv). In Excel, select File, then Save As, and choose CSV.</p>
 
@@ -161,7 +185,7 @@
 
             <div id="setup" hidden>
                 <h3 id="setup-heading" tabindex="-1">Set up your table</h3>
-                <p>A database sets rules for each column before any data goes in. Check each column's name, type, and whether it's required, then choose a primary key. I've made a guess for each one based on your data.</p>
+                <p>A database sets rules for each column before any data goes in. You choose the rules: a name, a type, and whether it's required for each column, and a primary key for the table. Look at the examples from your data on each card. If a choice doesn't fit your data, you'll get a warning explaining why, so you can try again.</p>
                 <div class="field">
                     <label for="table-name">Table name</label>
                     <input type="text" id="table-name">
@@ -170,17 +194,22 @@
                 <div class="field">
                     <label for="pk-choice">Primary key</label>
                     <select id="pk-choice"></select>
-                    <p class="hint">The primary key identifies each record. Every value must be unique, and none can be empty. If none of your columns work, choose an automatic ID number.</p>
+                    <p class="hint">The primary key identifies each record. Every value must be unique, and none can be empty.</p>
+                    <div id="pk-status" role="status" aria-live="polite"></div>
                 </div>
                 <div class="field" id="auto-id-field">
                     <label for="auto-id-name">Name for the automatic ID column</label>
                     <input type="text" id="auto-id-name">
                 </div>
                 <h4>Your columns</h4>
-                <p class="hint">Each card is one column from your CSV. The highlighted card is your primary key.</p>
+                <p class="hint">Each card is one column from your CSV. Choose a type for every column. The highlighted card is your primary key.</p>
                 <div id="setup-body" class="cards"></div>
                 <p class="hint"><strong>Text</strong> is anything. <strong>Whole number</strong> is numbers like 4 or 1200. <strong>Decimal</strong> is numbers like 4.5. Values that start with 0, like ZIP codes, should be Text so the 0 isn't lost.</p>
-                <button type="button" id="create-button">Create database</button>
+                <div class="button-row">
+                    <button type="button" id="create-button">Create database</button>
+                    <button type="button" id="setup-hint">Get a hint</button>
+                </div>
+                <div id="hint-status" role="status" aria-live="polite"></div>
             </div>
             <div id="start-status" role="status" aria-live="polite"></div>
 
@@ -196,7 +225,10 @@
         <section id="panel-structure" aria-labelledby="tab-structure" hidden>
             <h2 tabindex="-1" id="structure-heading">Structure</h2>
             <p>This is how your database is built: each table, its columns, the type of data each column holds, and its keys. A spreadsheet doesn't have any of these rules.</p>
+            <p class="hint"><strong>What you can do here:</strong> select <strong>Edit this table</strong> on a table to rename it, change its columns, add or delete a column, or move a column into its own table. Every change shows up in The SQL behind it, at the bottom of the page.</p>
+            <div id="structure-status" role="status" aria-live="polite"></div>
             <div id="structure-body"></div>
+            <div id="structure-edit-anchor"></div>
         </section>
 
         <!-- RECORDS -->
@@ -254,29 +286,34 @@
         <section id="panel-relationships" aria-labelledby="tab-relationships" hidden>
             <h2 tabindex="-1" id="rel-heading">Relationships</h2>
             <p>Related tables are linked with keys. A <strong>foreign key</strong> is a column in one table that points to the <strong>primary key</strong> of another table.</p>
+            <h3>How to build your tables</h3>
+            <ol>
+                <li>Find a column where the same values repeat, like a team, a publisher, or a type.</li>
+                <li>Move it into its own table on the <strong>5. Normalize</strong> tab. The tool makes the new table and links it for you. You can also select a column in the diagram, then <strong>Make a new table from it instead</strong>.</li>
+                <li>To link two tables yourself, select a column in the diagram (it turns yellow), then select the primary key it should point to.</li>
+                <li>Changed your mind? Use <strong>Put the values back</strong> on the 5. Normalize tab.</li>
+                <li>Save your database when you're done.</li>
+            </ol>
 
             <h3>Your diagram</h3>
-            <p class="hint"><strong>Move a table:</strong> drag it, or select it with Tab and use the arrow keys. <strong>Link two tables:</strong> select a column (it turns yellow), then select the primary key it should point to (possible keys turn green). Press Escape to cancel. You can also link tables with the form below the diagram.</p>
+            <p class="hint"><strong>Move a table:</strong> drag it, or select it with Tab and use the arrow keys. <strong>Edit a table:</strong> select its name in the dark bar at the top, or select the table with Tab and press Enter. <strong>Link two tables:</strong> select a column (it turns yellow), then select the primary key it should point to. If it won't work, you'll get a message explaining why. Press Escape to cancel. You can also link tables with the form below the diagram.</p>
             <div id="diagram-status" role="status" aria-live="polite"></div>
+            <p><button type="button" id="diagram-tidy">Tidy up the diagram</button> <span class="hint">Moves the tables so none of them overlap.</span> <button type="button" id="link-hint">Get a hint about linking</button></p>
             <div class="diagram-wrap"><svg id="diagram" width="1050" height="520" role="group" aria-label="Diagram of your tables and the links between them"></svg></div>
+            <div id="rel-edit-anchor"></div>
+            <div id="edit-panel" class="panel" hidden>
+                <div class="panel-head"><h3 id="edit-heading" tabindex="-1">Edit table</h3><button type="button" id="edit-close">Close</button></div>
+                <div class="panel-body">
+                    <div id="edit-status" role="status" aria-live="polite"></div>
+                    <div id="edit-body"></div>
+                </div>
+            </div>
 
 
 
 
             <h3>Add more tables</h3>
-            <p>Your CSV made one table. To build the other tables in your ERD, add them here. There are two ways:</p>
-            <fieldset>
-                <legend>Make a new table from a column that repeats</legend>
-                <p class="hint">If the same values show up again and again in a column, like a team or a publisher, they can go in their own table. The tool makes the new table, gives each value an ID, and links the tables for you.</p>
-                <div class="new-cols-row">
-                    <div class="field"><label for="split-col">Column that repeats</label><select id="split-col"></select></div>
-                    <div class="field"><label for="split-name">New table name</label><input type="text" id="split-name"></div>
-                    <button type="button" id="split-check">Check this column</button>
-                </div>
-                <div id="split-status" role="status" aria-live="polite"></div>
-                <button type="button" id="split-go" hidden>Make the new table</button>
-            </fieldset>
-
+            <p>Your CSV made one table. To add a table for something that isn't in your data yet, make a new empty table here. To split the data you already have into tables, use the <strong>5. Normalize</strong> tab.</p>
             <fieldset>
                 <legend>Make a new empty table</legend>
                 <div class="field"><label for="nt-name">Table name</label><input type="text" id="nt-name"></div>
@@ -316,6 +353,82 @@
             </details>
         </section>
 
+        <section id="panel-normalize" aria-labelledby="tab-normalize" hidden>
+            <h2 tabindex="-1" id="norm-heading">Normalize</h2>
+            <p>Normalizing means splitting your data into related tables, so each fact is stored only once. If the same publisher is typed on 50 records, one typo turns it into two different publishers. In its own table, it's typed once, and the records point to it with a key.</p>
+            <p>You'll do it in 5 steps, the same way a database designer would. You make every choice. If a choice causes a problem, you'll get a warning explaining why, so you can try again. After you've tried, <strong>Get a hint</strong> gives you a nudge.</p>
+            <h3>What you've done so far</h3>
+            <ol id="norm-progress"></ol>
+            <div class="button-row"><button type="button" id="norm-hint">Get a hint</button><button type="button" id="norm-diagram" hidden>See it in the diagram (4. Relationships)</button><button type="button" id="norm-new">Start over with a different column</button></div>
+            <div id="norm-status" role="status" aria-live="polite"></div>
+
+            <fieldset>
+                <legend>Step 1: Make the new table</legend>
+                <p class="hint">Pick the column that repeats. If other columns describe the same thing, like a team's city and coach, pick those too. Then choose which one names each thing, like team.</p>
+                <div class="field"><label for="n1-source">Table the data is in now</label><select id="n1-source"></select></div>
+                <fieldset>
+                    <legend>Columns that will move to the new table</legend>
+                    <div id="n1-cols"></div>
+                </fieldset>
+                <div class="new-cols-row">
+                    <div class="field"><label for="n1-match">Column that names each one</label><select id="n1-match"></select></div>
+                    <div class="field"><label for="n1-name">New table name</label><input type="text" id="n1-name"></div>
+                </div>
+                <fieldset>
+                    <legend>Primary key for the new table</legend>
+                    <div><input type="radio" name="n1-pk" id="n1-pk-auto" value="auto"> <label for="n1-pk-auto" style="display:inline;font-weight:normal;">An automatic ID number, named:</label> <input type="text" id="n1-pk-name" aria-label="Name for the automatic ID column"></div>
+                    <div><input type="radio" name="n1-pk" id="n1-pk-match" value="match"> <label for="n1-pk-match" style="display:inline;font-weight:normal;">The column that names each one</label></div>
+                </fieldset>
+                <button type="button" id="n1-go">Make the table</button>
+                <div id="n1-status" role="status" aria-live="polite"></div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Step 2: Copy the data into it</legend>
+                <p class="hint">The tool copies each different value (or each different combination, if you picked more than one column) into your new table, once. Look at what will happen before you copy.</p>
+                <div id="n2-preview"></div>
+                <button type="button" id="n2-go">Copy the data in</button>
+                <div id="n2-status" role="status" aria-live="polite"></div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Step 3: Give the main table a foreign key</legend>
+                <p class="hint">The main table needs a column that points to the new table's primary key. You can add a new column for it, or use one that's already there.</p>
+                <div><input type="radio" name="n3-way" id="n3-new" value="new"> <label for="n3-new" style="display:inline;font-weight:normal;">Add a new column, and fill it with the matching keys</label></div>
+                <div class="new-cols-row" style="margin-left:1.6rem;">
+                    <div class="field"><label for="n3-name">New column name</label><input type="text" id="n3-name"></div>
+                    <div class="field"><label for="n3-type">Type</label><select id="n3-type"><option value="">Choose a type</option><option value="TEXT">Text</option><option value="INTEGER">Whole number</option><option value="REAL">Decimal</option></select></div>
+                </div>
+                <div><input type="radio" name="n3-way" id="n3-existing" value="existing"> <label for="n3-existing" style="display:inline;font-weight:normal;">Use a column that's already in the main table:</label> <select id="n3-col" aria-label="Column that's already in the main table"></select></div>
+                <div id="n3-preview" class="hint"></div>
+                <button type="button" id="n3-go">Set up the foreign key</button>
+                <div id="n3-status" role="status" aria-live="polite"></div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Step 4: Link the tables</legend>
+                <p class="hint">Choose the foreign key column, and the primary key it should point to.</p>
+                <div class="new-cols-row">
+                    <div class="field"><label for="n4-from">Foreign key column</label><select id="n4-from"></select></div>
+                    <div class="field"><label for="n4-to">Points to primary key</label><select id="n4-to"></select></div>
+                    <button type="button" id="n4-go">Link these</button>
+                </div>
+                <div id="n4-status" role="status" aria-live="polite"></div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Step 5: Remove the columns you moved</legend>
+                <p class="hint">Their values are in the new table now, and the foreign key points to them. Tick the columns to remove from the main table.</p>
+                <div id="n5-cols"></div>
+                <button type="button" id="n5-go">Remove the ticked columns</button>
+                <div id="n5-status" role="status" aria-live="polite"></div>
+            </fieldset>
+
+            <h3>Put the values back</h3>
+            <p class="hint">This undoes a move you finished. The keys turn back into the original values, and the small table is deleted.</p>
+            <div id="undo-list"></div>
+        </section>
+
         <section aria-labelledby="sql-heading">
             <h2 id="sql-heading">The SQL behind it</h2>
             <p>Every time you change your database, this is the SQL the tool runs for you. You'll write SQL like this yourself in a few weeks.</p>
@@ -329,6 +442,7 @@
                 <button type="button" class="go-tab" data-tab="structure" disabled>2. Structure</button>
                 <button type="button" class="go-tab" data-tab="records" disabled>3. Records</button>
                 <button type="button" class="go-tab" data-tab="relationships" disabled>4. Relationships</button>
+                <button type="button" class="go-tab" data-tab="normalize" disabled>5. Normalize</button>
             </div>
             <p><a href="#top">Back to the top of the page</a></p>
         </nav>
@@ -351,7 +465,7 @@
         var recState = { table: null, index: 0, count: 0, adding: false };
         var positions = {};          // table -> {x, y}
         var pick = null;             // {table, column} while linking in the diagram
-        var splitPlan = null;
+        var editing = null;          // table open in the Edit table panel
 
         function $(id) { return document.getElementById(id); }
         function el(tag, attrs, text) {
@@ -420,8 +534,9 @@
         });
 
         // ---------- tabs ----------
-        var tabs = ["start", "structure", "records", "relationships"];
+        var tabs = ["start", "structure", "records", "relationships", "normalize"];
         function showTab(name) {
+            editing = null; pick = null; $("edit-panel").hidden = true;
             tabs.forEach(function (t) {
                 $("tab-" + t).setAttribute("aria-pressed", t === name ? "true" : "false");
                 $("panel-" + t).hidden = t !== name;
@@ -429,6 +544,7 @@
             if (name === "structure") renderStructure();
             if (name === "records") { fillTableSelect($("rec-table"), recState.table); loadRecordTable($("rec-table").value); }
             if (name === "relationships") renderRelationships();
+            if (name === "normalize") renderNormalize();
         }
         tabs.forEach(function (t) { $("tab-" + t).addEventListener("click", function () { showTab(t); }); });
         function enableTabs() {
@@ -455,11 +571,25 @@
         function tableNames() { return q("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name").map(function (r) { return r.name; }); }
         function columnsOf(t) {
             var fks = q("PRAGMA foreign_key_list(" + t + ")");
+            // single-column UNIQUE rules (like the value column in a table made from a repeating column)
+            var uniq = {};
+            q("PRAGMA index_list(" + t + ")").forEach(function (ix) {
+                if (!ix.unique || ix.origin !== "u") return;
+                var info = q("PRAGMA index_info(" + JSON.stringify(ix.name) + ")");
+                if (info.length === 1) uniq[info[0].name] = true;
+            });
             return q("PRAGMA table_info(" + t + ")").map(function (c) {
                 var fk = fks.filter(function (f) { return f.from === c.name; })[0];
-                return { name: c.name, type: normType(c.type), required: !!c.notnull, pk: c.pk > 0, fk: fk ? { table: fk.table, column: fk.to } : null };
+                return { name: c.name, type: normType(c.type), required: !!c.notnull, pk: c.pk > 0, unique: !!uniq[c.name], fk: fk ? { table: fk.table, column: fk.to } : null };
             });
         }
+        // links into a table (other tables' foreign keys that point to it) and out of it
+        function linksTo(t) {
+            var out = [];
+            tableNames().forEach(function (o) { if (o !== t) columnsOf(o).forEach(function (c) { if (c.fk && c.fk.table === t) out.push({ table: o, column: c.name }); }); });
+            return out;
+        }
+        function linksFrom(t) { return columnsOf(t).filter(function (c) { return c.fk; }); }
         function normType(t) {
             // the tool only makes TEXT, INTEGER, and REAL columns. Other databases may use other names for the same types.
             t = String(t || "").toUpperCase();
@@ -517,13 +647,13 @@
             if (type === "INTEGER") {
                 if (INT_RE.test(t)) return { ok: true, value: parseInt(t, 10) };
                 if (/^-?[\d,]+$/.test(t)) return { ok: false, why: "has commas in it. Remove the commas in your CSV, so 1,200 becomes 1200." };
-                if (DEC_RE.test(t)) return { ok: false, why: "has a decimal point. Choose Decimal for this column instead of Whole number." };
-                return { ok: false, why: "isn't a number. Fix it in your CSV, or choose Text for this column." };
+                if (DEC_RE.test(t)) return { ok: false, why: "has a decimal point, and Whole number can't hold decimals." };
+                return { ok: false, why: "isn't a number, and this type only holds numbers. Fix it in your CSV, or pick a type that fits every value." };
             }
             if (type === "REAL") {
                 if (DEC_RE.test(t)) return { ok: true, value: parseFloat(t) };
                 if (/^-?[\d,]+\.?\d*$/.test(t)) return { ok: false, why: "has commas in it. Remove the commas in your CSV." };
-                return { ok: false, why: "isn't a number. Fix it in your CSV, or choose Text for this column." };
+                return { ok: false, why: "isn't a number, and this type only holds numbers. Fix it in your CSV, or pick a type that fits every value." };
             }
             return { ok: true, value: String(raw) };
         }
@@ -607,21 +737,28 @@
                 var f2 = el("div", { "class": "field" });
                 f2.appendChild(el("label", { "for": "coltype-" + i }, "Type"));
                 var sel = el("select", { id: "coltype-" + i });
-                ["TEXT", "INTEGER", "REAL"].forEach(function (t) { var o = el("option", { value: t }, TYPE_ICON[t] + "  " + TYPE_WORD[t]); if (t === type) o.selected = true; sel.appendChild(o); });
+                sel.appendChild(el("option", { value: "" }, "Choose a type"));
+                ["TEXT", "INTEGER", "REAL"].forEach(function (t) { sel.appendChild(el("option", { value: t }, TYPE_ICON[t] + "  " + TYPE_WORD[t])); });
+                sel.addEventListener("change", function () { checkColumn(i); });
                 f2.appendChild(sel); body.appendChild(f2);
                 var f3 = el("div", { "class": "field" });
-                var cb = el("input", { type: "checkbox", id: "colreq-" + i }); cb.checked = !hasEmpty;
+                var cb = el("input", { type: "checkbox", id: "colreq-" + i });
+                cb.addEventListener("change", function () { checkColumn(i); });
                 f3.appendChild(cb); f3.appendChild(el("label", { "for": "colreq-" + i, style: "display:inline; margin-left:0.3rem;" }, "Required (every record must have a value)"));
                 body.appendChild(f3);
+                body.appendChild(el("div", { id: "colwarn-" + i, role: "status", "aria-live": "polite" }));
                 card.appendChild(body);
                 box.appendChild(card);
             });
             $("table-name").value = dbFileName;
             var pk = $("pk-choice"); clear(pk);
-            pk.appendChild(el("option", { value: "__auto" }, "An automatic ID number (1, 2, 3...)"));
+            pk.appendChild(el("option", { value: "" }, "Choose a primary key"));
             parsed.headers.forEach(function (h, i) { pk.appendChild(el("option", { value: String(i) }, h)); });
+            pk.appendChild(el("option", { value: "__auto" }, "An automatic ID number (1, 2, 3...)"));
             $("auto-id-name").value = dbFileName + "_id";
-            $("auto-id-field").hidden = false;
+            $("auto-id-field").hidden = true;
+            issues = 0; tries = 0; warned = {};
+            clearStatus("pk-status"); clearStatus("hint-status");
             markKeyCard();
             $("setup").hidden = false;
             $("setup-heading").focus();
@@ -636,7 +773,69 @@
                 if (isKey) spot.appendChild(keyBadge());
             });
         }
-        $("pk-choice").addEventListener("change", function () { $("auto-id-field").hidden = this.value !== "__auto"; markKeyCard(); });
+        $("pk-choice").addEventListener("change", function () { if (!parsed) return; $("auto-id-field").hidden = this.value !== "__auto"; markKeyCard(); checkKey(); });
+
+        // ---------- warnings while setting up, and hints on request ----------
+        var issues = 0, tries = 0, warned = {};   // problems so far, times they've tried, which warnings were already counted
+        function addIssue(key) {
+            tries++;
+            if (warned[key]) return;
+            warned[key] = true; issues++;
+            if (issues === 3) showStatus("hint-status", "ok", "That's 3 problems so far. That's normal: this is how you find out what the rules mean.", ["If you'd like a nudge, select Get a hint."]);
+        }
+        function colValues(i) { return parsed.rows.map(function (r) { return r[i]; }); }
+        function rowList(rows) { return rows.slice(0, 3).join(", ") + (rows.length > 3 ? ", and more" : ""); }
+        // check one column's type and Required against the data, and warn right away if they don't fit
+        function checkColumn(i) {
+            var spot = $("colwarn-" + i); clear(spot);
+            var type = $("coltype-" + i).value, req = $("colreq-" + i).checked, h = parsed.headers[i];
+            var lines = [], bad = [], empty = [];
+            colValues(i).forEach(function (v, r) {
+                var res = convert(v, type || "TEXT");
+                if (res.empty) empty.push(r + 2);
+                else if (type && !res.ok) bad.push({ row: r + 2, v: v, why: res.why });
+            });
+            if (bad.length) {
+                lines.push(bad.length + " value" + (bad.length === 1 ? " doesn't" : "s don't") + " fit " + TYPE_WORD[type] + ". For example, row " + bad[0].row + " has \"" + bad[0].v + "\", which " + bad[0].why);
+                addIssue("type-" + i + "-" + type);
+            }
+            if (req && empty.length) {
+                lines.push(empty.length + " record" + (empty.length === 1 ? " has" : "s have") + " no value in " + h + " (rows " + rowList(empty) + "), so it can't be required as it is. A required column must have a value in every record.");
+                addIssue("req-" + i);
+            }
+            if (lines.length) spot.appendChild((function () { var d = el("div", { "class": "status error" }); d.appendChild(el("p", { style: "margin:0;font-weight:bold;" }, "Warning")); lines.forEach(function (l) { d.appendChild(el("p", null, l)); }); return d; })());
+        }
+        // check the primary key choice right away
+        function checkKey() {
+            clearStatus("pk-status");
+            var v = $("pk-choice").value;
+            if (v === "" || v === "__auto") return;
+            var i = parseInt(v, 10), h = parsed.headers[i], seen = {}, dupes = [], empty = [];
+            colValues(i).forEach(function (val, r) {
+                var k = String(val === undefined ? "" : val).trim();
+                if (k === "") { empty.push(r + 2); return; }
+                if (seen[k]) { if (dupes.length < 3) dupes.push("\"" + k + "\" is in rows " + seen[k] + " and " + (r + 2)); }
+                else seen[k] = r + 2;
+            });
+            var lines = [];
+            if (dupes.length) lines.push("Some values repeat: " + dupes.join("; ") + ".");
+            if (empty.length) lines.push(empty.length + " record" + (empty.length === 1 ? " has" : "s have") + " no value in " + h + " (rows " + rowList(empty) + ").");
+            if (!lines.length) { showStatus("pk-status", "ok", h + " has a different value in every record, and none are empty, so it can be a primary key.", []); return; }
+            addIssue("key-" + i);
+            showStatus("pk-status", "error", h + " can't be the primary key.", lines.concat(["A primary key has to be different in every record and never empty, so the database can tell the records apart. Choose a different primary key."]));
+        }
+        $("setup-hint").addEventListener("click", function () {
+            if (!tries) { showStatus("hint-status", "ok", "Try it first.", ["Make your choices and select Create database. If something doesn't work, you'll get a warning that explains it. Come back for a hint after you've tried."]); return; }
+            var hints = [];
+            var pkv = $("pk-choice").value;
+            if (pkv === "" || $("pk-status").querySelector(".error")) hints.push("Primary key: look at the examples on each card. Is there a column where no two records could ever share a value? If you're not sure any of your columns can promise that, read every choice in the Primary key list.");
+            var typeTrouble = parsed.headers.some(function (h, i) { var w = $("colwarn-" + i); return !$("coltype-" + i).value || (w && /fit/.test(w.textContent)); });
+            if (typeTrouble) hints.push("Types: Text holds anything. Whole number holds only numbers with no decimal point. Decimal holds numbers that can have a decimal point. Look at all the examples on a card, not just the first one, and pick the type that fits every value.");
+            var reqTrouble = parsed.headers.some(function (h, i) { var w = $("colwarn-" + i); return w && /required/.test(w.textContent); });
+            if (reqTrouble) hints.push("Required: a required column can't have even one empty value. Ask yourself whether every record really has to have this, or whether some could be missing it.");
+            if (!hints.length) hints.push("Read the warning messages above and below. Each one says which value broke which rule, and which row it's in.");
+            showStatus("hint-status", "ok", "Hint", hints);
+        });
 
         function okToReplace() {
             return !(db && dirty) || window.confirm("You have unsaved changes in the database you're working on. Making or opening another database will lose them. Continue anyway?");
@@ -653,6 +852,9 @@
             var errs = [];
             var e1 = validName(tname, "The table name"); if (e1) errs.push(e1);
             var pkSel = $("pk-choice").value, auto = pkSel === "__auto", pkIndex = auto ? -1 : parseInt(pkSel, 10);
+            if (pkSel === "") errs.push("Choose a primary key.");
+            var untyped = parsed.headers.filter(function (h, i) { return !$("coltype-" + i).value; });
+            if (untyped.length) errs.push("Choose a type for every column. Still to do: " + untyped.join(", ") + ".");
             var autoName = $("auto-id-name").value.trim();
             if (auto) { var e2 = validName(autoName, "The ID column name"); if (e2) errs.push(e2); }
             var cols = parsed.headers.map(function (h, i) {
@@ -665,7 +867,7 @@
                 if (seen[c.name.toLowerCase()]) errs.push("Two columns are both named \"" + c.name + "\". Every column name must be different.");
                 seen[c.name.toLowerCase()] = true;
             });
-            if (errs.length) { showStatus("start-status", "error", "Some names need fixing.", errs); return; }
+            if (errs.length) { tries++; showStatus("start-status", "error", "Some choices still need to be made or fixed.", errs); return; }
 
             // check every row against the rules
             var problems = [], counts = {}, keyRows = {};
@@ -680,10 +882,10 @@
                     var res = convert(row[i], c.type);
                     var why = null;
                     if (!res.ok) why = res.why;
-                    else if (res.empty && c.required) why = (i === pkIndex ? "is empty, but it's your primary key, so every record needs one. Fill it in, or choose an automatic ID number as your key." : "is empty, but this column is required. Fill it in, or uncheck Required for this column.");
+                    else if (res.empty && c.required) why = (i === pkIndex ? "is empty, but it's your primary key, so every record needs one. Fill it in, or choose a different primary key." : "is empty, but this column is required. Fill it in, or rethink whether this column should be required.");
                     else if (i === pkIndex) {
                         var k = String(res.value);
-                        if (keyRows[k]) why = "is the same as row " + keyRows[k] + ". Primary keys must be unique. Choose a different primary key, or use an automatic ID number.";
+                        if (keyRows[k]) why = "is the same as row " + keyRows[k] + ". Primary keys must be unique. Choose a different primary key.";
                         else keyRows[k] = line;
                     }
                     if (why) {
@@ -692,7 +894,7 @@
                     }
                 });
             });
-            if (problems.length) { showImportProblems(problems, counts); return; }
+            if (problems.length) { addIssue("create-" + tries); showImportProblems(problems, counts); return; }
 
             // build the table
             var defs = [];
@@ -795,7 +997,7 @@
         });
 
         // ---------- structure ----------
-        function renderStructure() {
+        function renderStructure(keepFocus) {
             var box = $("structure-body"); clear(box);
             var grid = el("div", { "class": "cards wide" });
             tableNames().forEach(function (t) {
@@ -804,6 +1006,10 @@
                 var head = el("div", { "class": "panel-head" });
                 head.appendChild(el("h3", { style: "margin:0;font-size:1.1em;" }, "Table: " + t));
                 head.appendChild(el("span", null, cnt + " record" + (cnt === 1 ? "" : "s")));
+                var eb = el("button", { type: "button" }, "Edit this table");
+                eb.setAttribute("aria-label", "Edit the " + t + " table");
+                eb.addEventListener("click", function () { openEdit(t); });
+                head.appendChild(eb);
                 card.appendChild(head);
                 columnsOf(t).forEach(function (c) {
                     var line = el("div", { "class": "colline" });
@@ -820,7 +1026,7 @@
                 grid.appendChild(card);
             });
             box.appendChild(grid);
-            $("structure-heading").focus();
+            if (!keepFocus) $("structure-heading").focus();
         }
 
         // ---------- records ----------
@@ -978,12 +1184,15 @@
             var fks = [];
             plan.cols.forEach(function (c) { if (c.fk && c.name !== removeFK) fks.push(c); });
             (extraFKs || []).forEach(function (f) { fks = fks.filter(function (x) { return x.name !== f.name; }); fks.push(f); });
+            var pkCols = plan.cols.filter(function (c) { return c.pk; });
             var defs = plan.cols.map(function (c) {
                 var d = c.name + " " + c.type;
-                if (c.pk) d += " PRIMARY KEY";
+                if (c.pk && pkCols.length === 1) d += " PRIMARY KEY";
                 if (c.required && !c.pk) d += " NOT NULL";
+                if (c.unique && !c.pk) d += " UNIQUE";
                 return d;
             });
+            if (pkCols.length > 1) defs.push("PRIMARY KEY (" + pkCols.map(function (c) { return c.name; }).join(", ") + ")");   // a key made of two or more columns
             fks.forEach(function (f) { defs.push("FOREIGN KEY (" + f.name + ") REFERENCES " + f.fk.table + " (" + f.fk.column + ")"); });
             var tmp = t + "_new";
             var stmts = [
@@ -1009,15 +1218,37 @@
             return stmts;
         }
 
-        function tryLink(fromT, fromC, toT, toC) {
-            // returns {ok, message, lines}
+        // a few different values from a column, for showing students what's in it
+        function sampleVals(t, c, n) {
+            var rows = q("SELECT DISTINCT " + c + " AS v FROM " + t + " WHERE " + c + " IS NOT NULL LIMIT " + ((n || 5) + 1));
+            var vals = rows.slice(0, n || 5).map(function (r) { return String(r.v); });
+            return vals.length ? vals.join(", ") + (rows.length > (n || 5) ? ", and so on" : "") : "(nothing yet)";
+        }
+        // a non-key column in toT that holds every value of fromT.fromC, so toT is where those values were moved
+        function copyOf(fromT, fromC, toT) {
+            var hit = null;
+            columnsOf(toT).forEach(function (c) {
+                if (hit || c.name === pkOf(toT)) return;
+                try { if (q("SELECT COUNT(*) AS n FROM (SELECT DISTINCT " + fromC + " AS v FROM " + fromT + " WHERE " + fromC + " IS NOT NULL) WHERE v NOT IN (SELECT " + c.name + " FROM " + toT + " WHERE " + c.name + " IS NOT NULL)")[0].n === 0) hit = c.name; } catch (e) { }
+            });
+            return hit;
+        }
+        // side by side values, plus a hint when the main table needs a new column of keys
+        function clashLines(fromT, fromC, toT, toC) {
+            var lines = [fromT + "." + fromC + " holds: " + sampleVals(fromT, fromC), toT + "." + toC + " holds: " + sampleVals(toT, toC)];
+            var copy = copyOf(fromT, fromC, toT);
+            if (copy) lines.push("These are different values, so they can't match up, even if the types were the same. " + toT + " already has the " + fromC + " values, in its " + copy + " column. Hint: " + fromT + " needs a new column that holds the " + toC + " numbers instead. The Add a new column option in step 3, on the Normalize tab, can add that column and fill it in for you.");
+            return lines;
+        }
+        function checkLink(fromT, fromC, toT, toC) {
+            // returns {ok, message, lines}. Only checks; doesn't change anything.
             if (fromT === toT) return { ok: false, message: "A foreign key links two different tables.", lines: ["Choose a column in one table, and the primary key of another table."] };
             var from = columnsOf(fromT).filter(function (c) { return c.name === fromC; })[0];
             var to = columnsOf(toT).filter(function (c) { return c.name === toC; })[0];
             if (!to.pk || pkOf(toT) !== toC) return { ok: false, message: toT + "." + toC + " isn't a primary key.", lines: ["A foreign key has to point to the primary key of the other table, because the primary key is what makes each record unique."] };
-            if (from.pk) return { ok: false, message: fromT + "." + fromC + " is this table's primary key.", lines: ["Choose a different column to be the foreign key. The foreign key is the column that points to the other table."] };
+            if (from.pk && pkOf(fromT) === fromC) return { ok: false, message: fromT + "." + fromC + " is this table's primary key.", lines: ["Choose a different column to be the foreign key. The foreign key is the column that points to the other table."] };
             if (from.fk) return { ok: false, message: fromT + "." + fromC + " is already a foreign key to " + from.fk.table + ".", lines: ["Remove that link first if you want to change it."] };
-            if (from.type !== to.type) return { ok: false, message: "The types don't match.", lines: [fromT + "." + fromC + " is " + TYPE_WORD[from.type] + ", but " + toT + "." + toC + " is " + TYPE_WORD[to.type] + ". A foreign key needs the same type as the primary key it points to."] };
+            if (from.type !== to.type) return { ok: false, message: "The types don't match.", lines: [fromT + "." + fromC + " is " + TYPE_WORD[from.type] + ", but " + toT + "." + toC + " is " + TYPE_WORD[to.type] + ". A foreign key needs the same type as the primary key it points to."].concat(clashLines(fromT, fromC, toT, toC)) };
             var missing = q("SELECT DISTINCT " + fromC + " AS v FROM " + fromT + " WHERE " + fromC + " IS NOT NULL AND " + fromC + " NOT IN (SELECT " + toC + " FROM " + toT + ") LIMIT 10");
             if (missing.length) {
                 var n = q("SELECT COUNT(DISTINCT " + fromC + ") AS n FROM " + fromT + " WHERE " + fromC + " IS NOT NULL AND " + fromC + " NOT IN (SELECT " + toC + " FROM " + toT + ")")[0].n;
@@ -1025,6 +1256,13 @@
                     lines: ["For example: " + missing.map(function (m) { return String(m.v); }).join(", ") + (n > 10 ? ", and more." : "."),
                         "Every foreign key value must point to a record that exists. Add records with these values to " + toT + " first, or change the values in " + fromT + "."] };
             }
+            return { ok: true };
+        }
+        var linkTries = 0;
+        function tryLink(fromT, fromC, toT, toC) {
+            linkTries++;
+            var check = checkLink(fromT, fromC, toT, toC);
+            if (!check.ok) return check;
             try {
                 var stmts = rebuildTable(fromT, null, [{ name: fromC, fk: { table: toT, column: toC } }]);
                 logSQL("Link " + fromT + "." + fromC + " to " + toT + "." + toC + ". SQLite rebuilds the table to add a foreign key", stmts);
@@ -1036,15 +1274,18 @@
         }
 
         // ---------- relationships tab ----------
-        function renderRelationships() {
-            fillLinkForm(); fillSplit(); renderNewTableCols(); drawDiagram();
-            $("rel-heading").focus();
+        function renderRelationships(keepFocus) {
+            fillLinkForm(); renderNewTableCols(); drawDiagram();
+            if (editing && tableNames().indexOf(editing) < 0) editing = null;
+            if (editing) renderEdit(); else $("edit-panel").hidden = true;
+            if (!keepFocus) $("rel-heading").focus();
         }
         function fillLinkForm() {
             var from = $("fk-from"), to = $("fk-to"); clear(from); clear(to);
             tableNames().forEach(function (t) {
                 columnsOf(t).forEach(function (c) {
-                    if (!c.pk && !c.fk) from.appendChild(el("option", { value: t + "." + c.name }, t + "." + c.name + " (" + TYPE_WORD[c.type] + ")"));
+                    // a column that is part of a two-column key (like book_settings.book_id) can still be a foreign key
+                    if (!(c.pk && pkOf(t) === c.name) && !c.fk) from.appendChild(el("option", { value: t + "." + c.name }, t + "." + c.name + " (" + TYPE_WORD[c.type] + ")"));
                     if (c.pk && pkOf(t) === c.name) to.appendChild(el("option", { value: t + "." + c.name }, t + "." + c.name + " (" + TYPE_WORD[c.type] + ")"));
                 });
             });
@@ -1077,41 +1318,67 @@
         });
 
         // ---------- diagram ----------
-        var BOX_W = 230, ROW_H = 22, HEAD_H = 28;
+        var BOX_W = 230, ROW_H = 22, HEAD_H = 28, GAP_X = 110;
+        var widths = {};             // table -> box width, so long column names fit
+        function rowLabel(c) { return (c.pk ? "PK " : "") + (c.fk ? "FK " : "") + c.name + " : " + (TYPE_WORD[c.type] || c.type); }
+        function measure(svg, strings, bold) {
+            // width of the longest string, measured in the real font. Falls back to an estimate if the diagram is hidden.
+            var t = svgEl("text", { x: -9999, y: -9999, "font-size": "14px" });
+            if (bold) t.setAttribute("font-weight", "bold");
+            svg.appendChild(t);
+            var w = 0;
+            strings.forEach(function (str) { t.textContent = str; w = Math.max(w, t.getComputedTextLength() || str.length * 8.5); });
+            svg.removeChild(t);
+            return w;
+        }
+        function goodTarget(t, c) {
+            // green only when the link would really work
+            return pick && pick.table !== t && c.pk && pkOf(t) === c.name && checkLink(pick.table, pick.column, t, c.name).ok;
+        }
         function drawDiagram() {
             var svg = $("diagram"); clear(svg);
             var names = tableNames();
+            widths = {};
+            names.forEach(function (t) {
+                var cols = columnsOf(t);
+                widths[t] = Math.max(BOX_W, Math.ceil(Math.max(measure(svg, cols.map(rowLabel), true), measure(svg, [t], true))) + 26);
+            });
+            var colW = Math.max.apply(null, [BOX_W].concat(names.map(function (t) { return widths[t]; }))) + GAP_X;
+            // place new tables in 3 columns, each one under the shortest column, so tall tables don't cover others
+            var NCOL = 3, bottoms = [20, 20, 20], heightOf = function (t) { return HEAD_H + columnsOf(t).length * ROW_H + 8; };
+            names.forEach(function (t) {
+                if (!positions[t]) return;
+                var k = Math.min(NCOL - 1, Math.max(0, Math.round((positions[t].x - 20) / colW)));
+                bottoms[k] = Math.max(bottoms[k], positions[t].y + heightOf(t) + 30);
+            });
             names.forEach(function (t) {
                 if (positions[t]) return;
-                // put a new table in the first empty spot on a 3 column grid
-                for (var k = 0; k < 60; k++) {
-                    var x = 20 + (k % 3) * (BOX_W + 110), y = 20 + Math.floor(k / 3) * 280;
-                    var taken = Object.keys(positions).some(function (o) {
-                        return names.indexOf(o) >= 0 && Math.abs(positions[o].x - x) < BOX_W && Math.abs(positions[o].y - y) < 200;
-                    });
-                    if (!taken) { positions[t] = { x: x, y: y }; break; }
-                }
+                var k = bottoms.indexOf(Math.min.apply(null, bottoms));
+                positions[t] = { x: 20 + k * colW, y: bottoms[k] };
+                bottoms[k] += heightOf(t) + 30;
             });
             var rowY = {};
             var linkLayer = svgEl("g"); svg.appendChild(linkLayer);
-            var maxH = 0;
+            var maxH = 0, maxW = 0;
             names.forEach(function (t) {
-                var cols = columnsOf(t), p = positions[t];
+                var cols = columnsOf(t), p = positions[t], W = widths[t];
                 var h = HEAD_H + cols.length * ROW_H + 8;
-                maxH = Math.max(maxH, p.y + h + 20);
-                var g = svgEl("g", { "class": "box", transform: "translate(" + p.x + "," + p.y + ")", tabindex: "0", role: "group", "aria-label": "Table " + t + ". Use the arrow keys to move it." });
-                g.appendChild(svgEl("rect", { "class": "body", width: BOX_W, height: h, rx: 6 }));
-                g.appendChild(svgEl("rect", { "class": "head", width: BOX_W, height: HEAD_H, rx: 6 }));
-                var title = svgEl("text", { "class": "title", x: 10, y: 19 }); title.textContent = t; g.appendChild(title);
+                maxH = Math.max(maxH, p.y + h + 20); maxW = Math.max(maxW, p.x + W + 20);
+                var g = svgEl("g", { "class": "box", transform: "translate(" + p.x + "," + p.y + ")", tabindex: "0", role: "group", "aria-label": "Table " + t + ". Press Enter to edit it, or use the arrow keys to move it." });
+                g.appendChild(svgEl("rect", { "class": "body", width: W, height: h, rx: 6 }));
+                var head = svgEl("g", { "class": "headarea" });
+                head.appendChild(svgEl("rect", { "class": "head", width: W, height: HEAD_H, rx: 6 }));
+                var title = svgEl("text", { "class": "title", x: 10, y: 19 }); title.textContent = t; head.appendChild(title);
+                var tip = svgEl("title"); tip.textContent = "Select to edit " + t; head.appendChild(tip);
+                g.appendChild(head);
                 cols.forEach(function (c, i) {
                     var y = HEAD_H + 4 + i * ROW_H;
                     rowY[t + "." + c.name] = { x: p.x, y: p.y + y + ROW_H / 2 };
                     var rg = svgEl("g", { "class": "colrow", "data-table": t, "data-col": c.name });
                     if (pick && pick.table === t && pick.column === c.name) rg.setAttribute("class", "colrow picked");
-                    else if (pick && pick.table !== t && c.pk && pkOf(t) === c.name) rg.setAttribute("class", "colrow target");
-                    rg.appendChild(svgEl("rect", { x: 2, y: y, width: BOX_W - 4, height: ROW_H }));
+                    rg.appendChild(svgEl("rect", { x: 2, y: y, width: W - 4, height: ROW_H }));
                     var tx = svgEl("text", { x: 10, y: y + 16 });
-                    tx.textContent = (c.pk ? "PK " : c.fk ? "FK " : "") + c.name + " : " + (TYPE_WORD[c.type] || c.type);
+                    tx.textContent = rowLabel(c);
                     if (c.pk || c.fk) tx.setAttribute("font-weight", "bold");
                     rg.appendChild(tx);
                     rg.addEventListener("click", function (ev) { ev.stopPropagation(); columnClicked(t, c.name); });
@@ -1126,8 +1393,8 @@
                     if (!c.fk) return;
                     var a = rowY[t + "." + c.name], b = rowY[c.fk.table + "." + c.fk.column];
                     if (!a || !b) return;
-                    var ax = a.x + BOX_W, bx = b.x;
-                    if (a.x > b.x) { ax = a.x; bx = b.x + BOX_W; }
+                    var ax = a.x + widths[t], bx = b.x;
+                    if (a.x > b.x) { ax = a.x; bx = b.x + widths[c.fk.table]; }
                     var mid = (ax + bx) / 2;
                     var path = svgEl("path", { "class": "link", d: "M" + ax + "," + a.y + " C" + mid + "," + a.y + " " + mid + "," + b.y + " " + bx + "," + b.y });
                     var titleEl = svgEl("title"); titleEl.textContent = t + "." + c.name + " points to " + c.fk.table + "." + c.fk.column;
@@ -1137,12 +1404,13 @@
                 });
             });
             svg.setAttribute("height", Math.max(520, maxH));
+            svg.setAttribute("width", Math.max(1050, maxW));
         }
         function makeDraggable(g, t) {
             var start = null;
             g.addEventListener("pointerdown", function (ev) {
                 if (ev.target.closest && ev.target.closest(".colrow")) return;
-                start = { x: ev.clientX, y: ev.clientY, px: positions[t].x, py: positions[t].y };
+                start = { x: ev.clientX, y: ev.clientY, px: positions[t].x, py: positions[t].y, onHead: !!(ev.target.closest && ev.target.closest(".headarea")) };
                 g.setPointerCapture(ev.pointerId);
             });
             g.addEventListener("pointermove", function (ev) {
@@ -1150,8 +1418,15 @@
                 positions[t] = { x: Math.max(0, start.px + ev.clientX - start.x), y: Math.max(0, start.py + ev.clientY - start.y) };
                 g.setAttribute("transform", "translate(" + positions[t].x + "," + positions[t].y + ")");
             });
-            g.addEventListener("pointerup", function () { if (start) { start = null; drawDiagram(); refocus(t); } });
+            g.addEventListener("pointerup", function (ev) {
+                if (!start) return;
+                var moved = Math.abs(ev.clientX - start.x) + Math.abs(ev.clientY - start.y) > 4, onHead = start.onHead;
+                start = null;
+                if (!moved && onHead) { openEdit(t); return; }   // a click on the name bar opens the Edit table panel
+                drawDiagram(); refocus(t);
+            });
             g.addEventListener("keydown", function (ev) {
+                if (ev.key === "Enter") { ev.preventDefault(); openEdit(t); return; }
                 var d = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, -15], ArrowDown: [0, 15] }[ev.key];
                 if (!d) return;
                 ev.preventDefault();
@@ -1166,13 +1441,32 @@
         function columnClicked(t, c) {
             var col = columnsOf(t).filter(function (x) { return x.name === c; })[0];
             if (!pick) {
-                if (col.pk) { showStatus("diagram-status", "error", c + " is the primary key of " + t + ".", ["Start with the column that should point to another table, the foreign key. Then select the primary key it points to."]); return; }
-                if (col.fk) { showStatus("diagram-status", "error", c + " is already a foreign key.", ["Remove that link with the form below the diagram if you want to change it."]); return; }
-                pick = { table: t, column: c };
-                drawDiagram();
-                var targets = tableNames().filter(function (x) { return x !== t && pkOf(x); }).map(function (x) { return x + "." + pkOf(x); });
-                showStatus("diagram-status", "ok", "You picked " + t + "." + c + ". Now select the primary key it should point to.",
-                    [targets.length ? "Possible primary keys are green: " + targets.join(", ") + ". Look for one with the same type and the same kind of values." : "There's no other table with a primary key yet. Make a new table first, below the diagram."]);
+                if (col.pk && pkOf(t) === c) { showStatus("diagram-status", "ok", c + " is the primary key of " + t + ".", ["Other tables can point to it, but it can't point somewhere else. To link two tables, start with the column in the other table that should point here."]); return; }
+                if (col.fk) { showStatus("diagram-status", "ok", c + " already points to " + col.fk.table + "." + col.fk.column + ".", ["To change that, remove the link with the form below the diagram first."]); return; }
+                // ask what the student wants to do, instead of assuming
+                var choices = el("div", { "class": "button-row" });
+                var linkB = el("button", { type: "button" }, "Link it to another table");
+                var makeB = el("button", { type: "button" }, "Make a new table from it");
+                choices.appendChild(linkB); choices.appendChild(makeB);
+                makeB.addEventListener("click", function () { pick = null; openNormalize(t, c); });
+                linkB.addEventListener("click", function () {
+                    pick = { table: t, column: c };
+                    drawDiagram();
+                    // a heads-up, not an answer: is there any primary key at all with the same type?
+                    var sameType = tableNames().filter(function (x) {
+                        var k = pkOf(x); if (x === t || !k) return false;
+                        return columnsOf(x).filter(function (y) { return y.name === k; })[0].type === col.type;
+                    });
+                    if (!sameType.length) {
+                        var mk2 = el("button", { type: "button" }, "Make a new table from " + c + " instead");
+                        mk2.addEventListener("click", function () { pick = null; openNormalize(t, c); });
+                        showStatus("diagram-status", "ok", "Heads up: none of the other tables has a primary key that " + t + "." + c + " could point to yet.", ["A foreign key needs a primary key of the same type to point to, and none of them are " + TYPE_WORD[col.type] + ". You can still try, or make a new table from it first. Press Escape to cancel."], mk2);
+                    } else {
+                        showStatus("diagram-status", "ok", t + "." + c + " is yellow. Now select the primary key it should point to.", ["Press Escape to cancel."]);
+                    }
+                });
+                showStatus("diagram-status", "ok", "You picked " + t + "." + c + ". What would you like to do?", ["Link it: " + c + " becomes a foreign key that points to the primary key of another table.", "Make a new table: if the same values repeat in " + c + ", they can go in their own table."], choices);
+                linkB.focus();
                 return;
             }
             var from = pick; pick = null;
@@ -1185,74 +1479,662 @@
             if (ev.key === "Escape" && pick) { pick = null; drawDiagram(); showStatus("diagram-status", "ok", "Link cancelled.", []); }
         });
 
-        // ---------- split a repeating column into its own table ----------
-        function fillSplit() {
-            var s = $("split-col"); clear(s);
-            tableNames().forEach(function (t) {
-                columnsOf(t).forEach(function (c) { if (!c.pk && !c.fk) s.appendChild(el("option", { value: t + "." + c.name }, t + "." + c.name)); });
-            });
-            $("split-go").hidden = true; splitPlan = null; clearStatus("split-status");
+        // ---------- edit a table from the diagram ----------
+        function openEdit(t, splitCol) {
+            pick = null;
+            editing = t;
+            var onStructure = !$("panel-structure").hidden;
+            $(onStructure ? "structure-edit-anchor" : "rel-edit-anchor").after($("edit-panel"));
+            clearStatus("edit-status");
+            renderEdit();
+            drawDiagram();
+            $("edit-heading").focus();
+            $("edit-panel").scrollIntoView({ block: "nearest" });
+            if (splitCol) {   // came from "Make a new table from this column" in the diagram: open that column's name box
+                var mb = document.querySelector('#edit-body button[aria-label="Make a new table from ' + splitCol + '"]');
+                if (mb) { mb.click(); mb.scrollIntoView({ block: "center" }); }
+            }
         }
-        $("split-col").addEventListener("change", function () { $("split-go").hidden = true; splitPlan = null; clearStatus("split-status"); });
-        $("split-check").addEventListener("click", function () {
-            $("split-go").hidden = true; splitPlan = null;
-            var v = $("split-col").value; if (!v) return;
-            var p = v.split("."), t = p[0], c = p[1], nt = $("split-name").value.trim();
-            var err = validName(nt, "The new table name");
-            if (!err && tableNames().map(function (x) { return x.toLowerCase(); }).indexOf(nt.toLowerCase()) >= 0) err = "There's already a table called " + nt + ".";
-            if (err) { showStatus("split-status", "error", err, []); return; }
+        $("link-hint").addEventListener("click", function () {
+            if (!linkTries) { showStatus("diagram-status", "ok", "Try it first.", ["Pick a column, then the primary key you think it should point to. If it doesn't work, the message explains why. Come back for a hint after you've tried."]); return; }
+            showStatus("diagram-status", "ok", "Hint", ["A foreign key points to the primary key of a different table. The two columns need the same type, and every value in your column has to already exist in that primary key.", "Look at the values in both columns on the Records tab. Do they hold the same kind of thing, like the same IDs?"]);
+        });
+        $("diagram-tidy").addEventListener("click", function () {
+            positions = {}; pick = null; drawDiagram();
+            showStatus("diagram-status", "ok", "Tidied up. None of the tables overlap now.", ["You can still drag them anywhere you like."]);
+        });
+        $("edit-close").addEventListener("click", function () { var t = editing; editing = null; $("edit-panel").hidden = true; if (t) refocus(t); });
+        function editDone(newName, title, lines) {
+            // after a change: redraw everything, keep the panel open on the (maybe renamed) table, and say what happened
+            markDirty();
+            editing = newName;
+            if (!$("panel-structure").hidden) { renderStructure(true); if (editing) renderEdit(); else $("edit-panel").hidden = true; }
+            else renderRelationships(true);
+            if (editing) showStatus("edit-status", "ok", title, lines || []);
+            else showStatus(!$("panel-structure").hidden ? "structure-status" : "diagram-status", "ok", title, lines || []);
+            if (editing) $("edit-heading").focus();
+        }
+        function editFail(title, lines) { showStatus("edit-status", "error", title, lines || []); $("edit-status").scrollIntoView({ block: "nearest" }); }
+        function existsIn(list, name) { return list.map(function (x) { return x.toLowerCase(); }).indexOf(name.toLowerCase()) >= 0; }
+        // a table made with "Make a new table from a column that repeats": an ID plus one column, and one link pointing to it
+        function splitShape(t) {
+            // an ID plus one or more columns, with exactly one other table pointing to it
+            var cols = columnsOf(t), into = linksTo(t);
+            if (cols.length < 2 || into.length !== 1 || linksFrom(t).length) return null;
+            var ids = cols.filter(function (c) { return c.pk; }), vals = cols.filter(function (c) { return !c.pk; });
+            if (ids.length !== 1 || !vals.length) return null;
+            return { id: ids[0], val: vals[0], vals: vals, main: into[0].table, fkCol: into[0].column };
+        }
+
+        function renderEdit() {
+            var t = editing, body = $("edit-body"); clear(body);
+            $("edit-panel").hidden = false;
+            $("edit-heading").textContent = "Edit table: " + t;
+            var cols = columnsOf(t), rows = q("SELECT COUNT(*) AS n FROM " + t)[0].n;
+            body.appendChild(el("p", { "class": "hint" }, t + " has " + cols.length + " column" + (cols.length === 1 ? "" : "s") + " and " + rows + " record" + (rows === 1 ? "" : "s") + ". Every change shows up in The SQL behind it, at the bottom of the page."));
+
+            // rename the table
+            body.appendChild(el("h4", null, "Table name"));
+            var rn = el("div", { "class": "new-cols-row" });
+            var f = el("div", { "class": "field" }); f.appendChild(el("label", { "for": "ed-tname" }, "New name for " + t));
+            var tin = el("input", { type: "text", id: "ed-tname" }); tin.value = t; f.appendChild(tin); rn.appendChild(f);
+            var rb = el("button", { type: "button" }, "Rename table"); rn.appendChild(rb); body.appendChild(rn);
+            rb.addEventListener("click", function () {
+                var n = tin.value.trim();
+                if (n === t) return editFail("That's already the name.", []);
+                var err = validName(n, "The table name");
+                if (!err && existsIn(tableNames(), n)) err = "There's already a table called " + n + ".";
+                if (err) return editFail(err, []);
+                var stmt = "ALTER TABLE " + t + " RENAME TO " + n + ";";
+                try { db.run(stmt); } catch (e) { return editFail("The table wasn't renamed.", [friendlyError(e)]); }
+                logSQL("Rename the " + t + " table to " + n + ". Links from other tables follow the new name", [stmt]);
+                positions[n] = positions[t]; delete positions[t];
+                if (recState.table === t) recState.table = n;
+                editDone(n, "Renamed " + t + " to " + n + ".");
+            });
+
+            // the columns
+            body.appendChild(el("h4", null, "Columns"));
+            body.appendChild(el("p", { "class": "hint" }, "Change a column's name, type, or whether it's required, then select Save. The primary key and foreign keys can be renamed, but not changed or deleted here."));
+            cols.forEach(function (c, i) {
+                var card = el("div", { "class": "colcard" });
+                var line = el("p", { style: "margin:0 0 0.3rem;" }); line.appendChild(el("strong", null, c.name + " "));
+                line.appendChild(typeBadge(c.type)); if (c.pk) line.appendChild(keyBadge()); if (c.fk) line.appendChild(fkBadge(c.fk));
+                card.appendChild(line);
+                var row = el("div", { "class": "new-cols-row" });
+                var f1 = el("div", { "class": "field" }); f1.appendChild(el("label", { "for": "ed-cn-" + i }, "Name"));
+                var nin = el("input", { type: "text", id: "ed-cn-" + i }); nin.value = c.name; f1.appendChild(nin); row.appendChild(f1);
+                var locked = c.pk || !!c.fk;
+                var f2 = el("div", { "class": "field" }); f2.appendChild(el("label", { "for": "ed-ct-" + i }, "Type"));
+                var sel = el("select", { id: "ed-ct-" + i });
+                ["TEXT", "INTEGER", "REAL"].forEach(function (ty) { var o = el("option", { value: ty }, TYPE_WORD[ty]); if (ty === c.type) o.selected = true; sel.appendChild(o); });
+                if (locked) sel.disabled = true;
+                f2.appendChild(sel); row.appendChild(f2);
+                var f3 = el("div", { "class": "field" });
+                var cb = el("input", { type: "checkbox", id: "ed-cr-" + i }); cb.checked = c.required || c.pk; if (locked) cb.disabled = true;
+                f3.appendChild(cb); f3.appendChild(el("label", { "for": "ed-cr-" + i, style: "display:inline; margin-left:0.3rem;" }, "Required"));
+                row.appendChild(f3);
+                var save = el("button", { type: "button" }, "Save " + c.name); row.appendChild(save);
+                if (!c.pk) { var del = el("button", { type: "button" }, "Delete " + c.name); row.appendChild(del); }
+                card.appendChild(row);
+                // moving a column into its own table lives on the Normalize tab
+                if (!locked) {
+                    var mv = el("button", { type: "button" }, "Make a new table from this column");
+                    mv.setAttribute("aria-label", "Make a new table from " + c.name + ", on the Normalize tab");
+                    mv.addEventListener("click", function () { openNormalize(t, c.name); });
+                    card.appendChild(mv);
+                }
+                body.appendChild(card);
+
+                save.addEventListener("click", function () {
+                    var newName = nin.value.trim(), newType = sel.value, newReq = cb.checked, done = [];
+                    var renaming = newName !== c.name, retype = !locked && newType !== c.type, rereq = !locked && newReq !== c.required;
+                    if (!renaming && !retype && !rereq) return editFail("Nothing changed for " + c.name + ".", ["Change the name, type, or Required, then select Save."]);
+                    if (renaming) {
+                        var err = validName(newName, "The column name");
+                        if (!err && existsIn(columnsOf(t).map(function (x) { return x.name; }), newName)) err = t + " already has a column called " + newName + ".";
+                        if (err) return editFail(err, []);
+                    }
+                    if (rereq && newReq) {
+                        var empty = q("SELECT COUNT(*) AS n FROM " + t + " WHERE " + c.name + " IS NULL")[0].n;
+                        if (empty) return editFail(empty + " record" + (empty === 1 ? " has" : "s have") + " no value in " + c.name + ", so it can't be required yet.", ["Fill " + (empty === 1 ? "it" : "them") + " in on the Records tab first. A required column can't have any empty values."]);
+                    }
+                    if (renaming) {
+                        var stmt = "ALTER TABLE " + t + " RENAME COLUMN " + c.name + " TO " + newName + ";";
+                        try { db.run(stmt); } catch (e) { return editFail(c.name + " wasn't renamed.", [friendlyError(e)]); }
+                        logSQL("Rename " + t + "." + c.name + " to " + newName, [stmt]);
+                        done.push("Renamed " + c.name + " to " + newName + ".");
+                    }
+                    if (retype || rereq) {
+                        var target = renaming ? newName : c.name;
+                        try {
+                            var stmts = rebuildTable(t, function (cs) {
+                                var nc = cs.map(function (x) { return x.name === target ? { name: x.name, type: newType, required: newReq, pk: x.pk, unique: x.unique, fk: x.fk } : x; });
+                                return { cols: nc, select: nc.map(function (x) { return x.name; }) };
+                            });
+                            logSQL("Change " + t + "." + target + (retype ? " to " + TYPE_WORD[newType] : "") + (rereq ? (newReq ? ", required" : ", not required") : "") + ". SQLite rebuilds the table to do this", stmts);
+                            if (retype) done.push(target + " is now " + TYPE_WORD[newType] + ".");
+                            if (rereq) done.push(target + " is now " + (newReq ? "required." : "not required."));
+                        } catch (e) {
+                            var m = String(e && e.message || e);
+                            var lines = /cannot store/.test(m) ? ["Some values in " + target + " can't be stored as " + TYPE_WORD[newType].toLowerCase() + ". Fix those records on the Records tab first, or pick a different type. A database won't let a column hold the wrong type.", target + " holds: " + sampleVals(t, target)] : [friendlyError(e)];
+                            if (/cannot store/.test(m)) tableNames().forEach(function (o) {
+                                if (o === t || lines.length > 2 || newType === "TEXT") return;
+                                var copy = copyOf(t, target, o), pk = pkOf(o);
+                                if (copy && pk && pk !== copy) lines = [target + " holds words, and a whole number column can only hold numbers.", lines[1], o + "." + pk + " holds: " + sampleVals(o, pk), "Changing the type can't turn a word like " + q("SELECT " + target + " AS v FROM " + t + " WHERE " + target + " IS NOT NULL LIMIT 1")[0].v + " into the right " + pk + ". Hint: to point to " + o + ", " + t + " needs a new column that holds the " + pk + " numbers. The Add a new column option in step 3, on the Normalize tab, can add that column and fill it in for you."];
+                            });
+                            if (done.length) { editDone(t, done.join(" "), []); return editFail("The type or Required change wasn't made.", lines); }
+                            return editFail("The change wasn't made.", lines);
+                        }
+                    }
+                    editDone(t, "Saved " + (renaming ? newName : c.name) + ".", done);
+                });
+                if (del) del.addEventListener("click", function () {
+                    if (c.fk) return editFail(c.name + " is a foreign key, so it can't be deleted while it's linked.", ["Remove the link first with Link two tables, below the diagram. Then you can delete the column."]);
+                    if (!window.confirm("Delete the " + c.name + " column from " + t + "? Every value in it will be gone. You can't undo this, unless you open a saved copy of your database.")) return;
+                    try {
+                        var stmts = rebuildTable(t, function (cs) {
+                            var nc = cs.filter(function (x) { return x.name !== c.name; });
+                            return { cols: nc, select: nc.map(function (x) { return x.name; }) };
+                        });
+                        logSQL("Delete the " + c.name + " column from " + t + ". SQLite rebuilds the table to do this", stmts);
+                    } catch (e) { return editFail(c.name + " wasn't deleted.", [friendlyError(e)]); }
+                    editDone(t, "Deleted the " + c.name + " column.");
+                });
+            });
+
+            // add a column
+            body.appendChild(el("h4", null, "Add a column"));
+            body.appendChild(el("p", { "class": "hint" }, "A new column starts empty in every record, so it can't be required yet. Fill it in on the Records tab, then come back and make it required."));
+            var ar = el("div", { "class": "new-cols-row" });
+            var fa = el("div", { "class": "field" }); fa.appendChild(el("label", { "for": "ed-newcol" }, "New column name"));
+            var ain = el("input", { type: "text", id: "ed-newcol" }); fa.appendChild(ain); ar.appendChild(fa);
+            var fb = el("div", { "class": "field" }); fb.appendChild(el("label", { "for": "ed-newtype" }, "Type"));
+            var asel = el("select", { id: "ed-newtype" });
+            ["TEXT", "INTEGER", "REAL"].forEach(function (ty) { asel.appendChild(el("option", { value: ty }, TYPE_WORD[ty])); });
+            fb.appendChild(asel); ar.appendChild(fb);
+            var ab = el("button", { type: "button" }, "Add column"); ar.appendChild(ab); body.appendChild(ar);
+            ab.addEventListener("click", function () {
+                var n = ain.value.trim();
+                var err = validName(n, "The column name");
+                if (!err && existsIn(columnsOf(t).map(function (x) { return x.name; }), n)) err = t + " already has a column called " + n + ".";
+                if (err) return editFail(err, []);
+                var stmt = "ALTER TABLE " + t + " ADD COLUMN " + n + " " + asel.value + ";";
+                try { db.run(stmt); } catch (e) { return editFail("The column wasn't added.", [friendlyError(e)]); }
+                logSQL("Add a " + n + " column to " + t, [stmt]);
+                editDone(t, "Added the " + n + " column.", ["It's empty in every record for now. Fill it in on the Records tab."]);
+            });
+
+            // undo a move: put the values back into the main table
+            var sp = splitShape(t);
+            if (sp) {
+                var vnames = sp.vals.map(function (v) { return v.name; }).join(", ");
+                body.appendChild(el("h4", null, "Put the values back into " + sp.main));
+                body.appendChild(el("p", { "class": "hint" }, "This undoes a move from the Normalize tab. In " + sp.main + ", the " + sp.fkCol + " ID numbers turn back into the " + vnames + " values, and the " + t + " table is deleted."));
+                var ub = el("button", { type: "button" }, "Put the values back into " + sp.main);
+                body.appendChild(ub);
+                ub.addEventListener("click", function () {
+                    if (!window.confirm("Put the " + vnames + " values back into " + sp.main + " and delete the " + t + " table?")) return;
+                    var r = undoSplit(t);
+                    if (!r.ok) return editFail(r.title, r.lines);
+                    editDone(null, r.title, r.lines);
+                });
+            }
+
+            // delete the table
+            var danger = el("div", { "class": "danger" });
+            danger.appendChild(el("h4", { style: "margin-top:0;" }, "Delete this table"));
+            // other tables pointing here would be left pointing at nothing, so that blocks the delete.
+            // Links going out from this table go away with it, which doesn't break anything else.
+            var linkedIn = linksTo(t), linkedOut = linksFrom(t).filter(function (c) { return c.fk.table !== t; });
+            if (linkedIn.length) {
+                var lines = linkedIn.map(function (l) { return l.table + "." + l.column + " points to " + t + "."; });
+                danger.appendChild(el("p", null, "Other tables point to " + t + ", so it can't be deleted yet: " + lines.join(" ") + " Deleting it would leave them pointing to nothing. Remove those links first with Link two tables, below the diagram, or delete those tables first." + (sp ? " Or use Put the values back, above." : "")));
+            } else {
+                var outNote = linkedOut.length ? " Its links to " + linkedOut.map(function (c) { return c.fk.table; }).filter(function (v, k, a) { return a.indexOf(v) === k; }).join(" and ") + " go away with it. Nothing else points to " + t + ", so no other table breaks." : "";
+                danger.appendChild(el("p", null, "Warning: this deletes " + t + " and all " + rows + " record" + (rows === 1 ? "" : "s") + " in it." + outNote + " You can't undo this, unless you open a saved copy of your database."));
+                var fd = el("div", { "class": "field" }); fd.appendChild(el("label", { "for": "ed-confirm" }, "To delete it, type the table name: " + t));
+                var cin = el("input", { type: "text", id: "ed-confirm", autocomplete: "off" }); fd.appendChild(cin); danger.appendChild(fd);
+                var db2 = el("button", { type: "button" }, "Delete " + t); danger.appendChild(db2);
+                db2.addEventListener("click", function () {
+                    if (cin.value.trim() !== t) return editFail("The name doesn't match, so nothing was deleted.", ["Type " + t + " exactly to delete it."]);
+                    if (tableNames().length === 1) return editFail(t + " is your only table, so it can't be deleted.", ["Make another table first, or start over with a new CSV on the Start tab."]);
+                    var stmt = "DROP TABLE " + t + ";";
+                    try { db.run(stmt); } catch (e) { return editFail(t + " wasn't deleted.", [friendlyError(e)]); }
+                    logSQL("Delete the " + t + " table and everything in it", [stmt]);
+                    delete positions[t];
+                    if (recState.table === t) recState.table = null;
+                    editDone(null, "Deleted the " + t + " table.");
+                });
+            }
+            body.appendChild(danger);
+        }
+
+        // ---------- the Normalize tab: 5 steps the student does ----------
+        var norm = null;      // the move in progress: {source, cols, match, nt, pk, pkAuto, made, filled, fk, linked, removed}
+        var normTries = 0;    // tries on any step, so hints wait until the student has tried
+        function splitStats(t, c) {
             var total = q("SELECT COUNT(*) AS n FROM " + t)[0].n;
             var distinct = q("SELECT COUNT(DISTINCT " + c + ") AS n FROM " + t)[0].n;
             var empties = q("SELECT COUNT(*) AS n FROM " + t + " WHERE " + c + " IS NULL")[0].n;
             var top = q("SELECT " + c + " AS v, COUNT(*) AS n FROM " + t + " WHERE " + c + " IS NOT NULL GROUP BY " + c + " ORDER BY n DESC LIMIT 5");
             var lines = [c + " has " + distinct + " different value" + (distinct === 1 ? "" : "s") + " across " + total + " records."];
             if (top.length) lines.push("The most common: " + top.map(function (r) { return r.v + " (" + r.n + ")"; }).join(", ") + ".");
-            if (distinct === total - empties) {
-                showStatus("split-status", "error", "Every value in " + c + " is different, so it doesn't repeat.", lines.concat(["A column that's a good fit for its own table has values that show up many times. Try a different column."]));
-                return;
+            var noRepeats = distinct === total - empties;
+            if (!noRepeats) {
+                if (distinct > (total - empties) / 2) lines.push("More than half the values are different, so this may not save much. Columns where a few values repeat a lot are usually a better fit.");
+                else lines.push("This looks like a good fit: a few values that repeat a lot.");
+                if (empties) lines.push(empties + " record" + (empties === 1 ? " has" : "s have") + " no value in " + c + ". " + (empties === 1 ? "It" : "They") + " will stay empty.");
             }
-            if (distinct > (total - empties) / 2) lines.push("More than half the values are different, so this may not save much. Columns where a few values repeat a lot are usually a better fit.");
-            else lines.push("This looks like a good fit: a few values that repeat a lot.");
-            if (empties) lines.push(empties + " record" + (empties === 1 ? " has" : "s have") + " no value in " + c + ". " + (empties === 1 ? "It" : "They") + " will stay empty.");
-            lines.push("If you go ahead: a new " + nt + " table gets one record for each different value, with an automatic ID. In " + t + ", the " + c + " column is replaced by " + nt + "_id, a foreign key that points to the new table.");
-            splitPlan = { t: t, c: c, nt: nt };
-            showStatus("split-status", "ok", "Here's what this column looks like.", lines);
-            $("split-go").hidden = false;
-        });
-        $("split-go").addEventListener("click", function () {
-            if (!splitPlan) return;
-            var t = splitPlan.t, c = splitPlan.c, nt = splitPlan.nt, idName = nt + "_id";
-            var col = columnsOf(t).filter(function (x) { return x.name === c; })[0];
-            if (columnsOf(t).some(function (x) { return x.name.toLowerCase() === idName.toLowerCase(); })) { showStatus("split-status", "error", t + " already has a column called " + idName + ".", ["Choose a different new table name."]); return; }
-            var create = "CREATE TABLE " + nt + " (\n    " + idName + " INTEGER PRIMARY KEY,\n    " + c + " " + col.type + " NOT NULL UNIQUE\n) STRICT;";
-            var fill = "INSERT INTO " + nt + " (" + c + ")\nSELECT DISTINCT " + c + " FROM " + t + "\nWHERE " + c + " IS NOT NULL\nORDER BY " + c + ";";
-            try {
-                db.run("BEGIN"); db.run(create); db.run(fill); db.run("COMMIT");
-            } catch (err) { try { db.run("ROLLBACK"); } catch (e) { } showStatus("split-status", "error", "The new table wasn't made.", [friendlyError(err)]); return; }
+            return { noRepeats: noRepeats, lines: lines };
+        }
+        function undoSplit(t) {
+            var sp = splitShape(t);
+            if (!sp) return { ok: false, title: t + " can't be put back.", lines: [] };
+            var mainCols = columnsOf(sp.main).map(function (x) { return x.name.toLowerCase(); });
+            var clash = sp.vals.filter(function (v) { return mainCols.indexOf(v.name.toLowerCase()) >= 0; })[0];
+            if (clash) return { ok: false, title: sp.main + " already has a column called " + clash.name + ".", lines: ["Rename one of them first, then try again."] };
             var stmts;
             try {
-                stmts = rebuildTable(t, function (cols) {
-                    var newCols = [], select = [];
-                    cols.forEach(function (x) {
-                        if (x.name === c) {
-                            newCols.push({ name: idName, type: "INTEGER", required: x.required, pk: false, fk: { table: nt, column: idName } });
-                            select.push("(SELECT " + idName + " FROM " + nt + " WHERE " + nt + "." + c + " = " + t + "." + c + ")");
-                        } else { newCols.push(x); select.push(x.name); }
+                stmts = rebuildTable(sp.main, function (cs) {
+                    var nc = [], select = [];
+                    cs.forEach(function (x) {
+                        if (x.name === sp.fkCol) {
+                            sp.vals.forEach(function (v) {
+                                nc.push({ name: v.name, type: v.type, required: x.required && v.required, pk: false, unique: false, fk: null });
+                                select.push("(SELECT " + v.name + " FROM " + t + " WHERE " + t + "." + sp.id.name + " = " + sp.main + "." + sp.fkCol + ")");
+                            });
+                        } else { nc.push(x); select.push(x.name); }
                     });
-                    return { cols: newCols, select: select };
+                    return { cols: nc, select: select };
                 });
-            } catch (err) {
-                db.run("DROP TABLE " + nt);
-                showStatus("split-status", "error", "The tables weren't changed.", [friendlyError(err)]); return;
-            }
-            logSQL("Make a " + nt + " table from the values in " + t + "." + c, [create, fill]);
-            logSQL("Replace " + t + "." + c + " with " + idName + ", a foreign key to " + nt + ". SQLite rebuilds the table to do this", stmts);
+                db.run("DROP TABLE " + t + ";");
+            } catch (e) { return { ok: false, title: "The values weren't put back.", lines: [friendlyError(e)] }; }
+            var names = sp.vals.map(function (v) { return v.name; }).join(", ");
+            logSQL("Put the " + names + " values back into " + sp.main + ". SQLite rebuilds the table to do this", stmts);
+            logSQL("Delete the " + t + " table, now that " + sp.main + " has the values again", ["DROP TABLE " + t + ";"]);
+            delete positions[t];
+            if (recState.table === t) recState.table = sp.main;
             markDirty();
-            var n = q("SELECT COUNT(*) AS n FROM " + nt)[0].n;
-            renderRelationships();
-            showStatus("diagram-status", "ok", "Made the " + nt + " table with " + n + " records, and linked it to " + t + ".", ["Look at both tables on the Records tab. In " + t + ", the " + c + " values are now ID numbers that point to " + nt + "."]);
-            $("diagram-status").scrollIntoView({ block: "nearest" });
+            return { ok: true, title: "Put the " + names + " values back into " + sp.main + ", and deleted the " + t + " table.", lines: ["Look at " + sp.main + " on the Records tab. The values are back instead of ID numbers."] };
+        }
+        function seeDiagramButton() {
+            var b = el("button", { type: "button" }, "See it in the diagram (4. Relationships)");
+            b.addEventListener("click", function () { showTab("relationships"); $("diagram").scrollIntoView({ block: "start" }); });
+            return b;
+        }
+        function renderUndoList() {
+            var box = $("undo-list"); clear(box);
+            var made = tableNames().filter(function (t) { return splitShape(t); });
+            if (!made.length) { box.appendChild(el("p", null, "Nothing to put back yet.")); return; }
+            var ul = el("ul", { "class": "card-list" });
+            made.forEach(function (t) {
+                var sp = splitShape(t), vnames = sp.vals.map(function (v) { return v.name; }).join(", ");
+                var li = el("li"); li.appendChild(el("p", { style: "margin:0;" }, t + ": holds " + vnames + " for " + sp.main + " (" + sp.main + "." + sp.fkCol + " points to it)"));
+                var b = el("button", { type: "button" }, "Put " + vnames + " back into " + sp.main);
+                b.addEventListener("click", function () {
+                    if (!window.confirm("Put the " + vnames + " values back into " + sp.main + " and delete the " + t + " table?")) return;
+                    var r = undoSplit(t);
+                    renderNormalize(true);
+                    showStatus("norm-status", r.ok ? "ok" : "error", r.title, r.lines);
+                    $("norm-status").scrollIntoView({ block: "nearest" });
+                });
+                li.appendChild(b); ul.appendChild(li);
+            });
+            box.appendChild(ul);
+        }
+        function nstat(id, kind, title, lines, extra) { showStatus(id, kind, title, lines || [], extra); if (kind === "error") normTries++; }
+        function movable(t) { return columnsOf(t).filter(function (c) { return !c.pk && !c.fk; }); }
+        function radioValue(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+        function placeholderSelect(sel, text) { clear(sel); sel.appendChild(el("option", { value: "" }, text)); }
+        function nameTaken(n) { return tableNames().map(function (x) { return x.toLowerCase(); }).indexOf(n.toLowerCase()) >= 0; }
+        function normLeft() { return norm.cols.filter(function (n) { return n !== norm.fk && columnsOf(norm.source).some(function (c) { return c.name === n; }); }); }   // moved columns still in the main table
+        function normCheck() { if (norm && norm.made && tableNames().indexOf(norm.nt) < 0) norm = null; }   // the new table was deleted or renamed elsewhere
+
+        function renderNormalize(keepFocus) {
+            normCheck();
+            fillN1(); fillN2(); fillN3(); fillN4(); fillN5(); renderProgress(); renderUndoList();
+            if (!keepFocus) $("norm-heading").focus();
+        }
+        function renderProgress() {
+            var ol = $("norm-progress"); clear(ol);
+            $("norm-diagram").hidden = !(norm && norm.removed);
+            var steps = [
+                ["Make the new table", norm && norm.made ? "Done: " + norm.nt + ", with " + norm.pk + (norm.pkAuto ? " (an automatic ID)" : "") + " as its primary key." : null],
+                ["Copy the data into it", norm && norm.filled ? "Done: " + norm.filled + " record" + (norm.filled === 1 ? "" : "s") + " in " + norm.nt + "." : null],
+                ["Give the main table a foreign key", norm && norm.fk ? "Done: " + norm.source + "." + norm.fk + "." : null],
+                ["Link the tables", norm && norm.linked ? "Done: " + norm.source + "." + norm.fk + " points to " + norm.nt + "." + norm.pk + "." : null],
+                ["Remove the columns you moved", norm && norm.removed ? "Done." : null]
+            ];
+            steps.forEach(function (st) {
+                var li = el("li"); li.appendChild(el("strong", null, st[0] + ": "));
+                li.appendChild(document.createTextNode(st[1] || "Not yet."));
+                ol.appendChild(li);
+            });
+        }
+
+        // Step 1
+        function fillN1(keepSource) {
+            var sel = $("n1-source"), keep = keepSource || (norm && norm.source) || sel.value;
+            placeholderSelect(sel, "Choose a table");
+            tableNames().forEach(function (t) { if (movable(t).length) sel.appendChild(el("option", { value: t }, t)); });
+            if (keep && Array.prototype.some.call(sel.options, function (o) { return o.value === keep; })) sel.value = keep;
+            renderN1Cols(norm ? norm.cols : null);
+        }
+        function renderN1Cols(tick) {
+            var box = $("n1-cols"); clear(box);
+            var t = $("n1-source").value;
+            if (!t) { box.appendChild(el("p", { "class": "hint" }, "Choose a table first.")); fillN1Match(); return; }
+            movable(t).forEach(function (c, i) {
+                var d = el("div");
+                var cb = el("input", { type: "checkbox", id: "n1-c-" + i, value: c.name });
+                if (tick && tick.indexOf(c.name) >= 0) cb.checked = true;
+                cb.addEventListener("change", fillN1Match);
+                d.appendChild(cb); d.appendChild(el("label", { "for": "n1-c-" + i, style: "display:inline; margin-left:0.3rem; font-weight:normal;" }, c.name + " (" + TYPE_WORD[c.type] + ")"));
+                box.appendChild(d);
+            });
+            fillN1Match();
+        }
+        function n1Ticked() { return Array.prototype.map.call(document.querySelectorAll("#n1-cols input:checked"), function (x) { return x.value; }); }
+        function fillN1Match() {
+            var sel = $("n1-match"), keep = sel.value; placeholderSelect(sel, "Choose a column");
+            n1Ticked().forEach(function (c) { sel.appendChild(el("option", { value: c }, c)); });
+            if (keep && n1Ticked().indexOf(keep) >= 0) sel.value = keep;
+            if (n1Ticked().length === 1) sel.value = n1Ticked()[0];
+        }
+        $("n1-source").addEventListener("change", function () { renderN1Cols(); });
+        $("n1-go").addEventListener("click", function () {
+            normCheck();
+            if (norm && norm.made && !norm.removed) return nstat("n1-status", "error", "You're in the middle of a move.", ["Finish steps 2 to 5 for " + norm.nt + " first, or select Start over with a different column."]);
+            var t = $("n1-source").value, cols = n1Ticked(), match = $("n1-match").value, nt = $("n1-name").value.trim(), way = radioValue("n1-pk"), pkName = $("n1-pk-name").value.trim();
+            var errs = [];
+            if (!t) errs.push("Choose the table the data is in now.");
+            if (!cols.length) errs.push("Tick at least one column that will move.");
+            if (cols.length && !match) errs.push("Choose the column that names each one.");
+            var e = validName(nt, "The new table name"); if (e) errs.push(e); else if (nameTaken(nt)) errs.push("There's already a table called " + nt + ".");
+            if (!way) errs.push("Choose a primary key for the new table.");
+            if (way === "auto") {
+                var e2 = validName(pkName, "The ID column name"); if (e2) errs.push(e2);
+                else if (cols.map(function (c) { return c.toLowerCase(); }).indexOf(pkName.toLowerCase()) >= 0) errs.push("The ID column can't have the same name as one of the columns you're moving.");
+            }
+            if (errs.length) return nstat("n1-status", "error", "Some choices still need to be made or fixed.", errs);
+            var info = columnsOf(t), typeOf = function (c) { return info.filter(function (x) { return x.name === c; })[0].type; };
+            var ordered = [match].concat(cols.filter(function (c) { return c !== match; }));
+            var defs = way === "auto"
+                ? ["    " + pkName + " INTEGER PRIMARY KEY", "    " + match + " " + typeOf(match) + " NOT NULL UNIQUE"]
+                : ["    " + match + " " + typeOf(match) + " NOT NULL PRIMARY KEY"];
+            ordered.slice(1).forEach(function (c) { defs.push("    " + c + " " + typeOf(c)); });
+            var create = "CREATE TABLE " + nt + " (\n" + defs.join(",\n") + "\n) STRICT;";
+            try { db.run(create); } catch (err) { return nstat("n1-status", "error", "The table wasn't made.", [friendlyError(err)]); }
+            logSQL("Step 1: make an empty " + nt + " table, ready for the values from " + t, [create]);
+            markDirty();
+            norm = { source: t, cols: ordered, match: match, nt: nt, pk: way === "auto" ? pkName : match, pkAuto: way === "auto", made: true };
+            renderNormalize(true);
+            nstat("n1-status", "ok", "Made the " + nt + " table. It's empty for now.", ["Its primary key is " + norm.pk + (norm.pkAuto ? ", an automatic ID number: the database gives each record the next number." : ", so every " + match + " in it has to be different and can't be empty.") + " Next, step 2 copies the data in."]);
         });
+
+        // Step 2
+        function fillSQL() {
+            return "INSERT INTO " + norm.nt + " (" + norm.cols.join(", ") + ")\nSELECT DISTINCT " + norm.cols.join(", ") + " FROM " + norm.source + "\nWHERE " + norm.match + " IS NOT NULL\nORDER BY " + norm.match + ";";
+        }
+        function smallTable(caption, cols, rows, note) {
+            var tb = el("table", { "class": "grid" });
+            tb.appendChild(el("caption", null, caption));
+            var hr = el("tr"); cols.forEach(function (c) { hr.appendChild(el("th", { scope: "col" }, c + (note && note[c] ? " " + note[c] : ""))); });
+            var th = el("thead"); th.appendChild(hr); tb.appendChild(th);
+            var bd = el("tbody");
+            rows.forEach(function (r) { var tr = el("tr"); cols.forEach(function (c) { tr.appendChild(el("td", { "class": "cell" }, r[c] === null || r[c] === undefined ? "(empty)" : String(r[c]))); }); bd.appendChild(tr); });
+            tb.appendChild(bd);
+            return tb;
+        }
+        function fillN2() {
+            var box = $("n2-preview"); clear(box);
+            $("n2-go").textContent = "Copy the data in";
+            if (!norm || !norm.made || tableNames().indexOf(norm.source) < 0) { box.appendChild(el("p", { "class": "hint" }, "Do step 1 first.")); return; }
+            var t = norm.source, SHOW = 8;
+            var total = q("SELECT COUNT(*) AS n FROM " + t)[0].n;
+            // the main table now: its key, one column to recognise each record by, and the columns that are moving
+            var info = columnsOf(t), cols = [];
+            var spk = pkOf(t); if (spk && norm.cols.indexOf(spk) < 0) cols.push(spk);
+            var label = info.filter(function (c) { return c.name !== spk && norm.cols.indexOf(c.name) < 0 && c.type === "TEXT"; })[0];
+            if (label) cols.push(label.name);
+            norm.cols.forEach(function (c) { if (info.some(function (x) { return x.name === c; })) cols.push(c); });
+            var srcHas = info.some(function (x) { return x.name === norm.match; });   // false once step 5 has removed it
+            var note = {}; norm.cols.forEach(function (c) { note[c] = norm.removed || !srcHas ? "" : "(moving)"; });
+            var nowRows = q("SELECT " + cols.join(", ") + " FROM " + t + " LIMIT " + SHOW);
+            var wrap = el("div", { "class": "side-by-side" });
+            wrap.appendChild(smallTable("Now: " + t + " (first " + Math.min(SHOW, total) + " of " + total + " records)", cols, nowRows, note));
+            var afterCols = (norm.pkAuto ? [norm.pk] : []).concat(norm.cols), afterRows, n;
+            if (norm.filled && tableNames().indexOf(norm.nt) >= 0) {
+                n = q("SELECT COUNT(*) AS n FROM " + norm.nt)[0].n;
+                afterRows = q("SELECT " + afterCols.join(", ") + " FROM " + norm.nt + " LIMIT " + SHOW);
+                wrap.appendChild(smallTable(norm.nt + " now (" + (n > SHOW ? "first " + SHOW + " of " : "") + n + " records)", afterCols, afterRows));
+            } else {
+                var planned = q("SELECT DISTINCT " + norm.cols.join(", ") + " FROM " + t + " WHERE " + norm.match + " IS NOT NULL ORDER BY " + norm.match);
+                n = planned.length;
+                if (norm.pkAuto) planned.forEach(function (r, i) { r[norm.pk] = i + 1; });
+                wrap.appendChild(smallTable("After copying: " + norm.nt + " (" + (n > SHOW ? "first " + SHOW + " of " : "") + n + " records)", afterCols, planned.slice(0, SHOW)));
+                $("n2-go").textContent = "Copy " + (n === 1 ? "this 1 record" : "these " + n + " records") + " into " + norm.nt;
+            }
+            box.appendChild(wrap);
+            // how often each value repeats
+            var rep = !srcHas ? [] : q("SELECT " + norm.match + " AS v, COUNT(*) AS n FROM " + t + " WHERE " + norm.match + " IS NOT NULL GROUP BY " + norm.match + " ORDER BY n DESC LIMIT 4");
+            var kinds = srcHas ? q("SELECT COUNT(DISTINCT " + norm.match + ") AS n FROM " + t)[0].n : 0;
+            if (rep.length) box.appendChild(el("p", null, "In " + t + ", " + norm.match + " has " + kinds + " different value" + (kinds === 1 ? "" : "s") + " spread over " + total + " records. " + rep.map(function (r) { return r.v + " is in " + r.n + " record" + (r.n === 1 ? "" : "s"); }).join(", ") + (kinds > rep.length ? ", and so on." : ".") + " In " + norm.nt + ", each one is stored once."));
+            // the SQL they would type without the tool
+            box.appendChild(el("p", null, "Without this tool, you would type this SQL to do the copy:"));
+            box.appendChild(el("pre", { "class": "sql-example", tabindex: "0", "aria-label": "SQL to copy the data" }, fillSQL()));
+            var ul = el("ul");
+            [["INSERT INTO " + norm.nt + " (" + norm.cols.join(", ") + ")", "says which table, and which columns, the values go into."],
+             ["SELECT DISTINCT " + norm.cols.join(", ") + " FROM " + t, "gets the values from " + t + ". DISTINCT means each different " + (norm.cols.length > 1 ? "combination" : "value") + " only comes back once, so there are no repeats."],
+             ["WHERE " + norm.match + " IS NOT NULL", "skips records that have no " + norm.match + "."],
+             ["ORDER BY " + norm.match, "sorts them A to Z, so the IDs go in that order. Capital letters sort before lowercase ones."]].forEach(function (x) {
+                var li = el("li"); li.appendChild(el("code", null, x[0])); li.appendChild(document.createTextNode(" " + x[1])); ul.appendChild(li);
+            });
+            if (norm.pkAuto) { var li = el("li"); li.appendChild(el("code", null, norm.pk)); li.appendChild(document.createTextNode(" isn't in the list, because it's an automatic ID. The database fills it in with 1, 2, 3, and so on.")); ul.appendChild(li); }
+            box.appendChild(ul);
+        }
+        $("n2-go").addEventListener("click", function () {
+            normCheck();
+            if (!norm || !norm.made) return nstat("n2-status", "error", "There's no new table to copy into yet.", ["Do step 1 first."]);
+            if (norm.filled) return nstat("n2-status", "error", norm.nt + " already has its data.", ["Copying again would add every value twice. Go on to step 3."]);
+            var t = norm.source, cols = norm.cols, match = norm.match, others = cols.slice(1);
+            if (others.length) {
+                var bad = q("SELECT " + match + " AS v FROM (SELECT DISTINCT " + cols.join(", ") + " FROM " + t + " WHERE " + match + " IS NOT NULL) GROUP BY " + match + " HAVING COUNT(*) > 1 LIMIT 5");
+                if (bad.length) {
+                    var lines = bad.map(function (b) {
+                        var combos = q("SELECT DISTINCT " + others.join(", ") + " FROM " + t + " WHERE " + match + " = ?", [b.v]).slice(0, 4)
+                            .map(function (r) { return others.map(function (o) { return r[o] === null ? "(empty)" : r[o]; }).join(", "); });
+                        return b.v + " shows up with different values: " + combos.join(" / ");
+                    });
+                    return nstat("n2-status", "error", "These columns don't always go together, so they can't be copied in.", lines.concat(["Each " + match + " can only be in " + norm.nt + " once, so it can only have one set of values. Fix the records that don't match on the Records tab, then try again. Or select Start over, and leave out the columns that don't belong."]));
+                }
+            }
+            var fill = fillSQL();
+            try { db.run(fill); } catch (err) { return nstat("n2-status", "error", "The data wasn't copied.", [friendlyError(err)]); }
+            logSQL("Step 2: copy each different " + (cols.length > 1 ? "combination of " + cols.join(", ") : match) + " into " + norm.nt + ", once", [fill]);
+            markDirty();
+            var n = q("SELECT COUNT(*) AS n FROM " + norm.nt)[0].n, total = q("SELECT COUNT(*) AS n FROM " + t)[0].n;
+            var empty = q("SELECT COUNT(*) AS n FROM " + t + " WHERE " + match + " IS NULL")[0].n;
+            norm.filled = n;
+            var out = [total + " records in " + t + " came down to " + n + " in " + norm.nt + ". Each one is stored once now."];
+            if (n === total - empty) out.push("Heads up: every " + match + " was different, so " + norm.nt + " has as many records as " + t + ". Moving it doesn't save anything. Normalizing helps most when values repeat.");
+            if (empty) out.push(empty + " record" + (empty === 1 ? " has" : "s have") + " no " + match + ", so " + (empty === 1 ? "it" : "they") + " won't point to anything in " + norm.nt + ".");
+            out.push("Next, step 3 gives " + t + " a column that points to " + norm.nt + ".");
+            renderNormalize(true);
+            nstat("n2-status", "ok", "Copied the data into " + norm.nt + ".", out);
+        });
+
+        // Step 3
+        function fillN3() {
+            var sel = $("n3-col"), keep = sel.value; placeholderSelect(sel, "Choose a column");
+            if (norm && norm.made) columnsOf(norm.source).forEach(function (c) { if (!c.pk) sel.appendChild(el("option", { value: c.name }, c.name + " (" + TYPE_WORD[c.type] + ")")); });
+            if (keep && Array.prototype.some.call(sel.options, function (o) { return o.value === keep; })) sel.value = keep;
+            renderN3Preview();
+        }
+        // shows what the foreign key has to hold, next to what the chosen column holds
+        function renderN3Preview() {
+            var box = $("n3-preview"); clear(box);
+            if (!norm || !norm.filled || tableNames().indexOf(norm.nt) < 0) return;
+            var pkCol = columnsOf(norm.nt).filter(function (c) { return c.name === norm.pk; })[0];
+            box.appendChild(el("p", null, "The foreign key has to hold the same values as " + norm.nt + "." + norm.pk + " (" + TYPE_WORD[pkCol.type] + "): " + sampleVals(norm.nt, norm.pk)));
+            var c = $("n3-col").value;
+            if (radioValue("n3-way") === "existing" && c && columnsOf(norm.source).some(function (x) { return x.name === c; })) {
+                var col = columnsOf(norm.source).filter(function (x) { return x.name === c; })[0];
+                box.appendChild(el("p", null, norm.source + "." + c + " (" + TYPE_WORD[col.type] + ") holds: " + sampleVals(norm.source, c)));
+            }
+        }
+        $("n3-col").addEventListener("change", function () { if ($("n3-col").value) $("n3-existing").checked = true; renderN3Preview(); });
+        Array.prototype.forEach.call(document.querySelectorAll('input[name="n3-way"]'), function (r) { r.addEventListener("change", renderN3Preview); });
+        $("n3-go").addEventListener("click", function () {
+            normCheck();
+            if (!norm || !norm.filled) return nstat("n3-status", "error", "Do steps 1 and 2 first.", ["The foreign key needs the new table's keys to point to."]);
+            if (norm.fk) return nstat("n3-status", "error", norm.source + " already has a foreign key column for this: " + norm.fk + ".", ["Go on to step 4."]);
+            var way = radioValue("n3-way"), t = norm.source;
+            var pkType = columnsOf(norm.nt).filter(function (c) { return c.name === norm.pk; })[0].type;
+            if (!way) return nstat("n3-status", "error", "Choose how to set up the foreign key.", ["Add a new column, or use one that's already there."]);
+            var warn = [];
+            if (way === "new") {
+                var n = $("n3-name").value.trim(), ty = $("n3-type").value, errs = [];
+                var e = validName(n, "The new column name"); if (e) errs.push(e);
+                else if (columnsOf(t).some(function (c) { return c.name.toLowerCase() === n.toLowerCase(); })) errs.push(t + " already has a column called " + n + ".");
+                if (!ty) errs.push("Choose a type for the new column.");
+                if (errs.length) return nstat("n3-status", "error", "Some choices still need to be made or fixed.", errs);
+                if (ty !== pkType) warn.push("Heads up: " + n + " is " + TYPE_WORD[ty] + ", but " + norm.nt + "." + norm.pk + " is " + TYPE_WORD[pkType] + ". A foreign key needs the same type as the primary key it points to, so linking in step 4 won't work. You can delete this column on the Structure tab and try again.");
+                var add = "ALTER TABLE " + t + " ADD COLUMN " + n + " " + ty + ";";
+                var upd = "UPDATE " + t + "\nSET " + n + " = (SELECT " + norm.pk + " FROM " + norm.nt + " WHERE " + norm.nt + "." + norm.match + " = " + t + "." + norm.match + ");";
+                try { db.run("BEGIN"); db.run(add); db.run(upd); db.run("COMMIT"); }
+                catch (err) { try { db.run("ROLLBACK"); } catch (e3) { } return nstat("n3-status", "error", "The column wasn't set up.", [/cannot store/.test(String(err && err.message)) ? "The keys in " + norm.nt + "." + norm.pk + " are " + TYPE_WORD[pkType].toLowerCase() + " values, and they can't be stored in a " + TYPE_WORD[ty] + " column. That's why a foreign key needs the same type as the primary key." : friendlyError(err)]); }
+                logSQL("Step 3: add " + n + " to " + t + ", and fill it with the key of the matching " + norm.match + " in " + norm.nt, [add, upd]);
+                var filled = q("SELECT COUNT(*) AS n FROM " + t + " WHERE " + n + " IS NOT NULL")[0].n, total = q("SELECT COUNT(*) AS n FROM " + t)[0].n;
+                norm.fk = n;
+                markDirty(); renderNormalize(true);
+                if (warn.length) normTries++;
+                return nstat("n3-status", "ok", "Added " + n + " to " + t + ", and filled it.", ["For each record, the tool looked up its " + norm.match + " in " + norm.nt + " and copied that record's " + norm.pk + ". " + filled + " of " + total + " records got a key." + (filled < total ? " The rest have no " + norm.match + ", so there was nothing to match." : ""), "It's just a column for now. Step 4 makes it a real foreign key."].concat(warn));
+            }
+            var c = $("n3-col").value;
+            if (!c) return nstat("n3-status", "error", "Choose the column to use.", []);
+            var col = columnsOf(t).filter(function (x) { return x.name === c; })[0];
+            if (col.type !== pkType) warn.push("Heads up: " + c + " is " + TYPE_WORD[col.type] + ", but " + norm.nt + "." + norm.pk + " is " + TYPE_WORD[pkType] + ". A foreign key needs the same type, so linking in step 4 won't work.");
+            var miss = q("SELECT COUNT(*) AS n FROM " + t + " WHERE " + c + " IS NOT NULL AND " + c + " NOT IN (SELECT " + norm.pk + " FROM " + norm.nt + ")")[0].n;
+            if (miss) warn.push("Heads up: " + miss + " record" + (miss === 1 ? " has" : "s have") + " a value in " + c + " that isn't one of the keys in " + norm.nt + "." + norm.pk + ". A foreign key can only hold values that exist in the primary key, so linking in step 4 won't work.");
+            if (warn.length) {
+                var cl = clashLines(t, c, norm.nt, norm.pk);
+                warn = cl.length > 2 ? cl : warn.concat(cl.concat(["Hint: if " + c + " doesn't hold the same values as " + norm.nt + "." + norm.pk + ", try the Add a new column option instead."]));
+                normTries++;
+                return nstat("n3-status", "ok", "This column won't work as the foreign key yet.", warn);
+            }
+            norm.fk = c;
+            renderNormalize(true);
+            nstat("n3-status", "ok", "You'll use " + t + "." + c + " as the foreign key.", ["Its values already match the keys in " + norm.nt + "." + norm.pk + ". Step 4 makes it a real foreign key."]);
+        });
+
+        // Step 4
+        function fillN4() {
+            var from = $("n4-from"), to = $("n4-to");
+            placeholderSelect(from, "Choose a column"); placeholderSelect(to, "Choose a primary key");
+            tableNames().forEach(function (t) {
+                columnsOf(t).forEach(function (c) {
+                    if (!(c.pk && pkOf(t) === c.name) && !c.fk) from.appendChild(el("option", { value: t + "." + c.name }, t + "." + c.name + " (" + TYPE_WORD[c.type] + ")"));
+                    if (c.pk && pkOf(t) === c.name) to.appendChild(el("option", { value: t + "." + c.name }, t + "." + c.name + " (" + TYPE_WORD[c.type] + ")"));
+                });
+            });
+        }
+        $("n4-go").addEventListener("click", function () {
+            var a = $("n4-from").value, b = $("n4-to").value;
+            if (!a || !b) return nstat("n4-status", "error", "Choose the foreign key column and the primary key first.", []);
+            var A = a.split("."), B = b.split(".");
+            var r = tryLink(A[0], A[1], B[0], B[1]);
+            var extra = [];
+            if (r.ok && norm && A[0] === norm.source && B[0] === norm.nt) {
+                norm.linked = true; if (!norm.fk) norm.fk = A[1];
+                if (!normLeft().length) { norm.removed = true; extra.push("There's nothing to remove in step 5: " + norm.fk + " stays in " + norm.source + " because it's the foreign key. That's the move done. Look at both tables on the Records tab, and see the link in the diagram."); }
+                else extra.push("Next, step 5: remove the columns you moved from " + norm.source + ".");
+                r.lines = [];   // the general "try breaking the rule" tip waits until the move is done
+            }
+            if (r.ok) markDirty();
+            renderNormalize(true);
+            nstat("n4-status", r.ok ? "ok" : "error", r.message, (r.lines || []).concat(extra), r.ok && (!norm || norm.removed || A[0] !== norm.source) ? seeDiagramButton() : null);
+        });
+
+        // Step 5
+        function fillN5() {
+            var box = $("n5-cols"); clear(box);
+            if (!norm || !norm.made) { box.appendChild(el("p", { "class": "hint" }, "Do steps 1 to 4 first.")); return; }
+            columnsOf(norm.source).forEach(function (c, i) {
+                if (c.pk) return;
+                var d = el("div"), cb = el("input", { type: "checkbox", id: "n5-c-" + i, value: c.name });
+                d.appendChild(cb); d.appendChild(el("label", { "for": "n5-c-" + i, style: "display:inline; margin-left:0.3rem; font-weight:normal;" }, c.name + (c.fk ? " (foreign key to " + c.fk.table + ")" : "")));
+                box.appendChild(d);
+            });
+        }
+        $("n5-go").addEventListener("click", function () {
+            normCheck();
+            if (!norm || !norm.made) return nstat("n5-status", "error", "Do steps 1 to 4 first.", []);
+            if (norm.removed && !document.querySelector("#n5-cols input:checked")) return showStatus("n5-status", "ok", "This move is finished.", ["There's nothing left to remove for " + norm.nt + ". To move something else, select Start over with a different column."]);
+            var t = norm.source, ticked = Array.prototype.map.call(document.querySelectorAll("#n5-cols input:checked"), function (x) { return x.value; });
+            if (!ticked.length) return nstat("n5-status", "error", "Tick the columns to remove.", []);
+            var cols = columnsOf(t);
+            var fkHit = ticked.filter(function (n) { return cols.filter(function (c) { return c.name === n && c.fk; }).length; });
+            if (fkHit.length) return nstat("n5-status", "error", fkHit.join(", ") + " is a foreign key, so it can't be removed here.", ["It's what connects " + t + " to the other table. Removing it would break the link."]);
+            var linked = cols.some(function (c) { return c.fk && c.fk.table === norm.nt; });
+            if (!linked) return nstat("n5-status", "error", t + " isn't linked to " + norm.nt + " yet.", ["If you remove these columns now, nothing would connect your records to the values in " + norm.nt + ", so that information would be lost. Do step 4 first."]);
+            var notMoved = ticked.filter(function (n) { return norm.cols.indexOf(n) < 0; });
+            if (notMoved.length && !window.confirm(notMoved.join(", ") + (notMoved.length === 1 ? " wasn't" : " weren't") + " moved to " + norm.nt + ". If you remove " + (notMoved.length === 1 ? "it" : "them") + ", those values are gone for good. Remove anyway?")) return;
+            try {
+                var stmts = rebuildTable(t, function (cs) { var nc = cs.filter(function (x) { return ticked.indexOf(x.name) < 0; }); return { cols: nc, select: nc.map(function (x) { return x.name; }) }; });
+                logSQL("Step 5: remove " + ticked.join(", ") + " from " + t + ". SQLite rebuilds the table to do this", stmts);
+            } catch (err) { return nstat("n5-status", "error", "The columns weren't removed.", [friendlyError(err)]); }
+            markDirty();
+            var still = normLeft();
+            norm.removed = !still.length;
+            renderNormalize(true);
+            var out = still.length ? ["Tick " + (still.length === 1 ? "it" : "them") + " in step 5 and remove " + (still.length === 1 ? "it" : "them") + " too."] : ["Look at " + t + " and " + norm.nt + " on the Records tab, and see the link in the diagram. Try adding a record that breaks the link's rule, and see what happens."];
+            if (still.length) out.unshift("Heads up: " + still.join(", ") + (still.length === 1 ? " is" : " are") + " still in " + t + ", so that information is stored twice now, once in each table. That's what normalizing is meant to stop.");
+            else out.unshift("Each " + norm.match + " is stored once now, in " + norm.nt + ", and " + t + " points to it with " + norm.fk + ". That's normalization.");
+            if (still.length) normTries++;
+            nstat("n5-status", "ok", "Removed " + ticked.join(", ") + " from " + t + ".", out, still.length ? null : seeDiagramButton());
+        });
+
+        // buttons at the top of the tab
+        $("norm-hint").addEventListener("click", function () {
+            if (!normTries && !(norm && norm.made)) return showStatus("norm-status", "ok", "Try it first.", ["Make your choices in step 1 and select Make the table. If something doesn't work, the message explains it. Come back for a hint after you've tried."]);
+            var h;
+            if (!norm || !norm.made) h = "Step 1: look for a column where the same values show up again and again. If other columns always change with it, like a team's city with the team, they describe the same thing and can move too. The primary key has to be different for every record in the new table.";
+            else if (!norm.filled) h = "Step 2: the new table holds each value only once. If it won't copy, read which values don't go together. Two different values for the same name can't both fit in one record.";
+            else if (!norm.fk) h = "Step 3: the main table needs a column that holds the same kind of value as the new table's primary key. Look at the type of " + norm.nt + "." + norm.pk + " on the Structure tab.";
+            else if (!norm.linked) h = "Step 4: a foreign key goes in the table that points, and it points to a primary key. Which table has many records sharing the same value, and which one holds each value once?";
+            else if (norm.removed) h = "This move is finished. Look at both tables on the Records tab, and see the link in the diagram. To move something else, select Start over with a different column.";
+            else h = "Step 5: the columns you moved are now in " + norm.nt + ". Which columns in " + norm.source + " say the same thing that " + norm.nt + " says now?";
+            showStatus("norm-status", "ok", "Hint", [h]);
+        });
+        $("norm-diagram").addEventListener("click", function () { showTab("relationships"); $("diagram").scrollIntoView({ block: "start" }); });
+        $("norm-new").addEventListener("click", function () {
+            normCheck();
+            var dropped = "";
+            if (norm && norm.made && !norm.filled && q("SELECT COUNT(*) AS n FROM " + norm.nt)[0].n === 0) {
+                try { db.run("DROP TABLE " + norm.nt + ";"); logSQL("Start over: remove the empty " + norm.nt + " table from step 1", ["DROP TABLE " + norm.nt + ";"]); markDirty(); dropped = norm.nt; } catch (err) { }
+            }
+            norm = null;
+            ["n1-status", "n2-status", "n3-status", "n4-status", "n5-status", "norm-status"].forEach(clearStatus);
+            $("n1-name").value = ""; $("n1-pk-name").value = ""; $("n3-name").value = ""; $("n3-type").value = "";
+            Array.prototype.forEach.call(document.querySelectorAll('#panel-normalize input[type="radio"]'), function (r) { r.checked = false; });
+            renderNormalize(true);
+            showStatus("norm-status", "ok", "Ready for a new move.", (dropped ? ["The " + dropped + " table from step 1 was still empty, so it was removed."] : []).concat(["Anything else you made is still in your database. To undo a finished move, use Put the values back, below."]));
+        });
+        // from the diagram or the edit panel: go to Normalize with this column already picked
+        function openNormalize(t, c) {
+            showTab("normalize");
+            if (norm && norm.made && !norm.removed) {
+                showStatus("norm-status", "ok", "You're in the middle of a move for " + norm.nt + ".", ["Finish it, or select Start over with a different column to move " + c + " instead."]);
+                return;
+            }
+            norm = null;
+            fillN1(t); renderN1Cols([c]); renderProgress();
+            showStatus("norm-status", "ok", "You picked " + t + "." + c + ". Start with step 1.", ["If other columns describe the same thing as " + c + ", tick them too. Then name the new table and choose its primary key."]);
+            $("n1-name").focus();
+            $("n1-name").scrollIntoView({ block: "center" });
+        }
 
         // ---------- copy the tables for ChartDB ----------
         $("chartdb-copy").addEventListener("click", function () {

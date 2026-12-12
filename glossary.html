@@ -14,7 +14,7 @@ layout: default
     {% assign id = pair[0] %}
     {% assign g = pair[1] %}
     <section class="glossary-entry" aria-labelledby="{{ id }}">
-        <h2 id="{{ id }}">{{ g.term }}</h2>
+        <h2 id="{{ id }}">{{ g.term | escape }}</h2>
         <p>{{ g.definition | escape }}</p>
         {% if g.example %}<p><strong>Example:</strong> {{ g.example | escape }}</p>{% endif %}
         {% if g.example_links %}
@@ -23,6 +23,7 @@ layout: default
             {% endfor %}
         </ul>
         {% endif %}
+        {% if g.see_also %}{% assign sa = site.data.glossary[g.see_also] %}<p>See also: <a href="#{{ g.see_also }}">{{ sa.term | escape }}</a></p>{% endif %}
         {% if g.quote %}
         <p>From <a href="{{ g.source_url }}">{{ g.source_title }}</a> (quoted directly):</p>
         <blockquote><p>{{ g.quote | escape }}</p></blockquote>
