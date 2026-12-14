@@ -107,6 +107,10 @@
         ul.card-list li { border: 2px solid var(--box-line); border-radius: 8px; padding: 0.5rem 0.7rem; background: var(--box-fill); }
         ul.card-list li .what { margin: 0.2rem 0 0; }
         .bottom-nav { margin-top: 2rem; padding-top: 1rem; border-top: 2px solid var(--box-line); }
+        #query-text { width: 100%; padding: 0.5rem; font-family: monospace; font-size: 1rem; }
+        .query-scroll { max-height: 24rem; overflow: auto; margin-bottom: 1rem; }
+        .query-scroll table { width: auto; margin: 0; }
+        .find-scroll { max-height: 24rem; overflow-y: auto; margin-bottom: 1rem; }
     </style>
 </head>
 <body>
@@ -140,6 +144,7 @@
                 <li><strong>3. Records:</strong> look at your records one at a time, and add, change, delete, or find them.</li>
                 <li><strong>4. Relationships:</strong> see your tables in a diagram. Select a column to link it to another table, or select a table's name to edit it.</li>
                 <li><strong>5. Normalize:</strong> move data that repeats into its own table, so each fact is stored once.</li>
+                <li><strong>6. Query:</strong> write your own SQL to ask your data a question. A query only looks things up, so it can't change your data.</li>
             </ol>
             <p><strong>Stuck?</strong> Read the message the tool gives you: it says what went wrong and why. After you've tried, select <strong>Get a hint</strong> for a nudge. Every change you make shows up in <strong>The SQL behind it</strong>, at the bottom of the page. Select <strong>Save database</strong> often.</p>
         </section>
@@ -157,6 +162,7 @@
             <button type="button" id="tab-records" aria-controls="panel-records" aria-pressed="false" disabled>3. Records</button>
             <button type="button" id="tab-relationships" aria-controls="panel-relationships" aria-pressed="false" disabled>4. Relationships</button>
             <button type="button" id="tab-normalize" aria-controls="panel-normalize" aria-pressed="false" disabled>5. Normalize</button>
+            <button type="button" id="tab-query" aria-controls="panel-query" aria-pressed="false" disabled>6. Query</button>
         </nav>
 
         <!-- START -->
@@ -239,6 +245,24 @@
                 <label for="rec-table">Table</label>
                 <select id="rec-table"></select>
             </div>
+            <h3>Find records</h3>
+            <p class="hint">Searches every record in your table. To look through them one at a time, use the buttons in the Record box below.</p>
+            <form id="find-form" class="new-cols-row">
+                <div class="field"><label for="find-col">Column</label><select id="find-col"></select></div>
+                <div class="field"><label for="find-op">Match</label>
+                    <select id="find-op">
+                        <option value="eq">is exactly</option>
+                        <option value="contains">contains</option>
+                        <option value="starts">starts with</option>
+                        <option value="gt">is greater than</option>
+                        <option value="lt">is less than</option>
+                        <option value="empty">is empty</option>
+                    </select></div>
+                <div class="field"><label for="find-val">Value</label><input type="text" id="find-val"></div>
+                <button type="submit">Find</button>
+            </form>
+            <div id="find-results" role="status" aria-live="polite"></div>
+
             <div class="panel">
                 <div class="panel-head">
                     <h3 id="record-form-heading" tabindex="-1" style="margin:0;font-size:1.1em;">Record</h3>
@@ -263,23 +287,6 @@
                 </div>
             </div>
             <div id="rec-status" role="status" aria-live="polite"></div>
-
-            <h3>Find records</h3>
-            <form id="find-form" class="new-cols-row">
-                <div class="field"><label for="find-col">Column</label><select id="find-col"></select></div>
-                <div class="field"><label for="find-op">Match</label>
-                    <select id="find-op">
-                        <option value="eq">is exactly</option>
-                        <option value="contains">contains</option>
-                        <option value="starts">starts with</option>
-                        <option value="gt">is greater than</option>
-                        <option value="lt">is less than</option>
-                        <option value="empty">is empty</option>
-                    </select></div>
-                <div class="field"><label for="find-val">Value</label><input type="text" id="find-val"></div>
-                <button type="submit">Find</button>
-            </form>
-            <div id="find-results" role="status" aria-live="polite"></div>
         </section>
 
         <!-- RELATIONSHIPS -->
@@ -289,14 +296,14 @@
             <h3>How to build your tables</h3>
             <ol>
                 <li>Find a column where the same values repeat, like a team, a publisher, or a type.</li>
-                <li>Move it into its own table on the <strong>5. Normalize</strong> tab. The tool makes the new table and links it for you. You can also select a column in the diagram, then <strong>Make a new table from it instead</strong>.</li>
-                <li>To link two tables yourself, select a column in the diagram (it turns yellow), then select the primary key it should point to.</li>
+                <li>Move it into its own table on the <strong>5. Normalize</strong> tab. It walks you through 5 steps, and you make the new table and link it yourself. You can also start from the diagram: select a column, then <strong>Make a new table from it</strong>.</li>
+                <li>To link two tables you already have, select a column in the diagram, then <strong>Link it to another table</strong>. The column turns yellow. Then select the primary key it should point to.</li>
                 <li>Changed your mind? Use <strong>Put the values back</strong> on the 5. Normalize tab.</li>
                 <li>Save your database when you're done.</li>
             </ol>
 
             <h3>Your diagram</h3>
-            <p class="hint"><strong>Move a table:</strong> drag it, or select it with Tab and use the arrow keys. <strong>Edit a table:</strong> select its name in the dark bar at the top, or select the table with Tab and press Enter. <strong>Link two tables:</strong> select a column (it turns yellow), then select the primary key it should point to. If it won't work, you'll get a message explaining why. Press Escape to cancel. You can also link tables with the form below the diagram.</p>
+            <p class="hint"><strong>Move a table:</strong> drag it, or select it with Tab and use the arrow keys. <strong>Edit a table:</strong> select its name in the dark bar at the top, or select the table with Tab and press Enter. <strong>Link two tables:</strong> select a column, then <strong>Link it to another table</strong>. The column turns yellow. Then select the primary key it should point to. If it won't work, you'll get a message explaining why. Press Escape to cancel. You can also link tables with the form below the diagram.</p>
             <div id="diagram-status" role="status" aria-live="polite"></div>
             <p><button type="button" id="diagram-tidy">Tidy up the diagram</button> <span class="hint">Moves the tables so none of them overlap.</span> <button type="button" id="link-hint">Get a hint about linking</button></p>
             <div class="diagram-wrap"><svg id="diagram" width="1050" height="520" role="group" aria-label="Diagram of your tables and the links between them"></svg></div>
@@ -429,6 +436,32 @@
             <div id="undo-list"></div>
         </section>
 
+        <!-- QUERY -->
+        <section id="panel-query" aria-labelledby="tab-query" hidden>
+            <h2 tabindex="-1" id="query-heading">Query</h2>
+            <p>A query is a question you ask your database. Write one in SQL, run it, and see what comes back. Queries here start with <strong>SELECT</strong> and only look things up, so you can't break anything. Try as many as you like.</p>
+            <h3>Your tables and columns</h3>
+            <p class="hint">Use these names in your query, spelled the same way.</p>
+            <ul id="query-tables"></ul>
+            <h3>Write your query</h3>
+            <p class="hint" id="query-hint-text">Put single quotes around text, like 'Hardcover'. Numbers don't need quotes. Here's an example with book data:</p>
+            <pre class="sql-example" tabindex="0" aria-label="Example query">SELECT title, price, pages
+FROM books
+WHERE price &lt; 10 AND pages &gt; 500;</pre>
+            <form id="query-form">
+                <div class="field">
+                    <label for="query-text">Your query</label>
+                    <textarea id="query-text" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="query-hint-text"></textarea>
+                </div>
+                <div class="button-row">
+                    <button type="submit">Run query</button>
+                    <button type="button" id="query-hint">Get a hint</button>
+                </div>
+            </form>
+            <div id="query-status" role="status" aria-live="polite"></div>
+            <div id="query-results"></div>
+        </section>
+
         <section aria-labelledby="sql-heading">
             <h2 id="sql-heading">The SQL behind it</h2>
             <p>Every time you change your database, this is the SQL the tool runs for you. You'll write SQL like this yourself in a few weeks.</p>
@@ -443,6 +476,7 @@
                 <button type="button" class="go-tab" data-tab="records" disabled>3. Records</button>
                 <button type="button" class="go-tab" data-tab="relationships" disabled>4. Relationships</button>
                 <button type="button" class="go-tab" data-tab="normalize" disabled>5. Normalize</button>
+                <button type="button" class="go-tab" data-tab="query" disabled>6. Query</button>
             </div>
             <p><a href="#top">Back to the top of the page</a></p>
         </nav>
@@ -534,7 +568,7 @@
         });
 
         // ---------- tabs ----------
-        var tabs = ["start", "structure", "records", "relationships", "normalize"];
+        var tabs = ["start", "structure", "records", "relationships", "normalize", "query"];
         function showTab(name) {
             editing = null; pick = null; $("edit-panel").hidden = true;
             tabs.forEach(function (t) {
@@ -545,6 +579,7 @@
             if (name === "records") { fillTableSelect($("rec-table"), recState.table); loadRecordTable($("rec-table").value); }
             if (name === "relationships") renderRelationships();
             if (name === "normalize") renderNormalize();
+            if (name === "query") renderQuery();
         }
         tabs.forEach(function (t) { $("tab-" + t).addEventListener("click", function () { showTab(t); }); });
         function enableTabs() {
@@ -733,7 +768,7 @@
                 body.appendChild(el("p", { "class": "sample" }, "Examples from your data: " + (samples.length ? samples.join(", ") : "(all empty)")));
                 var f1 = el("div", { "class": "field" });
                 f1.appendChild(el("label", { "for": "colname-" + i }, "Name in the database"));
-                var inN = el("input", { type: "text", id: "colname-" + i }); inN.value = name; f1.appendChild(inN); body.appendChild(f1);
+                var inN = el("input", { type: "text", id: "colname-" + i }); inN.value = name; inN.addEventListener("input", setupChanged); f1.appendChild(inN); body.appendChild(f1);
                 var f2 = el("div", { "class": "field" });
                 f2.appendChild(el("label", { "for": "coltype-" + i }, "Type"));
                 var sel = el("select", { id: "coltype-" + i });
@@ -775,6 +810,8 @@
         }
         $("pk-choice").addEventListener("change", function () { if (!parsed) return; $("auto-id-field").hidden = this.value !== "__auto"; markKeyCard(); checkKey(); });
 
+        $("table-name").addEventListener("input", function () { if (parsed) setupChanged(); });
+        $("auto-id-name").addEventListener("input", function () { if (parsed) setupChanged(); });
         // ---------- warnings while setting up, and hints on request ----------
         var issues = 0, tries = 0, warned = {};   // problems so far, times they've tried, which warnings were already counted
         function addIssue(key) {
@@ -786,7 +823,11 @@
         function colValues(i) { return parsed.rows.map(function (r) { return r[i]; }); }
         function rowList(rows) { return rows.slice(0, 3).join(", ") + (rows.length > 3 ? ", and more" : ""); }
         // check one column's type and Required against the data, and warn right away if they don't fit
+        // after any setup change, old Create and hint messages describe choices that are gone, so take them away
+        function setupChanged() { clearStatus("start-status"); clearStatus("hint-status"); }
+        function showSetupStatus(id) { var b = $(id); if (b.firstChild) b.scrollIntoView({ block: "nearest" }); }
         function checkColumn(i) {
+            setupChanged();
             var spot = $("colwarn-" + i); clear(spot);
             var type = $("coltype-" + i).value, req = $("colreq-" + i).checked, h = parsed.headers[i];
             var lines = [], bad = [], empty = [];
@@ -807,6 +848,7 @@
         }
         // check the primary key choice right away
         function checkKey() {
+            setupChanged();
             clearStatus("pk-status");
             var v = $("pk-choice").value;
             if (v === "" || v === "__auto") return;
@@ -825,7 +867,7 @@
             showStatus("pk-status", "error", h + " can't be the primary key.", lines.concat(["A primary key has to be different in every record and never empty, so the database can tell the records apart. Choose a different primary key."]));
         }
         $("setup-hint").addEventListener("click", function () {
-            if (!tries) { showStatus("hint-status", "ok", "Try it first.", ["Make your choices and select Create database. If something doesn't work, you'll get a warning that explains it. Come back for a hint after you've tried."]); return; }
+            if (!tries) { showStatus("hint-status", "ok", "Try it first.", ["Make your choices and select Create database. If something doesn't work, you'll get a warning that explains it. Come back for a hint after you've tried."]); showSetupStatus("hint-status"); return; }
             var hints = [];
             var pkv = $("pk-choice").value;
             if (pkv === "" || $("pk-status").querySelector(".error")) hints.push("Primary key: look at the examples on each card. Is there a column where no two records could ever share a value? If you're not sure any of your columns can promise that, read every choice in the Primary key list.");
@@ -833,8 +875,10 @@
             if (typeTrouble) hints.push("Types: Text holds anything. Whole number holds only numbers with no decimal point. Decimal holds numbers that can have a decimal point. Look at all the examples on a card, not just the first one, and pick the type that fits every value.");
             var reqTrouble = parsed.headers.some(function (h, i) { var w = $("colwarn-" + i); return w && /required/.test(w.textContent); });
             if (reqTrouble) hints.push("Required: a required column can't have even one empty value. Ask yourself whether every record really has to have this, or whether some could be missing it.");
-            if (!hints.length) hints.push("Read the warning messages above and below. Each one says which value broke which rule, and which row it's in.");
+            var anyWarning = parsed.headers.some(function (h, i) { return $("colwarn-" + i).textContent; }) || $("start-status").textContent;
+            if (!hints.length) hints.push(anyWarning ? "Read the warning messages above and below. Each one says which value broke which rule, and which row it's in." : "Nothing looks wrong with your choices right now. Select Create database, and the database checks every value against your rules.");
             showStatus("hint-status", "ok", "Hint", hints);
+            showSetupStatus("hint-status");
         });
 
         function okToReplace() {
@@ -867,7 +911,7 @@
                 if (seen[c.name.toLowerCase()]) errs.push("Two columns are both named \"" + c.name + "\". Every column name must be different.");
                 seen[c.name.toLowerCase()] = true;
             });
-            if (errs.length) { tries++; showStatus("start-status", "error", "Some choices still need to be made or fixed.", errs); return; }
+            if (errs.length) { tries++; showStatus("start-status", "error", "Some choices still need to be made or fixed.", errs); showSetupStatus("start-status"); return; }
 
             // check every row against the rules
             var problems = [], counts = {}, keyRows = {};
@@ -894,7 +938,7 @@
                     }
                 });
             });
-            if (problems.length) { addIssue("create-" + tries); showImportProblems(problems, counts); return; }
+            if (problems.length) { addIssue("create-" + tries); showImportProblems(problems, counts); showSetupStatus("start-status"); return; }
 
             // build the table
             var defs = [];
@@ -1168,12 +1212,112 @@
                 var b = el("button", { type: "button" }, "Open this record");
                 b.addEventListener("click", function () {
                     var pos = q("SELECT COUNT(*) AS n FROM " + t + " WHERE rowid < ?", [r.__rowid])[0].n;
-                    go(pos); $("record-form-heading").focus();
+                    go(pos); $("record-form-heading").focus(); $("record-form-heading").scrollIntoView({ block: "center" });
                 });
                 li.appendChild(b);
                 ul.appendChild(li);
             });
-            box.appendChild(ul);
+            var scroller = el("div", { "class": "find-scroll", tabindex: "0", role: "region", "aria-label": "Records that matched" });
+            scroller.appendChild(ul);
+            box.appendChild(scroller);
+        });
+
+        // ---------- query ----------
+        var QUERY_SHOW = 100, QUERY_MAX = 10000, queryTries = 0;
+        function renderQuery() {
+            var ul = $("query-tables"); clear(ul);
+            tableNames().forEach(function (t) {
+                var li = el("li"); li.appendChild(el("strong", null, t)); li.appendChild(document.createTextNode(": "));
+                li.appendChild(document.createTextNode(columnsOf(t).map(function (c) { return c.name + " (" + (TYPE_WORD[c.type] || c.type).toLowerCase() + ")"; }).join(", ")));
+                ul.appendChild(li);
+            });
+            clearStatus("query-status"); clear($("query-results"));   // the data may have changed since the last run
+        }
+        function bareSQL(s) { return s.replace(/--[^\n]*/g, " ").replace(/\/\*[\s\S]*?\*\//g, " ").trim(); }
+        // text columns compared with a number using < or > give wrong answers without an error, so say so
+        function textAsNumber(bare) {
+            var hit = {};
+            tableNames().forEach(function (t) {
+                columnsOf(t).forEach(function (c) {
+                    if (c.type === "TEXT" && new RegExp("\\b" + c.name + "\"?\\s*[<>]=?\\s*'?-?\\.?\\d", "i").test(bare)) hit[c.name] = true;
+                    // sorting has the same problem, but only when the text column really holds numbers
+                    if (c.type === "TEXT" && new RegExp("\\border\\s+by\\b[^)]*\\b" + c.name + "\\b", "i").test(bare)) {
+                        var vals = q("SELECT DISTINCT " + c.name + " AS v FROM " + t + " WHERE " + c.name + " IS NOT NULL LIMIT 1000");
+                        if (vals.length > 1 && vals.every(function (r) { return DEC_RE.test(String(r.v).trim()); })) hit[c.name] = true;
+                    }
+                });
+            });
+            return Object.keys(hit).map(function (n) {
+                return "Check this one: your " + n + " column is set to text, so it's compared and sorted like words, not numbers, and 9 counts as more than 10. These results may be wrong. If " + n + " holds numbers, change its type on the 2. Structure tab, then run your query again.";
+            });
+        }
+        function queryError(err, sql) {
+            var m = String(err && err.message ? err.message : err), r;
+            if (/[‘’“”]/.test(sql)) return ["Your query has curly quotes in it, which often happens when you copy from a document. Delete them and type straight single quotes instead, like 'Hardcover'."];
+            if ((r = m.match(/no such column: (.+)/))) {
+                var col = r[1].split(".").pop().toLowerCase();
+                var homes = tableNames().filter(function (t) { return columnsOf(t).some(function (c) { return c.name.toLowerCase() === col; }); });
+                if (homes.length) return ["The " + col + " column is in your " + homes.join(" and ") + " table" + (homes.length > 1 ? "s" : "") + ", and your query isn't looking there. Check the table name after FROM. Using columns from more than one table takes a join."];
+            }
+            if (r) return ["There's no column called " + r[1] + ". If it's a column, check the spelling in the list above. If it's text you're looking for, put single quotes around it, like '" + r[1] + "'."];
+            if ((r = m.match(/no such table: (.+)/))) return ["There's no table called " + r[1] + ". Check the name in the list above."];
+            if ((r = m.match(/ambiguous column name: (.+)/))) return ["More than one of your tables has a column called " + r[1] + ". Put the table name and a dot in front of it, so the database knows which one you mean."];
+            if ((r = m.match(/near "([^"]*)": syntax error/))) return ["The database got stuck at or just before \"" + r[1] + "\". Look there for a missing comma, a missing quote, a typo in a SQL word, or parts in the wrong order.", "The order is SELECT, FROM, WHERE, ORDER BY."];
+            if (/incomplete input/.test(m)) return ["Your query stops before it's finished. Check that nothing is missing at the end, and that every ( has a matching )."];
+            if (/unrecognized token/.test(m)) return ["There's something in your query the database can't read. Check that every piece of text has a single quote at the start and at the end."];
+            if (/readonly|query_only/i.test(m)) return ["Queries here can only look things up. To change your data, use the 3. Records tab."];
+            return ["The database said: " + m];
+        }
+        $("query-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var sql = $("query-text").value, bare = bareSQL(sql), out = $("query-results"), stmt = null;
+            clear(out); clearStatus("query-status"); queryTries++;
+            if (!bare) { showStatus("query-status", "error", "There's no query to run yet.", ["Type a query in the box, then select Run query."]); return; }
+            if (!/^(select|with)\b/i.test(bare)) {
+                showStatus("query-status", "error", "The query didn't run.", ["Queries here start with SELECT. They can only look things up, so your data stays the same. To change your data, use the 3. Records tab."]);
+                return;
+            }
+            var rows = [], names = [], total = 0, more = false, extra = false;
+            try {
+                db.run("PRAGMA query_only = ON");
+                var it = db.iterateStatements(sql), first = it.next();
+                stmt = first.value;
+                names = stmt.getColumnNames();
+                while (stmt.step()) {
+                    total++;
+                    if (total > QUERY_MAX) { more = true; break; }
+                    if (rows.length < QUERY_SHOW) rows.push(stmt.get());
+                }
+                stmt.reset();
+                extra = bareSQL(it.getRemainingSQL()).replace(/;/g, "").trim() !== "";
+                stmt.free();
+            } catch (err) {
+                try { if (stmt) stmt.free(); } catch (e2) { }
+                showStatus("query-status", "error", "The query didn't run.", queryError(err, sql));
+                return;
+            } finally { db.run("PRAGMA query_only = OFF"); }
+            var notes = (extra ? ["Only your first query ran. Run one query at a time."] : []).concat(textAsNumber(bare));
+            if (!total) {
+                showStatus("query-status", "ok", "Your query ran, but nothing matched.", notes.concat(["That might be the right answer, or a filter might be off. Text has to match exactly, including capital letters, and AND only gives you records where both sides are true."]));
+                return;
+            }
+            showStatus("query-status", "ok", (more ? "More than " + QUERY_MAX.toLocaleString("en-US") + " rows" : total + " row" + (total === 1 ? "" : "s")) + " came back." + (total > QUERY_SHOW ? " Showing the first " + QUERY_SHOW + "." : ""), notes);
+            var table = el("table", { "class": "grid" }), head = el("tr"), thead = el("thead"), body = el("tbody");
+            table.appendChild(el("caption", null, "Query results"));
+            names.forEach(function (n) { head.appendChild(el("th", { scope: "col" }, n)); });
+            thead.appendChild(head); table.appendChild(thead);
+            rows.forEach(function (row) {
+                var tr = el("tr");
+                row.forEach(function (v) { tr.appendChild(el("td", { "class": "cell" }, v === null ? "(empty)" : String(v))); });
+                body.appendChild(tr);
+            });
+            table.appendChild(body);
+            var scroller = el("div", { "class": "query-scroll", tabindex: "0", role: "region", "aria-label": "Query results" });
+            scroller.appendChild(table); out.appendChild(scroller);
+        });
+        $("query-hint").addEventListener("click", function () {
+            if (!queryTries) { showStatus("query-status", "ok", "Hint", ["Start small. Type SELECT * FROM and the name of one of your tables, then run it to see everything in that table. Then add WHERE and one filter."]); return; }
+            showStatus("query-status", "ok", "Hint", ["Build it one piece at a time, and run it after each piece. Get one filter working, then add the second one with AND or OR."]);
         });
 
         // ---------- rebuilding a table (SQLite needs this to add or remove a foreign key) ----------

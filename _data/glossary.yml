@@ -214,6 +214,16 @@ data-democratization:
   source_title: "What is data democratization? (IBM Think)"
   source_url: "https://www.ibm.com/think/topics/data-democratization"
 
+data-dictionary:
+  term: data dictionary
+  definition: >-
+    Explanation of what each piece of data means.
+  quote: >-
+    A data dictionary is a document that outlines the structure, content,
+    and meaning of a given variable.
+  source_title: "Data Dictionary, NNLM Data Glossary"
+  source_url: "https://www.nnlm.gov/resources/data/data-glossary/data-dictionary"
+
 data-lake:
   term: data lake
   definition: >-
@@ -316,6 +326,16 @@ device-driver:
   source_title: "What is a driver?, Microsoft Learn"
   source_url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/what-is-a-driver-"
 
+dialect:
+  term: dialect
+  definition: >-
+    A variety of a language, could be regional or for different versions of SQL.
+  quote: >-
+    Despite being a standard, SQL has various dialects, such as T-SQL for
+    Microsoft SQL Server and PL/SQL for Oracle Database.
+  source_title: "What Is Structured Query Language (SQL)?, IBM"
+  source_url: "https://www.ibm.com/think/topics/structured-query-language"
+
 directory:
   term: directory
   definition: >-
@@ -410,6 +430,16 @@ foreign-key:
   source_title: "PostgreSQL documentation, 5.5.5. Foreign Keys"
   source_url: "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK"
 
+front-end:
+  term: front end
+  definition: >-
+    The part you see and use.
+  quote: >-
+    The frontend is what your users see and includes visual elements like
+    buttons, checkboxes, graphics, and text messages.
+  source_title: "Front End vs Back End - Difference Between Application Development (AWS)"
+  source_url: "https://aws.amazon.com/compare/the-difference-between-frontend-and-backend/"
+
 grep:
   term: grep
   definition: >-
@@ -435,6 +465,17 @@ group:
     may be implementation-defined.
   source_title: "POSIX.1-2024, 3.142 File Group Class"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_142"
+
+gui:
+  term: GUI (Graphical User Interface)
+  definition: >-
+    The pretty pictures we interact with for programs.
+  quote: >-
+    a way of arranging information on a computer screen that is easy to
+    understand and use because it uses icons (= pictures), menus, and a
+    screen that can be controlled by a mouse, rather than only text
+  source_title: "graphical user interface, Cambridge Dictionary"
+  source_url: "https://dictionary.cambridge.org/us/dictionary/english/graphical-user-interface"
 
 guid:
   term: GUID
@@ -606,6 +647,18 @@ nosql:
   source_title: "What is NoSQL? (AWS)"
   source_url: "https://aws.amazon.com/nosql/"
 
+null-value:
+  term: "null"
+  definition: >-
+    Empty! Nothing! Devoid! Vacant! Drawn a blank!
+  example: >-
+    A book with no page count entered. That's not the same as 0 pages.
+  quote: >-
+    A concept of non-existence that is a central tenet of relational database
+    theory. It represents the absence of a definite value.
+  source_title: "PostgreSQL Documentation, Glossary: Null"
+  source_url: "https://www.postgresql.org/docs/current/glossary.html#GLOSSARY-NULL"
+
 open-source:
   term: open source
   definition: >-
@@ -650,6 +703,19 @@ owner:
     of the file.
   source_title: "POSIX.1-2024, 3.150 File Owner Class"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_150"
+
+parallelism:
+  term: parallelism
+  definition: >-
+    Doing more than one thing at the same time.
+  example: >-
+    Several systems all adding books to the same database at once.
+  quote: >-
+    Parallel processing, or parallelism, separates a runtime task into smaller
+    parts to be performed independently and simultaneously using more than one
+    processor.
+  source_title: "What is parallel computing? (IBM Think)"
+  source_url: "https://www.ibm.com/think/topics/parallel-computing"
 
 parent-directory:
   term: parent directory
@@ -781,6 +847,16 @@ quantitative-data:
     data collected about a categorical variable will always be qualitative.
   source_title: "Quantitative and qualitative data, Australian Bureau of Statistics"
   source_url: "https://www.abs.gov.au/statistics/understanding-statistics/statistical-terms-and-concepts/quantitative-and-qualitative-data"
+
+query:
+  term: query
+  definition: >-
+    A question you ask your database.
+  quote: >-
+    A request sent by a client to a backend, usually to return results or to
+    modify data on the database.
+  source_title: "PostgreSQL Documentation, Glossary: Query"
+  source_url: "https://www.postgresql.org/docs/current/glossary.html#GLOSSARY-QUERY"
 
 r-and-d:
   term: R&D
@@ -931,6 +1007,16 @@ switch:
     utility's default behavior.
   source_title: "POSIX.1-2024, 3.244 Option"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_244"
+
+syntax:
+  term: syntax
+  definition: >-
+    The rules and grammar that are required.
+  quote: >-
+    Syntax specifies the required combination and sequence of characters
+    making up correctly structured code.
+  source_title: "Syntax, MDN Web Docs Glossary"
+  source_url: "https://developer.mozilla.org/en-US/docs/Glossary/Syntax"
 
 tarball:
   term: tarball

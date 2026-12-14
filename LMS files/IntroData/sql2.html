@@ -1,0 +1,114 @@
+<h1>SQL Continued</h1>
+
+<p>SQL - Extends SQL skills with multiple filters, distinct results, and sorting to extract more refined answers from a database. This matters because real-world queries rarely need just one filter, and sorting and deduplication are everyday tasks.</p>
+
+<p><strong>Note:</strong> This is a copy of <a href="https://www.aholdengouveia.name/IntroData/sql2.html" target="_blank" rel="noopener noreferrer">this topic page on my website<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, so everything for the week is right here in Brightspace. If anything looks different, the website version is the most up to date.</p>
+
+<div class="video-wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/pVr8ElnuWy8?si=tSq17wpWjsYGMXOD" title="CIS 113 - Week 8 More Complex SQL" width="560"></iframe>
+</div>
+
+<p>
+<a href="https://www.aholdengouveia.name/IntroData/CIS%20113%20Week%208.pptx" rel="noopener noreferrer" target="_blank">Would you like to download my PowerPoint to follow along?<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+</p>
+
+<ul>
+<li>Table joins
+            <ul>
+<li>Data is organized in tables</li>
+<li>Tables will have a <a href="https://www.aholdengouveia.name/glossary.html#primary-key" rel="noopener noreferrer" target="_blank">primary key<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> for each item/record that is unique</li>
+<li>Joining tables is so that you can get data from two tables</li>
+<li>There are different types of joins depending how you want your data presented</li>
+<li>The relationship of the tables is based on the primary key and <a href="https://www.aholdengouveia.name/glossary.html#foreign-key" rel="noopener noreferrer" target="_blank">foreign key<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>Joins are typically done between primary and foreign keys, but can involve other values as well</li>
+<li>To have a join, you need a related column otherwise the join won't know how to work</li>
+</ul>
+</li>
+<li>Examples of Table joins
+            <ul>
+<li>Let's say we have a table of books and a table of library patrons</li>
+<li>From what we know about SQL so far we can look at the contents of each table individually and manipulate the data on each single table</li>
+<li>Adding in joins allows us to look at combos, such as who borrowed a book or the borrowing history of each patron</li>
+<li><a href="https://web.archive.org/web/20240211234915/https://www.atlassian.com/data/sql/sql-join-types-explained-visually" rel="noopener noreferrer" target="_blank">SQL Join types explained visually<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li>SQL filters
+            <ul>
+<li>We can also use filters or groupings to get data out of the database</li>
+<li>WHERE can show particular pieces of data, and FILTER can limit what goes into a calculation</li>
+<li><a href="https://docs.data.world/documentation/sql/concepts/intermediate/GROUP_BY.html" rel="noopener noreferrer" target="_blank">An introduction to the GROUP BY clause and FILTER modifier<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> with samples to try right in your browser</li>
+<li>One example of filtering data is using the following symbols: = != &lt; &gt; </li>
+<li>For example you could see all books that cost less than $10, or more than $5 or cost equal to $9.99</li>
+<li>An example of how this might look in a SQL command would be :
+                <pre>SELECT * FROM books_table WHERE price &lt; 10;</pre>
+<pre>SELECT * FROM books_table WHERE price = 9.99;</pre>
+</li>
+</ul>
+</li>
+<li>Adding in multiple options
+            <ul>
+<li>We can also use AND condition and the OR condition to get multiple options selected</li>
+<li><a href="https://web.archive.org/web/20231110091106/https://www.techonthenet.com/sql/and_or.php" rel="noopener noreferrer" target="_blank">AND condition and the OR condition explained with examples<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>For example, if you wanted to look at books that cost less than $10 AND have more than 500 pages</li>
+<li>An example of how this might look in a SQL command would be 
+                    <pre>SELECT * FROM books_table WHERE price &lt; 10 AND pages &gt; 500;</pre>
+</li>
+<li>An example using OR to get either of two formats
+                    <pre>SELECT * FROM books_table WHERE book_format = 'Hardcover' OR book_format = 'Audiobook';</pre>
+</li>
+</ul>
+</li>
+<li>SQL distinct
+            <ul>
+<li>We could also look for items that are unique, or distinct using SQL</li>
+<li> This would allow us to look at data without duplication</li>
+<li><a href="https://web.archive.org/web/20231021161427/https://www.sqlshack.com/common-use-cases-of-sql-select-distinct/" rel="noopener noreferrer" target="_blank">Common use cases of SQL SELECT Distinct<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>Example 1: If we wanted to send one mailing to each household, we could look for addresses to make sure we are only seeing unique addresses and no duplicates</li>
+<li>Example 2: Looking at books we might want to make sure we are looking at a distinct or unique catalog of books, without duplication so we can take accurate inventory of what we might be missing</li>
+<li>An example of seeing each book format only once
+                    <pre>SELECT DISTINCT book_format FROM books_table;</pre>
+</li>
+</ul>
+</li>
+<li>SQL ascending and descending
+            <ul>
+<li>We can also easily organize our data</li>
+<li>Asking the database to give results in any order or organizational pattern we want without changing the data can give us the ability to play with the data in more ways</li>
+<li>SQL has the options of Ascending or Descending</li>
+<li>These are denoted by the ASC and DESC keywords. These are used by saying ORDER BY</li>
+<li>In SQL this might look like <pre>SELECT * FROM books_table ORDER BY price DESC;</pre></li>
+<li><a href="https://web.archive.org/web/20231210163900/https://learnsql.com/cookbook/how-to-sort-in-sql/" rel="noopener noreferrer" target="_blank">How to Sort in SQL<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li>Other functions with SQL
+            <ul>
+<li>SQL has a number of other functions that are helpful as well</li>
+<li>CAUTION:  The type of SQL you're using affects what functions there are and how they are labeled</li>
+<li>Some functions are there in all the common <a href="https://www.aholdengouveia.name/glossary.html#dialect" rel="noopener noreferrer" target="_blank">dialects<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> of SQL and look the same</li>
+<li>Here are <a href="https://en.wikibooks.org/wiki/SQL_Dialects_Reference" rel="noopener noreferrer" target="_blank">some examples of what functions look like by dialect<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>For example, if you wanted to find Natural logarithm of x
+                    <ul>
+<li>Standard SQL says it's LN(x)</li>
+<li>MSSQL says it's  LOG(x)</li>
+<li>MySQL says it can be either one</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>How SQL <a href="https://www.aholdengouveia.name/glossary.html#query" rel="noopener noreferrer" target="_blank">queries<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> are processed
+            <ul>
+<li>FROM/JOIN --&gt;  WHERE --&gt; GROUP BY --&gt; HAVING --&gt; SELECT --&gt; ORDER BY --&gt; LIMIT</li>
+<li><a href="https://twitter.com/maybeshalinii/status/1728363137903267905" rel="noopener noreferrer" target="_blank">Tweet about this with visual<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://www.postgresql.org/docs/current/sql-select.html" rel="noopener noreferrer" target="_blank">PostgreSQL documentation for SELECT<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, the steps are listed under Description</li>
+</ul>
+</li>
+</ul>
+
+<p>Study Ideas:</p>
+<ul>
+
+<li>Discussion: Think about your own data and come up with one place DISTINCT could be useful. Explain why to someone else.</li>
+<li>Activity: Fix my query. Write a query for your own data that works, then break it on purpose in one or two places. Swap with someone, and tell them what the query is supposed to do and what your table and column names are, but not what you broke. See if you can fix each other's queries, then run the fix on your own data to check it.</li>
+<li>Activity: Listen to <a href="https://www.aholdengouveia.name/IntroData/Podcasts/SQL_Unlocked__Master_Joins%2C_Filters%2C_and_the_Art_of_Data_PrecisionCIS113WK8.m4a" rel="noopener noreferrer" target="_blank">This Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> that was created using AI from these materials. <a href="https://www.aholdengouveia.name/IntroData/Podcasts/TranscriptCIS113WK8.txt" rel="noopener noreferrer" target="_blank">Transcript for the Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+<li>Activity: Go through <a href="https://www.aholdengouveia.name/IntroData/studymaterials/week8studyguide.txt" rel="noopener noreferrer" target="_blank">This AI generated study guide<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+</ul>

@@ -1,121 +1,136 @@
 ---
 title: Big Data
 layout: introdata
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Big Data - Introduces the concept of Big Data, how it differs from traditional
+  databases, and the tools used to work with it. This matters because the volume
+  and velocity of modern data increasingly exceeds what traditional databases
+  can handle alone.
 ---
 <!--Learning Outcomes for this topic-->
 <h1>Big Data</h1>
-<p>Learning outcomes:
-    <ul>
-        <li>Define how the term “Big Data” is usually used</li>
-        <li>List ways that big data differs from databases</li>
-    </ul>
-</p>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Define how the term “Big Data” is usually used</li>
+    <li>List ways that big data differs from databases</li>
+</ul>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/ur5tD2i5CVE?si=QU1M7yZCufBP22eS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/ur5tD2i5CVE" title="CIS 113 - Week 14 Big Data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
 <p>
-    <a href="CIS 113 Week 14.pptx">Would you like to download my PowerPoint to follow along?</a>
+    <a href="CIS 113 Week 14.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
-    <ul>
-        <li>What is <a href="https://web.archive.org/web/20240205092508/https://www.sas.com/en_us/insights/big-data/what-is-big-data.html">Big Data</a></li>
-            <ul>
-                <li>Big Data is what we refer to whenever we are talking about extraordinarily large collections of data</li>
-                <li>This data can be structured, unstructred or semi-structured</li>
-                <li>These data stores or datasets are so large they can't be handled by traditional means, let alone used in any reasonable way</li>
-                <li>Big data is usually data that is not only extremely large, but also growing very quickly</li>
-                <li>Big Data is used commonly for things like predictive modeling, AI, Machine Learning and other popular topics</li>
-            </ul>
-        
-        <li>Why is Big Data Important</li> 
+<ul>
+    <li>What is <a href="https://web.archive.org/web/20240205092508/https://www.sas.com/en_us/insights/big-data/what-is-big-data.html" target="_blank" rel="noopener noreferrer">Big Data<span class="sr-only">, opens in a new tab</span></a>
+        <ul>
+            <li>{% include term.html id="big-data" text="Big Data" %} is what we refer to whenever we are talking about extraordinarily large collections of data</li>
+            <li>This data can be {% include term.html id="structured-data" text="structured" %}, {% include term.html id="unstructured-data" text="unstructured" %} or {% include term.html id="semi-structured-data" text="semi-structured" %}</li>
+            <li>These data stores or datasets are so large they can't be handled by traditional means, let alone used in any reasonable way</li>
+            <li>Big data is usually data that is not only extremely large, but also growing very quickly</li>
+            <li>Big Data is used commonly for things like predictive modeling, AI, Machine Learning and other popular topics</li>
+        </ul>
+    </li>
+    <li>Why is Big Data Important
         <ul>
             <li>Big data means you can (technically) make better choices because you have more data to work with, better patterns can be found with more data points</li>
             <li>Real time data collection and analytics can mean you can move and make choices faster</li>
             <li>Having more data and real time data can mean you can automate more of your business to reduce costs</li>
             <li>The more data you have, the closer you can tailor your business to your customers</li>
         </ul>
-        <li>The Vs of Big Data</li> 
+    </li>
+    <li>The Vs of Big Data
         <ul>
-            <li>Big Data has characteristics that are referred to as the <a href="https://web.archive.org/web/20230927061710/https://community.aiim.org/blogs/doug-laney/2012/08/25/deja-vvvu-gartners-original-volume-velocity-variety-definition-of-big-data">"3 Vs of big data" by Gartner in 2001</a></li>
+            <li>Big Data has characteristics that are referred to as the <a href="https://web.archive.org/web/20230927061710/https://community.aiim.org/blogs/doug-laney/2012/08/25/deja-vvvu-gartners-original-volume-velocity-variety-definition-of-big-data" target="_blank" rel="noopener noreferrer">"3 Vs of big data" by Gartner in 2001<span class="sr-only">, opens in a new tab</span></a></li>
             <li>Volume, High volume of data (Much data)</li>
             <li>Velocity, Speed of data being generated, tends to be real time (So fast)</li>
             <li>Variety, Many sources of data (Such variety)</li>
         </ul>
-        <li>Some <a href="https://web.archive.org/web/20240222203205/https://www.mongodb.com/big-data-explained/examples">examples of Big Data being used</a></li> 
+    </li>
+    <li>Some <a href="https://web.archive.org/web/20240222203205/https://www.mongodb.com/big-data-explained/examples" target="_blank" rel="noopener noreferrer">examples of Big Data being used<span class="sr-only">, opens in a new tab</span></a>
         <ul>
-            <li>Advertisements for  products and marketing campaigns</li>
-            <li>Route Software such as Google Maps or Waze that use GPS and real time traffic to help plan your routes</li>
+            <li>Advertisements for products and marketing campaigns</li>
+            <li>Route software such as Google Maps or Waze that use GPS and real time traffic to help plan your routes</li>
             <li>Fraud detection for banks and credit cards</li>
             <li>Predicting weather patterns, natural disasters, climate change and early warning systems</li>
         </ul>
-        <li>Why Big Data needs different tools/languages</li> 
+    </li>
+    <li>Why Big Data needs different tools/languages
         <ul>
             <li>The ability to handle large volumes of data</li>
-            <li> Able to handle real time visualizations that can also be interactive as a bonus</li>
+            <li>Able to handle real time visualizations that can also be interactive as a bonus</li>
             <li>Large amount of data storage are needed, which will require places to store it, backups, people to take care of both the data, the backups, and the security of the system</li>
         </ul>
-        <li>What tools do we use with Big Data</li> 
+    </li>
+    <li>What tools do we use with Big Data
         <ul>
-            <li><a href="https://hadoop.apache.org/">Apache Hadoop</a> - Stores and processes data, very popular, open source, uses distributed computing to process the data</li>
-            <li><a href="https://spark.apache.org/">Apache Spark</a> - unified analytics engine, very popular, open source, uses cluster computing to process the data, lots of inbuilt options for working with your data such as ML, SQL, and even APIs for other languages like Python, R, and Java</li>
-            <li><a href="https://www.splunk.com/">Splunk</a> - Data analytics tool that can handle big data, can work with dashboards and data visualizations, also incorporates AI</li>
-            <li><a href="https://www.tableau.com/">Tableau</a> - Data visualization tool, very popular in companies, can create lots of different types of charts and has drag-and-drop properties so it's easier to learn, seen commonly as a dashboard</li>
+            <li><a href="https://hadoop.apache.org/" target="_blank" rel="noopener noreferrer">Apache Hadoop<span class="sr-only">, opens in a new tab</span></a> - Stores and processes data, very popular, open source, uses {% include term.html id="distributed-computing" %} to process the data</li>
+            <li><a href="https://spark.apache.org/" target="_blank" rel="noopener noreferrer">Apache Spark<span class="sr-only">, opens in a new tab</span></a> - unified analytics engine, very popular, open source, uses {% include term.html id="cluster-computing" %} to process the data, lots of inbuilt options for working with your data such as ML, SQL, and even {% include term.html id="api" text="APIs" %} for other languages like Python, R, and Java</li>
+            <li><a href="https://www.splunk.com/" target="_blank" rel="noopener noreferrer">Splunk<span class="sr-only">, opens in a new tab</span></a> - Data analytics tool that can handle big data, can work with dashboards and data visualizations, also incorporates AI</li>
+            <li><a href="https://www.tableau.com/" target="_blank" rel="noopener noreferrer">Tableau<span class="sr-only">, opens in a new tab</span></a> - Data visualization tool, very popular in companies, can create lots of different types of charts and has drag-and-drop properties so it's easier to learn, seen commonly as a dashboard</li>
+            <li><a href="https://kafka.apache.org/" target="_blank" rel="noopener noreferrer">Apache Kafka<span class="sr-only">, opens in a new tab</span></a> - Streams data in real time as it happens, open source, very popular, a good example of the "velocity" V</li>
+            <li><a href="https://cloud.google.com/bigquery/docs/introduction" target="_blank" rel="noopener noreferrer">Google BigQuery<span class="sr-only">, opens in a new tab</span></a> - Cloud data warehouse, Google runs the servers so you just load your data and ask questions with SQL or Python</li>
+            <li><a href="https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html" target="_blank" rel="noopener noreferrer">Amazon Redshift<span class="sr-only">, opens in a new tab</span></a> - Cloud data warehouse from Amazon, built for really huge amounts of data (petabytes)</li>
             <li>This is not an exhaustive list, just some examples and popular options</li>
         </ul>
-        <li>How Big Data is different than databases</li> 
+    </li>
+    <li>How Big Data is different than databases
         <ul>
-            <li>NoSQL databases are said to handle bigger data pools by default</li>
-            <li>Big data can be stored in places besides databases such as a data lake (raw data) instead of data warehouse (processed data) or data mark (data warehouse for a specific purpose)</li>
+            <li><a href="https://aws.amazon.com/nosql/" target="_blank" rel="noopener noreferrer">NoSQL databases<span class="sr-only">, opens in a new tab</span></a> are built to grow by adding more servers instead of making one server bigger and bigger (and pricier), so they can handle a lot more data</li>
+            <li>Big data can be stored in places besides databases such as a {% include term.html id="data-lake" %} (raw data) instead of {% include term.html id="data-warehouse" %} (processed data) or {% include term.html id="data-mart" %} (data warehouse for a specific purpose)</li>
             <li>Data warehouses (or marts) can be databases because the data has been processed, it will need a schema design so the data can be easily worked with</li>
-            <li>Data lakes can be anything from web logs, social media, or even sensor data collected real time from IoT (Internet of Things) devices from around the world</li>
-            <li><a href="https://web.archive.org/web/20240312034853/https://aws.amazon.com/compare/the-difference-between-a-data-warehouse-data-lake-and-data-mart/">What's the Difference Between a Data Warehouse, Data Lake, and Data Mart? by AWS</a></li>
+            <li>Data lakes can be anything from web logs, social media, or even sensor data collected real time from {% include term.html id="iot" text="IoT (Internet of Things)" %} devices from around the world</li>
+            <li><a href="https://web.archive.org/web/20240312034853/https://aws.amazon.com/compare/the-difference-between-a-data-warehouse-data-lake-and-data-mart/" target="_blank" rel="noopener noreferrer">What's the Difference Between a Data Warehouse, Data Lake, and Data Mart? by AWS<span class="sr-only">, opens in a new tab</span></a></li>
         </ul>
-        <li><a href="https://web.archive.org/web/20231208083756/https://kb.objectrocket.com/database-administration/understanding-the-concepts-of-database-scalability-elasticity-and-availability-416">Database Scalability</a>                                                            </li> 
+    </li>
+    <li><a href="https://web.archive.org/web/20231208083756/https://kb.objectrocket.com/database-administration/understanding-the-concepts-of-database-scalability-elasticity-and-availability-416" target="_blank" rel="noopener noreferrer">Database Scalability<span class="sr-only">, opens in a new tab</span></a>
         <ul>
-            <li>Database scalability is how gracefully you can work with a small amount of data  and grow it into a large amount of data, for example taking the data of 100 customers, to 1,000 customers to 100,000 customers</li>
-            <li>An example of this is the ID vs GUID and how that is used to make the database accessible for multiple people manipulating the data at once</li>
+            <li>Database {% include term.html id="scalability" %} is how gracefully you can work with a small amount of data and grow it into a large amount of data, for example taking the data of 100 customers, to 1,000 customers to 100,000 customers</li>
+            <li>An example of this is the ID vs GUID and how that is used to make the database accessible for multiple people manipulating the data at once. A normal ID counts up (1, 2, 3) from one place. A {% include term.html id="guid" %} (globally unique identifier) is a long ID that many computers can each make at the same time without ever making the same one twice.</li>
             <li>At large scale tradeoffs need to be made to ensure the database works correctly, traditional relational databases will basically fall over if you try and use them for big data</li>
-            <li>NoSQL is an example of a way we can make some of these tradeoffs that relational databases won't be able to handle</li>
+            <li>{% include term.html id="nosql" text="NoSQL" %} is an example of a way we can make some of these tradeoffs that relational databases won't be able to handle</li>
         </ul>
-        <li>Some problems with Big Data</li> 
+    </li>
+    <li>Some problems with Big Data
         <ul>
             <li>Lack of talent/skills - it's hard to find people that can work with big data tools well, people with experience and the skills needed are in short supply so they can be very expensive to hire and hard to find</li>
             <li>Scalability - Infrastructure weaknesses and tech debt will hit FAST if you aren't careful, big data comes in fast, needs to be worked with fast and not all systems and networks can handle it</li>
             <li>Quality - Not all data is good data. We can collect data we shouldn't, collect data that isn't helpful and can be hard to organize</li>
             <li>Security/Compliance - The more data you have, the bigger the target for hackers and the more valuable you are to bad actors</li>
         </ul>
-        <li>Where Big Data might be going next</li> 
+    </li>
+    <li>Where Big Data might be going next
         <ul>
             <li>Streaming data in real time, so the data is processed as a stream instead of in batches so you can get more real time information and analytics</li>
             <li>Artificial Intelligence (AI) and Machine Learning (ML) for more automated decision making and responses</li>
-            <li>Democratization of data and people having more access to their own data, ability to remove their data, download their data, and see what is "known" about them</li>
+            <li>{% include term.html id="data-democratization" text="Democratization of data" %} and people having more access to their own data, ability to remove their data, download their data, and see what is "known" about them</li>
             <li>More no-code and low-code solutions, if AI and ML can be used to help out it might be possible to have tools that more people can use easier with less background knowledge required</li>
         </ul>
-    </ul>   
+    </li>
+</ul>
 <!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>In groups or pairs, discuss the following questions</li>
-            <ul>
-                <li>Think of a specific scenario where a large volume of data is generated (such as online bank transactions, wikipedia edits, sports stats, or sensor data). Estimate the scale of this data in terms of size (gigabytes or terabytes? Larger?). What challenges might arise when dealing with such massive amounts of data?</li>
-                    <li>Can you think of any recent controversies or ethical dilemmas related to big data usage for the topic you picked above?</li>
-            </ul>
-        <li>Share an article related to a topic of your choice that generates a lot of data, explain why you find it interesting and why you picked it. Some examples of topics might be online games, some variety of sports or gaming statistics</li>
-        <li>Complete <a href="labs/bigdata.pdf">this PDF</a> (<a href="labs/bigdata.html">accessible HTML version</a>)</li>
-        <li>Final project: follow the instructions on <a href="labs/finalproject.pdf">this PDF</a> (<a href="labs/finalproject.html">accessible HTML version</a>)</li>
-        <li>Final project topics: pick one from <a href="labs/finalproject-topics.pdf">this PDF</a> (<a href="labs/finalproject-topics.html">accessible HTML version</a>)</li>
-        <li>Activity: Listen to <a href="Podcasts/Beyond_the_Buzz__Unpacking_Big_Data_s_Power,_Peril,_and_Your_DCIS113WK14i.mp4">This Podcast</a> That was created using AI from these materials.  <a href="Podcasts/TranscriptCIS113WK14.txt"> Transcript for the Podcast</a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-        <li>Go through <a href="studymaterials/week14studyguide.txt">This AI generated study guide</a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-
-    </ul>
-</p>
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Discussion: In groups or pairs, discuss the following questions:
+        <ul>
+            <li>Think of a specific scenario where a large volume of data is generated (such as online bank transactions, wikipedia edits, sports stats, or sensor data). Estimate the scale of this data in terms of size (gigabytes or terabytes? Larger?). What challenges might arise when dealing with such massive amounts of data?</li>
+            <li>Can you think of any recent controversies or ethical dilemmas related to big data usage for the topic you picked above?</li>
+        </ul>
+    </li>
+    <li>Discussion: Share an article related to a topic of your choice that generates a lot of data, explain why you find it interesting and why you picked it. Some examples of topics might be online games, some variety of sports or gaming statistics.</li>
+    <li>Lab assignment: <a href="labs/bigdata.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/bigdata.html">accessible HTML version</a>)</li>
+    <li>Final project: follow the instructions on <a href="labs/finalproject.pdf" target="_blank" rel="noopener noreferrer">this PDF<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/finalproject.html">accessible HTML version</a>)</li>
+    <li>Final project topics: pick one from <a href="labs/finalproject-topics.pdf" target="_blank" rel="noopener noreferrer">this PDF<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/finalproject-topics.html">accessible HTML version</a>)</li>
+    <li>Activity: Listen to <a href="Podcasts/Beyond_the_Buzz__Unpacking_Big_Data_s_Power,_Peril,_and_Your_DCIS113WK14i.mp4">This Podcast</a> that was created using AI from these materials. <a href="Podcasts/TranscriptCIS113WK14.txt" target="_blank" rel="noopener noreferrer">Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?</li>
+    <li>Activity: Go through <a href="studymaterials/week14studyguide.txt" target="_blank" rel="noopener noreferrer">This AI-generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used?</li>
+</ul>
 
 <!--Link to my classes page-->
-<p>Would you like to see some more classes?  
+<p>Would you like to see some more classes?
     <a href="/classes.html">Click here </a>
 </p>

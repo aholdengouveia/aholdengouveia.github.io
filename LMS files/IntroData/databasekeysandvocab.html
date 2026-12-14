@@ -1,0 +1,169 @@
+<h1>Database keys, Normalization and vocab</h1>
+
+<p>Database Vocab - Builds the vocabulary needed to work with relational databases, including keys, normalization, and table relationships. This matters because a shared vocabulary enables clear communication with developers, analysts, and database administrators.</p>
+
+<p><strong>Note:</strong> This is a copy of <a href="https://www.aholdengouveia.name/IntroData/databasekeysandvocab.html" target="_blank" rel="noopener noreferrer">this topic page on my website<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, so everything for the week is right here in Brightspace. If anything looks different, the website version is the most up to date.</p>
+
+<div class="video-wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/vdSnZ0I2ETs" title="CIS 113 - Week 5 Database Vocabulary" width="560"></iframe>
+</div>
+
+<p>
+<a href="https://www.aholdengouveia.name/IntroData/CIS%20113%20-%20Week%205.pptx" rel="noopener noreferrer" target="_blank">Would you like to download my PowerPoint to follow along?<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+</p>
+
+<ul>
+<li>Database terms
+            <ul>
+<li>Row (or record): everything about one thing, such as one book</li>
+<li>Column (or field): one piece of information about every row, such as the title</li>
+<li>Relation: the formal word for a table</li>
+<li>Key: a column that identifies a row (<a href="https://www.aholdengouveia.name/glossary.html#primary-key" rel="noopener noreferrer" target="_blank">primary key<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>), or links it to another table (<a href="https://www.aholdengouveia.name/glossary.html#foreign-key" rel="noopener noreferrer" target="_blank">foreign key<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>)</li>
+</ul></li>
+<li>Normalization
+            <ul>
+<li>What is <a href="https://www.aholdengouveia.name/glossary.html#normalization" rel="noopener noreferrer" target="_blank">Normalization<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>Data formatted the same</li>
+<li>Organizing the data</li>
+<li>Think of functionality not attractiveness of data</li>
+<li>Also can be the process of creating the relationship between tables</li>
+<li>It's the process of creating or fixing the rules about the database to ensure they are being followed</li>
+<li>Will likely take your data and create multiple tables to organize it</li>
+<li>Normalization may also reference "Normal Forms" to indicate how well the database has been normalized (note: anything beyond 4NF is unlikely outside academia)</li>
+<li><a href="https://web.archive.org/web/20231127094938/https://www.databasestar.com/database-normalization/" rel="noopener noreferrer" target="_blank">Step by step process with examples<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul></li>
+<li>Why normalization is important
+                    <ul>
+<li>Database will be more efficient including queries that are run</li>
+<li>Makes it easier to reduce duplicate and incorrectly entered information</li>
+<li>Makes the database smaller because it helps data to be in one place only</li>
+<li>Makes sure the data is updated everywhere it needs to be</li>
+</ul></li>
+<li>Disadvantages of normalization
+                    <ul>
+<li>More tables to keep track of</li>
+<li>You may have to search several tables to answer one question, which can be slower</li>
+<li>It takes more planning</li>
+</ul></li>
+<li>Normalization Levels Example
+                    <ul>
+<li>To get to 1NF: single value per field
+                            <ul>
+<li>Example: Library book with 2 authors, you can't have both in the author field, so you'd need another way to deal with the second author because you can't have more than 1 value in the field</li>
+</ul></li>
+<li>To get to 2NF: you must have already completed 1NF, and every column has to depend on the whole primary key, not just part of it
+                            <ul>
+<li>Example: A table of how many copies each library branch has uses the book and the branch together as its key. The book's title only depends on the book, so it belongs in the books table</li>
+</ul></li>
+<li>To get to 3NF: you must have already completed 2NF, and columns can't depend on another column that isn't the key
+                            <ul>
+<li>Example: If the data with the library books includes the branch and the branch's address, the address depends on the branch, not the book. We would split the branches out to another table to ensure it's consistent</li>
+</ul></li>
+<li><a href="https://en.wikipedia.org/wiki/Database_normalization" rel="noopener noreferrer" target="_blank">Wikipedia actually has a nice article and table for illustrating this!<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul></li>
+<li>Example: Authors
+                    <ul>
+<li>Book authors:
+                            <ul>
+<li>JRR Tolkien</li>
+<li>J.R.R. Tolkien</li>
+<li>JRRTolkein</li>
+<li>Tolkien, JRR</li>
+<li>Tolkien, J.R.R.</li>
+</ul></li>
+<li>Pen names?</li>
+<li>Multiple Authors?</li>
+<li>How can we split the data about books out to be normalized?</li>
+<li>What other data besides Author do you think could get split out?</li>
+</ul></li>
+</ul></li>
+<li><a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS" rel="noopener noreferrer" target="_blank">Primary Keys<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>Identifier</li>
+<li>Often a number, but can be text too</li>
+<li>Unique</li>
+<li>NOT data (such as social security numbers)</li>
+<li>Microsoft refers to primary keys as ID</li>
+<li>Modern trend has been to make Primary keys <a href="https://www.aholdengouveia.name/glossary.html#guid" rel="noopener noreferrer" target="_blank">GUID<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> instead of numeric to make <a href="https://www.aholdengouveia.name/glossary.html#parallelism" rel="noopener noreferrer" target="_blank">parallelism<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> easier
+                    <ul>
+<li>Example of a guid: e2bd848b-3472-49ab-8836-9ff21aaf8c56</li>
+<li>Used to make sure if multiple systems are entering in data they don't use the same key</li>
+<li>Won't create chokepoint the way incremental key generation might</li>
+</ul></li>
+</ul></li>
+<li><a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK" rel="noopener noreferrer" target="_blank">Foreign keys<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>Abbreviated FK</li>
+<li>Point to table with the data</li>
+<li>Usually point to a primary key. This is better practice because a primary key is always unique and never empty, which helps with referential integrity (making sure every foreign key matches a real record)</li>
+<li>In other words, it's a way to link data between tables in your database</li>
+<li>Some databases call both foreign key AND primary key the ID (&lt;--BADBAD)</li>
+</ul></li>
+<li>Primary key vs Foreign key
+            <ul>
+<li>What is it for?
+                    <ul>
+<li>Primary key: ensures unique data</li>
+<li>Foreign key: shows relationship between tables</li>
+</ul></li>
+<li>How many can a table have?
+                    <ul>
+<li>Primary key: only 1</li>
+<li>Foreign key: more than one</li>
+</ul></li>
+<li>Can it be <a href="https://www.aholdengouveia.name/glossary.html#null-value" rel="noopener noreferrer" target="_blank">null<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>?
+                    <ul>
+<li>Primary key: no</li>
+<li>Foreign key: yes</li>
+</ul></li>
+<li>Can it be changed or deleted?
+                    <ul>
+<li>Primary key: not while a foreign key points to it</li>
+<li>Foreign key: yes</li>
+</ul></li>
+</ul></li>
+<li>Example:
+            <ul>
+<li>One table with books, that has author name</li>
+<li>Normalize that table to make it easier to use (take one column and split into its own table)</li>
+<li>Also helps data integrity because then you have author name in one place that is called to rather than authors everywhere with different layouts</li>
+<li>Two tables, one with the books, one with the authors</li>
+<li>The way to connect them together is the book table has a foreign key to the author table primary key</li>
+</ul></li>
+<li><a href="https://web.archive.org/web/20240118203819/https://www.geeksforgeeks.org/entity-in-dbms/" rel="noopener noreferrer" target="_blank">Entity<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>Every <a href="https://www.aholdengouveia.name/glossary.html#entity" rel="noopener noreferrer" target="_blank">entity<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> has attributes (each book has information saved about it such as Authors and Titles)</li>
+<li>Each table needs the data for one entity (such as authors or Genres)</li>
+<li>Basic way to split up the data</li>
+<li>Example: Entity is a book, attributes are author, publisher and title</li>
+</ul></li>
+<li>Entity relationship diagram
+            <ul>
+<li>Shows how entities are connected by the foreign key to primary key link</li>
+<li>Diagram of the stuff in the database</li>
+<li>If you say book is connected to the author, you're giving a map of the database</li>
+<li><a href="https://www.aholdengouveia.name/glossary.html#erd" rel="noopener noreferrer" target="_blank">ER Diagram<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> is the first thing we look at to see the data we have and how it's connected
+                    <ul>
+<li>ER is Entity Relationship</li>
+</ul></li>
+<li>Abstract map of the database
+                    <ul>
+<li>What data you have</li>
+<li>What tables you have</li>
+<li>How they are linked together</li>
+</ul></li>
+<li><a href="https://web.archive.org/web/20240118203918/https://opentextbc.ca/dbdesign01/chapter/chapter-8-entity-relationship-model/" rel="noopener noreferrer" target="_blank">Entity Relationship Data model Chapter 8 Database Design<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul></li>
+</ul>
+
+<p>Study Ideas:</p>
+<ul>
+<li>Discussion: Your friend's movie spreadsheet has the director's name typed on every row, spelled 4 different ways. What problems does that cause? How would you split it into tables, and what would link them?</li>
+<li>Activity: Create an entity relationship diagram for your data. (Some examples of data you could use are books, movies, video games, or a collectable such as Magic The Gathering)</li>
+<li>Activity: Take the data you have collected about your chosen topic and normalize it to be 3NF. (Some examples of data you could use are books, movies, video games, or a collectable such as Magic The Gathering)</li>
+<li>Activity: Try my <a href="https://www.aholdengouveia.name/IntroData/labs/database-explorer.html" rel="noopener noreferrer" target="_blank">Database Explorer<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>: turn a CSV file into a real database, and see how it's different from a spreadsheet. Practice files are on its Start tab.</li>
+
+<li>Activity: Listen to <a href="https://www.aholdengouveia.name/IntroData/Podcasts/Unlocking_Data_s_Hidden_Architecture__Keys%2C_Normalization%2C_and_ER_Diagrams_ExplainedCIS113Wk5.m4a" rel="noopener noreferrer" target="_blank">This Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> that was created using AI from these materials. <a href="https://www.aholdengouveia.name/IntroData/Podcasts/TranscriptCIS113WK5.txt" rel="noopener noreferrer" target="_blank">Transcript for the Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?</li>
+<li>Activity: Go through <a href="https://www.aholdengouveia.name/IntroData/studymaterials/week5studyguide.txt" rel="noopener noreferrer" target="_blank">This AI-generated study guide<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used?</li>
+</ul>
