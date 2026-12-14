@@ -36,6 +36,19 @@ anomaly:
   source_title: "anomaly, Cambridge Dictionary"
   source_url: "https://dictionary.cambridge.org/dictionary/english/anomaly"
 
+api:
+  term: API (Application Programming Interface)
+  definition: >-
+    A set of rules that lets two programs talk to each other.
+  example: >-
+    The weather app on your phone asks the weather service for today's forecast
+    through its API.
+  quote: >-
+    APIs are mechanisms that enable two software components to communicate with
+    each other using a set of definitions and protocols.
+  source_title: "What is an API? (AWS)"
+  source_url: "https://aws.amazon.com/what-is/api/"
+
 argument:
   term: argument
   definition: >-
@@ -62,6 +75,19 @@ backticks:
   source_title: "bash(1), Linux manual page, Command Substitution"
   source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#EXPANSION"
 
+big-data:
+  term: big data
+  definition: >-
+    Much data. So big. So fast. Spreadsheets and previous database options
+    can't keep up.
+  example: >-
+    Every card swipe at a bank, checked for fraud as it happens.
+  quote: >-
+    Big data refers to data that is so large, fast or complex that it’s
+    difficult or impossible to process using traditional methods.
+  source_title: "Big Data: What it is and why it matters, History of Big Data (SAS, archived)"
+  source_url: "https://web.archive.org/web/20240205092508/https://www.sas.com/en_us/insights/big-data/what-is-big-data.html"
+
 c-suite:
   term: C-Suite
   definition: >-
@@ -86,6 +112,21 @@ chmod:
     octal number representing the bit pattern for the new mode bits.
   source_title: "chmod(1), Linux manual page, DESCRIPTION"
   source_url: "https://man7.org/linux/man-pages/man1/chmod.1.html#DESCRIPTION"
+
+cluster-computing:
+  term: cluster computing
+  definition: >-
+    One kind of distributed computing, where a group of computers is linked
+    together and run as a single system.
+  example: >-
+    Spark runs on a cluster: a group of linked servers it treats as one big
+    computer.
+  see_also: distributed-computing
+  quote: >-
+    Cluster computing is a type of computing where multiple computers are
+    connected so they work together as a single system.
+  source_title: "What is cluster computing? (IBM Think)"
+  source_url: "https://www.ibm.com/think/topics/cluster-computing"
 
 comment:
   term: comment
@@ -163,6 +204,40 @@ data:
   source_title: "Data vs Information: What’s the Difference? (Bloomfire, archived 2023)"
   source_url: "https://web.archive.org/web/20230609024132/https://bloomfire.com/blog/data-vs-information/"
 
+data-democratization:
+  term: data democratization
+  definition: >-
+    More people getting their hands on data, at work and in everyday life.
+  quote: >-
+    For true data democratization, both employees and consumers need to have
+    data in an easy-to-use format to maximize its value.
+  source_title: "What is data democratization? (IBM Think)"
+  source_url: "https://www.ibm.com/think/topics/data-democratization"
+
+data-lake:
+  term: data lake
+  definition: >-
+    Save it now, sort it out later.
+  example: >-
+    Web logs, sensor readings and social media posts all dumped in one place.
+  quote: >-
+    On the other hand, a data lake is a central repository for raw data and
+    unstructured data. You can store data first and process it later on.
+  source_title: "What’s the Difference Between a Data Warehouse, Data Lake, and Data Mart? (AWS)"
+  source_url: "https://aws.amazon.com/compare/the-difference-between-a-data-warehouse-data-lake-and-data-mart/"
+
+data-mart:
+  term: data mart
+  definition: >-
+    A smaller data warehouse for just one part of a business.
+  example: >-
+    A data mart with only the sales team's data.
+  quote: >-
+    A data mart is a data warehouse that serves the needs of a specific
+    business unit, like a company’s finance, marketing, or sales department.
+  source_title: "What’s the Difference Between a Data Warehouse, Data Lake, and Data Mart? (AWS)"
+  source_url: "https://aws.amazon.com/compare/the-difference-between-a-data-warehouse-data-lake-and-data-mart/"
+
 data-retention:
   term: data retention
   definition: >-
@@ -173,6 +248,19 @@ data-retention:
     regulatory compliance needs.
   source_title: "What is a data retention policy? (TechTarget, February 17, 2026)"
   source_url: "https://www.techtarget.com/searchstorage/definition/data-retention"
+
+data-warehouse:
+  term: data warehouse
+  definition: >-
+    Data from lots of places that is cleaned, organized and ready to go.
+  example: >-
+    Sales, payroll and inventory data pulled together so management can run
+    reports.
+  quote: >-
+    A data warehouse is a relational database that stores data from
+    transactional systems and business function applications.
+  source_title: "What’s the Difference Between a Data Warehouse, Data Lake, and Data Mart? (AWS), Key differences: data warehouses vs. data marts"
+  source_url: "https://aws.amazon.com/compare/the-difference-between-a-data-warehouse-data-lake-and-data-mart/"
 
 database:
   term: database
@@ -250,6 +338,21 @@ discrete-data:
   source_title: "Discrete vs. Continuous Data: A Guide for Beginners (Coursera)"
   source_url: "https://www.coursera.org/articles/discrete-vs-continuous-data"
 
+distributed-computing:
+  term: distributed computing
+  definition: >-
+    Lots of computers working together on one job, so it acts like one giant
+    computer.
+  example: >-
+    Hadoop splits a huge data set across many computers so each one works on a
+    piece at the same time.
+  see_also: cluster-computing
+  quote: >-
+    Distributed computing is the method of making multiple computers work
+    together to solve a common problem.
+  source_title: "What Is Distributed Computing? (AWS)"
+  source_url: "https://aws.amazon.com/what-is/distributed-computing/"
+
 distribution:
   term: distribution
   definition: >-
@@ -261,6 +364,17 @@ distribution:
     system, and numerous packages that run on it.
   source_title: "The Debian GNU/Linux FAQ, Chapter 1: Definitions and overview"
   source_url: "https://www.debian.org/doc/manuals/debian-faq/basic-defs.en.html"
+
+entity:
+  term: entity
+  definition: >-
+    A thing you keep data about, such as a book.
+  quote: >-
+    An ERD entity is a definable thing, such as a person, role, event, concept
+    or object, that can have information about it stored in a relational
+    database.
+  source_title: "What is an entity relationship diagram? (IBM Think), Entities"
+  source_url: "https://www.ibm.com/think/topics/entity-relationship-diagram"
 
 environment-variable:
   term: environment variable
@@ -274,6 +388,27 @@ environment-variable:
     environment. This is a list of name-value pairs, of the form name=value.
   source_title: "bash(1), Linux manual page, ENVIRONMENT"
   source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#ENVIRONMENT"
+
+erd:
+  term: ERD (Entity Relationship Diagram)
+  definition: >-
+    A map of your database.
+  quote: >-
+    An entity relationship diagram (ER diagram or ERD) is a visual
+    representation of how items in a database relate to each other.
+  source_title: "What is an entity relationship diagram? (IBM Think)"
+  source_url: "https://www.ibm.com/think/topics/entity-relationship-diagram"
+
+foreign-key:
+  term: foreign key
+  definition: >-
+    A column that points to a row in another table.
+  see_also: primary-key
+  quote: >-
+    A foreign key constraint specifies that the values in a column (or a group
+    of columns) must match the values appearing in some row of another table.
+  source_title: "PostgreSQL documentation, 5.5.5. Foreign Keys"
+  source_url: "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK"
 
 grep:
   term: grep
@@ -301,6 +436,18 @@ group:
   source_title: "POSIX.1-2024, 3.142 File Group Class"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_142"
 
+guid:
+  term: GUID
+  definition: >-
+    A long random set of characters that will never be made twice.
+  example: >-
+    f81d4fae-7dec-11d0-a765-00a0c91e6bf6
+  quote: >-
+    A UUID is 128 bits long and is intended to guarantee uniqueness across
+    space and time.
+  source_title: "RFC 9562, Universally Unique IDentifiers (UUIDs), Abstract (UUIDs are also known as GUIDs)"
+  source_url: "https://www.rfc-editor.org/rfc/rfc9562.html"
+
 information:
   term: information
   definition: >-
@@ -311,6 +458,19 @@ information:
     of data.
   source_title: "Data vs Information: What’s the Difference? (Bloomfire, archived 2023)"
   source_url: "https://web.archive.org/web/20230609024132/https://bloomfire.com/blog/data-vs-information/"
+
+iot:
+  term: IoT (Internet of Things)
+  definition: >-
+    Stuff hooked up to the internet.
+  example: >-
+    Smart thermostats, video doorbells, fitness trackers.
+  quote: >-
+    The network of devices that contain the hardware, software, firmware, and
+    actuators which allow the devices to connect, interact, and freely exchange
+    data and information.
+  source_title: "Internet of Things, NIST Computer Security Resource Center glossary (from NIST SP 800-172r3)"
+  source_url: "https://csrc.nist.gov/glossary/term/internet_of_things"
 
 ip-address:
   term: IP address
@@ -419,6 +579,32 @@ nested-if:
     Condition tests using the if/then construct may be nested.
   source_title: "Advanced Bash-Scripting Guide, Nested if/then Condition Tests"
   source_url: "https://tldp.org/LDP/abs/html/nestedifthen.html"
+
+normalization:
+  term: normalization
+  definition: >-
+    Organizing your data by a set of rules so it stays consistent and each fact
+    is only stored once.
+  quote: >-
+    Database normalization is a database design process that organizes data into
+    specific table structures.
+  source_title: "What is database normalization? (IBM Think)"
+  source_url: "https://www.ibm.com/think/topics/database-normalization"
+
+nosql:
+  term: NoSQL
+  definition: >-
+    Databases that skip the usual tables of rows and columns, so they can handle
+    tons of data in lots of different shapes.
+  example: >-
+    Each book stored as one document with all its info together, instead of
+    spread across tables.
+  quote: >-
+    NoSQL databases, otherwise known as purpose-built databases, are designed
+    for specific data models and stores data in flexible schemas that scale
+    easily for modern applications.
+  source_title: "What is NoSQL? (AWS)"
+  source_url: "https://aws.amazon.com/nosql/"
 
 open-source:
   term: open source
@@ -536,6 +722,17 @@ positional-parameter:
   source_title: "bash(1), Linux manual page, Positional Parameters"
   source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#PARAMETERS"
 
+primary-key:
+  term: primary key
+  definition: >-
+    The column that makes each row unique.
+  see_also: foreign-key
+  quote: >-
+    A primary key constraint indicates that a column, or group of columns, can
+    be used as a unique identifier for rows in the table.
+  source_title: "PostgreSQL documentation, 5.5.4. Primary Keys"
+  source_url: "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS"
+
 process:
   term: process
   definition: >-
@@ -628,6 +825,18 @@ relative-path:
   source_title: "The Open Group Base Specifications, Issue 8 (POSIX.1-2024), 3.311 Relative Pathname"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_311"
 
+scalability:
+  term: scalability
+  definition: >-
+    How well something handles growing (or shrinking) without falling over.
+  example: >-
+    Going from 100 customers to 100,000 customers.
+  quote: >-
+    Scalability is the ability of a database or DBMS to handle an increase or
+    decrease of a workload without affecting its productivity
+  source_title: "Understanding the Concepts of Database Scalability, Elasticity, and Availability, Introduction (ObjectRocket, archived)"
+  source_url: "https://web.archive.org/web/20231208083756/https://kb.objectrocket.com/database-administration/understanding-the-concepts-of-database-scalability-elasticity-and-availability-416"
+
 script:
   term: script
   definition: >-
@@ -638,6 +847,20 @@ script:
     executed by specifying its name as a simple command.
   source_title: "POSIX.1-2024, 3.335 Shell Script"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_335"
+
+semi-structured-data:
+  term: semi-structured data
+  definition: >-
+    Data that doesn't fit into neat rows and columns, but has some labels.
+  example: >-
+    A file of social media posts where each post is labelled with a user and
+    date, but the post itself can be anything.
+  see_also: structured-data
+  quote: >-
+    Semi-structured data (e.g., JSON, CSV, XML) is the “bridge” between
+    structured and unstructured data.
+  source_title: "Structured vs. Unstructured Data: What’s the Difference? (IBM Blog, archived), What is semi-structured data?"
+  source_url: "https://web.archive.org/web/20231225235633/https://www.ibm.com/blog/structured-vs-unstructured-data/"
 
 server:
   term: server
