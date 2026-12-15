@@ -195,6 +195,16 @@ csv:
   source_title: "RFC 4180, Common Format and MIME Type for Comma-Separated Values (CSV) Files"
   source_url: "https://www.rfc-editor.org/rfc/rfc4180"
 
+dashboard:
+  term: dashboard
+  definition: >-
+    One screen that shows your most important data at a glance.
+  quote: >-
+    A Power BI dashboard is a single page, often called a canvas, that tells a
+    story through visualizations.
+  source_title: "Intro to dashboards for Power BI designers, Microsoft Learn"
+  source_url: "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards"
+
 data:
   term: data
   definition: >-
@@ -1041,6 +1051,17 @@ text-editor:
   source_title: "The Linux Information Project (LINFO), Text Editor Definition"
   source_url: "https://linfo.org/text_editor.html"
 
+ui:
+  term: UI (User Interface)
+  definition: >-
+    The part you see and use, like buttons, menus, and colors.
+  quote: >-
+    the way in which the information on a computer, phone, etc. and
+    instructions on how to use it are arranged on the screen and shown to the
+    user
+  source_title: "user interface, Cambridge Dictionary"
+  source_url: "https://dictionary.cambridge.org/us/dictionary/english/user-interface"
+
 unstructured-data:
   term: unstructured data
   definition: >-
@@ -1050,6 +1071,15 @@ unstructured-data:
     processed and analyzed via conventional data tools and methods.
   source_title: "Structured vs. Unstructured Data: What’s the Difference? (IBM Blog, archived)"
   source_url: "https://web.archive.org/web/20231225235633/https://www.ibm.com/blog/structured-vs-unstructured-data/"
+
+ux:
+  term: UX (User Experience)
+  definition: >-
+    How it feels to use something from start to finish.
+  quote: >-
+    "User experience" encompasses all aspects of the end-user's interaction with the company, its services, and its products.
+  source_title: "The Definition of User Experience (UX), Nielsen Norman Group"
+  source_url: "https://www.nngroup.com/articles/definition-user-experience/"
 
 validity:
   term: validity

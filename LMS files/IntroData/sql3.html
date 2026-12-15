@@ -1,0 +1,121 @@
+<h1>SQL Table Joins and What's Next</h1>
+
+<p>SQL Table Joins - Explores how to combine data across multiple tables using primary and foreign keys, and introduces UI/UX considerations. This matters because most useful data lives across multiple tables, and joining them is what makes a relational database powerful.</p>
+
+<p><strong>Note:</strong> This is a copy of <a href="https://www.aholdengouveia.name/IntroData/sql3.html" target="_blank" rel="noopener noreferrer">this topic page on my website<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, so everything for the week is right here in Brightspace. If anything looks different, the website version is the most up to date.</p>
+
+<div class="video-wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/6616uneYZwQ" title="CIS 113 - Week 9 Table Joins, UI/UX and where to go next for more SQL" width="560"></iframe>
+</div>
+
+<p>
+<a href="https://www.aholdengouveia.name/IntroData/CIS%20113%20Week%209.pptx" rel="noopener noreferrer" target="_blank">Would you like to download my PowerPoint to follow along?<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+</p>
+
+<ul>
+<li>Why do we have so many table join types
+            <ul>
+<li>Tables will have different relationships</li>
+<li>The results of the different joins will show combinations of data</li>
+<li>Depending on the problem we're trying to solve with our query we might need different combos of the data</li>
+<li>For example, maybe we want to see the winner of a reading campaign. If we have a table of library patrons who signed up, and a table of books checked out for the campaign, we can do an inner join on them to see who the winner of the campaign is by ordering the results by descending(desc)
+                    <pre>SELECT "Patrons"."Name", COUNT(*)
+FROM "Patrons"
+INNER JOIN "CampaignCheckouts"
+ON "Patrons"."PatronID" = "CampaignCheckouts"."Patron"
+GROUP BY "Patrons"."PatronID", "Patrons"."Name"
+ORDER BY COUNT(*) DESC;</pre>
+</li>
+<li><a href="https://web.archive.org/web/20240211234915/https://www.atlassian.com/data/sql/sql-join-types-explained-visually" rel="noopener noreferrer" target="_blank">SQL Join types explained visually<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://web.archive.org/web/20240229154221/https://blog.codinghorror.com/a-visual-explanation-of-sql-joins/" rel="noopener noreferrer" target="_blank">A Visual Explanation of SQL Joins, includes venn diagrams, sample SQL queries and example tables<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li><a href="https://www.w3schools.com/sql/sql_join_inner.asp" rel="noopener noreferrer" target="_blank">Inner Join<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>Tables have columns of information you need to know the names of the columns so that you can figure out what needs to match for the join</li>
+<li>An Inner Join is going to be where the information on tables A and B match looking at a particular column</li>
+<li>This is ONLY where they match</li>
+<li>Example: If we wanted to know patrons of the library who borrowed books for the campaign we would look at where the patrons table and the book checkouts table match, as seen in the example query above</li>
+</ul>
+</li>
+<li><a href="https://www.w3schools.com/sql/sql_join_full.asp" rel="noopener noreferrer" target="_blank">Outer Join<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>A Full Outer Join is all information in both tables including where they match</li>
+<li>This is less common than inner joins</li>
+<li>Example: We can take a books table and a patrons table and look at both, not all books have been checked out, not all patrons have borrowed a book, but we want all the data anyway, anything not filled in will have a <a href="https://www.aholdengouveia.name/glossary.html#null-value" rel="noopener noreferrer" target="_blank">NULL<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> value</li>
+</ul>
+</li>
+<li><a href="https://www.w3schools.com/sql/sql_join_left.asp" rel="noopener noreferrer" target="_blank">Left<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> and <a href="https://www.w3schools.com/sql/sql_join_right.asp" rel="noopener noreferrer" target="_blank">Right<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> Joins
+        <ul>
+<li>Left Outer Join is all results from Table A including where there are matches on Table B</li>
+<li>Left Outer join where we won't have the matches from Table B is done by using WHERE to keep only the rows where Table B is null, such as patrons who haven't borrowed a book
+                <pre>SELECT "Patrons"."Name"
+FROM "Patrons"
+LEFT JOIN "CampaignCheckouts"
+ON "Patrons"."PatronID" = "CampaignCheckouts"."Patron"
+WHERE "CampaignCheckouts"."Patron" IS NULL;</pre>
+</li>
+<li>We can do the same for the right with Right Outer Join by switching the order of the tables in the query</li>
+</ul>
+</li>
+<li>Where to go next for more SQL
+        <ul>
+<li>There are places you can go to get case studies to trial your SQL knowledge
+            <ul>
+<li><a href="https://8weeksqlchallenge.com/case-study-1/" rel="noopener noreferrer" target="_blank">8 week SQL challenge Case Studies<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://advancedsqlpuzzles.com/" rel="noopener noreferrer" target="_blank">Advanced SQL puzzles<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li><a href="https://www.hackerrank.com/domains/sql" rel="noopener noreferrer" target="_blank">Hacker Rank challenges for SQL<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li>There are references you can look at such as <a href="https://www.w3schools.com/sql/sql_quickref.asp" rel="noopener noreferrer" target="_blank">W3 Schools SQL<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>There are <a href="https://web.archive.org/web/20240119141821/https://learnsql.com/blog/sql-basics-cheat-sheet/#inner-join" rel="noopener noreferrer" target="_blank">cheat sheets<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> you can use for refresh</li>
+</ul>
+</li>
+<li>NoSQL
+        <ul>
+<li><a href="https://www.aholdengouveia.name/glossary.html#nosql" rel="noopener noreferrer" target="_blank">NoSQL<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> stands for Not Only SQL</li>
+<li>NoSQL databases are not relational</li>
+<li>Examples of NoSQL databases are document, key-value, graph, or wide-column stores</li>
+<li>Many people argue NoSQL is more flexible and <a href="https://www.aholdengouveia.name/glossary.html#scalability" rel="noopener noreferrer" target="_blank">scalable<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> than SQL based Databases</li>
+<li>NoSQL can handle <a href="https://www.aholdengouveia.name/glossary.html#unstructured-data" rel="noopener noreferrer" target="_blank">unstructured<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> and <a href="https://www.aholdengouveia.name/glossary.html#semi-structured-data" rel="noopener noreferrer" target="_blank">semi-structured<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> data</li>
+<li>Examples of implementations are MongoDB, Redis and Cassandra</li>
+<li>An example of where you might want to use NoSQL instead of SQL might be if you wanted a database of images or videos (Large Items)</li>
+<li><a href="https://web.archive.org/web/20231208084049/https://cloud.google.com/discover/what-is-nosql" rel="noopener noreferrer" target="_blank">Explanation of NoSQL by Google<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li>What is <a href="https://web.archive.org/web/20240118093642/https://careerfoundry.com/en/blog/ux-design/the-difference-between-ux-and-ui-design-a-laymans-guide/" rel="noopener noreferrer" target="_blank">UI/UX<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>UI is <a href="https://www.aholdengouveia.name/glossary.html#ui" rel="noopener noreferrer" target="_blank">User Interface<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>UX is <a href="https://www.aholdengouveia.name/glossary.html#ux" rel="noopener noreferrer" target="_blank">User Experience<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>Both are topics that can be an entire course or job</li>
+<li>UI/UX is how we interact with software, data or other things</li>
+<li>UI is the look and feel of the interaction</li>
+<li>UX is the overall experience</li>
+</ul>
+</li>
+<li>Why UI/UX is important
+        <ul>
+<li>It's important to be able to communicate your information to others</li>
+<li>If people don't want to use your software or interact with your data it doesn't matter how good your data is, or how important your analytics are</li>
+<li>If others can't follow what you're doing with your data or product they won't know how to interact with it and will miss the things you want them to see, or not realize what you are trying to focus on</li>
+<li>Reasonable or not, people tend to judge credibility by usability, if your data is hard to understand or present, people may not think it's credible</li>
+</ul>
+</li>
+<li>Ways we can communicate our data with others
+        <ul>
+<li>We can generate reports of our data, for example PostgreSQL can generate a <a href="https://www.aholdengouveia.name/glossary.html#csv" rel="noopener noreferrer" target="_blank">CSV<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> for results of a query</li>
+<li>Query results can also be sent to other programs if they are hooked into the database</li>
+<li><a href="https://www.aholdengouveia.name/glossary.html#dashboard" rel="noopener noreferrer" target="_blank">Dashboards<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> can be an example of a way to interact with a database</li>
+<li>Business Intelligence (BI) tools can be used to create a data analysis report with charts, tables, filters, and parameters</li>
+<li>You can also put your query results on a website, such as when you search stores for items, a lot of stores use databases to keep track of their inventory, and your search is creating a <a href="https://www.aholdengouveia.name/glossary.html#query" rel="noopener noreferrer" target="_blank">query<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+</ul>
+
+<p>Study Ideas:</p>
+<ul>
+
+<li>Activity: Open your database in the Database Explorer and go to 6. Query. Join two of your tables with an inner join, then change it to a left join. Did the number of rows change? Why or why not?</li>
+<li>Activity: Listen to <a href="https://www.aholdengouveia.name/IntroData/Podcasts/Decoding_Data__From_SQL_Joins_to_NoSQL_%26_User_ExperienceCIS113WK9.m4a" rel="noopener noreferrer" target="_blank">This Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> that was created using AI from these materials. <a href="https://www.aholdengouveia.name/IntroData/Podcasts/TranscriptCIS113WK9.txt" rel="noopener noreferrer" target="_blank">Transcript for the Podcast<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
+<li>Activity: Go through <a href="https://www.aholdengouveia.name/IntroData/studymaterials/week9studyguide.txt" rel="noopener noreferrer" target="_blank">This AI generated study guide<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+</ul>
