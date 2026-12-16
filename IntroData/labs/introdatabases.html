@@ -13,7 +13,7 @@
         <div class="author">
             <p>Adrianna Holden-Gouveia</p>
             <p>Website: <a href="https://aholdengouveia.name">https://aholdengouveia.name</a></p>
-            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile">aholdengouveia</a></p>
+            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile, opens in a new tab" target="_blank" rel="noopener noreferrer">aholdengouveia</a></p>
         </div>
     </header>
 
@@ -28,7 +28,7 @@
     <main role="main" id="main-content">
         <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
             <h2 id="pdf-version-notice">PDF Version Available</h2>
-            <p>This document is also available in PDF format: <a href="introdatabases.pdf">introdatabases.pdf</a></p>
+            <p>This document is also available in PDF format: <a href="introdatabases.pdf" target="_blank" rel="noopener noreferrer">introdatabases.pdf<span class="sr-only">, opens in a new tab</span></a></p>
             <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
         </section>
 
@@ -36,8 +36,10 @@
             <h2>On this page:</h2>
             <ul>
                 <li><a href="#accessibility-notice">Accessibility Notice</a></li>
-                <li><a href="#objectives">Objectives:</a></li>
+                <li><a href="#learning-outcomes">Learning Outcomes</a></li>
+                <li><a href="#lab-instructions">Lab Instructions</a></li>
                 <li><a href="#deliverables">Deliverables</a></li>
+                <li><a href="#resources">Resources</a></li>
             </ul>
         </nav>
 
@@ -51,57 +53,152 @@
 
 </section>
 
-<section role="region" aria-labelledby="objectives">
-<h2 id="objectives">Objectives:</h2>
+<section role="region" aria-labelledby="learning-outcomes">
+<h2 id="learning-outcomes">Learning Outcomes</h2>
+<p>By the end of this lab, you will be able to:</p>
+
 <ul>
-<li>The objective of this lab assignment is to help students gain a basic understanding of the differences between spreadsheets and databases, without requiring prior knowledge of specific software. Through hands-on exploration, students will compare the features and potential use cases of these tools.</li>
+<li>Choose a primary key for a table, and justify your choice</li>
+<li>Choose a data type for each column, based on the data it holds</li>
+<li>Compare how a spreadsheet and a database handle the same data</li>
+<li>Change and find records in a database, and match what you did to the SQL behind it</li>
 </ul>
-
-<p>References, a video, a PowerPoint and some notes are available at my website Link: <a href="https://www.aholdengouveia.name/IntroData/introdatabases.html"><strong>https://www.aholdengouveia.name/IntroData/introdatabases.html</strong></a></p>
-
-<p>For this lab you'll be using LibreOffice Base. The documentation can be found at Link: <a href="https://books.libreoffice.org/en/BG73/BG7301-IntroductionToBase.html#toc26"><strong>https://books.libreoffice.org/en/BG73/BG7301-IntroductionToBase.html#toc26</strong></a></p>
-
-<p>You should get your data into a database, you may use a single table or multiple tables. LibreOffice Base is a Database front end using a Graphical User Interface (GUI), there are a lot of other ways you can get your data into a database as well and interact with it. We will be talking about those soon. After your data is in the database, answer the following questions</p>
 
 </section>
 
-<section role="region" aria-labelledby="moving-your-data-to-a-database">
-<h2 id="moving-your-data-to-a-database">Moving your data to a Database</h2>
+<section role="region" aria-labelledby="lab-instructions">
+<h2 id="lab-instructions">Lab Instructions</h2>
+<p>To do this lab you need:</p>
+
 <ul>
-<li>How long did it take you to move your data?</li>
-<li>Did you create one table or more? Why did you make the choice you did?</li>
-<li>Compared to a spreadsheet how difficult would you say it was to move your data into the database?</li>
-<li>What are your thoughts on the documentation? Did you have to use other resources?</li>
-<li>Screenshot of your data in the database. Use your best judgement for how to illustrate that and what screenshot to take. Why did you pick what you did?
+<li>The cleaned CSV file you made in the Data Integrity lab.</li>
+<li><strong>Google Sheets</strong>, to open your CSV as a spreadsheet.</li>
+<li><strong>My Database Explorer</strong>, a website that turns your CSV file into a real database. It runs in your browser, so you don't need to install anything or make an account. Open it here: Link: <a href="https://www.aholdengouveia.name/IntroData/labs/database-explorer.html"><strong>https://www.aholdengouveia.name/IntroData/labs/database-explorer.html</strong></a></li>
+</ul>
+
+<p>The Database Explorer has numbered buttons near the top of the page. This week you'll use <strong>1. Start</strong>, <strong>3. Records</strong>, and <strong>4. Relationships</strong>. Each question tells you which one you need.</p>
+
+<p><strong>Nothing is saved for you.</strong> Select <strong>Save database</strong> at the top of the Database Explorer often. It downloads your database as a .sqlite file.</p>
+
+<p><strong>Want to practice first?</strong> On <strong>1. Start</strong>, open Practice files. They're made from my book data, so you can try the tool before you use your own data.</p>
+
+</section>
+
+<section role="region" aria-labelledby="screenshots">
+<h2 id="screenshots">Screenshots</h2>
+<p>Some questions ask for a screenshot. Each screenshot should have your name, term, and year. One of the easiest ways to do that is make a text document with your name and term/year on your computer and save it to use all term. Any screenshots that don't include this information won't be counted.</p>
+
 <figure>
-<img src="ExampleScreenshot.png" alt="Example screenshot showing a text document with student name and term/year alongside data visualization">
+<img src="ExampleScreenshot.png" alt="Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR">
 <figcaption>This is an image of what each of your screenshots should look like</figcaption>
 </figure>
-</li>
-</ul>
 
 </section>
 
-<section role="region" aria-labelledby="database-questions">
-<h2 id="database-questions">Database questions</h2>
+<section role="region" aria-labelledby="questions">
+<h2 id="questions">Questions</h2>
+<p>Work through the questions in order. You'll do something, then answer the questions about it before you move on. Use your own data in your answers.</p>
+
 <ol>
-<li>How does your data look different in the database instead of your original spreadsheet view?</li>
-<li>How would you add another record to your database? Go ahead and add something that fits in with the data you've collected. How was adding this different then if you added to a spreadsheet?</li>
-<li>How would you edit a record? Go ahead and change one of the records in some way, this could be fixing information, adding information, or just changing something.</li>
-<li>If you needed to find a specific record or piece of information in your database, how would you go about doing that? Give one link or reference that you used to help.</li>
+<li>Plan your primary key. Your CSV file will become one table in your database, and every table needs a primary key. A primary key has to be different in every record, and it can't be empty.
+<ol type="a">
+<li>Open your CSV in Google Sheets and look through your columns. What are 2 options for your primary key?</li>
+<li>Give one pro and one con for each option.</li>
 </ol>
+</li>
+<li>Start your table. In the Database Explorer, select <strong>1. Start</strong>, then choose your CSV file. Under <strong>Set up your table</strong>, name your table with your topic and your name, such as books_jsmith. Don't select Create database yet.
+<ol type="a">
+<li>Choose a primary key that <strong>won't</strong> work for your data. Take a screenshot of the message you get. Which values in your data caused the problem?</li>
+<li>Choose a primary key that works. Take a screenshot of the message you get. Is it one of your 2 options from question 1? Why did you choose it?</li>
+</ol>
+</li>
+<li>Choose your data types. Under <strong>Your columns</strong>, each column has a dropdown list of types: Text, Whole number, and Decimal. Look through the data in each column, then choose the type you think fits.
+<ol type="a">
+<li>List every column, the type you chose, and at least 1 reason why. For example, in my book data: <em>pages is a Whole number, because a book can't have half a page, and I might want to find books with more than 500 pages.</em></li>
+<li>Is there a column where the type you wanted isn't in the list? What did you choose instead, and why? If there isn't one, which column was the hardest to decide on?</li>
+</ol>
+When you're done, select <strong>Create database</strong>. If you get a message about a problem, read it, fix the problem, and try again.</li>
+<li>Make a mistake in your spreadsheet. Go back to your CSV in Google Sheets. Pick a column that you set as a Whole number or Decimal, and change one of its values to a word, such as ten. If all of your columns are Text, use the column you chose as the primary key for your database instead. Change one of its values to a value that's already in another row, and make the same change in question 5.
+<ol type="a">
+<li>Take a screenshot of your change. What happened? Did Google Sheets give you a warning?</li>
+<li>Undo your change, so the mistake doesn't stay in your data.</li>
+</ol>
+</li>
+<li>Make the same mistake in your database. Select <strong>3. Records</strong>. Go to the same record, make the same change, and select <strong>Save changes</strong>.
+<ol type="a">
+<li>Take a screenshot of what happens. Did the database give you a warning?</li>
+<li>Why do you think the spreadsheet and the database acted differently?</li>
+<li>If this mistake stayed in your data and nobody noticed, what could go wrong?</li>
+</ol>
+</li>
+<li>Ask your data a question. The same question looks different in a spreadsheet and in a database. An example from my books data would be about the number of pages.
+<ul>
+<li><strong>In a spreadsheet:</strong> I could scroll to the pages column, add a filter, and set it to greater than 500. Or I could count them with =COUNTIF(G2:G151,">500"). I need to know that pages is column G, and that my data is in rows 2 to 151.</li>
+<li><strong>In a database:</strong> I ask for the records in my table where pages is greater than 500. I use the name of the column, and it doesn't matter where the data is or how many records there are.</li>
+</ul>
+
+<ol type="a">
+<li>What's one question you could ask your own data?</li>
+<li>How would you find the answer in your spreadsheet? Say which column and rows you'd need.</li>
+<li>How would you ask it in your database? Say which table and column you'd use, and what you'd look for.</li>
+<li>Which one would be easier if you had 100,000 records? Why?</li>
+</ol>
+</li>
+<li>Change a record, and find the SQL that did it. On <strong>3. Records</strong>, change one value in a record to something that fits, and select <strong>Save changes</strong>. Then scroll down to the box called <strong>The SQL behind it</strong>. Your change is at the bottom of the box, and it starts with UPDATE. SQL is the language you use to talk to a database. It's ok if you don't know SQL yet, we'll cover it soon. This is just so you can see what the tool is doing behind the scenes.
+<ol type="a">
+<li>What did you change? Give the old value and the new value.</li>
+<li>Take a screenshot of the SQL for your change.</li>
+<li>Copy the SQL for your change into your document, and highlight the parts that match what you changed. What do you think each part you highlighted does?</li>
+</ol>
+</li>
+<li>Find records. Stay on <strong>3. Records</strong>, and go to <strong>Find records</strong>, above the record. This searches your whole table. Choose a column, choose a match, such as is greater than, type a value, and select <strong>Find</strong>. You can use your question from question 6, or a new one.
+<ol type="a">
+<li>What question did you ask, and what's the answer?</li>
+<li>Take a screenshot of your search and the results.</li>
+<li>Who might want to know this, and what could they do with the answer?</li>
+</ol>
+</li>
+<li>See your diagram. Select <strong>4. Relationships</strong>, and scroll down to <strong>Your diagram</strong>. You'll see one box, because your database has one table. You'll add more tables next week, so this is your starting point.
+<ol type="a">
+<li>Take a screenshot of your diagram.</li>
+<li>Which column in your data has the same values repeated the most?</li>
+</ol>
+</li>
+<li>Did you get confused or lost using the Database Explorer? If so, where? Take a screenshot of that spot. If you didn't, what helped you the most?</li>
+</ol>
+
+</section>
+
+<section role="region" aria-labelledby="before-you-finish">
+<h2 id="before-you-finish">Before you finish</h2>
+<p>Select <strong>Save database</strong> at the top of the Database Explorer. Turn in the .sqlite file it downloads, and keep a copy somewhere safe. You'll open it again in next week's lab.</p>
 
 </section>
 
 <section role="region" aria-labelledby="deliverables">
 <h2 id="deliverables">Deliverables</h2>
+<p>You can use the template for this lab if you'd like:</p>
+
+<p>Word version Link: <a href="https://www.aholdengouveia.name/IntroData/labs/CIS113-Week4-IntroDatabases-Template.docx" target="_blank" rel="noopener noreferrer"><strong>https://www.aholdengouveia.name/IntroData/labs/CIS113-Week4-IntroDatabases-Template.docx</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+<p>LibreOffice version Link: <a href="https://www.aholdengouveia.name/IntroData/labs/CIS113-Week4-IntroDatabases-Template.odt"><strong>https://www.aholdengouveia.name/IntroData/labs/CIS113-Week4-IntroDatabases-Template.odt</strong></a></p>
+
+<p>Turn in:</p>
+
 <ol>
-<li>A text document with the answers to the questions given about getting your data into the database you're creating</li>
-<li>A text Document with the answers to the questions about the database you've created</li>
-<li>All requested screenshots, clearly labeled to show what they are for</li>
-<li>Find one reference for how to use LibreOffice Base, this could be an article, or video, or documentation, or activity. Include the URL here and write a short review of it. Your short review should be more then one paragraph and less then one page.</li>
-<li>Your database, make sure you're submitting a database, not spreadsheet.</li>
+<li>One document with your answers and screenshots, labeled with their question numbers.</li>
+<li>Your database as a .sqlite file, from Save database in the Database Explorer.</li>
 </ol>
+
+</section>
+
+<section role="region" aria-labelledby="resources">
+<h2 id="resources">Resources</h2>
+<p>References, a video, a PowerPoint and some notes are available at my website Link: <a href="https://www.aholdengouveia.name/IntroData/introdatabases.html"><strong>https://www.aholdengouveia.name/IntroData/introdatabases.html</strong></a></p>
+
+<p>My Database Explorer, for this lab Link: <a href="https://www.aholdengouveia.name/IntroData/labs/database-explorer.html"><strong>https://www.aholdengouveia.name/IntroData/labs/database-explorer.html</strong></a></p>
+
+<p>Google Sheets documentation Link: <a href="https://support.google.com/docs/topic/1361472" target="_blank" rel="noopener noreferrer"><strong>https://support.google.com/docs/topic/1361472</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
 </section>
 

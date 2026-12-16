@@ -1,20 +1,26 @@
 ---
 title: Data Visualizations
 layout: introdata
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Data Visualizations - Covers how to present data visually to support better
+  decision-making and communication of insights. This matters because even
+  accurate data is ineffective if it cannot be communicated clearly to
+  decision-makers.
 ---
 <!--Learning Outcomes for this topic-->
 <h1>Data Visualizations</h1>
-<p>Learning outcomes:
+<p>Learning outcomes:</p>
     <ul>
         <li>Describe the importance of data visualization to make better use of data for decisions</li>
-        <li>List some resources and tools to assist with visualization</li>
-        <li>Show an example of good/bad visualization and explain</li>
+        <li>Identify resources and tools that help you choose and create data visualizations</li>
+        <li>Evaluate a data visualization, including whether it could mislead, and explain why</li>
+        <li>Explain how to make a data visualization accessible</li>
     </ul>
-</p>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/g90xqmKAPCo?si=sPScRxAIUKXm5Obg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/g90xqmKAPCo" title="CIS 113 - Week 11 Data Visualizations" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
@@ -22,94 +28,105 @@ layout: introdata
     <a href="CIS 113 Week 11.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
     <ul>
-        <li>What are <a href="https://web.archive.org/web/20240127095337/https://www.tableau.com/learn/articles/data-visualization" target="_blank" rel="noopener noreferrer">data visualizations<span class="sr-only">, opens in a new tab</span></a></li>
+        <li>What are <a href="https://web.archive.org/web/20240127095337/https://www.tableau.com/learn/articles/data-visualization" target="_blank" rel="noopener noreferrer">data visualizations<span class="sr-only">, opens in a new tab</span></a>
             <ul>
                 <li>Data Visualization is a way to show data in an image of some variety</li>
                 <li>This could include things, such as pie charts, or bar graphs, or other types of plotted data</li>
-                <li>This could also include things like infographics, which are very popular online</li>
+                <li>This could also include things like {% include term.html id="infographic" text="infographics" %}, which are very popular online</li>
                 <li>We can even consider animations a type of data visualization</li>
                 <li>The goal is to present data in an easy to understand format without losing the important points</li>
                 <li>Most people prefer some variety of data visualization to raw data because they are easier to understand</li>
             </ul>
-        <li>Why we want to use data visualization</li> 
-        <ul>
-            <li>Data visualizations, if done well, can communicate our data to others in ways they can understand faster and better</li>
-            <li>Just showing raw data to most people is going to be tough because it's hard to see the patterns at a glace</li>
-            <li>Showing the patterns can help us illustrate our data analysis work or just data in ways lists of numbers can't</li>
-            <li>There are several ways to show data including charts, graphs, plots, but it's important to know what you're picking and why to make it a good visualization</li>
-            <li>One expert in the field, <a href="https://www.edwardtufte.com/tufte/" target="_blank" rel="noopener noreferrer">Edward Tufte<span class="sr-only">, opens in a new tab</span></a>, has come up with criteria, we'll use his because he's considered one of the leading authorities on data visualization at this time</li>
+        </li>
+        <li>Why we want to use data visualization
+            <ul>
+                <li>Data visualizations, if done well, can communicate our data to others in ways they can understand faster and better</li>
+                <li>Just showing raw data to most people is going to be tough because it's hard to see the patterns at a glance</li>
+                <li>Showing the patterns can help us illustrate our data analysis work or just data in ways lists of numbers can't</li>
+                <li>There are several ways to show data including charts, graphs, plots, but it's important to know what you're picking and why to make it a good visualization</li>
+                <li>One expert in the field, <a href="https://www.edwardtufte.com/tufte/" target="_blank" rel="noopener noreferrer">Edward Tufte<span class="sr-only">, opens in a new tab</span></a>, has come up with criteria, we'll use his because he's considered one of the leading authorities on data visualization at this time</li>
+                <li>If people can't access your visualization, it can't communicate anything to them, so accessibility is part of making a good one</li>
             </ul>
-        <li><a href="https://web.archive.org/web/20230713094315/https://www.interaction-design.org/literature/article/guidelines-for-good-visual-information-representations#tufte%E2%80%99s_criteria_for_good_visual_information_representation-1" target="_blank" rel="noopener noreferrer">Criteria to create good visualizations<span class="sr-only">, opens in a new tab</span></a></li> 
-        <ul>
-            <li>Excellence - Try to make your visualization offer the most bang for your buck. Don't make it more complex than it needs to be. “the greatest number of ideas, in the shortest time, using the least amount of ink, in the smallest space."</li>
-            <li>Integrity - You need accurate data that is clearly labelled and not ambiguous. Don't try to mislead people with your visualizations</li>
-            <li>Maximizing the Data-Ink Ratio - Pay attention to what is required vs what is used, don't add things to add things, everything should be valuable on your visualizations</li>
-            <li>Aesthetic Elegance - Simplicity can be more powerful then clutter, complexity isn't always required</li>
-        </ul>
-        <li>Examples of good data visualizations</li> 
-        <ul>
-            <li>Tufte says that a <a href="https://www.edwardtufte.com/tufte/posters" target="_blank" rel="noopener noreferrer">map by Charles Joseph Minard<span class="sr-only">, opens in a new tab</span></a> is the best statistical graph ever drawn</li>
-            <li><a href="https://informationisbeautiful.net/" target="_blank" rel="noopener noreferrer">Information is Beautiful<span class="sr-only">, opens in a new tab</span></a></li>
-            <li><a href="https://informationisbeautiful.net/visualizations/buddhism-explained-key-beliefs-samsara-nirvana-dependent-origination-enlightenment-jhanas/" target="_blank" rel="noopener noreferrer">Example: Buddhism principals<span class="sr-only">, opens in a new tab</span></a></li>
-            <li><a href="https://www.informationisbeautifulawards.com/news/593-information-is-beautiful-awards-2022-the-winners" target="_blank" rel="noopener noreferrer">Example: Information is Beautiful Award Winners<span class="sr-only">, opens in a new tab</span></a></li>
-            <li><a href="https://web.archive.org/web/20240329231219/https://www.atlassian.com/data/charts/how-to-choose-data-visualization" target="_blank" rel="noopener noreferrer">How to choose which chart to use?<span class="sr-only">, opens in a new tab</span></a></li>
-        </ul>
-        <li><a href="https://web.archive.org/web/20231024022133/https://www.codeconquest.com/blog/12-bad-data-visualization-examples-explained/" target="_blank" rel="noopener noreferrer">What makes a bad visualization?<span class="sr-only">, opens in a new tab</span></a></li> 
-        <ul>
-            <li>Visualizations that mislead the viewer, either on purpose or by accident</li>
-            <li>Hiding relevant data, or inaccurately representing data by changing things like scale and proportion, where the chart starts/ends are usually trying to falsely lead you somewhere</li>
-            <li>Showing too much data to confuse the viewer either obviously like a lot of 3D graphs, or more subtly to give the impression of well thought out analysis when in reality it's trying to hide things</li>
-            <li>Lack of context, labels, or any way to tell what the visualization is about and why it was made</li>
-            <li>Using the right data, but in confusing ways to try and lead the viewer into thinking you're saying one thing but you really mean another</li>
+        </li>
+        <li><a href="https://web.archive.org/web/20230713094315/https://www.interaction-design.org/literature/article/guidelines-for-good-visual-information-representations#tufte%E2%80%99s_criteria_for_good_visual_information_representation-1" target="_blank" rel="noopener noreferrer">Criteria to create good visualizations<span class="sr-only">, opens in a new tab</span></a>
+            <ul>
+                <li>Excellence - Try to make your visualization offer the most bang for your buck. Don't make it more complex than it needs to be. “the greatest number of ideas, in the shortest time, using the least amount of ink, in the smallest space.”</li>
+                <li>Integrity - You need accurate data that is clearly labeled and not ambiguous. Don't try to mislead people with your visualizations</li>
+                <li>Maximizing the Data-Ink Ratio - Pay attention to what is required vs what is used, don't add things to add things, everything should be valuable on your visualizations</li>
+                <li>Aesthetic Elegance - Simplicity can be more powerful than clutter, complexity isn't always required</li>
             </ul>
-        <li>Examples of bad data visualization</li> 
-        <ul>
-            <li><a href="https://viz.wtf/" target="_blank" rel="noopener noreferrer">WTF Visualizations
-                Visualizations that make no sense<span class="sr-only">, opens in a new tab</span></a></li>
-                <li><a href="https://www.reddit.com/r/dataisugly/" target="_blank" rel="noopener noreferrer">Subreddit Data is Ugly<span class="sr-only">, opens in a new tab</span></a></li>
-         </ul>
-        <li>Why people might choose a bad visualization on purpose</li> 
-        <ul>
-            <li>Manipulation, you can make your data show different things depending on what your aim is.</li>
-            <li>Not able to tell it's a bad visualization</li>
-            <li>Trying to say something is a bigger deal then it is, such as cherry-picking data or changing proportions to make it seem like more is happening then really is</li>
-            <li>Politics and other controversial topics, people can do a lot to attempt others to their way of thinking</li>
-            <li><a href="https://web.archive.org/web/20190331165123/https://flowingdata.com/2017/02/09/how-to-spot-visualization-lies/" target="_blank" rel="noopener noreferrer">How to Spot Visualization Lies<span class="sr-only">, opens in a new tab</span></a></li>
-        </ul>    
-        <li><a href="https://aem.cast.org/get-started/defining-accessibility" target="_blank" rel="noopener noreferrer">What is accessibility?<span class="sr-only">, opens in a new tab</span></a></li> 
-        <ul>
-            <li>Making sure everyone has the same ability to understand and engage with materials</li>
-            <li>This can be for data visualizations, UI/UX or even just the world around us</li>
-            <li>This can be a tough thing to do because there can be a wide variety of things that keeps something inaccessible.  Some questions we can ask are:</li>
-                <ul>
-                    <li>To whom is it accessible</li>
-                    <li>Under what conditions?</li>
-                    <li>For which tasks?</li>
-                </ul>
-        </ul>        
-        <li>Data visualizations and accessibility</li> 
-        <ul>
-            <li>Data visualizations can be tough because of everything from labelling issues, to colour or colour contrast, to lack of alt text</li>
-            <li>Accessibility should be baked in to what you're doing, not seen as an after thought</li>
-            <li>Keeping your visualizations simple can help because they can be easier to describe and offer alternates for</li>
-            <li>Being mindful of colours and contrast is helpful for both text and images. If someone can't see colours, does your visualization still convey your meaning? If not, can you change it so it does?</li>
-            <li>Think about offering different formats so that it's easier for everyone to understand what you're trying to share</li>
-            <li><a href="https://web.archive.org/web/20240323205330/https://accessibility.huit.harvard.edu/data-viz-charts-graphs" target="_blank" rel="noopener noreferrer">Accessible Data Visualizations, Charts, and Graphs<span class="sr-only">, opens in a new tab</span></a></li>
-        </ul>
-    </ul>   
-<!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
-    <ul>
-        <li>Lab assignment: <a href="labs/datavisualizations.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/datavisualizations.html">accessible HTML version</a>). Download the Data Visualization Checklist as a <a href="labs/DataVizChecklist.docx" target="_blank" rel="noopener noreferrer">Word document (.docx)<span class="sr-only">, opens in a new tab</span></a> or <a href="labs/DataVizChecklist.odt">OpenDocument text (.odt)</a></li>
-                <li>Activity: Listen to <a href="Podcasts/Beyond_the_Bar_Chart__Spotting_Data_Lies_and_Designing_for_TrutCIS113WK11.m4a">This Podcast</a> That was created using AI from these materials.  <a href="Podcasts/TranscriptCIS113WK11.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-        <li>Go through <a href="studymaterials/week11studyguide.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-
+        </li>
+        <li>Examples of good data visualizations
+            <ul>
+                <li>Tufte says that a <a href="https://www.edwardtufte.com/tufte/posters" target="_blank" rel="noopener noreferrer">map by Charles Joseph Minard<span class="sr-only">, opens in a new tab</span></a> may be the best statistical graph ever drawn</li>
+                <li><a href="https://informationisbeautiful.net/" target="_blank" rel="noopener noreferrer">Information is Beautiful<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://informationisbeautiful.net/visualizations/buddhism-explained-key-beliefs-samsara-nirvana-dependent-origination-enlightenment-jhanas/" target="_blank" rel="noopener noreferrer">Example: Buddhism principles<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://www.informationisbeautifulawards.com/news/680-announcing-the-2024-winners" target="_blank" rel="noopener noreferrer">Example: Information is Beautiful Award Winners<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://ourworldindata.org/" target="_blank" rel="noopener noreferrer">Our World in Data<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://web.archive.org/web/20240329231219/https://www.atlassian.com/data/charts/how-to-choose-data-visualization" target="_blank" rel="noopener noreferrer">How to choose which chart to use?<span class="sr-only">, opens in a new tab</span></a></li>
+            </ul>
+        </li>
+        <li><a href="https://web.archive.org/web/20231024022133/https://www.codeconquest.com/blog/12-bad-data-visualization-examples-explained/" target="_blank" rel="noopener noreferrer">What makes a bad visualization?<span class="sr-only">, opens in a new tab</span></a>
+            <ul>
+                <li>Visualizations that mislead the viewer, either on purpose or by accident</li>
+                <li>Hiding relevant data, or inaccurately representing data by changing things like scale and proportion, where the chart starts/ends are usually trying to falsely lead you somewhere</li>
+                <li>Showing too much data to confuse the viewer either obviously like a lot of 3D graphs, or more subtly to give the impression of well thought out analysis when in reality it's trying to hide things</li>
+                <li>Lack of context, labels, or any way to tell what the visualization is about and why it was made</li>
+                <li>Using the right data, but in confusing ways to try and lead the viewer into thinking you're saying one thing but you really mean another</li>
+            </ul>
+        </li>
+        <li>Examples of bad data visualization
+            <ul>
+                <li><a href="https://viz.wtf/" target="_blank" rel="noopener noreferrer">WTF Visualizations Visualizations that make no sense<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://www.reddit.com/r/dataisugly/" target="_blank" rel="noopener noreferrer">Subreddit Data is Ugly<span class="sr-only">, opens in a new tab</span></a> (you may need a Reddit account to browse it)</li>
+            </ul>
+        </li>
+        <li>Why people might choose a bad visualization on purpose
+            <ul>
+                <li>Manipulation, you can make your data show different things depending on what your aim is.</li>
+                <li>Not able to tell it's a bad visualization</li>
+                <li>Trying to say something is a bigger deal than it is, such as {% include term.html id="cherry-picking" text="cherry-picking" %} data or changing proportions to make it seem like more is happening than really is</li>
+                <li>Politics and other controversial topics, people can do a lot to persuade others to their way of thinking</li>
+                <li><a href="https://web.archive.org/web/20190331165123/https://flowingdata.com/2017/02/09/how-to-spot-visualization-lies/" target="_blank" rel="noopener noreferrer">How to Spot Visualization Lies<span class="sr-only">, opens in a new tab</span></a></li>
+            </ul>
+        </li>
+        <li><a href="https://aem.cast.org/get-started/defining-accessibility" target="_blank" rel="noopener noreferrer">What is accessibility?<span class="sr-only">, opens in a new tab</span></a>
+            <ul>
+                <li>Making sure everyone has the same ability to understand and engage with materials</li>
+                <li>This can be for data visualizations, UI/UX or even just the world around us</li>
+                <li>This can be a tough thing to do because there can be a wide variety of things that keeps something inaccessible. Some questions we can ask are:
+                    <ul>
+                        <li>To whom is it accessible</li>
+                        <li>Under what conditions?</li>
+                        <li>For which tasks?</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li>Data visualizations and {% include term.html id="accessibility" text="accessibility" %}
+            <ul>
+                <li>Data visualizations can be tough because of everything from labeling issues, to color or color contrast, to lack of {% include term.html id="alt-text" text="alt text" %}</li>
+                <li>Accessibility should be baked into what you're doing, not seen as an afterthought</li>
+                <li>Keeping your visualizations simple can help because they can be easier to describe and offer alternates for</li>
+                <li>Being mindful of colors and contrast is helpful for both text and images. If someone can't see colors, does your visualization still convey your meaning? If not, can you change it so it does? <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" target="_blank" rel="noopener noreferrer">WCAG Use of Color<span class="sr-only">, opens in a new tab</span></a></li>
+                <li>Think about offering different formats so that it's easier for everyone to understand what you're trying to share</li>
+                <li><a href="https://web.archive.org/web/20240323205330/https://accessibility.huit.harvard.edu/data-viz-charts-graphs" target="_blank" rel="noopener noreferrer">Accessible Data Visualizations, Charts, and Graphs<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://designsystem.digital.gov/components/data-visualizations/" target="_blank" rel="noopener noreferrer">Accessible data visualizations (U.S. Web Design System)<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://www.w3.org/WAI/tutorials/images/complex/" target="_blank" rel="noopener noreferrer">How to describe charts, graphs and maps (W3C Complex Images tutorial)<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener noreferrer">WCAG, the Web Content Accessibility Guidelines (W3C)<span class="sr-only">, opens in a new tab</span></a></li>
+            </ul>
+        </li>
     </ul>
-</p>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+    <ul>
+        <li>Lab assignment: <a href="labs/datavisualizations.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/datavisualizations.html">accessible HTML version</a>). Download the Data Visualization Checklist as a <a href="labs/DataVizChecklist.docx" target="_blank" rel="noopener noreferrer">Word document (.docx)<span class="sr-only">, opens in a new tab</span></a> or <a href="labs/DataVizChecklist.odt" target="_blank" rel="noopener noreferrer">OpenDocument text (.odt)<span class="sr-only">, opens in a new tab</span></a></li>
+        <li>Activity: Listen to <a href="Podcasts/Beyond_the_Bar_Chart__Spotting_Data_Lies_and_Designing_for_TrutCIS113WK11.m4a" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> that was created using AI from these materials. <a href="Podcasts/TranscriptCIS113WK11.txt" target="_blank" rel="noopener noreferrer">Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?</li>
+        <li>Activity: Go through <a href="studymaterials/week11studyguide.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used?</li>
+    </ul>
 
 <!--Link to my classes page-->
-<p>Would you like to see some more classes?  
+<p>Would you like to see some more classes?
     <a href="/classes.html">Click here </a>
 </p>

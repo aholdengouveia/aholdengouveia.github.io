@@ -12,8 +12,8 @@ brightspace_intro: >-
 <h1>Introduction to Databases</h1>
 <p>Learning outcomes:</p>
 <ul>
-    <li>List differences between a spreadsheet and a database</li>
-    <li>List the main characteristics of a database</li>
+    <li>Explain the differences between a spreadsheet and a database, and when to use each</li>
+    <li>Describe the main characteristics of a database</li>
 </ul>
 
 <!--embed Youtube video here-->
@@ -56,18 +56,18 @@ brightspace_intro: >-
                 <li>{% include term.html id="structured-data" text="Structured Data" %}
                     <ul>
                         <li>Organized and formatted</li>
-                        <li>Version control can be applied in multiple ways and over parts of the data</li>
-                        <li>Queries are permitted</li>
+                        <li>Easy to search, sort and filter, because each piece of data is in a known place</li>
+                        <li>Can be searched with queries, like SQL</li>
                     </ul></li>
                 <li>{% include term.html id="unstructured-data" text="Unstructured Data" %}
                     <ul>
                         <li>Not organized or formatted</li>
-                        <li>Version control can only be done as a whole</li>
-                        <li>Only text queries can be used</li>
+                        <li>Harder to search, sort and filter, because the data isn't in a set place</li>
+                        <li>Often has to be searched by its text, or with special tools</li>
                     </ul></li>
                 <li>Why structured data is important
                     <ul>
-                        <li>Structured data is typically quantitative and is formatted in specific ways to be more readable for humans and machines.</li>
+                        <li>Structured data follows a set format, like rows and columns, so it's easier for people and computers to read</li>
                         <li>Structured data is easier to run ML (Machine Learning) Algorithms against</li>
                         <li>Easier for people to manipulate and analyze the data without needing to understand much about data types</li>
                         <li>More tools are available for structured data</li>
@@ -82,7 +82,7 @@ brightspace_intro: >-
                 <li>It's a text file that allows us to send data in plain text while keeping it organized into tables</li>
                 <li>CSVs are very useful for getting data from one place to another, such as from a spreadsheet into a database</li>
                 <li>CSV is not {% include term.html id="proprietary" %} so it's also a good way to share data between programs that use proprietary formats</li>
-                <li>Several programs also use CSV for long term data storage as it's fast, readable, and comparatively small</li>
+                <li>Several programs also use CSV for long term data storage as it's simple, readable, and works with almost any program</li>
             </ul></li>
         <li>Why we have databases
             <ul>
@@ -112,7 +112,7 @@ brightspace_intro: >-
             <ul>
                 <li>{% include term.html id="sql" text="SQL" %} or Structured Query Language is one way you interact with a relational database</li>
                 <li>SQL is the language</li>
-                <li>MySQL is the database</li>
+                <li>MySQL is one database system that uses SQL. Others include PostgreSQL and SQLite (the Database Explorer uses SQLite)</li>
                 <li>Might hear S Q L</li>
                 <li>Might hear See-quil (or sequel)</li>
                 <li>The language is used to ask questions of your database</li>
@@ -126,7 +126,7 @@ brightspace_intro: >-
         <li>Discussion: Your friend tracks their card collection in a spreadsheet. It started with 20 cards, and now it has 3,000, and two other friends want to help keep it updated. At what point should they switch to a database? What problems would they run into if they don't?</li>
         <li>Activity: Try my <a href="labs/database-explorer.html">Database Explorer</a>: turn a CSV file into a real database, and see how it's different from a spreadsheet. Practice files are on its Start tab.</li>
         <li>Lab assignment: <a href="labs/introdatabases.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/introdatabases.html">accessible HTML version</a>)</li>
-        <li>Activity: Listen to <a href="Podcasts/Unpacking_Databases__The_Silent_Engine_of_Our_Digital_WorldCIS113WK4.m4a">This Podcast</a> that was created using AI from these materials. <a href="Podcasts/TranscriptCIS113WK4.txt" target="_blank" rel="noopener noreferrer">Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?</li>
+        <li>Activity: Listen to <a href="Podcasts/Unpacking_Databases__The_Silent_Engine_of_Our_Digital_WorldCIS113WK4.m4a" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> that was created using AI from these materials. <a href="Podcasts/TranscriptCIS113WK4.txt" target="_blank" rel="noopener noreferrer">Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?</li>
         <li>Activity: Go through <a href="studymaterials/week4studyguide.txt" target="_blank" rel="noopener noreferrer">This AI-generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used?</li>
      <li>Discussion: Pick one of these ideas: <a href="Activities/Wk4DiscussionIdea1.txt" target="_blank" rel="noopener noreferrer">The Breaking Point: Spreadsheet or Database?<span class="sr-only">, opens in a new tab</span></a>, <a href="Activities/Wk4DiscussionIdea2.txt" target="_blank" rel="noopener noreferrer">Structuring the Unstructured<span class="sr-only">, opens in a new tab</span></a>, or <a href="Activities/Wk4DiscussionIdea3.txt" target="_blank" rel="noopener noreferrer">Designing with Multiple Tables<span class="sr-only">, opens in a new tab</span></a></li>
     </ul>

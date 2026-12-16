@@ -10,6 +10,7 @@
 \usepackage{enumitem}
 
 \hypersetup{
+    pdfdisplaydoctitle=true,
     colorlinks=false,
     pdfborder={0 0 0},
     pdftitle={Data Integrity Lab},
@@ -62,8 +63,8 @@ The HTML version provides enhanced accessibility features including keyboard nav
 \section*{Learning Outcomes}
 By the end of this lab, you will be able to:
 \begin{itemize}
-    \item Identify data integrity issues such as outliers, inconsistent formatting, extra whitespace, and duplicates
-    \item Use data cleanup tools in Google Sheets to fix issues in a data set
+    \item Identify data that is incomplete, inaccurate, or badly organized, including outliers, inconsistent formatting, extra whitespace, and duplicates
+    \item Use data cleanup tools in Google Sheets to fix issues in a data set, while keeping a copy of the original
     \item Explain what likely went wrong when data was collected
     \item Use a machine learning tool to predict values, and describe the results
 \end{itemize}
@@ -73,8 +74,8 @@ By the end of this lab, you will be able to:
 
 To do this lab you need:
 \begin{itemize}
-    \item The HalloweenCandy.csv data set, linked here Link: \href{https://www.aholdengouveia.name/IntroData/labs/HalloweenCandy.csv}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/HalloweenCandy.csv}}}
-    \item The data you collected for the Data Collection lab in Week 2
+    \item The HalloweenCandy.csv data set, linked here Link: \href{https://www.aholdengouveia.name/IntroData/labs/HalloweenCandy.csv}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/HalloweenCandy.csv}}}. The Halloween Candy data is from the 2017 Candy Hierarchy survey by David Ng and Ben Cohen, shared by The Science Creative Quarterly Link: \href{https://scq.ubc.ca/?p=4471}{\textbf{\nolinkurl{https://scq.ubc.ca/?p=4471}}}
+    \item The CSV file you made for the Data Collection lab in Week 2. Keep that file as your original, and don't change it. Clean a copy instead, so you can always go back.
     \item Google Sheets with the Simple ML for Sheets extension. If you do not have a Google account, you can get one for free before doing this lab.
 \end{itemize}
 
@@ -86,9 +87,9 @@ The documentation for Google Sheets is linked under Resources.
 Several questions ask for a screenshot. Each screenshot should have your name, term, and year.  One of the easiest ways to do that is make a text document with your name and term/year on your computer and save it to use all term. Any screenshots that don't include this information won't be counted.
 
 \begin{figure}[H]
+    \alt{Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR}
     \centerline{\includegraphics[scale=.2]{ExampleScreenshot.png}}
     \caption{This is an image of what each of your screenshots should look like}
-    \alt{Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR}
     \end{figure}
 
 \section*{Given Data set}
@@ -96,83 +97,92 @@ Using the given data set HalloweenCandy.csv, we're going to actively explore the
 
 Open the data set in Google Sheets, try the data tools, and answer the following questions.
 
-\textbf{Note:} the duplicate tool removes the duplicates it finds. For question 3, write down how many duplicates it found, then undo it before you do question 4.
 \begin{enumerate}
-    \item Age and country (the Q3: AGE and Q4: COUNTRY columns)
+    \item Outliers. Look through the whole sheet.
     \begin{enumerate}
-        \item Looking at Q3: AGE, do you see any outliers or things that look different than you expected? For example, did everyone enter a number for their age? If not, what did they enter?
+        \item Do you see any outliers or things that look different than you expected? Give at least 2 examples, and say which column each is in.
         \item What do you think went wrong in the collection of that data?
-        \item Looking at Q4: COUNTRY, what did you notice? What do you think went wrong?
     \end{enumerate}
-    \item Whitespace
+    \item Whitespace and duplicates
     \begin{enumerate}
-        \item Trim the whitespace. How much whitespace did you get rid of?
-        \item Visually, what changed in your data?
+        \item Trim the whitespace. How many cells did it change?
+        \item Remove duplicates, but leave the Internal ID column out of the check, since every row has a different ID number and would never match. How many duplicates did it remove? Take a screenshot.
     \end{enumerate}
-    \item Using the duplicate check on the whole sheet, how many duplicates are there? Take a screenshot.
-    \item Using the duplicate check on the whole sheet except the Internal ID column, how many duplicates are there? Take a screenshot.
     \item Cleanup suggestions
     \begin{enumerate}
         \item What are the suggested actions to take?
         \item What happened after you did them?
     \end{enumerate}
-    \item Column stats. After doing the cleanup suggestions, review the column stats and pick one column to look at the suggested graph.
+    \item Column stats. After doing the cleanup suggestions, click on any cell in the column you want, then go to Data, then Column stats. A panel opens on the right with charts for that column, and you can switch to other columns from the panel.
     \begin{enumerate}
         \item What column did you pick? Why?
-        \item What's going on in the graph?
-        \item Take a screenshot of the graph.
+        \item What's going on in the chart?
+        \item Take a screenshot of the chart.
     \end{enumerate}
-    \item Simple ML for Sheets. Try predicting values on two columns: the Q3: AGE column and one column of your choice.
+    \item Simple ML for Sheets
     \begin{enumerate}
-        \item Which other column did you pick? Why?
-        \item How did it work? What happened?
+        \item Try Simple ML for Sheets on the Q3: AGE column. Explain what happened.
+        \item Now pick another column to run it on. Why did you pick that column?
+        \item Did it work? Why or why not?
         \item How long did it take?
         \item Take a screenshot of your results.
+    \end{enumerate}
+    \item Data integrity. For each of the following issues, give one example from the Halloween Candy data and say why it's that kind of issue.
+    \begin{enumerate}
+        \item Incomplete data
+        \item Inaccurate data
+        \item Badly organized data
     \end{enumerate}
 \end{enumerate}
 
 \section*{Your data set}
-Using the data you collected for the Data Collection lab in Week 2, we're going to explore how we can check over that data for potential issues.  You can choose to do more data validation than what's listed here, but make sure to note that in your documentation.
+Using the data you collected for the Data Collection lab in Week 2, we're going to explore how we can check over that data for potential issues.  You can choose to do more data validation than what's listed here, but make sure to note that in your answers.
 
-Open your data set in Google Sheets, try the data tools, and answer the following questions.
+Upload your CSV to Google Sheets, try the data tools, and answer the following questions.
     \begin{enumerate}
-        \item Outliers
+        \item Outliers. Look through your whole sheet.
         \begin{enumerate}
-            \item Pick two of the columns. Which columns did you pick to check, and why?
-            \item Do you see any outliers or things that look different than you expected?
+            \item Do you see any outliers or things that look different than you expected? Give at least 2 examples, and say which column each is in.
+            \item Why do you think they're there?
         \end{enumerate}
-        \item Whitespace
+        \item Whitespace and duplicates
         \begin{enumerate}
-            \item Trim the whitespace. How much whitespace did you get rid of?
-            \item Visually, what changed in your data?
+            \item Trim the whitespace. How many cells did it change?
+            \item Remove duplicates on the whole sheet. How many duplicates did it remove? Take a screenshot.
         \end{enumerate}
-        \item Using the duplicate check on the whole sheet, how many duplicates are there? Take a screenshot.
         \item Cleanup suggestions
         \begin{enumerate}
             \item What are the suggested actions to take?
             \item What happened after you did them?
         \end{enumerate}
-        \item Column stats. After doing the cleanup suggestions, review the column stats and pick one column to look at the suggested graph.
+        \item Column stats. After doing the cleanup suggestions, click on any cell in the column you want, then go to Data, then Column stats. A panel opens on the right with charts for that column, and you can switch to other columns from the panel.
         \begin{enumerate}
             \item What column did you pick? Why?
-            \item What's going on in the graph?
-            \item Take a screenshot of the graph.
+            \item What's going on in the chart?
+            \item Take a screenshot of the chart.
         \end{enumerate}
-        \item Simple ML for Sheets. Try predicting values on two of the columns.
+        \item Simple ML for Sheets
         \begin{enumerate}
-            \item Which two columns did you pick? Why?
-            \item How did it work? What happened?
-            \item How long did it take? Were you expecting it to take more or less time than it did?
+            \item Pick a column to run Simple ML for Sheets on. Why did you pick that column?
+            \item Did it work? Why or why not?
+            \item How long did it take?
             \item Take a screenshot of your results.
+        \end{enumerate}
+        \item Data integrity. Did your data have any incomplete, inaccurate, or badly organized data? Give an example of each kind you found, and explain how you fixed it, or why you left it.
+        \item Pick one problem you found in your data. What rule could a database use to stop it from happening, like a required field, a data type, or a rule for allowed values?
+        \item Save your cleaned data
+        \begin{enumerate}
+            \item Download your cleaned data as a new CSV file, with a different name from your original, such as \nolinkurl{yourtopic_clean.csv}.
+            \item Check that it still has at least 100 rows and 7 columns. Removing duplicates can drop you below 100. If it does, add more records.
+            \item You'll use this cleaned CSV next week to make your database. What's one thing you'd still want to fix before then?
         \end{enumerate}
     \end{enumerate}
 
 \section*{Deliverables}
+This lab should have 2 files submitted.
 \begin{enumerate}
-    \item A text document with the answers to the questions for the given data on Halloween Candy, labeled with their question numbers.
-    \item A text document with the answers to the questions for your data set, labeled with their question numbers.
-    \item All screenshots, clearly labeled: 4 for the Halloween Candy data (questions 3, 4, 6, and 7) and 3 for your data (questions 3, 5, and 6).
-    \item Your data as a CSV after you have finished the data cleanup tools and any changes.
+    \item One document with two clearly labeled parts: your answers for the Halloween Candy data, and your answers for your data set, each labeled with their question numbers. Put your screenshots in this document, next to the questions they go with: 3 for the Halloween Candy data (questions 2, 4, and 5) and 3 for your data (questions 2, 4, and 5).
+    \item Your cleaned data as a CSV file, with a different name from your original.
 \end{enumerate}
 
 \section*{Resources}

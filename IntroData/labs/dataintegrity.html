@@ -13,7 +13,7 @@
         <div class="author">
             <p>Adrianna Holden-Gouveia</p>
             <p>Website: <a href="https://aholdengouveia.name">https://aholdengouveia.name</a></p>
-            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile">aholdengouveia</a></p>
+            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile, opens in a new tab" target="_blank" rel="noopener noreferrer">aholdengouveia</a></p>
         </div>
     </header>
 
@@ -28,7 +28,7 @@
     <main role="main" id="main-content">
         <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
             <h2 id="pdf-version-notice">PDF Version Available</h2>
-            <p>This document is also available in PDF format: <a href="dataintegrity.pdf">dataintegrity.pdf</a></p>
+            <p>This document is also available in PDF format: <a href="dataintegrity.pdf" target="_blank" rel="noopener noreferrer">dataintegrity.pdf<span class="sr-only">, opens in a new tab</span></a></p>
             <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
         </section>
 
@@ -60,8 +60,8 @@
 <p>By the end of this lab, you will be able to:</p>
 
 <ul>
-<li>Identify data integrity issues such as outliers, inconsistent formatting, extra whitespace, and duplicates</li>
-<li>Use data cleanup tools in Google Sheets to fix issues in a data set</li>
+<li>Identify data that is incomplete, inaccurate, or badly organized, including outliers, inconsistent formatting, extra whitespace, and duplicates</li>
+<li>Use data cleanup tools in Google Sheets to fix issues in a data set, while keeping a copy of the original</li>
 <li>Explain what likely went wrong when data was collected</li>
 <li>Use a machine learning tool to predict values, and describe the results</li>
 </ul>
@@ -73,12 +73,12 @@
 <p>To do this lab you need:</p>
 
 <ul>
-<li>The HalloweenCandy.csv data set, linked here Link: <a href="https://www.aholdengouveia.name/IntroData/labs/HalloweenCandy.csv"><strong>https://www.aholdengouveia.name/IntroData/labs/HalloweenCandy.csv</strong></a></li>
-<li>The data you collected for the Data Collection lab in Week 2</li>
+<li>The HalloweenCandy.csv data set, linked here Link: <a href="https://www.aholdengouveia.name/IntroData/labs/HalloweenCandy.csv" target="_blank" rel="noopener noreferrer"><strong>https://www.aholdengouveia.name/IntroData/labs/HalloweenCandy.csv</strong><span class="sr-only">, opens in a new tab</span></a>. The Halloween Candy data is from the 2017 Candy Hierarchy survey by David Ng and Ben Cohen, shared by The Science Creative Quarterly Link: <a href="https://scq.ubc.ca/?p=4471" target="_blank" rel="noopener noreferrer"><strong>https://scq.ubc.ca/?p=4471</strong><span class="sr-only">, opens in a new tab</span></a></li>
+<li>The CSV file you made for the Data Collection lab in Week 2. Keep that file as your original, and don't change it. Clean a copy instead, so you can always go back.</li>
 <li>Google Sheets with the Simple ML for Sheets extension. If you do not have a Google account, you can get one for free before doing this lab.</li>
 </ul>
 
-<p>Before attempting this lab, watch this video on Simple ML for Sheets to get an idea of what can be done with Machine Learning Link: <a href="https://www.youtube.com/watch?v=GYCORMNr_IU"><strong>https://www.youtube.com/watch?v=GYCORMNr_IU</strong></a></p>
+<p>Before attempting this lab, watch this video on Simple ML for Sheets to get an idea of what can be done with Machine Learning Link: <a href="https://www.youtube.com/watch?v=GYCORMNr_IU" target="_blank" rel="noopener noreferrer"><strong>https://www.youtube.com/watch?v=GYCORMNr_IU</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
 <p>The documentation for Google Sheets is linked under Resources.</p>
 
@@ -101,43 +101,46 @@
 
 <p>Open the data set in Google Sheets, try the data tools, and answer the following questions.</p>
 
-<p><strong>Note:</strong> the duplicate tool removes the duplicates it finds. For question 3, write down how many duplicates it found, then undo it before you do question 4.</p>
-
 <ol>
-<li>Age and country (the Q3: AGE and Q4: COUNTRY columns)
+<li>Outliers. Look through the whole sheet.
 <ol type="a">
-<li>Looking at Q3: AGE, do you see any outliers or things that look different than you expected? For example, did everyone enter a number for their age? If not, what did they enter?</li>
+<li>Do you see any outliers or things that look different than you expected? Give at least 2 examples, and say which column each is in.</li>
 <li>What do you think went wrong in the collection of that data?</li>
-<li>Looking at Q4: COUNTRY, what did you notice? What do you think went wrong?</li>
 </ol>
 </li>
-<li>Whitespace
+<li>Whitespace and duplicates
 <ol type="a">
-<li>Trim the whitespace. How much whitespace did you get rid of?</li>
-<li>Visually, what changed in your data?</li>
+<li>Trim the whitespace. How many cells did it change?</li>
+<li>Remove duplicates, but leave the Internal ID column out of the check, since every row has a different ID number and would never match. How many duplicates did it remove? Take a screenshot.</li>
 </ol>
 </li>
-<li>Using the duplicate check on the whole sheet, how many duplicates are there? Take a screenshot.</li>
-<li>Using the duplicate check on the whole sheet except the Internal ID column, how many duplicates are there? Take a screenshot.</li>
 <li>Cleanup suggestions
 <ol type="a">
 <li>What are the suggested actions to take?</li>
 <li>What happened after you did them?</li>
 </ol>
 </li>
-<li>Column stats. After doing the cleanup suggestions, review the column stats and pick one column to look at the suggested graph.
+<li>Column stats. After doing the cleanup suggestions, click on any cell in the column you want, then go to Data, then Column stats. A panel opens on the right with charts for that column, and you can switch to other columns from the panel.
 <ol type="a">
 <li>What column did you pick? Why?</li>
-<li>What's going on in the graph?</li>
-<li>Take a screenshot of the graph.</li>
+<li>What's going on in the chart?</li>
+<li>Take a screenshot of the chart.</li>
 </ol>
 </li>
-<li>Simple ML for Sheets. Try predicting values on two columns: the Q3: AGE column and one column of your choice.
+<li>Simple ML for Sheets
 <ol type="a">
-<li>Which other column did you pick? Why?</li>
-<li>How did it work? What happened?</li>
+<li>Try Simple ML for Sheets on the Q3: AGE column. Explain what happened.</li>
+<li>Now pick another column to run it on. Why did you pick that column?</li>
+<li>Did it work? Why or why not?</li>
 <li>How long did it take?</li>
 <li>Take a screenshot of your results.</li>
+</ol>
+</li>
+<li>Data integrity. For each of the following issues, give one example from the Halloween Candy data and say why it's that kind of issue.
+<ol type="a">
+<li>Incomplete data</li>
+<li>Inaccurate data</li>
+<li>Badly organized data</li>
 </ol>
 </li>
 </ol>
@@ -146,43 +149,51 @@
 
 <section role="region" aria-labelledby="your-data-set">
 <h2 id="your-data-set">Your data set</h2>
-<p>Using the data you collected for the Data Collection lab in Week 2, we're going to explore how we can check over that data for potential issues. You can choose to do more data validation than what's listed here, but make sure to note that in your documentation.</p>
+<p>Using the data you collected for the Data Collection lab in Week 2, we're going to explore how we can check over that data for potential issues. You can choose to do more data validation than what's listed here, but make sure to note that in your answers.</p>
 
-<p>Open your data set in Google Sheets, try the data tools, and answer the following questions.</p>
+<p>Upload your CSV to Google Sheets, try the data tools, and answer the following questions.</p>
 
 <ol>
-<li>Outliers
+<li>Outliers. Look through your whole sheet.
 <ol type="a">
-<li>Pick two of the columns. Which columns did you pick to check, and why?</li>
-<li>Do you see any outliers or things that look different than you expected?</li>
+<li>Do you see any outliers or things that look different than you expected? Give at least 2 examples, and say which column each is in.</li>
+<li>Why do you think they're there?</li>
 </ol>
 </li>
-<li>Whitespace
+<li>Whitespace and duplicates
 <ol type="a">
-<li>Trim the whitespace. How much whitespace did you get rid of?</li>
-<li>Visually, what changed in your data?</li>
+<li>Trim the whitespace. How many cells did it change?</li>
+<li>Remove duplicates on the whole sheet. How many duplicates did it remove? Take a screenshot.</li>
 </ol>
 </li>
-<li>Using the duplicate check on the whole sheet, how many duplicates are there? Take a screenshot.</li>
 <li>Cleanup suggestions
 <ol type="a">
 <li>What are the suggested actions to take?</li>
 <li>What happened after you did them?</li>
 </ol>
 </li>
-<li>Column stats. After doing the cleanup suggestions, review the column stats and pick one column to look at the suggested graph.
+<li>Column stats. After doing the cleanup suggestions, click on any cell in the column you want, then go to Data, then Column stats. A panel opens on the right with charts for that column, and you can switch to other columns from the panel.
 <ol type="a">
 <li>What column did you pick? Why?</li>
-<li>What's going on in the graph?</li>
-<li>Take a screenshot of the graph.</li>
+<li>What's going on in the chart?</li>
+<li>Take a screenshot of the chart.</li>
 </ol>
 </li>
-<li>Simple ML for Sheets. Try predicting values on two of the columns.
+<li>Simple ML for Sheets
 <ol type="a">
-<li>Which two columns did you pick? Why?</li>
-<li>How did it work? What happened?</li>
-<li>How long did it take? Were you expecting it to take more or less time than it did?</li>
+<li>Pick a column to run Simple ML for Sheets on. Why did you pick that column?</li>
+<li>Did it work? Why or why not?</li>
+<li>How long did it take?</li>
 <li>Take a screenshot of your results.</li>
+</ol>
+</li>
+<li>Data integrity. Did your data have any incomplete, inaccurate, or badly organized data? Give an example of each kind you found, and explain how you fixed it, or why you left it.</li>
+<li>Pick one problem you found in your data. What rule could a database use to stop it from happening, like a required field, a data type, or a rule for allowed values?</li>
+<li>Save your cleaned data
+<ol type="a">
+<li>Download your cleaned data as a new CSV file, with a different name from your original, such as yourtopic_clean.csv.</li>
+<li>Check that it still has at least 100 rows and 7 columns. Removing duplicates can drop you below 100. If it does, add more records.</li>
+<li>You'll use this cleaned CSV next week to make your database. What's one thing you'd still want to fix before then?</li>
 </ol>
 </li>
 </ol>
@@ -191,11 +202,11 @@
 
 <section role="region" aria-labelledby="deliverables">
 <h2 id="deliverables">Deliverables</h2>
+<p>This lab should have 2 files submitted.</p>
+
 <ol>
-<li>A text document with the answers to the questions for the given data on Halloween Candy, labeled with their question numbers.</li>
-<li>A text document with the answers to the questions for your data set, labeled with their question numbers.</li>
-<li>All screenshots, clearly labeled: 4 for the Halloween Candy data (questions 3, 4, 6, and 7) and 3 for your data (questions 3, 5, and 6).</li>
-<li>Your data as a CSV after you have finished the data cleanup tools and any changes.</li>
+<li>One document with two clearly labeled parts: your answers for the Halloween Candy data, and your answers for your data set, each labeled with their question numbers. Put your screenshots in this document, next to the questions they go with: 3 for the Halloween Candy data (questions 2, 4, and 5) and 3 for your data (questions 2, 4, and 5).</li>
+<li>Your cleaned data as a CSV file, with a different name from your original.</li>
 </ol>
 
 </section>
@@ -204,7 +215,7 @@
 <h2 id="resources">Resources</h2>
 <p>References, a video, a PowerPoint and some notes are available at my website Link: <a href="https://www.aholdengouveia.name/IntroData/dataintegrity.html"><strong>https://www.aholdengouveia.name/IntroData/dataintegrity.html</strong></a></p>
 
-<p>Google Sheets documentation Link: <a href="https://support.google.com/docs/topic/1361472"><strong>https://support.google.com/docs/topic/1361472</strong></a></p>
+<p>Google Sheets documentation Link: <a href="https://support.google.com/docs/topic/1361472" target="_blank" rel="noopener noreferrer"><strong>https://support.google.com/docs/topic/1361472</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
 </section>
 

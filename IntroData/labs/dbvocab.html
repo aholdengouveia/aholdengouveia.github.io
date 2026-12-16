@@ -13,7 +13,7 @@
         <div class="author">
             <p>Adrianna Holden-Gouveia</p>
             <p>Website: <a href="https://aholdengouveia.name">https://aholdengouveia.name</a></p>
-            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile">aholdengouveia</a></p>
+            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile, opens in a new tab" target="_blank" rel="noopener noreferrer">aholdengouveia</a></p>
         </div>
     </header>
 
@@ -28,7 +28,7 @@
     <main role="main" id="main-content">
         <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
             <h2 id="pdf-version-notice">PDF Version Available</h2>
-            <p>This document is also available in PDF format: <a href="dbvocab.pdf">dbvocab.pdf</a></p>
+            <p>This document is also available in PDF format: <a href="dbvocab.pdf" target="_blank" rel="noopener noreferrer">dbvocab.pdf<span class="sr-only">, opens in a new tab</span></a></p>
             <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
         </section>
 
@@ -36,9 +36,10 @@
             <h2>On this page:</h2>
             <ul>
                 <li><a href="#accessibility-notice">Accessibility Notice</a></li>
-                <li><a href="#objectives">Objectives:</a></li>
-                <li><a href="#complete-the-following">Complete the following</a></li>
+                <li><a href="#learning-outcomes">Learning Outcomes</a></li>
+                <li><a href="#lab-instructions">Lab Instructions</a></li>
                 <li><a href="#deliverables">Deliverables</a></li>
+                <li><a href="#resources">Resources</a></li>
             </ul>
         </nav>
 
@@ -52,54 +53,146 @@
 
 </section>
 
-<section role="region" aria-labelledby="objectives">
-<h2 id="objectives">Objectives:</h2>
-<ul>
-<li>The objective of this lab is to introduce students to the fundamental concepts of database keys, vocabulary, and normalization without involving programming or mathematical operations. Students will gain a basic understanding of these concepts through hands-on exploration and practical examples.</li>
-</ul>
+<section role="region" aria-labelledby="learning-outcomes">
+<h2 id="learning-outcomes">Learning Outcomes</h2>
+<p>By the end of this lab, you will be able to:</p>
 
-<p>References, a video, a PowerPoint and some notes are available at my website Link: <a href="https://www.aholdengouveia.name/IntroData/databasekeysandvocab.html"><strong>https://www.aholdengouveia.name/IntroData/databasekeysandvocab.html</strong></a></p>
+<ul>
+<li>Diagram a database table, and plan how to split data into related tables using normalization</li>
+<li>Choose primary and foreign keys for your tables, and justify your choices</li>
+<li>Create an Entity Relationship Diagram (ERD), and compare it with your plan</li>
+<li>Build related tables in a database, and test the relationships between them</li>
+</ul>
 
 </section>
 
-<section role="region" aria-labelledby="complete-the-following">
-<h2 id="complete-the-following">Complete the following</h2>
-</section>
-
-<section role="region" aria-labelledby="using-the-data-you-have-collected-and-started-working-with">
-<h2 id="using-the-data-you-have-collected-and-started-working-with">Using the data you have collected and started working with</h2>
-<p>If you need to switch away from your original data for any reason, please check in with me before you do so.</p>
-
-<p>My examples will be based on the book data I collected previously, 100bestbooks.csv if you have trouble adding your data, make sure to check how many characters are allowed in each field, it's likely the default will be a text[varchar] and only allow 100 characters, but you can change that to whatever you need.</p>
+<section role="region" aria-labelledby="lab-instructions">
+<h2 id="lab-instructions">Lab Instructions</h2>
+<p>To do this lab you need:</p>
 
 <ul>
-<li>Create a table that has the labels for all your data. You can create this graphic using any program you want. Here is an example of what this should look like based on my book data:
-<figure>
-<img src="Table1Example1_100bestbooks.png" alt="Database table diagram showing a single table structure for 100 best books data with column headers and field definitions from the original CSV file">
-<figcaption>This is an image of my single table from the original CSV.</figcaption>
-</figure>
-</li>
-<li>Identify some potential ways you could separate out your data in into other tables, and list at least 3 options including an explanation of why you think those might be good choices. For example with my books data you could have a table for authors, genres, Book format, publishers, or awards.</li>
-<li>Identify potential keys for the different tables, for example with my sample data about books I could use things such as "Book ID" for the Books table and "Author ID" for the Authors table. Submit a list of possible keys for your different tables along with some pros and cons for each option.</li>
-<li>Determine which key(s) should be designated as primary keys and foreign keys based on their uniqueness and relationship with other tables. Make sure to explain why you've chosen what you have, but keep in mind the rules for primary key and foreign key.</li>
-<li>Create an Entity Relationship Diagram (ERD) for your database keeping in mind all of the the above constraints. You need to have at least 3 tables, an identified and labeled Primary key for each table, and each table must have a foreign key labeled as well with the relationship noted.You may use free online ERD makers or something else. It's more important to have the relationships modeled clearly and labeled well then it is to use the standard shapes and lines. An example of what this would look like for my books data is here:
-<figure>
-<img src="TableMapOption3.png" alt="Entity relationship diagram showing three normalized database tables with primary and foreign key relationships for the books database schema">
-<figcaption>This is an image of my 3 tables after choosing how I want to start normalizing my data and planning my database.</figcaption>
-</figure>
-</li>
+<li>The .sqlite database you made in the Intro to Databases lab. If you need to switch to different data for any reason, check in with me before you do.</li>
+<li><strong>My Database Explorer</strong>, the same website you used last week. Open it here: Link: <a href="https://www.aholdengouveia.name/IntroData/labs/database-explorer.html"><strong>https://www.aholdengouveia.name/IntroData/labs/database-explorer.html</strong></a></li>
 </ul>
+
+<p>Open your database. Select <strong>1. Start</strong>, go to <strong>Or open a database you saved before</strong>, and choose your .sqlite file.</p>
+
+<p><strong>Nothing is saved for you.</strong> Select <strong>Save database</strong> at the top of the Database Explorer often. It downloads your database as a .sqlite file. Save a copy before question 4 too, so you can go back to it if something goes wrong.</p>
+
+<p>My examples are from books-sample.csv, one of the practice files on <strong>1. Start</strong>.</p>
+
+</section>
+
+<section role="region" aria-labelledby="screenshots">
+<h2 id="screenshots">Screenshots</h2>
+<p>Some questions ask for a screenshot. Each screenshot should have your name, term, and year. One of the easiest ways to do that is make a text document with your name and term/year on your computer and save it to use all term. Any screenshots that don't include this information won't be counted.</p>
+
+<figure>
+<img src="ExampleScreenshot.png" alt="Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR">
+<figcaption>This is an image of what each of your screenshots should look like</figcaption>
+</figure>
+
+</section>
+
+<section role="region" aria-labelledby="questions">
+<h2 id="questions">Questions</h2>
+<p>Work through the questions in order. You'll do something, then answer the questions about it before you move on. Use your own data in your answers.</p>
+
+<ol>
+<li>Look at your primary key again. In last week's lab you chose a primary key for your table. Select <strong>2. Structure</strong> and find it.
+<ol type="a">
+<li>Take a screenshot of your table that shows your primary key.</li>
+<li>Now that you know more about keys, would you still choose the same one? Why or why not? You don't need to change it in the Database Explorer.</li>
+</ol>
+</li>
+<li>Find data that repeats. For example, in books-sample.csv the format repeats, because there are only 8 options. Select <strong>3. Records</strong> and find 2 columns in your data where the same values show up in many records. If you can't find 2, add to your data or check in with me.
+<ol type="a">
+<li>Which 2 columns did you choose? For each one, give a value that repeats.</li>
+<li>Use <strong>Find records</strong> to search for one of those values. Take a screenshot of the results.</li>
+<li>If you had to change how that value is spelled, how many records would you need to fix?</li>
+</ol>
+</li>
+<li>Plan your tables. Now for those 2 columns, we're going to plan out the tables in words. Do this before you build anything. Each column is going to move into its own new table. For each one, say what the new table is for, what its primary key will be, and which foreign key will link it to your main table. For example, in books-sample.csv I know that I have 8 formats, so I would make a new table for format with a primary key formatPK, which can link back to the books table with a new foreign key formatFK.
+<ol type="a">
+<li>Write your plan for your first new table.</li>
+<li>Write your plan for your second new table.</li>
+</ol>
+</li>
+<li>Make your first new table. Select <strong>5. Normalize</strong> and follow all 5 steps for your first table.
+<ol type="a">
+<li>After step 2, take a screenshot of the two tables side by side.</li>
+<li>How many records are in your main table, and how many are in your new table? Why are they different?</li>
+<li>Look at your answer to 2c. If that value was in your new table, how many records would you need to fix now?</li>
+</ol>
+</li>
+<li>Make your second new table. Stay on <strong>5. Normalize</strong>, select <strong>Start over with a different column</strong>, and follow all 5 steps again.
+<ol type="a">
+<li>After step 2, take a screenshot of the two tables side by side.</li>
+<li>Did you get a warning, or have to change a choice you made? What happened? If not, which step was the hardest to understand?</li>
+</ol>
+</li>
+<li>Look at your ERD. Select <strong>4. Relationships</strong> and scroll down to <strong>Your diagram</strong>. This is the Entity Relationship Diagram (ERD) for the database you built. Drag the tables so you can see all the links.
+<ol type="a">
+<li>Take a screenshot of your ERD. It should have at least 3 tables and 2 links.</li>
+<li>What's different from the plan you wrote in question 3? If nothing is, what would you split out next, and why?</li>
+</ol>
+</li>
+<li>Try to break a link. Select <strong>3. Records</strong> and choose your main table. Pick one record and look at one of its foreign keys.
+<ol type="a">
+<li>What's the foreign key's value, and what does it stand for?</li>
+<li>Change it to a value that isn't in the other table, and select <strong>Save changes</strong>. Take a screenshot of what happens.</li>
+<li>In your own words, why did the database do that?</li>
+</ol>
+</li>
+<li>Try to delete a record that's being used. Stay on <strong>3. Records</strong> and choose one of your new tables. Go to a record that your main table points to, and select <strong>Delete this record</strong>.
+<ol type="a">
+<li>Take a screenshot of what happens.</li>
+<li>Pick one record in your main table that uses it. What information would that record lose if the delete had worked?</li>
+</ol>
+</li>
+<li>Did you get confused or lost using the Database Explorer? If so, where? Take a screenshot of that spot. If you didn't, what helped you the most?</li>
+</ol>
+
+</section>
+
+<section role="region" aria-labelledby="before-you-finish">
+<h2 id="before-you-finish">Before you finish</h2>
+<p>Select <strong>Save database</strong> at the top of the Database Explorer. Turn in the .sqlite file it downloads, and keep a copy somewhere safe.</p>
+
+</section>
+
+<section role="region" aria-labelledby="optional-see-it-in-a-professional-tool">
+<h2 id="optional-see-it-in-a-professional-tool">Optional: see it in a professional tool</h2>
+<p>On <strong>4. Relationships</strong>, scroll down and open <strong>Optional: see your tables in ChartDB</strong>. Copy your tables, and paste them into ChartDB, a free diagram tool database professionals use. In ChartDB, start a new diagram, and when it asks What is your Database?, choose <strong>SQLite</strong>, not Generic, or you'll get an error. Then select <strong>SQL Script</strong>, paste your tables, and select Import. How does its diagram compare with the Database Explorer's?</p>
 
 </section>
 
 <section role="region" aria-labelledby="deliverables">
 <h2 id="deliverables">Deliverables</h2>
+<p>You can use the template for this lab if you'd like:</p>
+
+<p>Word version Link: <a href="https://www.aholdengouveia.name/IntroData/labs/CIS113-Week5-DatabaseVocab-Template.docx" target="_blank" rel="noopener noreferrer"><strong>https://www.aholdengouveia.name/IntroData/labs/CIS113-Week5-DatabaseVocab-Template.docx</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+<p>LibreOffice version Link: <a href="https://www.aholdengouveia.name/IntroData/labs/CIS113-Week5-DatabaseVocab-Template.odt"><strong>https://www.aholdengouveia.name/IntroData/labs/CIS113-Week5-DatabaseVocab-Template.odt</strong></a></p>
+
+<p>Turn in:</p>
+
 <ol>
-<li>A text document that contains the answers to all the above questions</li>
-<li>Your data in saved as a database, not a spreadsheet.</li>
-<li>Image of your original labeled table from question 1</li>
-<li>Image of your Entity Relationship Diagram (ERD) from question 5</li>
+<li>One document with your answers and screenshots, labeled with their question numbers.</li>
+<li>Your database as a .sqlite file, from Save database in the Database Explorer, with at least 3 tables and 2 links.</li>
 </ol>
+
+</section>
+
+<section role="region" aria-labelledby="resources">
+<h2 id="resources">Resources</h2>
+<p>References, a video, a PowerPoint and some notes are available at my website Link: <a href="https://www.aholdengouveia.name/IntroData/databasekeysandvocab.html"><strong>https://www.aholdengouveia.name/IntroData/databasekeysandvocab.html</strong></a></p>
+
+<p>My Database Explorer, for this lab Link: <a href="https://www.aholdengouveia.name/IntroData/labs/database-explorer.html"><strong>https://www.aholdengouveia.name/IntroData/labs/database-explorer.html</strong></a></p>
+
+<p>books-sample.csv, the practice file my examples are from Link: <a href="https://www.aholdengouveia.name/IntroData/labs/books-sample.csv" target="_blank" rel="noopener noreferrer"><strong>https://www.aholdengouveia.name/IntroData/labs/books-sample.csv</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+<p>ChartDB, a free database diagram tool, for the optional part Link: <a href="https://app.chartdb.io/" target="_blank" rel="noopener noreferrer"><strong>https://app.chartdb.io/</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
 </section>
 

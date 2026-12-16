@@ -7,8 +7,10 @@
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
+\usepackage{placeins}
 
 \hypersetup{
+    pdfdisplaydoctitle=true,
     colorlinks=false,
     pdfborder={0 0 0},
     pdftitle={SQL Challenges Lab},
@@ -65,6 +67,7 @@ By the end of this lab, you will be able to:
     \item Solve SQL challenges at basic and intermediate levels
     \item Explain in your own words how each of your queries solves its problem
     \item Rate and evaluate SQL challenges, including the resources you needed
+    \item Construct join queries and compare results of 2 types of table join
 \end{itemize}
 
 \section*{Lab Instructions}
@@ -73,13 +76,17 @@ By the end of this lab, you will be able to:
 The challenges are here: Link: \href{https://www.hackerrank.com/domains/sql}{\textbf{\nolinkurl{https://www.hackerrank.com/domains/sql}}} You will need to register, but it's a free site. 
 
 
-\textbf{You must do at least 10 basic/easy and 1 intermediate/medium (or advanced) challenge, make sure to number each challenge and label if it's the basic/easy or the intermediate/medium}
+\textbf{You must do 10 basic/easy and 1 intermediate/medium (or advanced) challenge, make sure to number each challenge and label if it's the basic/easy or the intermediate/medium}
+
+After you finish the challenges and your HackerRank profile screenshot, you'll join tables from your own data in the Your Data section. For that, you'll need:
+\begin{itemize}
+    \item The .sqlite database you saved in the Database Vocab lab.
+    \item \textbf{Database Explorer} Link: \href{https://www.aholdengouveia.name/IntroData/labs/database-explorer.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/database-explorer.html}}}
+\end{itemize}
 
 \subsection*{Questions}
 
-There is a document that should be used called SQLchallenges which has an example of what your answers should look like, you can use that as a base for your deliverable. It is linked here as a Word document Link: \href{https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.docx}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.docx}}} or as an OpenDocument file Link: \href{https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.odt}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.odt}}}
-
-For \textbf{each} of your 11 (or more) challenges, answer (a) to (f):
+For \textbf{each} of your 11 challenges, answer (a) to (f):
     \begin{enumerate}[label=(\alph*)]
         \item The challenge name and number, and whether it's basic/easy or intermediate/medium
         \item Explain the query you used to solve the problem in your own words.
@@ -89,19 +96,36 @@ For \textbf{each} of your 11 (or more) challenges, answer (a) to (f):
         \item Take a screenshot of your solution to this challenge. Make sure to have a note with your name and the term in the screenshot, screenshot should be focused on the note and answer, not the full desktop.  Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:
 
         \begin{figure}[h!]
+            \alt{Example screenshot showing a text document with student name and term/year alongside data visualization}
             \centerline{\includegraphics[scale=.2]{ExampleScreenshot.png}}
             \caption{This is an image of what each of your screenshots should look like}
-            \alt{Example screenshot showing a text document with student name and term/year alongside data visualization}
             \end{figure}
+    \end{enumerate}
+
+\FloatBarrier
+\subsection*{HackerRank Profile}
+
+When your challenges are done, take a screenshot of your HackerRank Profile that shows the SQL badge and your username. Make sure this screenshot follows the same screenshot rules as in (f) above, with your name and the term.
+
+\subsection*{Your Data}
+
+Once your challenges and profile screenshot are done, open your .sqlite file in the Database Explorer and select \textbf{6. Query}.
+    \begin{enumerate}[label=(\alph*)]
+        \item Write 2 questions about your data that can only be answered by joining your tables.
+        \item For each question, explain why it might be important to someone who cares about this data.
+        \item Pick one of your questions. Write an INNER JOIN that answers it, and run it. Take a screenshot of your query and the results, following the same screenshot rules as in (f) above. How many rows came back?
+        \item Change it to a LEFT JOIN and run it again. Take a screenshot of your query and the results, following the same screenshot rules. Did the number of rows change? Why or why not?
+        \item Explain your query.
+        \item Did you struggle to write your query? If so, what was hard, why, and what did you do to fix it? If you needed to look anything up, include a link to one source that helped.
     \end{enumerate}
 
 
 \section*{Deliverables}
-\begin{itemize}
-    \item Answers to the above question and all requested screenshots in the format given on the SQLchallenges.docx
-    \item A screenshot of your HackerRank Profile that shows the SQL badge and your username.  Make sure this screenshot follows the requested format with your name and the term.
-    \item This should be a single file submitted, with everything clearly labelled.
-\end{itemize} 
+One file with your answers and all requested screenshots, clearly labeled. You can use the template for this lab if you'd like:
+
+Word version Link: \href{https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.docx}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.docx}}}
+
+LibreOffice version Link: \href{https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.odt}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.odt}}}
 
 \section*{Resources}
 References, a video, a PowerPoint and some notes are available at my website

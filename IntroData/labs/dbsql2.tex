@@ -10,6 +10,7 @@
 \usepackage{enumitem}
 
 \hypersetup{
+    pdfdisplaydoctitle=true,
     colorlinks=false,
     pdfborder={0 0 0},
     pdftitle={SQL Continued Lab},
@@ -64,74 +65,89 @@ The HTML version provides enhanced accessibility features including keyboard nav
 By the end of this lab, you will be able to:
 \begin{itemize}
     \item Write SQL queries that use filters such as AND, OR, IN, and LIKE, and functions
-    \item Compare this tutorial with an earlier one, and explain what's missing
-    \item Compare tutorials on SQL filters and functions, and evaluate one in depth
+    \item Write queries that filter, sort, and remove duplicates from your own data, and explain why the results are valuable
+    \item Learn a new SQL skill from a tutorial, use it on your own data, and evaluate how well the tutorial taught it
 \end{itemize}
 
 \section*{Lab Instructions}
 
 
-The tutorial you will be following is here: Link: \href{https://www.khanacademy.org/computing/computer-programming/sql/more-advanced-sql-queries/pt/more-complex-queries-with-andor}{\textbf{\nolinkurl{https://www.khanacademy.org/computing/computer-programming/sql/more-advanced-sql-queries/pt/more-complex-queries-with-andor}}} 
+The tutorial you will be following is here: Link: \href{https://www.khanacademy.org/computing/computer-programming/sql/more-advanced-sql-queries/pt/more-complex-queries-with-andor}{\textbf{\nolinkurl{https://www.khanacademy.org/computing/computer-programming/sql/more-advanced-sql-queries/pt/more-complex-queries-with-andor}}} You will be going through the More advanced SQL queries section.
 
+You need to do \textbf{all 4 challenges and the project} in the More advanced SQL queries section:
+\begin{itemize}
+    \item Challenge: Karaoke song selector
+    \item Challenge: Playlist maker
+    \item Challenge: The wordiest author
+    \item Challenge: Gradebook
+    \item Project: Data dig
+\end{itemize}
+
+You'll also write queries for your own data in questions 4 and 5, and in Test a Tutorial. For those, you'll need:
+\begin{itemize}
+    \item The .sqlite database you saved in the Database Vocab lab.
+    \item \textbf{My Database Explorer}, the same website you used in that lab. Open it here:
+    Link: \href{https://www.aholdengouveia.name/IntroData/labs/database-explorer.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/database-explorer.html}}}
+\end{itemize}
 
 \subsection*{Questions}
     \begin{enumerate}
         \item How do you think this tutorial compares to the first Khan Academy tutorial you did in the SQL 1 lab? Why?
         \item What do you think is missing from this tutorial? Why?
-        \item For \textbf{each} of the 4 challenges and the final project (5 total), include:
+        \item For \textbf{each} of the 4 challenges and the project (5 total), include:
         \begin{enumerate}
             \item The name of the challenge or project
             \item A screenshot of your answer
             \item What, if anything, you found challenging, and why
         \end{enumerate}
-        The 4 challenges are Karaoke song selector, Playlist maker, The wordiest author, and Gradebook. The final project is Data dig.
+        \item Write a query for your own data. In the Database Explorer, select \textbf{1. Start} and open your .sqlite file. Then select \textbf{6. Query}. Think of a question about your data that needs at least 2 filters. For example, with my book data: which books cost less than \$10 and have more than 500 pages? Pick a question you can answer from one table. You'll use more than one table next week.
+        \begin{enumerate}
+            \item What is your question, in plain words?
+            \item What is the value of this query? Who could use the answer, and what for?
+            \item Write the query and run it. Take a screenshot that shows your query and the results.
+            \item Explain what each part of your query does.
+            \item Did you struggle to write your query? If so, what was hard, why, and what did you do to fix it? If you needed to look anything up, include a link to one source that helped.
+        \end{enumerate}
+        \item Try DISTINCT and sorting on your own data, in \textbf{6. Query}.
+        \begin{enumerate}
+            \item Pick a column where values repeat. A foreign key column works well. Write a query that shows only that column, run it, and write down how many rows came back. Then add DISTINCT and run it again. Take a screenshot of the DISTINCT query and its results. What happened, and why?
+            \item Write a query that sorts your data with ORDER BY. Run it with ASC, then with DESC. Take a screenshot of one of them. What happened when you switched, and what can you see now that you couldn't before?
+        \end{enumerate}
     \end{enumerate}
 
 \textbf{Screenshot rules:} make sure to have a note with your name and the term in each screenshot. The screenshot should be focused on the note and your answer, not the full desktop.  Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:
 
         \begin{figure}[H]
+            \alt{Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR}
             \centerline{\includegraphics[scale=.2]{ExampleScreenshot.png}}
             \caption{This is an image of what each of your screenshots should look like}
-            \alt{Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR}
             \end{figure}
 
-    \section*{Tutorial Recommendation}
-You will find 3 tutorials for someone who wants to learn SQL filters and functions, compare them, and then write a more thorough review of your favorite.  The tutorials can be interactive or not.  Videos that you can follow along with count as tutorials for this.
-
-\textbf{Everything you list must be new.} You must find these yourself:
+\section*{Test a Tutorial}
+Pick \textbf{one} of these 3 tutorials. Work through it, then try what it taught you on your own data in \textbf{6. Query}.
 \begin{itemize}
-    \item Do not ask an AI to find or recommend them.
-    \item Do not include anything I've shared on Brightspace or my website.
-    \item Do not include anything you've already submitted for another assignment.
+    \item Summarizing data: SQLBolt, Lesson 10: Queries with aggregates (interactive). Link: \href{https://sqlbolt.com/lesson/select_queries_with_aggregates}{\textbf{\nolinkurl{https://sqlbolt.com/lesson/select_queries_with_aggregates}}}
+    \item Finding a range: SQLite Tutorial, SQLite BETWEEN. Link: \href{https://www.sqlitetutorial.net/sqlite-between/}{\textbf{\nolinkurl{https://www.sqlitetutorial.net/sqlite-between/}}}
+    \item Sorting data into categories: SQLite Tutorial, SQLite CASE. Link: \href{https://www.sqlitetutorial.net/sqlite-case/}{\textbf{\nolinkurl{https://www.sqlitetutorial.net/sqlite-case/}}}
 \end{itemize}
 
-\subsection*{Part 1: Compare 3 tutorials}
-Find 3 tutorials or videos on SQL filters and functions. For \textbf{each} one, include:
+Answer these questions:
 \begin{enumerate}[label=(\alph*)]
-    \item Its title and link
-    \item Its type (interactive, video, or written)
-    \item Its pros
-    \item Its cons
+    \item Which tutorial did you pick, and why?
+    \item Use what it taught you in a query on your own data. Take a screenshot of your query and the results.
+    \item What did you have to change from the tutorial's example to make it work with your data?
+    \item What did the results tell you about your data? Why is that valuable to know?
+    \item What did the tutorial explain well, and what was missing or confusing?
+    \item Would you recommend it to a classmate? Why or why not?
 \end{enumerate}
 
-\subsection*{Part 2: Review your favorite}
-Pick your favorite of the 3 and write a more thorough review of it. Your review should include:
-\begin{enumerate}[label=(\alph*)]
-    \item Why you picked it over the other two
-    \item What it covers
-    \item How well it teaches SQL filters and functions
-    \item What, if anything, is missing or could be better
-    \item Who you would recommend it to
-\end{enumerate}
-
-Your review should be at least one paragraph and no more than two pages.
+Your answers should be no more than one page, not counting the screenshot.
 
 \section*{Deliverables}
-You may submit everything in one document, or in two documents where the second one is your Tutorial Recommendation.
+You may submit everything in one document, as long as it's labeled, or in two documents where the second one is Test a Tutorial.
 \begin{enumerate}
-    \item Your answers to questions 1 to 3, labelled with their question numbers
-    \item All 5 screenshots, following the screenshot rules
-    \item Your Tutorial Recommendation: Part 1 (comparing 3 tutorials) and Part 2 (the review of your favorite)
+    \item One document with your answers to questions 1 to 5 and all 8 screenshots, labeled with their question numbers
+    \item Test a Tutorial: your answers to (a) to (f), with 1 screenshot
 \end{enumerate}
 
 \section*{Resources}

@@ -13,7 +13,7 @@
         <div class="author">
             <p>Adrianna Holden-Gouveia</p>
             <p>Website: <a href="https://aholdengouveia.name">https://aholdengouveia.name</a></p>
-            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile">aholdengouveia</a></p>
+            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile, opens in a new tab" target="_blank" rel="noopener noreferrer">aholdengouveia</a></p>
         </div>
     </header>
 
@@ -28,7 +28,7 @@
     <main role="main" id="main-content">
         <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
             <h2 id="pdf-version-notice">PDF Version Available</h2>
-            <p>This document is also available in PDF format: <a href="dbsql2.pdf">dbsql2.pdf</a></p>
+            <p>This document is also available in PDF format: <a href="dbsql2.pdf" target="_blank" rel="noopener noreferrer">dbsql2.pdf<span class="sr-only">, opens in a new tab</span></a></p>
             <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
         </section>
 
@@ -38,7 +38,7 @@
                 <li><a href="#accessibility-notice">Accessibility Notice</a></li>
                 <li><a href="#learning-outcomes">Learning Outcomes</a></li>
                 <li><a href="#lab-instructions">Lab Instructions</a></li>
-                <li><a href="#tutorial-recommendation">Tutorial Recommendation</a></li>
+                <li><a href="#test-a-tutorial">Test a Tutorial</a></li>
                 <li><a href="#deliverables">Deliverables</a></li>
                 <li><a href="#resources">Resources</a></li>
             </ul>
@@ -60,15 +60,32 @@
 
 <ul>
 <li>Write SQL queries that use filters such as AND, OR, IN, and LIKE, and functions</li>
-<li>Compare this tutorial with an earlier one, and explain what's missing</li>
-<li>Compare tutorials on SQL filters and functions, and evaluate one in depth</li>
+<li>Write queries that filter, sort, and remove duplicates from your own data, and explain why the results are valuable</li>
+<li>Learn a new SQL skill from a tutorial, use it on your own data, and evaluate how well the tutorial taught it</li>
 </ul>
 
 </section>
 
 <section role="region" aria-labelledby="lab-instructions">
 <h2 id="lab-instructions">Lab Instructions</h2>
-<p>The tutorial you will be following is here: Link: <a href="https://www.khanacademy.org/computing/computer-programming/sql/more-advanced-sql-queries/pt/more-complex-queries-with-andor"><strong>https://www.khanacademy.org/computing/computer-programming/sql/more-advanced-sql-queries/pt/more-complex-queries-with-andor</strong></a></p>
+<p>The tutorial you will be following is here: Link: <a href="https://www.khanacademy.org/computing/computer-programming/sql/more-advanced-sql-queries/pt/more-complex-queries-with-andor" target="_blank" rel="noopener noreferrer"><strong>https://www.khanacademy.org/computing/computer-programming/sql/more-advanced-sql-queries/pt/more-complex-queries-with-andor</strong><span class="sr-only">, opens in a new tab</span></a> You will be going through the More advanced SQL queries section.</p>
+
+<p>You need to do <strong>all 4 challenges and the project</strong> in the More advanced SQL queries section:</p>
+
+<ul>
+<li>Challenge: Karaoke song selector</li>
+<li>Challenge: Playlist maker</li>
+<li>Challenge: The wordiest author</li>
+<li>Challenge: Gradebook</li>
+<li>Project: Data dig</li>
+</ul>
+
+<p>You'll also write queries for your own data in questions 4 and 5, and in Test a Tutorial. For those, you'll need:</p>
+
+<ul>
+<li>The .sqlite database you saved in the Database Vocab lab.</li>
+<li><strong>My Database Explorer</strong>, the same website you used in that lab. Open it here: Link: <a href="https://www.aholdengouveia.name/IntroData/labs/database-explorer.html"><strong>https://www.aholdengouveia.name/IntroData/labs/database-explorer.html</strong></a></li>
+</ul>
 
 </section>
 
@@ -77,13 +94,28 @@
 <ol>
 <li>How do you think this tutorial compares to the first Khan Academy tutorial you did in the SQL 1 lab? Why?</li>
 <li>What do you think is missing from this tutorial? Why?</li>
-<li>For <strong>each</strong> of the 4 challenges and the final project (5 total), include:
+<li>For <strong>each</strong> of the 4 challenges and the project (5 total), include:
 <ol type="a">
 <li>The name of the challenge or project</li>
 <li>A screenshot of your answer</li>
 <li>What, if anything, you found challenging, and why</li>
 </ol>
-The 4 challenges are Karaoke song selector, Playlist maker, The wordiest author, and Gradebook. The final project is Data dig.</li>
+</li>
+<li>Write a query for your own data. In the Database Explorer, select <strong>1. Start</strong> and open your .sqlite file. Then select <strong>6. Query</strong>. Think of a question about your data that needs at least 2 filters. For example, with my book data: which books cost less than $10 and have more than 500 pages? Pick a question you can answer from one table. You'll use more than one table next week.
+<ol type="a">
+<li>What is your question, in plain words?</li>
+<li>What is the value of this query? Who could use the answer, and what for?</li>
+<li>Write the query and run it. Take a screenshot that shows your query and the results.</li>
+<li>Explain what each part of your query does.</li>
+<li>Did you struggle to write your query? If so, what was hard, why, and what did you do to fix it? If you needed to look anything up, include a link to one source that helped.</li>
+</ol>
+</li>
+<li>Try DISTINCT and sorting on your own data, in <strong>6. Query</strong>.
+<ol type="a">
+<li>Pick a column where values repeat. A foreign key column works well. Write a query that shows only that column, run it, and write down how many rows came back. Then add DISTINCT and run it again. Take a screenshot of the DISTINCT query and its results. What happened, and why?</li>
+<li>Write a query that sorts your data with ORDER BY. Run it with ASC, then with DESC. Take a screenshot of one of them. What happened when you switched, and what can you see now that you couldn't before?</li>
+</ol>
+</li>
 </ol>
 
 <p><strong>Screenshot rules:</strong> make sure to have a note with your name and the term in each screenshot. The screenshot should be focused on the note and your answer, not the full desktop. Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:</p>
@@ -95,57 +127,38 @@ The 4 challenges are Karaoke song selector, Playlist maker, The wordiest author,
 
 </section>
 
-<section role="region" aria-labelledby="tutorial-recommendation">
-<h2 id="tutorial-recommendation">Tutorial Recommendation</h2>
-<p>You will find 3 tutorials for someone who wants to learn SQL filters and functions, compare them, and then write a more thorough review of your favorite. The tutorials can be interactive or not. Videos that you can follow along with count as tutorials for this.</p>
-
-<p><strong>Everything you list must be new.</strong> You must find these yourself:</p>
+<section role="region" aria-labelledby="test-a-tutorial">
+<h2 id="test-a-tutorial">Test a Tutorial</h2>
+<p>Pick <strong>one</strong> of these 3 tutorials. Work through it, then try what it taught you on your own data in <strong>6. Query</strong>.</p>
 
 <ul>
-<li>Do not ask an AI to find or recommend them.</li>
-<li>Do not include anything I've shared on Brightspace or my website.</li>
-<li>Do not include anything you've already submitted for another assignment.</li>
+<li>Summarizing data: SQLBolt, Lesson 10: Queries with aggregates (interactive). Link: <a href="https://sqlbolt.com/lesson/select_queries_with_aggregates" target="_blank" rel="noopener noreferrer"><strong>https://sqlbolt.com/lesson/select_queries_with_aggregates</strong><span class="sr-only">, opens in a new tab</span></a></li>
+<li>Finding a range: SQLite Tutorial, SQLite BETWEEN. Link: <a href="https://www.sqlitetutorial.net/sqlite-between/" target="_blank" rel="noopener noreferrer"><strong>https://www.sqlitetutorial.net/sqlite-between/</strong><span class="sr-only">, opens in a new tab</span></a></li>
+<li>Sorting data into categories: SQLite Tutorial, SQLite CASE. Link: <a href="https://www.sqlitetutorial.net/sqlite-case/" target="_blank" rel="noopener noreferrer"><strong>https://www.sqlitetutorial.net/sqlite-case/</strong><span class="sr-only">, opens in a new tab</span></a></li>
 </ul>
 
-</section>
-
-<section role="region" aria-labelledby="part-1-compare-3-tutorials">
-<h2 id="part-1-compare-3-tutorials">Part 1: Compare 3 tutorials</h2>
-<p>Find 3 tutorials or videos on SQL filters and functions. For <strong>each</strong> one, include:</p>
+<p>Answer these questions:</p>
 
 <ol type="a">
-<li>Its title and link</li>
-<li>Its type (interactive, video, or written)</li>
-<li>Its pros</li>
-<li>Its cons</li>
+<li>Which tutorial did you pick, and why?</li>
+<li>Use what it taught you in a query on your own data. Take a screenshot of your query and the results.</li>
+<li>What did you have to change from the tutorial's example to make it work with your data?</li>
+<li>What did the results tell you about your data? Why is that valuable to know?</li>
+<li>What did the tutorial explain well, and what was missing or confusing?</li>
+<li>Would you recommend it to a classmate? Why or why not?</li>
 </ol>
 
-</section>
-
-<section role="region" aria-labelledby="part-2-review-your-favorite">
-<h2 id="part-2-review-your-favorite">Part 2: Review your favorite</h2>
-<p>Pick your favorite of the 3 and write a more thorough review of it. Your review should include:</p>
-
-<ol type="a">
-<li>Why you picked it over the other two</li>
-<li>What it covers</li>
-<li>How well it teaches SQL filters and functions</li>
-<li>What, if anything, is missing or could be better</li>
-<li>Who you would recommend it to</li>
-</ol>
-
-<p>Your review should be at least one paragraph and no more than two pages.</p>
+<p>Your answers should be no more than one page, not counting the screenshot.</p>
 
 </section>
 
 <section role="region" aria-labelledby="deliverables">
 <h2 id="deliverables">Deliverables</h2>
-<p>You may submit everything in one document, or in two documents where the second one is your Tutorial Recommendation.</p>
+<p>You may submit everything in one document, as long as it's labeled, or in two documents where the second one is Test a Tutorial.</p>
 
 <ol>
-<li>Your answers to questions 1 to 3, labelled with their question numbers</li>
-<li>All 5 screenshots, following the screenshot rules</li>
-<li>Your Tutorial Recommendation: Part 1 (comparing 3 tutorials) and Part 2 (the review of your favorite)</li>
+<li>One document with your answers to questions 1 to 5 and all 8 screenshots, labeled with their question numbers</li>
+<li>Test a Tutorial: your answers to (a) to (f), with 1 screenshot</li>
 </ol>
 
 </section>

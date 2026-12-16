@@ -3,11 +3,14 @@
 \usepackage{fontawesome}
 \usepackage{hyperref}
 \usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{float}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
 
 \hypersetup{
+    pdfdisplaydoctitle=true,
     colorlinks=false,
     pdfborder={0 0 0},
     pdftitle={Data Security Lab},
@@ -72,6 +75,14 @@ By the end of this lab, you will be able to:
 
 Disclaimer: You must try each of the websites in this lab, but you do not need to share real personal information. You can choose to enter false data into the websites, generalize your answers, or blur out any personal information in your screenshots that you do not wish to share.
 
+\textbf{Screenshot rules:} make sure to have a note with your name and the term in each screenshot. The screenshot should be focused on the note and your answer, not the full desktop. Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:
+
+\begin{figure}[H]
+    \alt{Example screenshot: the top of a Cover Your Tracks results page saying the browser has some protection against web tracking but some gaps, a table showing partial protection against tracking ads and invisible trackers and a unique fingerprint, and the Your Results section saying the fingerprint appears to be unique among 319,250 browsers tested and conveys at least 18.28 bits of identifying information. A small text editor window in front of it says YOUR NAME and TERM}
+    \centerline{\includegraphics[width=0.85\textwidth]{ExampleScreenshotCoverYourTracks.png}}
+    \caption{This is an image of what each of your screenshots should look like}
+\end{figure}
+
 \subsection*{Personal Data}
     \begin{enumerate}
         \item Go to Link: \href{https://aboutmyinfo.org/identity}{\textbf{\nolinkurl{https://aboutmyinfo.org/identity}}} and see how unique your data is.
@@ -90,18 +101,24 @@ Disclaimer: You must try each of the websites in this lab, but you do not need t
             \item Have you been pwned?
             \item If yes, in which breaches?
             \item Take a screenshot of your result. Blur out any personal information you do not wish to share.
+            \item Pick one breach you were in. If you weren't in any, pick one from the list of breaches on Have I Been Pwned Link: \href{https://haveibeenpwned.com/PwnedWebsites}{\textbf{\nolinkurl{https://haveibeenpwned.com/PwnedWebsites}}} or one of the examples from this week's topic page. What data was exposed, and what is one thing from this week that could have prevented it or made it less harmful?
         \end{enumerate}
-        \item Go to Link: \href{https://robinlinus.github.io/socialmedia-leak/}{\textbf{\nolinkurl{https://robinlinus.github.io/socialmedia-leak/}}}
+        \item Go to EFF's Cover Your Tracks Link: \href{https://coveryourtracks.eff.org/}{\textbf{\nolinkurl{https://coveryourtracks.eff.org/}}} and select Test Your Browser.
         \begin{enumerate}
-            \item What social media are you logged in to?
-            \item Did you realize you were logged in to each of them?
-            \item Do you know how to log out of each?
+            \item Is your browser blocking tracking ads? Invisible trackers? Does your browser have a unique fingerprint?
+            \item How many bits of identifying information does your browser give away?
+            \item Pick 2 things from the Detailed Results that you didn't expect a website could see, and explain why a tracker might want each one.
+            \item Take a screenshot of your results summary. This is the top of your results, from "Our tests indicate" through the "Your Results" section that says how unique your fingerprint is and how many bits of identifying information it gives away.
+            \item Run the test again on a mobile device such as a phone or tablet. If you don't have one, try a different browser on your computer instead. What changed between the two results, and why do you think it changed?
+            \item Take a screenshot of the results summary from your second test.
         \end{enumerate}
         \item Go to Link: \href{https://webkay.robinlinus.com/}{\textbf{\nolinkurl{https://webkay.robinlinus.com/}}}
         \begin{enumerate}
             \item What did it show about your browser?
             \item Did you realize how much information you were sharing?
             \item Was any of it surprising? If yes, which ones?
+            \item If you have a phone or tablet, open the same page on it. What showed up that didn't show up on your computer, such as the gyroscope (motion sensor)? If you don't have one, say so.
+            \item Take a screenshot of your results.
         \end{enumerate}
     \end{enumerate}
 
@@ -120,13 +137,13 @@ Disclaimer: You must try each of the websites in this lab, but you do not need t
 
 \subsection*{How to protect your data}
 \begin{enumerate}
-    \item Go to Link: \href{https://www.consumerreports.org/electronics-computers/privacy/66-ways-to-protect-your-privacy-right-now-a7383217267/}{\textbf{\nolinkurl{https://www.consumerreports.org/electronics-computers/privacy/66-ways-to-protect-your-privacy-right-now-a7383217267/}}} and pick 3 things to try out right now to help protect your privacy.
+    \item Go to Consumer Reports' Security Planner Link: \href{https://securityplanner.consumerreports.org/}{\textbf{\nolinkurl{https://securityplanner.consumerreports.org/}}}, select Create Your Plan, and answer the questions to get your personalized plan.
     \begin{enumerate}
-        \item What did you pick?
-        \item Why did you pick each one?
+        \item Take a screenshot of your plan. Blur out any personal information you do not wish to share.
+        \item Pick 3 recommendations from your plan to try right now. What did you pick, and why did you pick each one?
         \item Did you try each one? How did it go?
     \end{enumerate}
-    \item Pick one from the above article and share it with someone in your life.
+    \item Pick one recommendation from your plan and share it with someone in your life.
     \begin{enumerate}
         \item What did you pick?
         \item Who did you share it with?
@@ -135,13 +152,8 @@ Disclaimer: You must try each of the websites in this lab, but you do not need t
 \end{enumerate}
 
 \section*{Deliverables}
-One document, clearly labelled, that includes:
-\begin{enumerate}
-    \item All the answers to the Personal Data questions
-    %\item Your 1 example from the healthcare data, including the list of people who might see your data, who's covered by HIPAA, and what was shared with them. Answers to the questions from healthcare data.
-    \item Your answers on how to protect your data
-    \item Your screenshots: your aboutmyinfo result and your Have I Been Pwned result, with any personal information blurred out if you choose
-\end{enumerate}
+One document with your answers to all of the questions above, including your screenshots, all clearly labeled.
+%Previously also: your 1 example from the healthcare data, including the list of people who might see your data, who's covered by HIPAA, and what was shared with them.
 
 \section*{Resources}
 References, a video, a PowerPoint and some notes are available at my website

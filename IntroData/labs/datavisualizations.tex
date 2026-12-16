@@ -3,11 +3,14 @@
 \usepackage{fontawesome}
 \usepackage{hyperref}
 \usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{float}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
 
 \hypersetup{
+    pdfdisplaydoctitle=true,
     colorlinks=false,
     pdfborder={0 0 0},
     pdftitle={Data Visualization Lab},
@@ -63,8 +66,8 @@ By the end of this lab, you will be able to:
 \begin{itemize}
     \item Evaluate data visualizations using published guidelines and a checklist
     \item Explain what makes a visualization good, bad, or misleading
-    \item Make a visualization more accessible, with alt text and a narration
-    \item Create visualizations of a data set, and explain your choices
+    \item Apply accessibility guidelines to improve a data visualization
+    \item Create data visualizations and explain how design choices can mislead
 \end{itemize}
 
 \section*{Lab Instructions}
@@ -72,65 +75,86 @@ By the end of this lab, you will be able to:
 
 Examples of good Data Visualizations
 \begin{itemize}
-    \item Information is Beautiful \href{https://informationisbeautiful.net/}{\textbf{\nolinkurl{https://informationisbeautiful.net/}}}
-    \item Storytelling with data \href{https://www.storytellingwithdata.com/blog}{\textbf{\nolinkurl{https://www.storytellingwithdata.com/blog}}}
-\end{itemize}    
+    \item Information is Beautiful Link: \href{https://informationisbeautiful.net/}{\textbf{\nolinkurl{https://informationisbeautiful.net/}}}
+    \item Storytelling with data Link: \href{https://www.storytellingwithdata.com/blog}{\textbf{\nolinkurl{https://www.storytellingwithdata.com/blog}}}
+\end{itemize}
 
 Examples of bad Data Visualizations
 \begin{itemize}
-    \item WTF Visualizations: Visualizations that make no sense \href{https://viz.wtf/}{\textbf{\nolinkurl{https://viz.wtf/}}}
-    \item r/dataisugly \href{https://www.reddit.com/r/dataisugly/}{\textbf{\nolinkurl{https://www.reddit.com/r/dataisugly/}}}
+    \item WTF Visualizations: Visualizations that make no sense Link: \href{https://viz.wtf/}{\textbf{\nolinkurl{https://viz.wtf/}}}
+    \item r/dataisugly (you may need a Reddit account to browse it) Link: \href{https://www.reddit.com/r/dataisugly/}{\textbf{\nolinkurl{https://www.reddit.com/r/dataisugly/}}}
 \end{itemize}
 
+\textbf{Screenshot rules:} make sure to have a note with your name and the term in each screenshot. The screenshot should be focused on the note and your answer, not the full desktop. Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:
+
+\begin{figure}[H]
+    \alt{Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR}
+    \centerline{\includegraphics[scale=.2]{ExampleScreenshot.png}}
+    \caption{This is an image of what each of your screenshots should look like}
+\end{figure}
+
+\subsection*{Data Visualization Checklist}
+For each visualization you're asked to fill out the checklist for, give each of these points a short explanation of whether the visualization meets it and why, not just yes or no. If a point doesn't apply, explain why.
+\begin{enumerate}
+    \item Graphical Excellence
+    \item Visual Integrity
+    \item Maximizing the Data-Ink Ratio
+    \item Aesthetic Elegance
+    \item Labels and Text
+    \item Accessibility and Inclusivity
+    \item Mobile Responsiveness
+\end{enumerate}
 
 \subsection*{Evaluate visualizations}
-Using the guidelines from this website \href{https://ixdf.org/literature/article/guidelines-for-good-visual-information-representations}{\textbf{\nolinkurl{https://ixdf.org/literature/article/guidelines-for-good-visual-information-representations}}} and the materials from this week, answer the following questions.  For questions 1 to 3, use the table and checklist (DataVizChecklist) to break down your answer and make sure it hits each of the guidelines. The checklist is linked here as a Word document Link: \href{https://www.aholdengouveia.name/IntroData/labs/DataVizChecklist.docx}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/DataVizChecklist.docx}}} or as an OpenDocument file Link: \href{https://www.aholdengouveia.name/IntroData/labs/DataVizChecklist.odt}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/DataVizChecklist.odt}}}
+Using the guidelines from this website Link: \href{https://ixdf.org/literature/article/guidelines-for-good-visual-information-representations}{\textbf{\nolinkurl{https://ixdf.org/literature/article/guidelines-for-good-visual-information-representations}}} and the materials from this week, answer the following questions. For questions 1 to 3, fill out the checklist above for each visualization.
 
     \begin{enumerate}
         \item Your favorite visualization
         \begin{enumerate}
             \item Include a screenshot of the visualization you picked and its URL.
             \item Why is it your favorite?
-            \item Fill out the table and checklist for it.
+            \item Fill out the checklist for it.
         \end{enumerate}
         \item Your least favorite or most aggravating visualization
         \begin{enumerate}
             \item Include a screenshot of the visualization you picked and its URL.
             \item Why is it your least favorite?
-            \item Fill out the table and checklist for it.
+            \item Fill out the checklist for it.
         \end{enumerate}
         \item The visualization you found most humorous. This can come from any of the example websites.
         \begin{enumerate}
             \item Include a screenshot of the visualization you picked and its URL.
             \item Why did you find it the most humorous?
-            \item Fill out the table and checklist for it.
+            \item Fill out the checklist for it.
         \end{enumerate}
-        \item Accessibility: from the good examples, pick one you like that you haven't already evaluated. We're going to look at the accessibility of it.
+        \item Accessibility: from the good examples, pick one you like that you haven't already evaluated.
         \begin{enumerate}
             \item Include a screenshot of the visualization you picked and its URL.
-            \item Name 3 ways you can make this visualization more accessible.
-            \item Write an appropriate alt text for it.
-            \item Create a narration of the visualization. Your narration can be written or a video. One easy way to make a video is to create a screen capture video using something like OBS, upload it to a site like YouTube, and make it unlisted so you can just share a link.
+            \item Suggest 3 ways you could make this visualization more accessible. The U.S. Web Design System data visualizations guide Link: \href{https://designsystem.digital.gov/components/data-visualizations/}{\textbf{\nolinkurl{https://designsystem.digital.gov/components/data-visualizations/}}} and WCAG Use of Color Link: \href{https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html}{\textbf{\nolinkurl{https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html}}} are good places to start.
+            \item Write alt text for it. Remember alt text is for someone who can't see the visualization, so include the main point it's showing, not just what type of chart it is. The W3C Complex Images tutorial has examples Link: \href{https://www.w3.org/WAI/tutorials/images/complex/}{\textbf{\nolinkurl{https://www.w3.org/WAI/tutorials/images/complex/}}}
         \end{enumerate}
-        \item Go to \href{https://www.economist.com/graphic-detail}{\textbf{\nolinkurl{https://www.economist.com/graphic-detail}}}, do you think in general, this link belongs in the good or bad category? You don't need to evaluate every visualization, just look through the first page or two, and explain in a paragraph which one you think this link belongs in, why, and include screenshots of the visualizations you picked that support your opinion.
+        \item Go to Our World in Data's search page Link: \href{https://ourworldindata.org/search}{\textbf{\nolinkurl{https://ourworldindata.org/search}}}, search for a topic you're interested in, and look through the charts that come up. Do you think, in general, these charts belong in the good or bad category? You don't need to evaluate every visualization, just look through a few, and explain in a paragraph which category you think they belong in, why, and include screenshots of the visualizations you picked that support your opinion.
     \end{enumerate}
 
 
     \subsection*{Create your own Visualizations}
+    The Halloween Candy data set is linked here Link: \href{https://www.aholdengouveia.name/IntroData/labs/HalloweenCandy.csv}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/HalloweenCandy.csv}}}. For your data, use the CSV file you made for the Data Collection lab in Week 2. You can make your visualizations with a spreadsheet, an online chart maker, or another program you like, but don't use AI. Many programs now have AI features built in, such as buttons that suggest or build a chart for you.
     \begin{enumerate}
-        \item Going back to the Halloween candy data, pick 1 thing that you think would be better illustrated using a visualization.  Create your visualization using whatever software you like, this could be an online chart maker, or a spreadsheet or anything. 
-        \item Explain why you picked that 1 thing, and explain how you decided which visualization to use and why.
-        \item Go back to the data you collected for the Data Collection lab in Week 2, and pick 2 things that you think would be better illustrated using a visualization. Create your visualization using whatever software you like, this could be an online chart maker, or a spreadsheet or anything. 
-        \item Explain why you picked those 2 things from your data, and explain how you decided which visualization to use and why.
+        \item Pick 1 thing from the Halloween candy data that you think would be better shown as a visualization. Create an honest visualization of it.
+        \item Create a misleading visualization of the same data.
+        \item Explain how your misleading visualization tricks the viewer, and how someone could spot it.
+        \item Pick 1 thing from your data that you think would be better shown as a visualization. Create an honest visualization and a misleading visualization of it.
+        \item Explain how your misleading visualization of your data tricks the viewer, and how someone could spot it.
+        \item Fill out the checklist for your honest visualization of your data.
+        \item List the tool or tools you used to make your visualizations, and explain how you confirmed you didn't use any AI features.
     \end{enumerate}
 
-    \section*{Deliverables}
-    \begin{sloppypar}
-    \begin{enumerate}
-        \item A document with answers to each of the above questions evaluating other people's visualizations. Make sure to include a screenshot and the URL of each visualization you picked, and fill out the linked table and checklist for each of the visualizations in questions 1 to 3.
-        \item A document for your visualizations, the document should include screenshots (do not just upload multiple images to Brightspace) of the 3 visualizations that you created. Each screenshot should have the explanation of why below it.
-    \end{enumerate}
-    \end{sloppypar}
+\section*{Deliverables}
+One document with your answers to all of the questions above, including the checklist for questions 1 to 3 and for your honest visualization of your data, all clearly labeled. Put your visualizations in the document as screenshots, with the explanation below each one. You can use the template for this lab if you'd like:
+
+Word version Link: \href{https://www.aholdengouveia.name/IntroData/labs/DataVizChecklist.docx}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/DataVizChecklist.docx}}}
+
+LibreOffice version Link: \href{https://www.aholdengouveia.name/IntroData/labs/DataVizChecklist.odt}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/DataVizChecklist.odt}}}
 
 \section*{Resources}
 References, a video, a PowerPoint and some notes are available at my website

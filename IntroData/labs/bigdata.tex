@@ -3,18 +3,21 @@
 \usepackage{fontawesome}
 \usepackage{hyperref}
 \usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{float}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
 
 \hypersetup{
+    pdfdisplaydoctitle=true,
     colorlinks=false,
     pdfborder={0 0 0},
     pdftitle={Big Data Lab},
     pdfauthor={Adrianna Holden-Gouveia},
     pdfsubject={Introduction to Data - Lab Assignment},
     pdflang={en-US},
-    pdfkeywords={big data, machine learning, Kaggle, Titanic dataset, predictive analytics}
+    pdfkeywords={big data, 3 Vs, machine learning, Kaggle, Titanic dataset}
 }
 
 % Configure PDF bookmarks for navigation
@@ -61,43 +64,58 @@ The HTML version provides enhanced accessibility features including keyboard nav
 \section*{Learning Outcomes}
 By the end of this lab, you will be able to:
 \begin{itemize}
-    \item Complete a machine learning tutorial using a large data set
-    \item Submit predictions to a Kaggle competition, and explain your accuracy score
-    \item Try changes to improve a model, and compare the results
+    \item Use the 3 Vs of big data to explain whether a data set is big data
+    \item Complete a machine learning tutorial using real data
+    \item Try a change to improve a model, and compare the results
     \item Evaluate a tutorial, and suggest ways to improve on it
 \end{itemize}
 
 \section*{Lab Instructions}
 
+Work through the numbered list in order. You'll do something, then answer the questions about it before you move on.
 
-\subsection*{Steps}
+\newpage
+\subsection*{Screenshots}
+Two questions ask for a screenshot. Each screenshot should have your name, term, and year.  One of the easiest ways to do that is make a text document with your name and term/year on your computer and save it to use all term. Any screenshots that don't include this information won't be counted.
+
+\begin{figure}[H]
+    \alt{Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR}
+    \centerline{\includegraphics[scale=.2]{ExampleScreenshot.png}}
+    \caption{This is an image of what each of your screenshots should look like}
+    \end{figure}
+
+\subsection*{The Titanic Competition}
 \begin{enumerate}
-    \item Go to Kaggle Link: \href{https://www.kaggle.com/}{\textbf{\nolinkurl{https://www.kaggle.com/}}} and create a free account.
-    \item Join the Titanic competition. The tutorial below will walk you through this.
-    \item Complete the Titanic tutorial. Link: \href{https://www.kaggle.com/code/alexisbcook/titanic-tutorial}{\textbf{\nolinkurl{https://www.kaggle.com/code/alexisbcook/titanic-tutorial}}}
-    \item Submit your predictions to the competition.
-    \item Take a screenshot of your score on the leaderboard. Your screenshot must show your Kaggle username, and include a note with your name and the term, the same as the screenshots in your other labs.
-\end{enumerate}
-
-\subsection*{Questions}
+    \item Getting started
     \begin{enumerate}
-        \item What do you think of the tutorial?
+        \item Go to Kaggle and create a free account. Link: \href{https://www.kaggle.com/}{\textbf{\nolinkurl{https://www.kaggle.com/}}}
+        \item Look at the Titanic data on the competition's \textbf{Data} tab. Link: \href{https://www.kaggle.com/competitions/titanic/data}{\textbf{\nolinkurl{https://www.kaggle.com/competitions/titanic/data}}}
+        \item Is it big data? Use the 3 Vs (volume, velocity, variety) to explain why or why not.
+    \end{enumerate}
+    \item The tutorial
+    \begin{enumerate}
+        \item Complete the Titanic tutorial. It walks you through joining the competition and submitting your predictions. Link: \href{https://www.kaggle.com/code/alexisbcook/titanic-tutorial}{\textbf{\nolinkurl{https://www.kaggle.com/code/alexisbcook/titanic-tutorial}}}
+        \item What was your accuracy? You can find this on your \textbf{Submissions} page, where it might show up as \textbf{Score} or \textbf{Public Score}.
+        \item Find your score on the competition's \textbf{Leaderboard}. Take a screenshot that shows your score and your Kaggle username.
+    \end{enumerate}
+    \item Improving the code
+    \begin{enumerate}
+        \item Try one change to the code to improve your score, and submit again. It's fine if your score goes down. What did you change?
+        \item What was your new score? Did it go up or down?
+        \item Take a screenshot of your \textbf{Submissions} page that shows your new score.
+        \item What else could you try next time?
+    \end{enumerate}
+    \item Looking back
+    \begin{enumerate}
+        \item What do you think of the tutorial? What would you change to make it better?
         \item How difficult did you find this activity? Why?
         \item Will you be trying another challenge on Kaggle? Why or why not? If yes, which one?
-        \item Improving the code
-        \begin{enumerate}
-            \item Were you able to improve on the given code?
-            \item What did you try?
-            \item What was your score before and after?
-        \end{enumerate}
-        \item What was your accuracy? You can find this on your Submissions page, where it might show up as \textbf{Score} or \textbf{Public Score}.
-        \item Do you have any ideas on how you could improve that?
     \end{enumerate}
+\end{enumerate}
 
 \section*{Deliverables}
 \begin{enumerate}
-    \item A text document with the answers to the questions.
-    \item A screenshot of your score on the leaderboard, showing your Kaggle username and a note with your name and the term.
+    \item One document with your answers to the questions and both screenshots.
 \end{enumerate}
 
 \section*{Resources}

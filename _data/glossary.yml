@@ -26,6 +26,24 @@ absolute-path:
   source_title: "path_resolution(7), Linux manual page"
   source_url: "https://man7.org/linux/man-pages/man7/path_resolution.7.html"
 
+accessibility:
+  term: accessibility
+  definition: >-
+    Design and make things that everyone can use and access
+  quote: >-
+    Web accessibility means that websites, tools, and technologies are designed and developed so that people with disabilities can use them.
+  source_title: "Introduction to Web Accessibility, W3C Web Accessibility Initiative"
+  source_url: "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+
+alt-text:
+  term: alt text
+  definition: >-
+    A short written description of an image
+  quote: >-
+    Images must have text alternatives that describe the information or function represented by them.
+  source_title: "Images Tutorial, W3C Web Accessibility Initiative"
+  source_url: "https://www.w3.org/WAI/tutorials/images/"
+
 anomaly:
   term: anomaly
   definition: >-
@@ -35,6 +53,15 @@ anomaly:
     with something else and therefore not satisfactory
   source_title: "anomaly, Cambridge Dictionary"
   source_url: "https://dictionary.cambridge.org/dictionary/english/anomaly"
+
+anonymization:
+  term: anonymization
+  definition: >-
+    Removing the link between data and the person it's about, so it can't be traced back to you
+  quote: >-
+    A process that removes the association between the identifying dataset and the data subject.
+  source_title: "NIST CSRC Glossary, anonymization"
+  source_url: https://csrc.nist.gov/glossary/term/anonymization
 
 api:
   term: API (Application Programming Interface)
@@ -99,6 +126,15 @@ c-suite:
   source_title: "C-suite, Cambridge Dictionary"
   source_url: "https://dictionary.cambridge.org/dictionary/english/c-suite"
 
+cherry-picking:
+  term: cherry-picking
+  definition: >-
+    Choosing the data that backs up your point of view and leaving the bits that don't
+  quote: >-
+    It’s easy to cherrypick dates and timeframes to fit a specific narrative.
+  source_title: "How to Spot Visualization Lies, FlowingData"
+  source_url: "https://web.archive.org/web/20190331165123/https://flowingdata.com/2017/02/09/how-to-spot-visualization-lies/"
+
 chmod:
   term: chmod
   definition: >-
@@ -112,6 +148,15 @@ chmod:
     octal number representing the bit pattern for the new mode bits.
   source_title: "chmod(1), Linux manual page, DESCRIPTION"
   source_url: "https://man7.org/linux/man-pages/man1/chmod.1.html#DESCRIPTION"
+
+cia-triad:
+  term: CIA triad
+  definition: >-
+    The 3 big goals of security: Confidentiality (keep it secret), Integrity (make sure it's accurate) and Availability (it's there when you need it)
+  quote: >-
+    The CIA triad represents the three pillars of information security: confidentiality, integrity, and availability
+  source_title: "NIST SP 1800-25A, Executive Summary, p. 1"
+  source_url: "https://www.nccoe.nist.gov/sites/default/files/legacy-files/di-identity-protect-nist-sp1800-25a-final.pdf"
 
 cluster-computing:
   term: cluster computing
@@ -138,6 +183,15 @@ comment:
   source_title: "bash(1), Linux manual page, COMMENTS"
   source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#COMMENTS"
 
+compliance:
+  term: compliance
+  definition: >-
+    Following the laws, rules and regulations that apply to you or your company
+  quote: >-
+    the fact of obeying a particular law or rule, or of acting according to an agreement
+  source_title: "Cambridge Dictionary, compliance"
+  source_url: https://dictionary.cambridge.org/dictionary/english/compliance
+
 conditional:
   term: conditional
   definition: >-
@@ -163,6 +217,15 @@ configuration-file:
     program; it must be static and cannot be an executable binary.
   source_title: "Filesystem Hierarchy Standard 3.0, 3.7 /etc"
   source_url: "https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch03s07.html"
+
+conglomerate:
+  term: conglomerate
+  definition: >-
+    One giant company that owns a bunch of other companies, often doing totally different things
+  quote: >-
+    a company that owns several smaller businesses whose products or services are usually very different
+  source_title: "conglomerate, Cambridge Dictionary"
+  source_url: "https://dictionary.cambridge.org/us/dictionary/english/conglomerate"
 
 continuous-data:
   term: continuous data
@@ -194,6 +257,15 @@ csv:
     separated by commas.
   source_title: "RFC 4180, Common Format and MIME Type for Comma-Separated Values (CSV) Files"
   source_url: "https://www.rfc-editor.org/rfc/rfc4180"
+
+dark-pattern:
+  term: dark pattern
+  definition: >-
+    Sneaky design that tricks you into doing something you didn't mean to
+  quote: >-
+    …the term “dark patterns” has been used to describe design practices that trick or manipulate users into making choices they would not otherwise have made and that may cause harm.
+  source_title: "Bringing Dark Patterns to Light, Federal Trade Commission staff report (September 2022), p. 2"
+  source_url: "https://www.ftc.gov/reports/bringing-dark-patterns-light"
 
 dashboard:
   term: dashboard
@@ -395,6 +467,15 @@ distribution:
   source_title: "The Debian GNU/Linux FAQ, Chapter 1: Definitions and overview"
   source_url: "https://www.debian.org/doc/manuals/debian-faq/basic-defs.en.html"
 
+encryption:
+  term: encryption
+  definition: >-
+    Scrambling data so only someone with the right key can read it
+  quote: >-
+    Cryptographic transformation of data (called “plaintext”) into a form (called “ciphertext”) that conceals the data’s original meaning to prevent it from being known or used.
+  source_title: "NIST CSRC Glossary, encryption (from NIST SP 800-82r3)"
+  source_url: "https://csrc.nist.gov/glossary/term/encryption"
+
 entity:
   term: entity
   definition: >-
@@ -498,6 +579,15 @@ guid:
     space and time.
   source_title: "RFC 9562, Universally Unique IDentifiers (UUIDs), Abstract (UUIDs are also known as GUIDs)"
   source_url: "https://www.rfc-editor.org/rfc/rfc9562.html"
+
+infographic:
+  term: infographic
+  definition: >-
+    A picture/graphic that explains information fast
+  quote: >-
+    a picture or diagram or a group of pictures or diagrams showing or explaining information
+  source_title: "Cambridge Dictionary, infographic"
+  source_url: "https://dictionary.cambridge.org/dictionary/english/infographic"
 
 information:
   term: information
@@ -604,6 +694,15 @@ loop:
     command in the list list-1 returns an exit status of zero.
   source_title: "bash(1), Linux manual page, SHELL GRAMMAR"
   source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#SHELL_GRAMMAR"
+
+mfa:
+  term: MFA (multi-factor authentication)
+  definition: >-
+    Proving you are you using more than 1 factor of authentication
+  quote: >-
+    Authentication using two or more different factors to achieve authentication. Factors include something you know (e.g., PIN, password); something you have (e.g., cryptographic identification device, token); or something you are (e.g., biometric).
+  source_title: "NIST CSRC Glossary, multifactor authentication (from CNSSI 4009-2022)"
+  source_url: "https://csrc.nist.gov/glossary/term/multi_factor_authentication"
 
 modal-editor:
   term: modal editor
@@ -772,6 +871,15 @@ pid:
   source_title: "POSIX.1-2024, 3.284 Process ID"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_284"
 
+pii:
+  term: PII (personally identifiable information)
+  definition: >-
+    Any info that can be used to figure out who you are, on its own or when combined with other info
+  quote: >-
+    Information that can be used to distinguish or trace an individual’s identity—such as name, social security number, biometric data records—either alone or when combined with other personal or identifying information that is linked or linkable to a specific individual (e.g., date and place of birth, mother’s maiden name, etc.).
+  source_title: "NIST CSRC Glossary, personally identifiable information"
+  source_url: https://csrc.nist.gov/glossary/term/personally_identifiable_information
+
 ping:
   term: ping
   definition: >-
@@ -837,6 +945,15 @@ proprietary:
     owned and legally controlled by a particular company
   source_title: "proprietary, Cambridge Academic Content Dictionary"
   source_url: "https://dictionary.cambridge.org/dictionary/english/proprietary"
+
+pseudonymization:
+  term: pseudonymization
+  definition: >-
+    Swapping out the parts of data that say who you are for a fake name or code, the data can still be traced back to you if someone has the key
+  quote: >-
+    De-identification technique that replaces an identifier (or identifiers) for a data principal with a pseudonym in order to hide the identity of that data principal.
+  source_title: "NIST CSRC Glossary, pseudonymization"
+  source_url: https://csrc.nist.gov/glossary/term/pseudonymization
 
 qualitative-data:
   term: qualitative data
@@ -911,6 +1028,15 @@ relative-path:
   source_title: "The Open Group Base Specifications, Issue 8 (POSIX.1-2024), 3.311 Relative Pathname"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_311"
 
+responsive-design:
+  term: responsive design
+  definition: >-
+    Design that changes to fit whatever screen you're on, phone, tablet or computer
+  quote: >-
+    Responsive web design, or RWD, is a design approach that addresses the full range of available devices and device sizes, enabling automatic adaption to the screen, whether the content is viewed on a tablet, phone, television, or watch.
+  source_title: "Responsive web design, MDN Web Docs"
+  source_url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
+
 scalability:
   term: scalability
   definition: >-
@@ -984,6 +1110,15 @@ signal:
   source_title: "POSIX.1-2024, 3.336 Signal"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_336"
 
+social-engineering:
+  term: social engineering
+  definition: >-
+    Tricking people into handing over info or access, instead of hacking the computer
+  quote: >-
+    An attempt to trick someone into revealing information (e.g., a password) that can be used to attack systems or networks.
+  source_title: "NIST CSRC Glossary, social engineering (from NIST SP 800-82r3)"
+  source_url: "https://csrc.nist.gov/glossary/term/social_engineering"
+
 sql:
   term: SQL
   definition: >-
@@ -1051,6 +1186,15 @@ text-editor:
   source_title: "The Linux Information Project (LINFO), Text Editor Definition"
   source_url: "https://linfo.org/text_editor.html"
 
+touchpoint:
+  term: touchpoint
+  definition: >-
+    Any place someone runs into your business, like your website, app, emails or store
+  quote: >-
+    an occasion when a business or an organization is in contact (= communication) with its customers, etc. or meets them, or a method of communicating
+  source_title: "touchpoint, Cambridge Dictionary"
+  source_url: "https://dictionary.cambridge.org/us/dictionary/english/touchpoint"
+
 ui:
   term: UI (User Interface)
   definition: >-
@@ -1104,6 +1248,15 @@ variable:
     denoted by a name.
   source_title: "bash(1), Linux manual page, PARAMETERS"
   source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#PARAMETERS"
+
+white-paper:
+  term: white paper
+  definition: >-
+    A report that explains a complicated topic, but also pushes the view of whoever paid for it, so it might have an agenda
+  quote: >-
+    A white paper is an informative report that explains a complex issue and presents the sponsor's philosophy on the matter.
+  source_title: "Wikipedia, White paper"
+  source_url: "https://en.wikipedia.org/wiki/White_paper"
 
 wildcard:
   term: wildcard

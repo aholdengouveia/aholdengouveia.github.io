@@ -13,7 +13,7 @@
         <div class="author">
             <p>Adrianna Holden-Gouveia</p>
             <p>Website: <a href="https://aholdengouveia.name">https://aholdengouveia.name</a></p>
-            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile">aholdengouveia</a></p>
+            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile, opens in a new tab" target="_blank" rel="noopener noreferrer">aholdengouveia</a></p>
         </div>
     </header>
 
@@ -28,7 +28,7 @@
     <main role="main" id="main-content">
         <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
             <h2 id="pdf-version-notice">PDF Version Available</h2>
-            <p>This document is also available in PDF format: <a href="dbsql3.pdf">dbsql3.pdf</a></p>
+            <p>This document is also available in PDF format: <a href="dbsql3.pdf" target="_blank" rel="noopener noreferrer">dbsql3.pdf<span class="sr-only">, opens in a new tab</span></a></p>
             <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
         </section>
 
@@ -61,23 +61,29 @@
 <li>Solve SQL challenges at basic and intermediate levels</li>
 <li>Explain in your own words how each of your queries solves its problem</li>
 <li>Rate and evaluate SQL challenges, including the resources you needed</li>
+<li>Construct join queries and compare results of 2 types of table join</li>
 </ul>
 
 </section>
 
 <section role="region" aria-labelledby="lab-instructions">
 <h2 id="lab-instructions">Lab Instructions</h2>
-<p>The challenges are here: Link: <a href="https://www.hackerrank.com/domains/sql"><strong>https://www.hackerrank.com/domains/sql</strong></a> You will need to register, but it's a free site.</p>
+<p>The challenges are here: Link: <a href="https://www.hackerrank.com/domains/sql" target="_blank" rel="noopener noreferrer"><strong>https://www.hackerrank.com/domains/sql</strong><span class="sr-only">, opens in a new tab</span></a> You will need to register, but it's a free site.</p>
 
-<p><strong>You must do at least 10 basic/easy and 1 intermediate/medium (or advanced) challenge, make sure to number each challenge and label if it's the basic/easy or the intermediate/medium</strong></p>
+<p><strong>You must do 10 basic/easy and 1 intermediate/medium (or advanced) challenge, make sure to number each challenge and label if it's the basic/easy or the intermediate/medium</strong></p>
+
+<p>After you finish the challenges and your HackerRank profile screenshot, you'll join tables from your own data in the Your Data section. For that, you'll need:</p>
+
+<ul>
+<li>The .sqlite database you saved in the Database Vocab lab.</li>
+<li><strong>Database Explorer</strong> Link: <a href="https://www.aholdengouveia.name/IntroData/labs/database-explorer.html"><strong>https://www.aholdengouveia.name/IntroData/labs/database-explorer.html</strong></a></li>
+</ul>
 
 </section>
 
 <section role="region" aria-labelledby="questions">
 <h2 id="questions">Questions</h2>
-<p>There is a document that should be used called SQLchallenges which has an example of what your answers should look like, you can use that as a base for your deliverable. It is linked here as a Word document Link: <a href="https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.docx"><strong>https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.docx</strong></a> or as an OpenDocument file Link: <a href="https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.odt"><strong>https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.odt</strong></a></p>
-
-<p>For <strong>each</strong> of your 11 (or more) challenges, answer (a) to (f):</p>
+<p>For <strong>each</strong> of your 11 challenges, answer (a) to (f):</p>
 
 <ol type="a">
 <li>The challenge name and number, and whether it's basic/easy or intermediate/medium</li>
@@ -95,13 +101,34 @@
 
 </section>
 
+<section role="region" aria-labelledby="hackerrank-profile">
+<h2 id="hackerrank-profile">HackerRank Profile</h2>
+<p>When your challenges are done, take a screenshot of your HackerRank Profile that shows the SQL badge and your username. Make sure this screenshot follows the same screenshot rules as in (f) above, with your name and the term.</p>
+
+</section>
+
+<section role="region" aria-labelledby="your-data">
+<h2 id="your-data">Your Data</h2>
+<p>Once your challenges and profile screenshot are done, open your .sqlite file in the Database Explorer and select <strong>6. Query</strong>.</p>
+
+<ol type="a">
+<li>Write 2 questions about your data that can only be answered by joining your tables.</li>
+<li>For each question, explain why it might be important to someone who cares about this data.</li>
+<li>Pick one of your questions. Write an INNER JOIN that answers it, and run it. Take a screenshot of your query and the results, following the same screenshot rules as in (f) above. How many rows came back?</li>
+<li>Change it to a LEFT JOIN and run it again. Take a screenshot of your query and the results, following the same screenshot rules. Did the number of rows change? Why or why not?</li>
+<li>Explain your query.</li>
+<li>Did you struggle to write your query? If so, what was hard, why, and what did you do to fix it? If you needed to look anything up, include a link to one source that helped.</li>
+</ol>
+
+</section>
+
 <section role="region" aria-labelledby="deliverables">
 <h2 id="deliverables">Deliverables</h2>
-<ul>
-<li>Answers to the above question and all requested screenshots in the format given on the SQLchallenges.docx</li>
-<li>A screenshot of your HackerRank Profile that shows the SQL badge and your username. Make sure this screenshot follows the requested format with your name and the term.</li>
-<li>This should be a single file submitted, with everything clearly labelled.</li>
-</ul>
+<p>One file with your answers and all requested screenshots, clearly labeled. You can use the template for this lab if you'd like:</p>
+
+<p>Word version Link: <a href="https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.docx" target="_blank" rel="noopener noreferrer"><strong>https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.docx</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+<p>LibreOffice version Link: <a href="https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.odt"><strong>https://www.aholdengouveia.name/IntroData/labs/SQLchallenges.odt</strong></a></p>
 
 </section>
 

@@ -13,7 +13,7 @@
         <div class="author">
             <p>Adrianna Holden-Gouveia</p>
             <p>Website: <a href="https://aholdengouveia.name">https://aholdengouveia.name</a></p>
-            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile">aholdengouveia</a></p>
+            <p>GitHub: <a href="https://github.com/aholdengouveia" aria-label="GitHub profile, opens in a new tab" target="_blank" rel="noopener noreferrer">aholdengouveia</a></p>
         </div>
     </header>
 
@@ -28,7 +28,7 @@
     <main role="main" id="main-content">
         <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
             <h2 id="pdf-version-notice">PDF Version Available</h2>
-            <p>This document is also available in PDF format: <a href="whatisdata.pdf">whatisdata.pdf</a></p>
+            <p>This document is also available in PDF format: <a href="whatisdata.pdf" target="_blank" rel="noopener noreferrer">whatisdata.pdf<span class="sr-only">, opens in a new tab</span></a></p>
             <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
         </section>
 
@@ -58,10 +58,10 @@
 <p>By the end of this lab, you will be able to:</p>
 
 <ul>
-<li>Collect a raw data set of at least 100 records on a topic, with clear column names</li>
-<li>Explain the difference between data and information, using examples from your own data</li>
-<li>Evaluate a data source, and identify patterns, outliers, and mistakes in a data set</li>
-<li>Create a visualization of your data, and compare it with one made by an AI or published by someone else</li>
+<li>Collect a raw data set of at least 100 records on a topic, from a source you can evaluate, and save it as a CSV file</li>
+<li>Explain the difference between data and information, and between descriptive and predictive uses of data, using your own data</li>
+<li>Identify the type of data in each column, and find patterns, outliers, and mistakes in a data set</li>
+<li>Create a visualization of your data, and compare it with one published by someone else</li>
 </ul>
 
 </section>
@@ -72,17 +72,9 @@
 
 <section role="region" aria-labelledby="data-collection">
 <h2 id="data-collection">Data Collection</h2>
-<p>Pick one of the following topics and collect some data about it. You can use a text editor or spreadsheet to collect your data. Think about what is good data to collect for your topic, and what your column and row names should be.</p>
+<p>Pick a topic you're interested in and collect some data about it. It can be almost anything. Some ideas: sports stats, the weather, collectible card games like Pokémon or Magic: The Gathering, items or characters from a video game, board games, collectible figurines, music, TV shows, movies or anime, cars, animals, plants, food or recipes, fashion or sneakers, or space (like planets or moons). The only thing off limits is books, since that's my example data. You can use a text editor or spreadsheet to collect your data. Think about what is good data to collect for your topic, and what your column and row names should be.</p>
 
-<ul>
-<li>Sports Statistics</li>
-<li>Weather Data</li>
-<li>Collectible Card Game such as Magic: The Gathering, or Vampire: The Masquerade</li>
-<li>Video game stats for items or characters in the game</li>
-<li>Collectibles such as figurines for Warhammer or D&amp;D</li>
-</ul>
-
-<p>You may pick another topic not listed above, but it can't be books.</p>
+<p><strong>You'll use this data all term</strong>, so pick something you're interested in.</p>
 
 </section>
 
@@ -92,16 +84,17 @@
 <li>At least 100 records (rows), and no more than 1000</li>
 <li>At least 7 labeled columns per record</li>
 <li>Your data can include numbers, figures, text, or any relevant data points.</li>
-<li>Keep it raw. Raw data should be unprocessed and unorganized. This means you shouldn't try to manipulate the data yet or do anything to it besides make sure it's in a table with labels. It's ok to have errors and duplications and other things like that at this stage.</li>
+<li>Save it as a CSV file. You can use Google Sheets or Excel. You'll use this file again in the next few labs.</li>
+<li>Keep it raw. Put it in a table with clear column labels, but don't clean it up or fix anything yet. It's ok to have errors, duplicates, and other mistakes at this stage. You'll clean up a copy of it in the Week 3 lab.</li>
 </ul>
 
 </section>
 
 <section role="region" aria-labelledby="sample-data-and-where-to-find-data">
 <h2 id="sample-data-and-where-to-find-data">Sample Data and Where to Find Data</h2>
-<p>A sample of book data, 100bestbooks.csv, is linked here Link: <a href="https://www.aholdengouveia.name/IntroData/labs/100bestbooks.csv"><strong>https://www.aholdengouveia.name/IntroData/labs/100bestbooks.csv</strong></a></p>
+<p>A sample of book data, 100bestbooks.csv, is linked here Link: <a href="https://www.aholdengouveia.name/IntroData/labs/100bestbooks.csv" target="_blank" rel="noopener noreferrer"><strong>https://www.aholdengouveia.name/IntroData/labs/100bestbooks.csv</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
-<p>The sample data was collected from Link: <a href="https://zenodo.org/records/4265096"><strong>https://zenodo.org/records/4265096</strong></a></p>
+<p>The sample data was collected from Link: <a href="https://zenodo.org/records/4265096" target="_blank" rel="noopener noreferrer"><strong>https://zenodo.org/records/4265096</strong><span class="sr-only">, opens in a new tab</span></a></p>
 
 <p>There are some suggestions for where you can get data sets on the Resources page Link: <a href="https://www.aholdengouveia.name/IntroData/Resources.html"><strong>https://www.aholdengouveia.name/IntroData/Resources.html</strong></a></p>
 
@@ -116,22 +109,31 @@
 <li>Why do you think this is a good source of data?</li>
 </ol>
 </li>
-<li>Why did you decide on this type of data?</li>
-<li>Data and information
+<li>Your topic
 <ol type="a">
-<li>Give 2 examples of raw data from your data set.</li>
-<li>For each example, what information can you get from it? Explain how the raw data becomes meaningful information.</li>
+<li>Why did you decide on this type of data?</li>
+<li>What is one problem or question your data could help someone solve?</li>
 </ol>
 </li>
-<li>What trends or patterns can be observed?</li>
-<li>Are there any outliers or significant data points?</li>
-<li>What are at least 3 things you've noticed about your data?</li>
+<li>Data and information: Give 2 examples of raw data from your data set and tell me what information you could potentially get out of it. How could this data become useful?</li>
+<li>For each column, what type of data does it hold? Some common types in databases are text, whole numbers (integer), decimals (float), dates, and true/false (boolean).</li>
+<li>Patterns and problems
+<ol type="a">
+<li>What patterns, anomalies (outliers), or surprises do you see in your data? Give at least 3.</li>
+<li>Can you see any obvious mistakes or issues with your data? If yes, what are they?</li>
+</ol>
+</li>
+<li>Which columns have values that repeat, such as the same team or type showing up many times?</li>
 <li>How did you decide on your column naming?</li>
 <li>What was the biggest challenge you had while collecting your data?</li>
-<li>Can you see any obvious mistakes or issues with your data? If yes, what are they?</li>
+<li>Descriptive and predictive
+<ol type="a">
+<li>Give one thing your data describes about the past or present.</li>
+<li>Give one prediction someone could make from your data.</li>
+</ol>
+</li>
 <li>What do you think would be the best way to present this data to others?</li>
-<li>What, if anything, have you learned from collecting this data?</li>
-<li>If you had to collect this data again, what might you change?</li>
+<li>What did you learn from collecting this data, and what would you change if you did it again?</li>
 </ol>
 
 </section>
@@ -141,20 +143,12 @@
 <ol>
 <li>Your visualization
 <ol type="a">
-<li>Create at least 1 visualization of your data, as a whole or parts depending on what you think is best.</li>
+<li>Create at least 1 visualization of your data, as a whole or parts depending on what you think is best. You can use Google Sheets or Excel.</li>
 <li>Take a screenshot of your visualization.</li>
 <li>Explain why you chose what you did.</li>
 </ol>
 </li>
-<li>AI visualization
-<ol type="a">
-<li>Use an AI of your choice to create a visualization of your data.</li>
-<li>Take a screenshot of the AI's visualization.</li>
-<li>Which AI did you use, and why did you pick that one?</li>
-<li>How does the AI's visualization compare to yours? Which one shows your data better, and why?</li>
-</ol>
-</li>
-<li>If you prefer not to use an AI, do this instead of question 2: find a published visualization.
+<li>A published visualization
 <ol type="a">
 <li>Find a visualization that someone else has published of data similar to yours, for example on a sports statistics site, a weather service, or a game wiki. Include the link.</li>
 <li>Take a screenshot of the published visualization.</li>
@@ -168,7 +162,7 @@
 
 <section role="region" aria-labelledby="screenshots">
 <h2 id="screenshots">Screenshots</h2>
-<p>You need 3 screenshots: your data, your visualization, and either the AI's visualization (question 2) or the published visualization (question 3).</p>
+<p>You need 3 screenshots: your data, your visualization, and the published visualization.</p>
 
 <p>Each screenshot should have your name, term, and year. One of the easiest ways to do that is make a text document with your name and term/year on your computer and save it to use all term. Any screenshots that don't include this information won't be counted.</p>
 
@@ -184,7 +178,7 @@
 <p>This lab should have 2 files submitted.</p>
 
 <ol>
-<li>Your raw data, as either a CSV or spreadsheet</li>
+<li>Your raw data, as a CSV file</li>
 <li>One document, clearly labeled, with:
 <ol type="a">
 <li>Your answers to the Questions, labeled with their question numbers</li>

@@ -3,11 +3,14 @@
 \usepackage{fontawesome}
 \usepackage{hyperref}
 \usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{float}
 \usepackage[tagged, highstructure]{accessibility}
 \usepackage{bookmark}
 \usepackage{enumitem}
 
 \hypersetup{
+    pdfdisplaydoctitle=true,
     colorlinks=false,
     pdfborder={0 0 0},
     pdftitle={UI/UX and Uses of Data Lab},
@@ -72,7 +75,8 @@ By the end of this lab, you will be able to:
 
 Examples of bad UI/UX
 \begin{itemize}
-    \item BadUI battles on reddit Link: \href{https://www.reddit.com/r/badUIbattles/}{\textbf{\nolinkurl{https://www.reddit.com/r/badUIbattles/}}}
+    \item BadUI battles on reddit (you may need a Reddit account to browse it) Link: \href{https://www.reddit.com/r/badUIbattles/}{\textbf{\nolinkurl{https://www.reddit.com/r/badUIbattles/}}}
+    \item Bad Interface, purposely bad inputs you can try without an account Link: \href{https://mattw.io/bad-ui/}{\textbf{\nolinkurl{https://mattw.io/bad-ui/}}}
     \item Bad UI examples Link: \href{https://goulartnogueira.github.io/BadUI/}{\textbf{\nolinkurl{https://goulartnogueira.github.io/BadUI/}}}
 \end{itemize}    
 
@@ -83,12 +87,20 @@ Examples of good UI/UX
 \end{itemize}
 
 
+\textbf{Screenshot rules:} make sure to have a note with your name and the term in each screenshot. The screenshot should be focused on the note and your answer, not the full desktop. Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:
+
+\begin{figure}[H]
+    \alt{Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR}
+    \centerline{\includegraphics[scale=.2]{ExampleScreenshot.png}}
+    \caption{This is an image of what each of your screenshots should look like}
+\end{figure}
+
 \subsection*{UI/UX Evaluation}
-Each of the 4 websites above showcases some of the best and the worst of UI/UX. Going through the entries/comments/winners/submissions, answer the following questions using the 10 point checklist and feedback pointers from Link: \href{https://designlab.com/blog/design-critique-checklist-for-ux-designers#ten}{\textbf{\nolinkurl{https://designlab.com/blog/design-critique-checklist-for-ux-designers\#ten}}} If the point isn't relevant to your question, you may include an explanation of why instead. For example, if you want to critique a physical product, it may not have a navigation or mobile design to give feedback on, and it's ok to explain that.
+Each of the websites above showcases some of the best and the worst of UI/UX. Going through the entries/comments/winners/submissions, answer the following questions using the 10 point checklist and feedback pointers from Link: \href{https://designlab.com/blog/design-critique-checklist-for-ux-designers#ten}{\textbf{\nolinkurl{https://designlab.com/blog/design-critique-checklist-for-ux-designers\#ten}}} If the point isn't relevant to your question, you may include an explanation of why instead. For example, if you want to critique a physical product, it may not have a navigation or mobile design to give feedback on, and it's ok to explain that.
 
-You should pick 4 specific examples from the above websites.  The 4 examples are going to be your favorite, least favorite, most humorous, and which entry should have won. Your favorite and least favorite can come from any of the 4 websites. Your most humorous must come from the bad examples, and the one that should have won must come from one of the 2 award websites (the Webby Awards or the UX Design Awards).
+You should pick 4 specific examples from the above websites.  The 4 examples are going to be your favorite, least favorite, most humorous, and which entry should have won. Your favorite and least favorite can come from any of the websites above. Your most humorous must come from the bad examples, and the one that should have won must come from one of the 2 award websites (the Webby Awards or the UX Design Awards).
 
-For each example, fill out the 10 point checklist (10ptChecklist), linked here as a Word document Link: \href{https://www.aholdengouveia.name/IntroData/labs/10ptChecklist.docx}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/10ptChecklist.docx}}} or as an OpenDocument file Link: \href{https://www.aholdengouveia.name/IntroData/labs/10ptChecklist.odt}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/10ptChecklist.odt}}}
+For each example, answer all 10 points of the 10 point checklist.
 
     \begin{enumerate}
         \item Your favorite design
@@ -123,16 +135,19 @@ Find an article from the past year about a use of data that you consider bad or 
 Include:
 \begin{enumerate}
     \item The citation and link for the article
-    \item A short summary of the article
-    \item Why you consider this use of data bad or unethical
-    \item Your CRAAP test results for the article
+    \item In your own words, what happened? Name the company or industry, what data was used, and who it affected.
+    \item Where did the data come from? Did the people it was about know about it, or agree to it being used this way?
+    \item Why do you consider this use of data bad or unethical? Connect it to something from this week, like a dark pattern, data manipulation, or a privacy problem.
+    \item What should the company have done instead?
+    \item Your CRAAP test results. Fill out the CRAAP test form Link: \href{https://web.archive.org/web/20250329222348/https://guides.lib.uchicago.edu/ld.php?content_id=77584250}{\textbf{\nolinkurl{https://web.archive.org/web/20250329222348/https://guides.lib.uchicago.edu/ld.php?content_id=77584250}}} with a sentence or two for each part (Currency, Relevance, Authority, Accuracy and Purpose), explaining your answer, not just yes or no. My guide to evaluating sources has a sample of a thorough CRAAP test you can use as a model Link: \href{https://www.aholdengouveia.name/Howtos/Sourceeval/CRAAP_Good_Example.txt}{\textbf{\nolinkurl{https://www.aholdengouveia.name/Howtos/Sourceeval/CRAAP_Good_Example.txt}}}
 \end{enumerate}
 
 \section*{Deliverables}
-\begin{enumerate}
-    \item A text document with answers to each of the above questions, making sure to include the 10 point checklist (10ptChecklist.docx) for EACH of the 4 choices you picked from above.  You may do 4 documents clearly labelled for which one it is, or one document that contains all 4 clearly labelled.
-    \item Your Bad Use of Data Article: the citation and link, summary, explanation, and CRAAP test results.
-\end{enumerate}
+One document with your answers to all of the questions above, including the 10 point checklist for each of your 4 examples, all clearly labeled. You can use the template for this lab if you'd like:
+
+Word version Link: \href{https://www.aholdengouveia.name/IntroData/labs/10ptChecklist.docx}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/10ptChecklist.docx}}}
+
+LibreOffice version Link: \href{https://www.aholdengouveia.name/IntroData/labs/10ptChecklist.odt}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroData/labs/10ptChecklist.odt}}}
 
 \section*{Resources}
 References, a video, a PowerPoint and some notes are available at my website

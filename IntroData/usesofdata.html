@@ -1,19 +1,26 @@
 ---
 title: Uses and Abuses of Data
 layout: introdata
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Uses and Abuses of Data - Examines ethical and practical implications of data
+  use, including privacy concerns and the importance of good design. This
+  matters because understanding misuse and ethical boundaries helps you work
+  responsibly with data that affects real people.
 ---
 <!--Learning Outcomes for this topic-->
 <h1>Uses and Abuses of Data</h1>
-<p>Learning outcomes:
+<p>Learning outcomes:</p>
     <ul>
         <li>Describe a situation where databases might be misused for example with privacy issues and DNA</li>
         <li>Describe what makes a good UI/UX</li>
+        <li>Explain how data and design can be used to manipulate people, including dark patterns</li>
+        <li>Evaluate whether a use of data helps or harms people, and explain why</li>
     </ul>
-</p>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/1KkHLog2kxU?si=jCzsdwbYUEsyHHVR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/1KkHLog2kxU" title="CIS 113 - Week 10 Uses and abuses of data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
@@ -21,113 +28,146 @@ layout: introdata
     <a href="CIS 113 Week 10.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
     <ul>
-        <li>Reminder of UI/UX</li>
+        <li>Reminder of UI/UX
             <ul>
-                <li>UI is User Interface and it's how people interact with your data or product</li>
-                <li>UX is User Experience and how people feel about the interaction</li>
+                <li>UI is {% include term.html id="ui" text="User Interface" %} and it's how people interact with your data or product</li>
+                <li>UX is {% include term.html id="ux" text="User Experience" %} and how people feel about the interaction</li>
                 <li>We want to be able to share our data, our results and our analysis with others. To be able to do this successfully we have to pay attention to UI, UX and other types of visualizations</li>
                 <li>Well-designed user interactions with our data and results mean others want to interact with them more, greater understanding of the data and results, and can lead to better choices being made</li>
             </ul>
-        <li>What makes good UI/UX</li> 
-        <ul>
-            <li>Understanding of your target market will help you understand what they need and want so your design can meet them where they are</li>
-            <li>Having a clear user journey, understand how they will go through your UI/UX/visualization including what touchpoints  (specific cases that are important in your scenario) are important.  Think of  a treasure map with landmarks</li>
-            <li>Responsive design that is easy to navigate on all screen sizes</li>
-            <li>Accessibility is for everyone, better designs should make accessibility part of the interaction seamlessly</li>
-            <li>Simplicity, ease of use and intuitive navigation and understanding are key to good UI/UX/visualizations</li>
-            <li><a href="https://web.archive.org/web/20231207174503/https://www.uxpin.com/studio/blog/good-ui-design-characteristics/" target="_blank" rel="noopener noreferrer">Key Characteristics of Good UI Design - According to 8 Experts<span class="sr-only">, opens in a new tab</span></a></li>
-        </ul>
-        <li>Examples of good UI/UX</li> 
-        <ul>
-            <li>Some common examples of UI/UX that are considered intuitive include, Netflix, Spotify, Bumble, and Google Store</li>
-            <li>There are awards for good UI/UX</li>
-            <li><a href="https://winners.webbyawards.com/winners/websites-and-mobile-sites/features-design/best-user-experience?years=0" target="_blank" rel="noopener noreferrer">Webby<span class="sr-only">, opens in a new tab</span></a> for websites</li>
-            <li>More general UX would be the <a href="https://ux-design-awards.com/winners?grouped=&search=&filter=&year=" target="_blank" rel="noopener noreferrer">UX design awards<span class="sr-only">, opens in a new tab</span></a></li>
-            <li>More examples of designs can be found <a href="https://dribbble.com/" target="_blank" rel="noopener noreferrer">Dribble<span class="sr-only">, opens in a new tab</span></a></li>
-            <li><a href="https://bear.app/" target="_blank" rel="noopener noreferrer">bear<span class="sr-only">, opens in a new tab</span></a> A markdown note taking app</li>
-        </ul>
-        <li>What makes bad UI/UX</li> 
-        <ul>
-            <li>Not paying attention to your target market and always doing the same thing, and presenting everything in the same way.  A pie chart is great, ONLY using pie charts is not</li>
-            <li>Having no plan, hard to navigate interactions, and lots of clicks to get where you want to be</li>
-            <li>Confusing diagrams of the analysis that are hard to follow, not paying attention to how things look to others, for example a chart or website all in shades of red would be hard to use, tough for people with colour blindness, and not intuitive to navigate</li>
-        </ul>
-        <li>Examples of bad UI/UX</li> 
-        <ul>
-            <li>I'm sure everyone can think of examples of times where you tried to use a product, navigate a website, play a game, or anything else where it was such a confusing and bad experience you gave up. Therefore we'll look at humorously bad options</li>
-            <li>Reddit has a whole subreddit for <a href="https://www.reddit.com/r/badUIbattles/" target="_blank" rel="noopener noreferrer">bad UI battles<span class="sr-only">, opens in a new tab</span></a></li>
-            <li>Some designers have implemented <a href="https://goulartnogueira.github.io/BadUI/" target="_blank" rel="noopener noreferrer">collections of these bad UI examples<span class="sr-only">, opens in a new tab</span></a></li>
-            <li>Challenge: Fill out <a href="https://userinyerface.com/" target="_blank" rel="noopener noreferrer">this form<span class="sr-only">, opens in a new tab</span></a> as fast as you can Yes it's bad on purpose.</li>
-        </ul>
-        <li>How UI/UX can affect how data is used and seen</li> 
-        <ul>
-            <li>Part of UI/UX is organization and consistency, if your data isn't organized it's hard to use, think of adding in a birthday to a website, you expect the dates to be in order right? What if they weren't?</li>
-            <li>If you give too much data and information to a user right away, you will overload them and they won't get much out of it, think of my TL;DR videos at 20min, vs if I recorded a two hour lecture for you to listen to, or the 17hour video on SQL in my resources</li>
-            <li>If your interface is confusing and frustrating, even if the user powers through because they have to, they won't get as much out of it, and if they misunderstand what you're trying to convey you'll lose their trust and they won't listen/read/see/understand what you want them to</li>
-        </ul>
-        <li>How and why people can manipulate data</li> 
-        <ul>
-            <li>Data can show anything you want, for example, US is best at Football! <a href="https://www.espn.com/nfl/superbowl/history/winners" target="_blank" rel="noopener noreferrer">100% of Superbowls are won by US teams!<span class="sr-only">, opens in a new tab</span></a> Are you impressed by that? Is the US the best at football?  No? Why not? Did you make a face and say something about American football and not REAL football</li>
-            <li>Showing the right data (or the wrong data) can change how people view things</li>
-            <li>If you can understand what data to collect and how it influences choices you can choose where to press</li>
-            <li>Dark Patterns are unfortunately a common thing, especially in social media. But the ability to subtly press people into things using data has been used for many  years for good things (eating vegetables during WWII) or bad things (Doom scrolling)</li>
-            <li>An example of where data can be manipulated for good and bad is in science, <a href="https://web.archive.org/web/20231003032731/http://ds-wordpress.haverford.edu/psych2015/projects/chapter/plagiarism-and-data-manipulation/" target="_blank" rel="noopener noreferrer">this chapter explains how science data can be manipulated<span class="sr-only">, opens in a new tab</span></a></li>
-        </ul>
-        <li>Examples of people manipulating data</li> 
-        <ul>
-            <li><a href="https://web.archive.org/web/20231226234233/https://privacyinternational.org/news-analysis/3735/why-were-concerned-about-profiling-and-micro-targeting-elections" target="_blank" rel="noopener noreferrer">Data profiling<span class="sr-only">, opens in a new tab</span></a></li>
+        </li>
+        <li>What makes good UI/UX
             <ul>
-                <li>Based on data collected about you, should you get ads to push your vote one way? Encourage you not to vote? Show you lies or exaggerations about the opposing party?</li>
-                <li>What is most likely to make you want to interact with a post? Something you agree with a little? Or something you REALLY hate?</li>
+                <li>Understanding of your target market will help you understand what they need and want so your design can meet them where they are</li>
+                <li>Having a clear user journey, understand how they will go through your UI/UX/visualization including what {% include term.html id="touchpoint" text="touchpoints" %} (specific cases that are important in your scenario) are important. Think of a treasure map with landmarks</li>
+                <li>{% include term.html id="responsive-design" text="Responsive design" %} that is easy to navigate on all screen sizes</li>
+                <li>{% include term.html id="accessibility" text="Accessibility" %} is for everyone, better designs should make accessibility part of the interaction seamlessly</li>
+                <li>Simplicity, ease of use and intuitive navigation and understanding are key to good UI/UX/visualizations</li>
+                <li><a href="https://web.archive.org/web/20231207174503/https://www.uxpin.com/studio/blog/good-ui-design-characteristics/" target="_blank" rel="noopener noreferrer">Key Characteristics of Good UI Design - According to 8 Experts<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
-            <li><a href="https://web.archive.org/web/20240227131347/https://www.wired.com/story/how-to-spot-avoid-dark-patterns/" target="_blank" rel="noopener noreferrer">Dark Patterns<span class="sr-only">, opens in a new tab</span></a></li>
+        </li>
+        <li>Examples of good UI/UX
             <ul>
-                <li>Have you ever felt like you accidentally bought something? Signed up for a reoccurring bill that you didn't mean to?</li>
-                <li><a href="https://web.archive.org/web/20210519160204/https://www.eff.org/press/releases/coalition-launches-dark-patterns-tip-line-expose-deceptive-technology-design" target="_blank" rel="noopener noreferrer">Coalition Launches Dark Patterns Tip Line to Expose Deceptive Technology Design<span class="sr-only">, opens in a new tab</span></a></li>
-                <li>Tricky wording and hiding information is common, think of the unsubscribe button on emails</li>
-                <li>Some examples of these are HP ink cartridge subscriptions that stop your printer from working when they run out, or apps that trick you into uploading your address book</li>
-                <li><a href="https://www.deceptive.design/" target="_blank" rel="noopener noreferrer">Deceptive patterns explained with examples<span class="sr-only">, opens in a new tab</span></a></li>
-                <li><a href="https://en.wikipedia.org/wiki/Dark_pattern" target="_blank" rel="noopener noreferrer">Wikipedia on Dark Patterns with citations<span class="sr-only">, opens in a new tab</span></a></li>
+                <li>There are awards for good UI/UX, such as the <a href="https://developer.apple.com/design/awards/" target="_blank" rel="noopener noreferrer">Apple Design Awards<span class="sr-only">, opens in a new tab</span></a>, <a href="https://play.google.com/best-of-2025" target="_blank" rel="noopener noreferrer">Google Play's Best of awards<span class="sr-only">, opens in a new tab</span></a>, and the <a href="https://www.red-dot.org/" target="_blank" rel="noopener noreferrer">Red Dot Design Awards<span class="sr-only">, opens in a new tab</span></a>
+                    <ul>
+                        <li>Google Play named <a href="https://blog.google/products/google-play/best-apps-games-2025/" target="_blank" rel="noopener noreferrer">Focus Friend by Hank Green the best app of 2025<span class="sr-only">, opens in a new tab</span></a></li>
+                        <li>Red Dot gave the <a href="https://www.red-dot.org/project/documents-83185" target="_blank" rel="noopener noreferrer">Documents app by Readdle<span class="sr-only">, opens in a new tab</span></a> a 2025 award in its Interaction, UI and User Experience category</li>
+                    </ul>
+                </li>
+                <li><a href="https://winners.webbyawards.com/winners/websites-and-mobile-sites/features-design/best-user-experience?years=0" target="_blank" rel="noopener noreferrer">Webby<span class="sr-only">, opens in a new tab</span></a> for websites</li>
+                <li>More general UX would be the <a href="https://ux-design-awards.com/winners" target="_blank" rel="noopener noreferrer">UX design awards<span class="sr-only">, opens in a new tab</span></a></li>
+                <li>More examples of designs can be found <a href="https://dribbble.com/" target="_blank" rel="noopener noreferrer">Dribbble<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://bear.app/" target="_blank" rel="noopener noreferrer">Bear<span class="sr-only">, opens in a new tab</span></a>, a markdown note taking app, won a <a href="https://web.archive.org/web/20180104231223/https://developer.apple.com/design/awards/" target="_blank" rel="noopener noreferrer">2017 Apple Design Award<span class="sr-only">, opens in a new tab</span></a></li>
             </ul>
-        </ul>
-        <li>Current industries where data abuse is rampant</li> 
-        <ul>
-            <li>Social Media</li>
-            <li>Healthcare that isn't (DNA databases)</li>
-            <li>Banks that aren't (Things that appear to be insured banks but aren't)</li>
-            <li>User-to-user payment or investing services</li>
-            <li>Internet Service Providers (ISPs)</li>
-            <li>Large conglomerates such as Microsoft , Amazon and Google</li>
-            <li><a href="https://www.ppsl.org/news/news/press-releases/new-data-96-of-students-defrauded-by-abusive-for-profit-colleges-waiting-for-betsy-devos-to-process-their-claims-report-their-lives-are-worse-off-now-than-before-they-went-to-school" target="_blank" rel="noopener noreferrer">For-profit educational institutions<span class="sr-only">, opens in a new tab</span></a></li>
-        </ul>
-        <li>Examples of where data is used for common good</li> 
-        <ul>
-            <li>Hygiene, <a href="https://globalhandwashing.org/resources/how-data-leadership-and-accountability-led-to-better-hand-hygiene/" target="_blank" rel="noopener noreferrer">hand washing<span class="sr-only">, opens in a new tab</span></a> is a relatively new concept as are germs. Even as late as the 1840s hand washing for medical professionals was seen as weird and not needed</li>
-            <li>Health of a nation, cigarettes were seen as "healthy" as little as 100 years ago and recommended by doctors even for people with Asthma. <a href="https://web.archive.org/web/20221221102721/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9556318/" target="_blank" rel="noopener noreferrer">Data has shown that they are not healthy<span class="sr-only">, opens in a new tab</span></a></li>
-            <li><a href="https://www.climate.gov/news-features/understanding-climate/climate-change-global-temperature" target="_blank" rel="noopener noreferrer">Climate change<span class="sr-only">, opens in a new tab</span></a></li>
-        </ul>
-    </ul>   
+        </li>
+        <li>What makes bad UI/UX
+            <ul>
+                <li>Not paying attention to your target market and always doing the same thing, and presenting everything in the same way. A pie chart is great, ONLY using pie charts is not</li>
+                <li>Having no plan, hard to navigate interactions, and lots of clicks to get where you want to be</li>
+                <li>Confusing diagrams of the analysis that are hard to follow, not paying attention to how things look to others, for example a chart or website all in shades of red would be hard to use, tough for people with color blindness, and not intuitive to navigate</li>
+            </ul>
+        </li>
+        <li>Examples of bad UI/UX
+            <ul>
+                <li>I'm sure everyone can think of examples of times where you tried to use a product, navigate a website, play a game, or anything else where it was such a confusing and bad experience you gave up. Therefore we'll look at humorously bad options</li>
+                <li>Reddit has a whole subreddit for <a href="https://www.reddit.com/r/badUIbattles/" target="_blank" rel="noopener noreferrer">bad UI battles<span class="sr-only">, opens in a new tab</span></a> (you may need a Reddit account to browse it)</li>
+                <li><a href="https://mattw.io/bad-ui/" target="_blank" rel="noopener noreferrer">Bad Interface<span class="sr-only">, opens in a new tab</span></a> is a collection of purposely bad date, email, phone and volume inputs inspired by that subreddit, and you don't need an account to try them</li>
+                <li>Some designers have implemented <a href="https://goulartnogueira.github.io/BadUI/" target="_blank" rel="noopener noreferrer">collections of these bad UI examples<span class="sr-only">, opens in a new tab</span></a></li>
+                <li>Challenge: Fill out <a href="https://userinyerface.com/" target="_blank" rel="noopener noreferrer">this form<span class="sr-only">, opens in a new tab</span></a> as fast as you can. Yes it's bad on purpose.</li>
+            </ul>
+        </li>
+        <li>How UI/UX can affect how data is used and seen
+            <ul>
+                <li>Part of UI/UX is organization and consistency, if your data isn't organized it's hard to use, think of adding in a birthday to a website, you expect the dates to be in order right? What if they weren't?</li>
+                <li>If you give too much data and information to a user right away, you will overload them and they won't get much out of it, think of my TL;DR videos at 20 minutes, vs if I recorded a two hour lecture for you to listen to, or the 17-hour video on SQL in my resources</li>
+                <li>If your interface is confusing and frustrating, even if the user powers through because they have to, they won't get as much out of it, and if they misunderstand what you're trying to convey you'll lose their trust and they won't listen/read/see/understand what you want them to</li>
+            </ul>
+        </li>
+        <li>How and why people can manipulate data
+            <ul>
+                <li>Data can show anything you want, for example, US is best at Football! <a href="https://www.espn.com/nfl/superbowl/history/winners" target="_blank" rel="noopener noreferrer">100% of Super Bowls are won by US teams!<span class="sr-only">, opens in a new tab</span></a> Are you impressed by that? Is the US the best at football? No? Why not? Did you make a face and say something about American football and not REAL football</li>
+                <li>Showing the right data (or the wrong data) can change how people view things</li>
+                <li>If you can understand what data to collect and how it influences choices you can choose where to press</li>
+                <li>{% include term.html id="dark-pattern" text="Dark Patterns" %} are unfortunately a common thing, especially in social media. But the ability to subtly press people into things using data has been used for many years for good things (eating vegetables during WWII) or bad things (Doom scrolling)</li>
+                <li>An example of where data can be manipulated for good and bad is in science, <a href="https://ori.hhs.gov/definition-research-misconduct" target="_blank" rel="noopener noreferrer">the US Office of Research Integrity explains how science data can be faked or changed<span class="sr-only">, opens in a new tab</span></a></li>
+            </ul>
+        </li>
+        <li>Examples of people manipulating data
+            <ul>
+                <li><a href="https://web.archive.org/web/20231226234233/https://privacyinternational.org/news-analysis/3735/why-were-concerned-about-profiling-and-micro-targeting-elections" target="_blank" rel="noopener noreferrer">Data profiling<span class="sr-only">, opens in a new tab</span></a>
+                    <ul>
+                        <li>Based on data collected about you, should you get ads to push your vote one way? Encourage you not to vote? Show you lies or exaggerations about the opposing party?</li>
+                        <li>What is most likely to make you want to interact with a post? Something you agree with a little? Or something you REALLY hate?</li>
+                    </ul>
+                </li>
+                <li><a href="https://web.archive.org/web/20240227131347/https://www.wired.com/story/how-to-spot-avoid-dark-patterns/" target="_blank" rel="noopener noreferrer">Dark Patterns<span class="sr-only">, opens in a new tab</span></a>
+                    <ul>
+                        <li>Have you ever felt like you accidentally bought something? Signed up for a recurring bill that you didn't mean to?</li>
+                        <li><a href="https://web.archive.org/web/20210519160204/https://www.eff.org/press/releases/coalition-launches-dark-patterns-tip-line-expose-deceptive-technology-design" target="_blank" rel="noopener noreferrer">Coalition Launches Dark Patterns Tip Line to Expose Deceptive Technology Design<span class="sr-only">, opens in a new tab</span></a></li>
+                        <li>Tricky wording and hiding information is common, think of the unsubscribe button on emails</li>
+                        <li>Some examples of these are <a href="https://instantink.hpconnected.com/us/en/terms" target="_blank" rel="noopener noreferrer">HP Instant Ink cartridges<span class="sr-only">, opens in a new tab</span></a> that stop working when you cancel the subscription, even if they still have ink, or apps that trick you into uploading your address book</li>
+                        <li><a href="https://www.deceptive.design/" target="_blank" rel="noopener noreferrer">Deceptive patterns explained with examples<span class="sr-only">, opens in a new tab</span></a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Dark_pattern" target="_blank" rel="noopener noreferrer">Wikipedia on Dark Patterns with citations<span class="sr-only">, opens in a new tab</span></a></li>
+                    </ul>
+                </li>
+                <li>Private equity
+                    <ul>
+                        <li>RealPage, rent-pricing software <a href="https://web.archive.org/web/20220127181937/https://www.thomabravo.com/press-releases/thoma-bravo-completes-acquisition-of-realpage" target="_blank" rel="noopener noreferrer">bought by the private equity firm Thoma Bravo in 2021<span class="sr-only">, opens in a new tab</span></a>, used landlords' private data to recommend rents. In 2025 the <a href="https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and" target="_blank" rel="noopener noreferrer">Justice Department<span class="sr-only">, opens in a new tab</span></a> said this let competing landlords line up their prices and keep rents from dropping, and RealPage agreed to stop in a proposed settlement</li>
+                        <li>Hospitals: a bipartisan <a href="https://www.budget.senate.gov/chairman/newsroom/press/private-equity-in-health-care-shown-to-harm-patients-degrade-care-and-drive-hospital-closures" target="_blank" rel="noopener noreferrer">Senate Budget Committee report<span class="sr-only">, opens in a new tab</span></a> (January 2025) found that private equity ownership of hospitals earned investors millions while patients suffered, with understaffing, safety violations and closures</li>
+                        <li>Vet care: in December 2026, <a href="https://www.warren.senate.gov/newsroom/press-releases/warren-deluzio-introduce-bill-to-kick-corporate-vultures-out-of-veterinary-care-and-put-pets-over-profits" target="_blank" rel="noopener noreferrer">Senator Warren (MA) introduced the Pets Over Profits Act<span class="sr-only">, opens in a new tab</span></a>. Her office says private equity and corporate giants have spent more than $60 billion in the last decade buying vet clinics, and that vet prices have gone up 67% since 2017, nearly twice as fast as inflation</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li>Current industries where data abuse is rampant
+            <ul>
+                <li>Social Media</li>
+                <li>Healthcare that isn't (DNA databases)
+                    <ul>
+                        <li>23andMe went bankrupt, and in 2025 a <a href="https://www.npr.org/2025/06/30/nx-s1-5451398/23andme-sale-approved-dna-data" target="_blank" rel="noopener noreferrer">judge approved the sale of its DNA data<span class="sr-only">, opens in a new tab</span></a> on more than 15 million customers to a nonprofit set up by its co-founder</li>
+                    </ul>
+                </li>
+                <li>Banks that aren't banks such as Fintech (Things that appear to be insured banks but aren't)
+                    <ul>
+                        <li>Synapse was a company connecting fintech apps to banks. When it went bankrupt in 2024, the <a href="https://www.consumerfinance.gov/enforcement/actions/synapse-financial-technologies-inc/" target="_blank" rel="noopener noreferrer">CFPB found<span class="sr-only">, opens in a new tab</span></a> its records didn't match the banks' records, leaving a shortfall of $60 to $90 million, and people couldn't get to their money for weeks or months</li>
+                    </ul>
+                </li>
+                <li>User-to-user payment or investing services</li>
+                <li>Internet Service Providers (ISPs)</li>
+                <li>Large {% include term.html id="conglomerate" text="conglomerates" %} such as Microsoft, Amazon and Google</li>
+                <li><a href="https://www.ppsl.org/news/news/press-releases/new-data-96-of-students-defrauded-by-abusive-for-profit-colleges-waiting-for-betsy-devos-to-process-their-claims-report-their-lives-are-worse-off-now-than-before-they-went-to-school" target="_blank" rel="noopener noreferrer">For-profit educational institutions<span class="sr-only">, opens in a new tab</span></a>
+                    <ul>
+                        <li>In 2023 the <a href="https://web.archive.org/web/20260615053048/https://www.ftc.gov/news-events/news/press-releases/2023/10/sollers-college-cancel-34-million-student-debt-resolve-charges-it-used-deceptive-ads-lure" target="_blank" rel="noopener noreferrer">FTC said Sollers College<span class="sr-only">, opens in a new tab</span></a> advertised that 90% of students got jobs within 3 months, but its own data showed rates as low as 52% for some programs. It had to cancel $3.4 million in student debt</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li>Examples of where data is used for common good
+            <ul>
+                <li>Hygiene, <a href="https://globalhandwashing.org/resources/how-data-leadership-and-accountability-led-to-better-hand-hygiene/" target="_blank" rel="noopener noreferrer">hand washing<span class="sr-only">, opens in a new tab</span></a> is a relatively new concept as are germs. Even as late as the <a href="https://www.who.int/europe/news/item/19-06-2018-commemorating-the-impact-of-semmelweis-work-on-global-health" target="_blank" rel="noopener noreferrer">1840s<span class="sr-only">, opens in a new tab</span></a> hand washing for medical professionals was seen as weird and not needed</li>
+                <li>Health of a nation, cigarettes were seen as "healthy" as little as 100 years ago and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2844275/" target="_blank" rel="noopener noreferrer">recommended by doctors even for people with asthma<span class="sr-only">, opens in a new tab</span></a> (often medicated cigarettes, some with tobacco). <a href="https://web.archive.org/web/20221221102721/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9556318/" target="_blank" rel="noopener noreferrer">Data has shown that they are not healthy<span class="sr-only">, opens in a new tab</span></a></li>
+                <li><a href="https://www.climate.gov/news-features/understanding-climate/climate-change-global-temperature" target="_blank" rel="noopener noreferrer">Climate change<span class="sr-only">, opens in a new tab</span></a></li>
+            </ul>
+        </li>
+    </ul>
 <!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
+<p>Suggested Activities and Discussion Topics:</p>
     <ul>
-        <li>Follow the instructions on <a href="labs/usesandabusesofdata.pdf" target="_blank" rel="noopener noreferrer">this PDF<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/usesandabusesofdata.html">accessible HTML version</a>)</li>
-        <li>In pairs or small groups, discuss the following questions:</li>
+        <li>Lab assignment: <a href="labs/usesandabusesofdata.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/usesandabusesofdata.html">accessible HTML version</a>). Download the 10 point Checklist as a <a href="labs/10ptChecklist.docx" target="_blank" rel="noopener noreferrer">Word document (.docx)<span class="sr-only">, opens in a new tab</span></a> or <a href="labs/10ptChecklist.odt" target="_blank" rel="noopener noreferrer">OpenDocument text (.odt)<span class="sr-only">, opens in a new tab</span></a></li>
+        <li>Discussion: Think about these questions, then talk them over with someone else:
             <ul>
-                <li> What is an example of an ethical dilemma you encountered in data manipulations?</li>
+                <li>What is an example of an ethical dilemma you encountered in data manipulations?</li>
                 <li>How do these instances of data misuse or abuse impact individuals or society as a whole? Are there specific examples that stand out to you?</li>
                 <li>What is an example of a UI that you would consider manipulative, and why?</li>
             </ul>
-        <li>Lab assignment: <a href="labs/usesandabusesofdata.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/usesandabusesofdata.html">accessible HTML version</a>). Download the 10 point Checklist as a <a href="labs/10ptChecklist.docx" target="_blank" rel="noopener noreferrer">Word document (.docx)<span class="sr-only">, opens in a new tab</span></a> or <a href="labs/10ptChecklist.odt">OpenDocument text (.odt)</a></li>    
-        <li>Activity: Listen to <a href="Podcasts/The_Silent_Architects__How_UI_UX_and_Data_Shape_Your_Digital_World_(and_Manipulate_Your_Mind)CIS113WK10.m4a">This Podcast</a> That was created using AI from these materials.  <a href="Podcasts/TranscriptCIS113WK10.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-            <li>Go through <a href="studymaterials/week10studyguide.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
-     <li>Discussion ideas: Idea 1<a href="Activities/Wk10DiscussionIdea1.txt" target="_blank" rel="noopener noreferrer">Data for the Common Good<span class="sr-only">, opens in a new tab</span></a>, Idea 2 <a href="Activities/Wk10DiscussionIdea2.txt" target="_blank" rel="noopener noreferrer">Identifying Dark Patterns in the Wild<span class="sr-only">, opens in a new tab</span></a>, Idea 3 <a href="Activities/Wk10DiscussionIdea3.txt" target="_blank" rel="noopener noreferrer">Misleading with "True" Data<span class="sr-only">, opens in a new tab</span></a></li>
-
+        </li>
+        <li>Activity: Listen to <a href="Podcasts/The_Silent_Architects__How_UI_UX_and_Data_Shape_Your_Digital_World_(and_Manipulate_Your_Mind)CIS113WK10.m4a" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> that was created using AI from these materials. <a href="Podcasts/TranscriptCIS113WK10.txt" target="_blank" rel="noopener noreferrer">Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?</li>
+        <li>Activity: Go through <a href="studymaterials/week10studyguide.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used?</li>
+        <li>Discussion: Pick one of these ideas: <a href="Activities/Wk10DiscussionIdea1.txt" target="_blank" rel="noopener noreferrer">Data for the Common Good<span class="sr-only">, opens in a new tab</span></a>, <a href="Activities/Wk10DiscussionIdea2.txt" target="_blank" rel="noopener noreferrer">Identifying Dark Patterns in the Wild<span class="sr-only">, opens in a new tab</span></a>, or <a href="Activities/Wk10DiscussionIdea3.txt" target="_blank" rel="noopener noreferrer">Misleading with "True" Data<span class="sr-only">, opens in a new tab</span></a></li>
     </ul>
-</p>
 
 <!--Link to my classes page-->
-<p>Would you like to see some more classes?  
+<p>Would you like to see some more classes?
     <a href="/classes.html">Click here </a>
 </p>

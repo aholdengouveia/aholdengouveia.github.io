@@ -10,6 +10,7 @@
 \usepackage{enumitem}
 
 \hypersetup{
+    pdfdisplaydoctitle=true,
     colorlinks=false,
     pdfborder={0 0 0},
     pdftitle={Data Collection Lab},
@@ -62,10 +63,10 @@ The HTML version provides enhanced accessibility features including keyboard nav
 \section*{Learning Outcomes}
 By the end of this lab, you will be able to:
 \begin{itemize}
-    \item Collect a raw data set of at least 100 records on a topic, with clear column names
-    \item Explain the difference between data and information, using examples from your own data
-    \item Evaluate a data source, and identify patterns, outliers, and mistakes in a data set
-    \item Create a visualization of your data, and compare it with one made by an AI or published by someone else
+    \item Collect a raw data set of at least 100 records on a topic, from a source you can evaluate, and save it as a CSV file
+    \item Explain the difference between data and information, and between descriptive and predictive uses of data, using your own data
+    \item Identify the type of data in each column, and find patterns, outliers, and mistakes in a data set
+    \item Create a visualization of your data, and compare it with one published by someone else
 \end{itemize}
 
 \section*{Lab Instructions}
@@ -73,22 +74,17 @@ By the end of this lab, you will be able to:
 \subsection*{Data Collection}
 
 
-Pick one of the following topics and collect some data about it. You can use a text editor or spreadsheet to collect your data. Think about what is good data to collect for your topic, and what your column and row names should be.
-\begin{itemize}
-    \item Sports Statistics
-    \item Weather Data
-    \item Collectible Card Game such as Magic: The Gathering, or Vampire: The Masquerade
-    \item Video game stats for items or characters in the game
-    \item Collectibles such as figurines for Warhammer or D\&D
-\end{itemize}
-You may pick another topic not listed above, but it can't be books.
+Pick a topic you're interested in and collect some data about it. It can be almost anything. Some ideas: sports stats, the weather, collectible card games like Pokémon or Magic: The Gathering, items or characters from a video game, board games, collectible figurines, music, TV shows, movies or anime, cars, animals, plants, food or recipes, fashion or sneakers, or space (like planets or moons). The only thing off limits is books, since that's my example data. You can use a text editor or spreadsheet to collect your data. Think about what is good data to collect for your topic, and what your column and row names should be.
+
+\textbf{You'll use this data all term}, so pick something you're interested in.
 
 \subsection*{Data Requirements}
 \begin{itemize}
     \item At least 100 records (rows), and no more than 1000
     \item At least 7 labeled columns per record
     \item Your data can include numbers, figures, text, or any relevant data points.
-    \item Keep it raw. Raw data should be unprocessed and unorganized. This means you shouldn't try to manipulate the data yet or do anything to it besides make sure it's in a table with labels. It's ok to have errors and duplications and other things like that at this stage.
+    \item Save it as a CSV file. You can use Google Sheets or Excel. You'll use this file again in the next few labs.
+    \item Keep it raw. Put it in a table with clear column labels, but don't clean it up or fix anything yet. It's ok to have errors, duplicates, and other mistakes at this stage. You'll clean up a copy of it in the Week 3 lab.
 \end{itemize}
 
 \subsection*{Sample Data and Where to Find Data}
@@ -105,39 +101,39 @@ There are some suggestions for where you can get data sets on the Resources page
             \item Where did your data come from, and how did you find it? Include links to any websites you used.
             \item Why do you think this is a good source of data?
         \end{enumerate}
-        \item Why did you decide on this type of data?
-        \item Data and information
+        \item Your topic
         \begin{enumerate}
-            \item Give 2 examples of raw data from your data set.
-            \item For each example, what information can you get from it? Explain how the raw data becomes meaningful information.
+            \item Why did you decide on this type of data?
+            \item What is one problem or question your data could help someone solve?
         \end{enumerate}
-        \item What trends or patterns can be observed?
-        \item Are there any outliers or significant data points?
-        \item What are at least 3 things you've noticed about your data?
+        \item Data and information: Give 2 examples of raw data from your data set and tell me what information you could potentially get out of it. How could this data become useful?
+        \item For each column, what type of data does it hold? Some common types in databases are text, whole numbers (integer), decimals (float), dates, and true/false (boolean).
+        \item Patterns and problems
+        \begin{enumerate}
+            \item What patterns, anomalies (outliers), or surprises do you see in your data? Give at least 3.
+            \item Can you see any obvious mistakes or issues with your data? If yes, what are they?
+        \end{enumerate}
+        \item Which columns have values that repeat, such as the same team or type showing up many times?
         \item How did you decide on your column naming?
         \item What was the biggest challenge you had while collecting your data?
-        \item Can you see any obvious mistakes or issues with your data? If yes, what are they?
+        \item Descriptive and predictive
+        \begin{enumerate}
+            \item Give one thing your data describes about the past or present.
+            \item Give one prediction someone could make from your data.
+        \end{enumerate}
         \item What do you think would be the best way to present this data to others?
-        \item What, if anything, have you learned from collecting this data?
-        \item If you had to collect this data again, what might you change?
+        \item What did you learn from collecting this data, and what would you change if you did it again?
     \end{enumerate}
 
 \subsection*{Visualizations}
     \begin{enumerate}
         \item Your visualization
         \begin{enumerate}
-            \item Create at least 1 visualization of your data, as a whole or parts depending on what you think is best.
+            \item Create at least 1 visualization of your data, as a whole or parts depending on what you think is best. You can use Google Sheets or Excel.
             \item Take a screenshot of your visualization.
             \item Explain why you chose what you did.
         \end{enumerate}
-        \item AI visualization
-        \begin{enumerate}
-            \item Use an AI of your choice to create a visualization of your data.
-            \item Take a screenshot of the AI's visualization.
-            \item Which AI did you use, and why did you pick that one?
-            \item How does the AI's visualization compare to yours? Which one shows your data better, and why?
-        \end{enumerate}
-        \item If you prefer not to use an AI, do this instead of question 2: find a published visualization.
+        \item A published visualization
         \begin{enumerate}
             \item Find a visualization that someone else has published of data similar to yours, for example on a sports statistics site, a weather service, or a game wiki. Include the link.
             \item Take a screenshot of the published visualization.
@@ -147,21 +143,21 @@ There are some suggestions for where you can get data sets on the Resources page
     \end{enumerate}
 
 \subsection*{Screenshots}
-You need 3 screenshots: your data, your visualization, and either the AI's visualization (question 2) or the published visualization (question 3).
+You need 3 screenshots: your data, your visualization, and the published visualization.
 
 Each screenshot should have your name, term, and year.  One of the easiest ways to do that is make a text document with your name and term/year on your computer and save it to use all term. Any screenshots that don't include this information won't be counted.
 
 \begin{figure}[H]
     \centering
+    \alt{Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR}
     \includegraphics[scale=.2]{ExampleScreenshot.png}
     \caption{This is an image of what each of your screenshots should look like}
-    \alt{Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR}
 \end{figure}
 
 \section*{Deliverables}
 This lab should have 2 files submitted.
 \begin{enumerate}
-    \item Your raw data, as either a CSV or spreadsheet
+    \item Your raw data, as a CSV file
     \item One document, clearly labeled, with:
     \begin{enumerate}
         \item Your answers to the Questions, labeled with their question numbers

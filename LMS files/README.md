@@ -10,7 +10,7 @@ There's a folder for each course, and inside it one HTML file for each week's to
 - a note that it's a copy of the page on my website, with a link to it
 - the video, the PowerPoint link, the notes and outside links, and study ideas
 
-The website menu and the lab assignment line are left out. Learning outcomes are left out too, so you can add them in the module section of your LMS.
+The website menu and the lab assignment line are left out. Learning outcomes are left out too, so you can add them in the module section of your LMS. To make that easier, each course folder also has a `learning-outcomes.html` file with every week's outcomes in one place, in week order.
 
 Every link is a full web address, and links to other sites open in a new tab.
 

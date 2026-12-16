@@ -1,20 +1,26 @@
 ---
 title: Data Security
 layout: introdata
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Data Security - Surveys best practices for protecting databases from
+  unauthorized access and common security failures. This matters because
+  breaches of database security can expose sensitive personal and
+  organizational information with serious consequences.
 ---
 <!--Learning Outcomes for this topic-->
 <h1>Data Security</h1>
-<p>Learning outcomes:
+<p>Learning outcomes:</p>
     <ul>
-        <li>List some examples where security of a data base created problems</li>
-        <li>List and describe some examples of database security best practices</li>
-        <li>List some common problems with data security</li>
+        <li>Describe examples where weak data security caused real problems</li>
+        <li>Explain data security best practices and why they matter</li>
+        <li>Identify common threats to data security</li>
+        <li>Explain the difference between data security and data privacy</li>
     </ul>
-</p>
 
 <!--embed Youtube video here-->
 <div class="video-wrapper">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/wIWGvB_Gk50?si=1ckwUQTR3Nx3ev2J" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/wIWGvB_Gk50" title="CIS 113 - Week 12 Data Security" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 <!--Download PowerPoint-->
@@ -22,69 +28,72 @@ layout: introdata
     <a href="CIS 113 Week 12.pptx" target="_blank" rel="noopener noreferrer">Would you like to download my PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
 </p>
 <!--Outline Of lecture notes/powerpoint for the topic-->
-<p>
     <ul>
-        <li>What is <a href="https://www.nccoe.nist.gov/data-security" target="_blank" rel="noopener noreferrer">Data Security<span class="sr-only">, opens in a new tab</span></a></li>
+        <li>What is <a href="https://www.nccoe.nist.gov/data-security" target="_blank" rel="noopener noreferrer">Data Security<span class="sr-only">, opens in a new tab</span></a>
             <ul>
                 <li>Data security is all about keeping your data safe no matter where it is or how it's stored</li>
-                <li>Data security is based on the <a href="https://www.nccoe.nist.gov/sites/default/files/legacy-files/di-identity-protect-nist-sp1800-25a-final.pdf" target="_blank" rel="noopener noreferrer">CIA<span class="sr-only">, opens in a new tab</span></a> principals of Confidentiality (keep it secret), Integrity(make sure it's accurate) and Availability (it's there when you need it)</li>
+                <li>Data security is based on the {% include term.html id="cia-triad" text="CIA" %} principles of Confidentiality (keep it secret), Integrity (make sure it's accurate) and Availability (it's there when you need it)</li>
                 <li>Data security covers the data as it's collected, processed, and saved, it also includes all backups of the data</li>
                 <li>Data security should also include processes to check in with the data to make sure it's as safe as you think it is</li>
                 <li><a href="https://www.nist.gov/blogs/manufacturing-innovation-blog/cybersecurity-critical-component-industry-40-implementation" target="_blank" rel="noopener noreferrer">An example of security being important for manufacturing<span class="sr-only">, opens in a new tab</span></a></li>
-            </ul>
-        <li><a href="https://web.archive.org/web/20230918111435/https://www.forbes.com/sites/forbesbusinesscouncil/2023/01/09/data-privacy-vs-data-security-four-implications-for-business-leaders/" target="_blank" rel="noopener noreferrer">Data Security vs. Data Privacy<span class="sr-only">, opens in a new tab</span></a></li> 
+            </ul></li>
+        <li><a href="https://doi.org/10.6028/NIST.CSWP.40" target="_blank" rel="noopener noreferrer">Data Security vs. Data Privacy<span class="sr-only">, opens in a new tab</span></a>
         <ul>
-            <li>Data security is about how we make sure our data is protected from unauthorized access, people using or sharing our data</li>
+            <li>Data security is about how we make sure our data is protected from unauthorized access, people using or sharing our data
                 <ul>
                     <li>For example, data security might talk about encrypting our data as it's stored, or making sure our important data is as safe as possible from threats like black hat hackers</li>
-                </ul>
-            <li>Data privacy is more about who can and should control who can see our data</li>
+                </ul></li>
+            <li>Data privacy is more about who can and should control who can see our data
                 <ul>
-                    <li>For example, data privacy might talk about who should be able to see our data, delete our data, and the right to  be "forgotten" online</li>
+                    <li>For example, data privacy might talk about who should be able to see our data, delete our data, and the right to be "forgotten" online</li>
                     <li>This can be where we might talk about an individual's right to their own data and personal information</li>
-                </ul>
-            <li>You can have data security (encryption of data) without Privacy (Data can be shared at the company's will, not yours)</li>    
+                </ul></li>
+            <li>You can have data security ({% include term.html id="encryption" text="encryption" %} of data) without Privacy (Data can be shared at the company's will, not yours)</li>
             <li>You can't have data privacy without security, because the security is part of how we can keep information private</li>
-        </ul>
-        <li>Why Data security is important</li> 
+        </ul></li>
+        <li>Why Data security is important
         <ul>
             <li>There are laws and regulations in a lot of places that require data security, so companies should want to follow those</li>
             <li>Data can be stolen if it's not protected, even seemingly inconsequential data can be valuable to the right person in the right scenario</li>
             <li>Some data can be extra valuable such as credit card numbers, social security numbers, or bank account info</li>
             <li>Even things like email and social media accounts can be valuable</li>
             <li>Most things are connected to the internet in some way, it's impossible to be a part of modern society without it, losing access to even something like email can topple your access</li>
-        </ul>
-        <li>Why companies don't like Data Security</li> 
+        </ul></li>
+        <li>Why companies don't like Data Security
         <ul>
             <li>Companies don't enjoy spending money, stringent laws (such as GDPR) can carry heavy fines if they aren't followed, and they can be expensive to follow properly</li>
-            <li>Companies like to collect more data then needed "just in case" so they can use or sell it to the highest bidder, having to take care of that data is more expensive then storing it</li>
+            <li>Companies like to collect more data than needed "just in case" so they can use or sell it to the highest bidder, having to take care of that data is more expensive than storing it</li>
             <li>Data security and data privacy laws can limit how data is used and sold which takes away income</li>
             <li>Data privacy can be a more nebulous concept because what one person considers private or important to keep private might not be another's, data security is easier to agree on for standards</li>
-        </ul>
-        <li>Some examples of Data Security gone wrong</li> 
+        </ul></li>
+        <li>Some examples of Data Security gone wrong
         <ul>
             <li>Any data breach is data security gone wrong, it's impossible to be perfect, but some mistakes are so silly the company should be embarrassed</li>
-            <li><a href="https://web.archive.org/web/20231130055934/https://www.cbsnews.com/news/thieves-steal-lifelock-ceos-id-13-times-and-show-the-danger-of-challenging-your-customers/" target="_blank" rel="noopener noreferrer">Lifelock CEO posted their social security number to billboards<span class="sr-only">, opens in a new tab</span></a> to show off their product which was supposed to protect your identity. Identity was then stolen 13 times in one year</li>
-            <li><a href="https://web.archive.org/web/20230924171957/https://phishingtackle.com/articles/logicmonitor-security-breach-ransomware-attacks-targeting-customers/" target="_blank" rel="noopener noreferrer">LogicMonitor<span class="sr-only">, opens in a new tab</span></a> a data security company had multiple customers breached because poor passwords were given and used without requiring the password to be changed, and also assigned as the admin so there were accounts with FULL access to systems with a username of "admin" and a password of "Welcome@123"</li>
-            <li><a href="https://web.archive.org/web/20230803185053/https://arstechnica.com/information-technology/2017/06/internet-cameras-expose-private-video-feeds-and-remote-controls/" target="_blank" rel="noopener noreferrer">IoT (Internet of Things) cameras that had a HARDCODED unable to be changed username/password<span class="sr-only">, opens in a new tab</span></a> that were very simple to crack (think admin/admin) and then these cameras were put in devices all over the world for multiple companies such as doorbells, baby monitors, etc.</li>
-        </ul>
-        <li>Current Best Practices for Data security overview</li> 
+            <li><a href="https://web.archive.org/web/20231130055934/https://www.cbsnews.com/news/thieves-steal-lifelock-ceos-id-13-times-and-show-the-danger-of-challenging-your-customers/" target="_blank" rel="noopener noreferrer">Lifelock CEO posted their social security number in ads<span class="sr-only">, opens in a new tab</span></a> to show off their product which was supposed to protect your identity. Identity was then stolen 13 times</li>
+            <li><a href="https://techcrunch.com/2023/08/31/logicmonitor-customers-hit-by-hackers-because-of-default-passwords/" target="_blank" rel="noopener noreferrer">LogicMonitor<span class="sr-only">, opens in a new tab</span></a>, a network security company, had customers hacked because it gave them weak default passwords like "Welcome@" plus a short number, used the same password for every account in a company, and didn't require anyone to change it</li>
+            <li>{% include term.html id="iot" text="IoT" %} (Internet of Things) <a href="https://web.archive.org/web/20230803185053/https://arstechnica.com/information-technology/2017/06/internet-cameras-expose-private-video-feeds-and-remote-controls/" target="_blank" rel="noopener noreferrer">cameras that had a HARDCODED unable to be changed username/password<span class="sr-only">, opens in a new tab</span></a> that were very simple to crack (think admin/admin) and then these cameras were put in devices all over the world for multiple companies such as doorbells, baby monitors, etc.</li>
+            <li><a href="https://www.finance.senate.gov/imo/media/doc/0501_witty_testimony.pdf" target="_blank" rel="noopener noreferrer">Change Healthcare<span class="sr-only">, opens in a new tab</span></a> (2024), criminals used stolen credentials to log into a remote access portal that didn't have MFA, then deployed ransomware. Change Healthcare told the government <a href="https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html" target="_blank" rel="noopener noreferrer">about 190 million people<span class="sr-only">, opens in a new tab</span></a> were affected</li>
+            <li><a href="https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion" target="_blank" rel="noopener noreferrer">Snowflake customers<span class="sr-only">, opens in a new tab</span></a> (2024), hackers used usernames and passwords stolen by malware, some from as far back as 2020, to get into companies' Snowflake cloud database accounts. The accounts didn't have MFA and the passwords had never been changed. About 165 companies were warned their data may have been exposed</li>
+            <li><a href="https://ian.sh/mcdonalds" target="_blank" rel="noopener noreferrer">McDonald's McHire<span class="sr-only">, opens in a new tab</span></a> (2025), security researchers got into the admin site for McDonald's job application chatbot with the username and password 123456, and a second bug let them see personal data from more than 64 million job applications</li>
+            <li><a href="https://www.nbcnews.com/tech/social-media/tea-app-hacked-13000-photos-leaked-4chan-call-action-rcna221139" target="_blank" rel="noopener noreferrer">The Tea app<span class="sr-only">, opens in a new tab</span></a> (2025), an app meant to be a safe space for women had about 72,000 images accessed, including 13,000 selfies and photo IDs, even though the app said those selfies were deleted after review. The hacker got in through a database more than two years old, a good reminder that {% include term.html id="data-retention" text="data retention" %} matters</li>
+        </ul></li>
+        <li>Current Best Practices for Data security overview
         <ul>
-            <li>Cyber "hygiene" such as strong passwords, updates, using MFA, and being cautious of what links you click and websites you visit are common suggestions for people and companies</li>
+            <li>Cyber "hygiene" such as strong passwords, updates, using {% include term.html id="mfa" text="MFA" %}, and being cautious of what links you click and websites you visit are common suggestions for people and companies</li>
             <li>Data security is entwined with cybersecurity because data is digital now, and almost everyone and everything is connected to the internet</li>
             <li><a href="https://www.cisa.gov/topics/cybersecurity-best-practices" target="_blank" rel="noopener noreferrer">CISA cybersecurity Best Practices<span class="sr-only">, opens in a new tab</span></a> is a resource the US government keeps up with for publishing best practices</li>
-            <li><a href="https://www.nist.gov/itl/voting/security-best-practices" target="_blank" rel="noopener noreferrer">NIST<span class="sr-only">, opens in a new tab</span></a> is a framework for cyber security, run by the US government, but works a lot with educators and researchers to keep up to date, this particular example is about voting, but they do standards for all security best practices</li>
-        </ul>
-        <li>Reputable sources for more info, and trendsetters  in Data Security</li> 
+            <li><a href="https://www.nist.gov/itl/voting/security-best-practices" target="_blank" rel="noopener noreferrer">NIST<span class="sr-only">, opens in a new tab</span></a> is a US government agency that publishes the <a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer">Cybersecurity Framework<span class="sr-only">, opens in a new tab</span></a> and other security standards, it works a lot with educators and researchers to keep up to date, this particular example is about voting, but they do standards for all security best practices</li>
+        </ul></li>
+        <li>Reputable sources for more info, and trendsetters in Data Security
         <ul>
             <li>Government sites are a good place to start, see who they reference and where they direct, sites can be identified by the .gov top level domain (<a href="https://www.nist.gov/" target="_blank" rel="noopener noreferrer">NIST<span class="sr-only">, opens in a new tab</span></a> and <a href="https://www.cisa.gov/" target="_blank" rel="noopener noreferrer">CISA<span class="sr-only">, opens in a new tab</span></a> are good places to start)</li>
-            <li>Try non-profits first, they can be identified by .org as their top level domain, they are likely to be less biased or trying to sell you anything (<a href="https://www.eff.org/" target="_blank" rel="noopener noreferrer">EFF<span class="sr-only">, opens in a new tab</span></a> is a nice place to start)</li>
+            <li>Try non-profits first, they are likely to be less biased or trying to sell you anything (<a href="https://www.eff.org/" target="_blank" rel="noopener noreferrer">EFF<span class="sr-only">, opens in a new tab</span></a> is a nice place to start). A lot of non-profits use .org, but <a href="https://pir.org/faq/" target="_blank" rel="noopener noreferrer">anyone can register a .org<span class="sr-only">, opens in a new tab</span></a>, so check who runs the site</li>
             <li>Both have the downside that because they aren't trying to get a profit, they might not have the money to fund research or update as frequently as you want</li>
             <li>Research papers written by researchers and published in reputable journals can be good too, but have the downside of being complex topics, and potentially out of touch with industry</li>
             <li>Well known conferences such as <a href="https://www.rsaconference.com/" target="_blank" rel="noopener noreferrer">RSA<span class="sr-only">, opens in a new tab</span></a> and <a href="https://www.blackhat.com/" target="_blank" rel="noopener noreferrer">Black Hat<span class="sr-only">, opens in a new tab</span></a> should have requirements for speakers so they can be good places to look for info that has been vetted by experts in the industry</li>
-            <li>Companies can have good resources, but look for "white papers", informational reports to help you understand ideas better, but be warned they might have an agenda</li>
-        </ul>
-        <li>Data security for <a href="https://web.archive.org/web/20231129154343/https://www.neweggbusiness.com/smartbuyer/visualized/infographic-comparing-information-security-large-small-businesses/" target="_blank" rel="noopener noreferrer">big business vs small business<span class="sr-only">, opens in a new tab</span></a></li> 
+            <li>Companies can have good resources, but look for "{% include term.html id="white-paper" text="white papers" %}", informational reports to help you understand ideas better, but be warned they might have an agenda</li>
+        </ul></li>
+        <li>Data security for <a href="https://web.archive.org/web/20231129154343/https://www.neweggbusiness.com/smartbuyer/visualized/infographic-comparing-information-security-large-small-businesses/" target="_blank" rel="noopener noreferrer">big business vs small business<span class="sr-only">, opens in a new tab</span></a>
         <ul>
             <li>Big companies are more profitable targets with larger weak spots</li>
             <li>Facebook or TikTok might have lots of places for data to be stolen, but it's unlikely their entire userbase will abandon them for it no matter how bad the issue is</li>
@@ -92,19 +101,19 @@ layout: introdata
             <li>Local company might have worse practices such as storing plain text data because they don't have the resources to protect it, but if word gets out in a community that a business made poor choices it can sink faster</li>
             <li>Big companies have the capacity to collect, store and process more data</li>
             <li>Smaller companies likely have less resources to spend on protecting what they do have, or the ability to hire someone to help them (security professionals are both hard to find and expensive)</li>
-        </ul>
-        <li>Top Threats to data security</li> 
+        </ul></li>
+        <li>Top Threats to data security
         <ul>
-            <li>User Apathy, it can be tough to convince someone why they shouldn't share their personal data, and systems are setup to get you to share as much as possible</li>
+            <li>User Apathy, it can be tough to convince someone why they shouldn't share their personal data, and systems are setup to get you to share as much as possible
                 <ul>
                     <li>How often are you asked for a phone number?</li>
                     <li>Did you know you don't have to share it and can use loyalty cards or membership access in other ways?</li>
-                    <li>If you pay bills how often are you identified by your social?</li>
-                </ul>
+                    <li>If you pay bills how often are you identified by your Social Security number?</li>
+                </ul></li>
             <li>Poor credential management, shared logins, weak passwords, poorly secured machines are all issues for keeping your data safe at companies of all sizes</li>
-            <li>Plus all the traditional security threats of hackers, poor cyber hygiene and social engineering</li>
-        </ul>
-        <li>Why <a href="https://web.archive.org/web/20231015145055/https://guides.library.cmu.edu/researchdatamanagement/security" target="_blank" rel="noopener noreferrer">Backups are important for Data Security<span class="sr-only">, opens in a new tab</span></a></li> 
+            <li>Plus all the traditional security threats of hackers, poor cyber hygiene and {% include term.html id="social-engineering" text="social engineering" %}</li>
+        </ul></li>
+        <li>Why <a href="https://web.archive.org/web/20231015145055/https://guides.library.cmu.edu/researchdatamanagement/security" target="_blank" rel="noopener noreferrer">Backups are important for Data Security<span class="sr-only">, opens in a new tab</span></a>
         <ul>
             <li>Keeping data safe is part of the battle, but making sure that you have access to the data you keep is another</li>
             <li>Backups are how we can make sure our data won't be lost</li>
@@ -112,37 +121,47 @@ layout: introdata
             <li>Backups need to be checked to ensure they are actually working the way we think they are</li>
             <li>Backups need backups, you never know what's going to fail and should have contingency plans in place</li>
             <li>Think of the value of the data, and the work that could be lost if you lose access to your data</li>
-        </ul>
-        <li>How data erasure isn't what you think</li> 
+        </ul></li>
+        <li>How data erasure isn't what you think
         <ul>
-            <li>How Windows "erases" files</li>
+            <li>How Windows "erases" files
                 <ul>
-                    <li>They don't!  Mostly what happens is the file is marked as "not used" space and the pointer to the location of the file is taken away from view, then it looks "gone" to the user, but is still there and easily accessible to common and free software</li>
-                    <li>That's why it's so easy to "recover" files in windows, they weren't lost to begin with</li>
-                </ul>
+                    <li>They don't! Mostly what happens is the file is marked as "not used" space and the pointer to the location of the file is taken away from view, then it looks "gone" to the user, but is still there and easily accessible to common and free software</li>
+                    <li>That's why it's so easy to "recover" files in Windows, they weren't lost to begin with</li>
+                </ul></li>
             <li>A full data wipe of a Hard Drive (HD) can be anything from a factory reset, to magnets flipping bits, to data being overwritten. The type of wipe changes how easy it is to restore data or if it's even possible</li>
-            <li>To wipe data for realsies you need to not just erase things, you have to write over where the info was, there is an echo of the data because of how hard drives work and overwriting the data can mix up the echo</li>
+            <li>To wipe data for realsies you need to not just erase things, you have to write over where the info was</li>
+            <li><a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" target="_blank" rel="noopener noreferrer">NIST's current guide to wiping data<span class="sr-only">, opens in a new tab</span></a> has 3 levels:
+                <ul>
+                    <li>Clear: overwriting the data, or a factory reset if the device can't be overwritten, this protects against simple recovery using normal tools</li>
+                    <li>Purge: makes the data practically impossible to recover even with lab tools, but you can still reuse the drive, using things like the drive's built-in sanitize command or cryptographic erase</li>
+                    <li>Destroy: physically destroying the drive, such as melting or burning it, so the data can't be recovered and the drive can't be used again. NIST warns that drilling a hole in a drive or bending it may only partly damage it, leaving some of the data recoverable</li>
+                    <li>NIST says to use purge instead of clear whenever you can</li>
+                </ul>
+            </li>
+            <li>Hard drives (HD): overwriting the whole drive counts as clear, to purge use the drive's built-in sanitize command or a degausser (a strong magnet) that's strong enough for that drive, or destroy it</li>
+            <li>SSDs (solid state drives): overwriting doesn't reach everything, because SSDs keep spare storage behind the scenes that you can't write to directly, so use the drive's built-in sanitize command or cryptographic erase, or destroy it. Degaussing doesn't work on SSDs</li>
+            <li><strong>Historical note:</strong> people used to overwrite hard drives over and over, some methods used as many as 39 passes. Still worth knowing because you'll see those old methods in wiping tools and advice. NIST now says one overwrite usually does the job for a clear, and data can still get missed in damaged or remapped parts of a drive, which is why purge is better. On SSDs, extra passes barely help at all</li>
             <li>Most hardware has some kind of data on it, from printers, to routers, to photocopiers, each of these would need to be taken care of or your data goes out to the world</li>
             <li><a href="https://web.archive.org/web/20240117175750/https://www.lifewire.com/wipe-vs-shred-vs-delete-vs-erase-whats-the-difference-2619146" target="_blank" rel="noopener noreferrer">Wipe vs Shred vs Delete vs Erase: What's the Difference?<span class="sr-only">, opens in a new tab</span></a></li>
-        </ul>
-        <li>Why you should care about Data Security</li> 
+        </ul></li>
+        <li>Why you should care about Data Security
         <ul>
             <li>Your data should be yours to choose who you share it with and why</li>
             <li>Some people have risks you don't, and their data can make them vulnerable (such as selling location of your phone, not everyone is safe and tracking can be a problem)</li>
-            <li>Your data can be used to manipulate you in big and small ways, think of scrolling online, or being talking into something you didn't think you needed/wanted, these dark patterns are common</li>
-        </ul>
-    </ul>   
+            <li>Your data can be used to manipulate you in big and small ways, think of scrolling online, or being talked into something you didn't think you needed/wanted, these {% include term.html id="dark-pattern" text="dark patterns" %} are common</li>
+        </ul></li>
+    </ul>
 <!--Discussions and activities for the topic-->
-<p>Suggested Activities and Discussion Topics:
+<p>Suggested Activities and Discussion Topics:</p>
     <ul>
-        <li>Lab assignment: <a href="labs/datasecurity.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/datasecurity.html">accessible HTML version</a>)</li>    
-                <li>Activity: Listen to <a href="Podcasts/Your_Digital_Life,_Demystified__Security,_Privacy,_and_the_BlunCIS113WK12.m4a">This Podcast</a> That was created using AI from these materials.  <a href="Podcasts/TranscriptCIS113WK12.txt" target="_blank" rel="noopener noreferrer"> Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?  </li>
-        <li>Go through <a href="studymaterials/week12studyguide.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used? </li>
+        <li>Lab assignment: <a href="labs/datasecurity.pdf" target="_blank" rel="noopener noreferrer">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/datasecurity.html">accessible HTML version</a>)</li>
+                <li>Activity: Listen to <a href="Podcasts/Your_Digital_Life,_Demystified__Security,_Privacy,_and_the_BlunCIS113WK12.m4a" target="_blank" rel="noopener noreferrer">This Podcast<span class="sr-only">, opens in a new tab</span></a> that was created using AI from these materials. <a href="Podcasts/TranscriptCIS113WK12.txt" target="_blank" rel="noopener noreferrer">Transcript for the Podcast<span class="sr-only">, opens in a new tab</span></a> What are your thoughts? Did the AI do a good job representing the materials? Did you find any mistakes?</li>
+        <li>Activity: Go through <a href="studymaterials/week12studyguide.txt" target="_blank" rel="noopener noreferrer">This AI generated study guide<span class="sr-only">, opens in a new tab</span></a>, what do you think? Did it capture the week materials well? How did you do on the self quiz? Do you know all the vocab used?</li>
 
     </ul>
-</p>
 
 <!--Link to my classes page-->
-<p>Would you like to see some more classes?  
+<p>Would you like to see some more classes?
     <a href="/classes.html">Click here </a>
 </p>
