@@ -1,0 +1,156 @@
+\documentclass[12pt]{article}
+
+\usepackage{fontawesome}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[tagged, highstructure]{accessibility}
+\usepackage{bookmark}
+\usepackage{enumitem}
+
+\hypersetup{
+    pdfdisplaydoctitle=true,
+    colorlinks=false,
+    pdfborder={0 0 0},
+    pdftitle={Networking Lab},
+    pdfauthor={Adrianna Holden-Gouveia},
+    pdfsubject={Introduction to Information Technology - Lab Assignment},
+    pdflang={en-US},
+    pdfkeywords={lab assignment, information technology, networking, IP address, MAC address, DNS, speed test, broadband label, traceroute, troubleshooting, firewall}
+}
+
+% Configure PDF bookmarks for navigation
+\bookmarksetup{
+    numbered,
+    open,
+}
+
+% Configure list spacing for better accessibility
+\setlist{nosep}
+
+
+\title{Week 10 Lab: Map, Trace, and Protect a Network}
+\author{}
+\date{\vspace{-5ex}}
+
+
+\begin{document}
+
+\maketitle
+
+\section*{Questions About This Lab}
+Ask the instructor for your class.
+
+\section*{Accessibility Notice}
+This document is also available in HTML format at:
+
+Link: \href{https://aholdengouveia.name/IntroIT/labs/Networking.html}{\textbf{\nolinkurl{https://aholdengouveia.name/IntroIT/labs/Networking.html}}}
+
+The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.
+
+\section*{Learning Outcomes}
+By the end of this lab, you will be able to:
+\begin{itemize}
+    \item Identify the addresses, connection type, and speed of your own network connection
+    \item Use command line network tools to follow a request to a website
+    \item Apply a troubleshooting process to a network help desk ticket
+    \item Build and test firewall rules that keep a guest network away from a business device
+\end{itemize}
+
+\section*{Lab Instructions}
+This lab has 3 parts. In Part 1, you look at your own network connection. In Part 2, you follow a request to a website, then use what you learned on a help desk ticket. In Part 3, you use a firewall to protect a device on a small business network.
+
+Use any computer you're allowed to use. The people and the business in this lab are made up.
+
+\subsection*{Screenshots}
+\textbf{Screenshot rules:} make sure to have a note with your name and the term in each screenshot. The screenshot should be focused on the note and your answer, not the full desktop. Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:
+
+\begin{figure}[H]
+    \alt{Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR}
+    \centerline{\includegraphics[scale=.2]{ExampleScreenshot.png}}
+    \caption{This is an image of what each of your screenshots should look like}
+    \end{figure}
+
+Screenshots taken on a phone or tablet don't need the note. Your screenshots may show your IP address, MAC address, or internet provider. You can blur out any personal information in your screenshots that you do not wish to share, such as part of your MAC address or any public IP address. Your system may look different from the examples in this lab.
+
+\subsection*{Part 1: Map and Measure Your Own Network}
+\begin{enumerate}
+    \item Find these for the device you're using, and take a screenshot of where you found them:
+    \begin{enumerate}
+        \item Your IPv4 address
+        \item Your MAC address
+        \item Your router's address (often called the default gateway)
+        \item Your DNS server's address
+    \end{enumerate}
+    \item Is your IP address static or dynamic? How can you tell?
+    \item Are you connected by Wi-Fi or by cable? If you're on Wi-Fi, find which band (2.4 GHz, 5 GHz, or 6 GHz) and which Wi-Fi generation you're connected with, and take a screenshot of where you found them. If you're on a cable, explain one way that changes your connection.
+    \item Find the broadband label for your home internet plan or your phone plan. If you don't have a plan of your own, use the label for a plan you might buy. Write down the provider and plan name, the typical download and upload speeds, and the monthly price.
+    \item Run a speed test, and take a screenshot of the result. Write down where you ran it, such as home Wi-Fi, campus Wi-Fi, or a phone hotspot.
+    \item Compare your speed test with the label. Are they close? Give two reasons your result could be different from the label.
+\end{enumerate}
+
+\subsection*{Part 2: Follow a Web Request, Then Work a Ticket}
+Pick two websites: your college's website, and a website hosted in another country. A website for another country often ends with that country's code. For example, google.com is Google's main website, and google.co.uk is Google's website for the United Kingdom. Use the command line on your computer for these questions, and take a screenshot of each result.
+\begin{enumerate}[start=7]
+    \item Use \texttt{nslookup} on each website. Write down the IP addresses you get. Does each website have an IPv6 address?
+    \item Use \texttt{ping} on each website. Did each one answer? Write down the times. If a website doesn't answer a ping, does that mean the website is down? Explain.
+    \item Use \texttt{tracert} (Windows) or \texttt{traceroute} (Mac or Linux) on each website. How many hops did each one take? Explain why they're different.
+    \item For each tool in Questions 7 to 9, which layer of the TCP/IP model is it mostly testing? Explain each answer.
+    \item Ticket: The research database won't load.
+    \begin{itemize}
+        \item User: Riley, a student
+        \item Device: Windows 11 laptop
+        \item Contact: chat
+        \item Riley wrote: ``I can't get to the library's research database. My browser just says \emph{This site can't be reached}. YouTube and my email work fine. My roommate is on the same Wi-Fi, and the database opens fine for them. My paper is due tonight!''
+    \end{itemize}
+    \begin{enumerate}
+        \item List 3 questions you would ask Riley before you try anything. For each one, say why you're asking it.
+        \item What does it tell you that Riley's roommate can open the database on the same Wi-Fi?
+        \item Which of the tools from Questions 7 to 9 would you ask Riley to run, and in what order? For each one, explain what its result would tell you.
+        \item Work through the 7 steps of the troubleshooting process from Week 9 for Riley's ticket. For each step, list what you would do.
+        \item Write the chat message you would send Riley. Number the steps, and give one action per step.
+        \item Write the ticket note for this ticket.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{Part 3: Protect the Card Reader}
+Open my Firewall Simulator:
+
+Link: \href{https://www.aholdengouveia.name/InfoSec/labs/firewall-simulator.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/InfoSec/labs/firewall-simulator.html}}}
+
+You're setting up the firewall on the front-desk card reader for the small business from this week's class activity. The staff network is 192.168.1.0/24. The free guest Wi-Fi is a separate network, 192.168.50.0/24. Everything else comes from the internet. The card reader needs to:
+\begin{itemize}
+    \item Let the staff network open its settings page, using HTTPS (port 443)
+    \item Let the staff network ping it, to check that it's online
+    \item Block the guest network completely
+    \item Block everything from the internet
+\end{itemize}
+\begin{enumerate}[start=12]
+    \item Choose a default policy, and add rules to meet these needs. Take a screenshot of your rules.
+    \item Remove the sample traffic. Add your own test traffic: at least one from the staff network, at least one from the guest network, and at least one from the internet. Select Test all traffic, and take a screenshot of the results.
+    \item Explain each of your rules in a sentence, and why you chose your default policy.
+    \item Pick one piece of test traffic from the guest network. Which rule or policy decided what happened to it, and why?
+    \item The owner asks why the card reader needs a firewall when customers only use the guest Wi-Fi to check social media. Write a short answer to the owner, in plain language.
+\end{enumerate}
+
+\section*{Deliverables}
+Turn in one document with your name, the class, and the lab name at the top, followed by your answers and screenshots. Label each answer and screenshot with its question number.
+
+You can use the template for this lab if you'd like:
+
+Word version Link: \href{https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week10-Networking-Template.docx}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week10-Networking-Template.docx}}}
+
+LibreOffice version Link: \href{https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week10-Networking-Template.odt}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week10-Networking-Template.odt}}}
+
+\section*{Resources}
+References, a PowerPoint and some notes are available on the course website
+Link: \href{https://www.aholdengouveia.name/IntroIT/Networking.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroIT/Networking.html}}}
+
+\section*{Credits}
+This lab was created by Adrianna Holden-Gouveia
+Link: \href{https://aholdengouveia.name}{\textbf{\nolinkurl{https://aholdengouveia.name}}}
+and is shared under a Creative Commons Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0)
+Link: \href{https://creativecommons.org/licenses/by-nc/4.0/}{\textbf{\nolinkurl{https://creativecommons.org/licenses/by-nc/4.0/}}}
+
+\end{document}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 12 Lab: Share It Safely and Write It Down</title>
+    <link href="../../css/accessible-lab.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header role="banner">
+        <h1>Week 12 Lab: Share It Safely and Write It Down</h1>
+    </header>
+
+    <main role="main" id="main-content">
+        <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
+            <h2 id="pdf-version-notice">PDF Version Available</h2>
+            <p>This document is also available in PDF format: <a href="OfficeSoftware.pdf" target="_blank" rel="noopener noreferrer">OfficeSoftware.pdf<span class="sr-only">, opens in a new tab</span></a></p>
+            <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
+        </section>
+
+        <nav role="navigation" aria-label="Table of Contents" class="toc">
+            <h2>On this page:</h2>
+            <ul>
+                <li><a href="#questions-about-this-lab">Questions About This Lab</a></li>
+                <li><a href="#accessibility-notice">Accessibility Notice</a></li>
+                <li><a href="#learning-outcomes">Learning Outcomes</a></li>
+                <li><a href="#lab-instructions">Lab Instructions</a></li>
+                <li><a href="#deliverables">Deliverables</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#credits">Credits</a></li>
+            </ul>
+        </nav>
+
+<section role="region" aria-labelledby="questions-about-this-lab">
+<h2 id="questions-about-this-lab">Questions About This Lab</h2>
+<p>Ask the instructor for your class.</p>
+
+</section>
+
+<section role="region" aria-labelledby="accessibility-notice">
+<h2 id="accessibility-notice">Accessibility Notice</h2>
+<p>This document is also available in HTML format at:</p>
+
+<p>Link: <a href="https://aholdengouveia.name/IntroIT/labs/OfficeSoftware.html"><strong>https://aholdengouveia.name/IntroIT/labs/OfficeSoftware.html</strong></a></p>
+
+<p>The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.</p>
+
+</section>
+
+<section role="region" aria-labelledby="learning-outcomes">
+<h2 id="learning-outcomes">Learning Outcomes</h2>
+<p>By the end of this lab, you will be able to:</p>
+
+<ul>
+<li>Use formulas and a chart to summarize data in a spreadsheet</li>
+<li>Prepare a file to share by removing sensitive and hidden information and choosing a file format</li>
+<li>Write an accessible knowledge base article for a task you do often</li>
+<li>Give kind, specific feedback on someone else's documentation, and use feedback to improve your own</li>
+</ul>
+
+</section>
+
+<section role="region" aria-labelledby="lab-instructions">
+<h2 id="lab-instructions">Lab Instructions</h2>
+<p>To do this lab you need:</p>
+
+<ul>
+<li>A spreadsheet program, such as Excel, Google Sheets, or LibreOffice Calc</li>
+<li>A word processor, such as Word, Google Docs, or LibreOffice Writer</li>
+<li>The practice spreadsheet for this lab. Both versions have the same data:
+<ul>
+<li>Excel version Link: <a href="https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week12-Help-Desk-Tickets.xlsx" target="_blank" rel="noopener noreferrer"><strong>https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week12-Help-Desk-Tickets.xlsx</strong><span class="sr-only">, opens in a new tab</span></a></li>
+<li>LibreOffice version Link: <a href="https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week12-Help-Desk-Tickets.ods"><strong>https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week12-Help-Desk-Tickets.ods</strong></a></li>
+</ul>
+</li>
+<li>A partner from your class for Part 3. Ask the instructor for your class how partners are picked.</li>
+</ul>
+
+<p>This lab has 3 parts. In Part 1, you summarize a help desk spreadsheet and make a copy that is safe to share. In Part 2, you write a how-to for a task you do often. In Part 3, you and a partner review each other's how-tos and improve them.</p>
+
+<p>Don't install anything for this lab. All of the data in the practice spreadsheet is made up, including the company, the people, and their contact details. Any resemblance to real people, companies, or data is accidental. Remember this is a classroom: your knowledge base article will be read by a classmate, so keep anything private out of it and out of your screenshots, and blur anything private.</p>
+
+</section>
+
+<section role="region" aria-labelledby="screenshots">
+<h2 id="screenshots">Screenshots</h2>
+<p><strong>Screenshot rules:</strong> make sure to have a note with your name and the term in each screenshot. The screenshot should be focused on the note and your answer, not the full desktop. Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:</p>
+
+<figure>
+<img src="ExampleScreenshot.png" alt="Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR">
+<figcaption>This is an image of what each of your screenshots should look like</figcaption>
+</figure>
+
+<p>You can blur out any personal information in your screenshots that you do not wish to share, such as your username. Your computer may look different from the examples in this lab.</p>
+
+</section>
+
+<section role="region" aria-labelledby="questions">
+<h2 id="questions">Questions</h2>
+<p>Work through the questions in order. You'll do something, then answer the questions about it before you move on.</p>
+
+</section>
+
+<section role="region" aria-labelledby="part-1-share-it-safely">
+<h2 id="part-1-share-it-safely">Part 1: Share It Safely</h2>
+<p>You work at a small help desk. The Tickets sheet in the practice spreadsheet lists the tickets from March.</p>
+
+<ol>
+<li>Summarize the data.
+<ol type="a">
+<li>Download the practice spreadsheet and open it. Add formulas that find the total minutes spent on all tickets, the average minutes per ticket, and the number of tickets in each category. Take a screenshot that shows your results, with one of your formulas showing in the formula bar.</li>
+<li>Make a chart that shows the number of tickets in each category. Don't use AI to build the chart, this includes built-in AI help or features. Give it a title and label both axes. Take a screenshot of your chart.</li>
+<li>Which category should the help desk train staff on first? Use your numbers to explain why.</li>
+</ol>
+</li>
+<li>Make a version that is safe to share.
+<ol type="a">
+<li>Your manager wants to send your summary to another department. List each column that has information that shouldn't leave the help desk, and say why. Read the Notes column too. What did you find there?</li>
+<li>Make a copy of the spreadsheet, and remove everything the other department doesn't need. Keep your summary and your chart working. Take a screenshot of your safe copy.</li>
+<li>Save your safe copy two ways: as a spreadsheet file and as a PDF. Open both. What does the PDF keep, and what does it lose? Which one would you send to the other department, and why?</li>
+</ol>
+</li>
+<li>Look for what you can't see.
+<ol type="a">
+<li>The practice spreadsheet has information in it that isn't visible when you first open it. Find as much of it as you can. List what you found and where it was. Take a screenshot of at least one thing you found.</li>
+<li>Remove all of it from your safe copy. Take a screenshot that shows one of the things is gone.</li>
+<li>Why could hidden information like this cause a problem, even if the person who shared the file never meant to share it?</li>
+</ol>
+</li>
+</ol>
+
+</section>
+
+<section role="region" aria-labelledby="part-2-write-it-so-anyone-can-follow-it">
+<h2 id="part-2-write-it-so-anyone-can-follow-it">Part 2: Write It So Anyone Can Follow It</h2>
+<p>A knowledge base article is a how-to that someone else can follow without asking you for help. Write one for a task you do often.</p>
+
+<ol start="4">
+<li>Write the article.
+<ol type="a">
+<li>Pick a task you do often that a classmate might need help with, such as submitting an assignment in Brightspace, fixing email that stopped showing up on your phone, or joining a class video call. Don't pick anything that needs a password or private information on the screen. What task did you pick, and who is the article for?</li>
+<li>Write a one-page article in your word processor. It must have a title, headings, numbered steps, at least one screenshot with alt text, and at least one link with text that says where it goes. Headings must be real headings, not text that is only bold or large.</li>
+<li>Run your word processor's accessibility checker on your article. Fix every issue it finds. Take a screenshot of the checker after your fixes. If your word processor doesn't have a checker, say which one you used and how you checked your article instead.</li>
+<li>Which issue did the checker find, or which did you catch yourself, that you hadn't noticed while writing? Why does it matter to someone reading your article?</li>
+</ol>
+</li>
+</ol>
+
+</section>
+
+<section role="region" aria-labelledby="part-3-review-each-other-s-pages">
+<h2 id="part-3-review-each-other-s-pages">Part 3: Review Each Other's Pages</h2>
+<p><strong>Be kind.</strong> Your partner put work into their article, the same as you did. Start with what works. When you suggest a fix, say what to change and why, the way you would want feedback on your own work. Comment on the writing, not the person.</p>
+
+<ol start="5">
+<li>Review your partner's article.
+<ol type="a">
+<li>Swap articles with your partner. What is your partner's name, and what task is their article about?</li>
+<li>Follow their steps as far as you can. Skip any step that would change a setting you don't want changed. Where did the steps work, and where did you get stuck or have to guess?</li>
+<li>Write your feedback for your partner: two things that work well, and at least two suggestions, each with a reason. Paste the feedback you gave.</li>
+</ol>
+</li>
+<li>Use the feedback you got.
+<ol type="a">
+<li>Paste the feedback your partner gave you.</li>
+<li>Which suggestions did you use? Which didn't you use, and why?</li>
+<li>Update your article. What did you change? Turn in your final article with your lab.</li>
+</ol>
+</li>
+</ol>
+
+</section>
+
+<section role="region" aria-labelledby="deliverables">
+<h2 id="deliverables">Deliverables</h2>
+<p>Turn in one document with your name, the class, and the lab name at the top, followed by your answers and screenshots. Label each answer and screenshot with its question number. Also turn in your safe copy of the spreadsheet and your final knowledge base article.</p>
+
+<p>You can use the template for this lab if you'd like:</p>
+
+<p>Word version Link: <a href="https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week12-OfficeSoftware-Template.docx" target="_blank" rel="noopener noreferrer"><strong>https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week12-OfficeSoftware-Template.docx</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+<p>LibreOffice version Link: <a href="https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week12-OfficeSoftware-Template.odt"><strong>https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week12-OfficeSoftware-Template.odt</strong></a></p>
+
+</section>
+
+<section role="region" aria-labelledby="resources">
+<h2 id="resources">Resources</h2>
+<p>References, a PowerPoint and some notes are available on the course website Link: <a href="https://www.aholdengouveia.name/IntroIT/OfficeSoftware.html"><strong>https://www.aholdengouveia.name/IntroIT/OfficeSoftware.html</strong></a></p>
+
+</section>
+
+<section role="region" aria-labelledby="credits">
+<h2 id="credits">Credits</h2>
+<p>This lab was created by Adrianna Holden-Gouveia Link: <a href="https://aholdengouveia.name"><strong>https://aholdengouveia.name</strong></a> and is shared under a Creative Commons Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0) Link: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer"><strong>https://creativecommons.org/licenses/by-nc/4.0/</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+</section>
+
+    </main>
+</body>
+</html>

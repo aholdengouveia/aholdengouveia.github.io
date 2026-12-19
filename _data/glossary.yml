@@ -35,6 +35,16 @@ accessibility:
   source_title: "Introduction to Web Accessibility, W3C Web Accessibility Initiative"
   source_url: "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
 
+ai:
+  term: AI (artificial intelligence)
+  definition: >-
+    Sort of a fancy if/else in a loop.
+  quote: >-
+    an engineered or machine-based system that can, for a given set of objectives, generate outputs such as predictions, recommendations, or decisions influencing real or virtual environments
+  source_title: "Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1 (January 2023), p. 1"
+  source_url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+  see_also: ml
+
 alt-text:
   term: alt text
   definition: >-
@@ -102,6 +112,15 @@ backticks:
   source_title: "bash(1), Linux manual page, Command Substitution"
   source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#EXPANSION"
 
+backup:
+  term: backup
+  definition: >-
+    A copy of your files you can get back if the original is lost.
+  quote: >-
+    A copy of files and programs made to facilitate recovery if necessary.
+  source_title: "NIST CSRC Glossary: backup (from NIST SP 800-34 Rev. 1)"
+  source_url: "https://csrc.nist.gov/glossary/term/backup"
+
 big-data:
   term: big data
   definition: >-
@@ -115,6 +134,16 @@ big-data:
   source_title: "Big Data: What it is and why it matters, History of Big Data (SAS, archived)"
   source_url: "https://web.archive.org/web/20240205092508/https://www.sas.com/en_us/insights/big-data/what-is-big-data.html"
 
+browser-extension:
+  term: browser extension
+  definition: >-
+    A small add-on program you install in your browser to add features, like a
+    spell checker or a tracker blocker.
+  quote: >-
+    Extensions, or add-ons, can modify and enhance the capability of a browser.
+  source_title: "MDN Web Docs (Mozilla): Browser extensions"
+  source_url: "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions"
+
 c-suite:
   term: C-Suite
   definition: >-
@@ -125,6 +154,17 @@ c-suite:
     job titles usually begin with C meaning "chief"
   source_title: "C-suite, Cambridge Dictionary"
   source_url: "https://dictionary.cambridge.org/dictionary/english/c-suite"
+
+checksum:
+  term: checksum
+  definition: >-
+    A number calculated from a file. If even one bit of the file changes, the
+    number changes too, so you can use it to check that a download wasn't
+    damaged or tampered with.
+  quote: >-
+    A value computed on data to detect error or manipulation.
+  source_title: "NIST CSRC Glossary: checksum (from NIST SP 800-128)"
+  source_url: "https://csrc.nist.gov/glossary/term/checksum"
 
 cherry-picking:
   term: cherry-picking
@@ -157,6 +197,18 @@ cia-triad:
     The CIA triad represents the three pillars of information security: confidentiality, integrity, and availability
   source_title: "NIST SP 1800-25A, Executive Summary, p. 1"
   source_url: "https://www.nccoe.nist.gov/sites/default/files/legacy-files/di-identity-protect-nist-sp1800-25a-final.pdf"
+
+cloud-computing:
+  term: cloud computing
+  definition: >-
+    Also known as someone else's computer.
+  quote: >-
+    A model for enabling ubiquitous, convenient, on-demand network access to a
+    shared pool of configurable computing resources (e.g., networks, servers,
+    storage, applications, and services) that can be rapidly provisioned and
+    released with minimal management effort or service provider interaction.
+  source_title: "NIST CSRC Glossary: cloud computing (from NIST SP 800-145)"
+  source_url: "https://csrc.nist.gov/glossary/term/cloud_computing"
 
 cluster-computing:
   term: cluster computing
@@ -191,6 +243,16 @@ compliance:
     the fact of obeying a particular law or rule, or of acting according to an agreement
   source_title: "Cambridge Dictionary, compliance"
   source_url: https://dictionary.cambridge.org/dictionary/english/compliance
+
+compression:
+  term: compression
+  definition: >-
+    Making a file smaller so it takes less space or downloads faster.
+  quote: >-
+    Zipped (compressed) files take up less storage space and can be
+    transferred to other computers more quickly than uncompressed files.
+  source_title: "Microsoft Support: Zip and unzip files"
+  source_url: "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/zip-and-unzip-files"
 
 conditional:
   term: conditional
@@ -237,6 +299,18 @@ continuous-data:
   source_title: "Discrete vs. Continuous Data: A Guide for Beginners (Coursera)"
   source_url: "https://www.coursera.org/articles/discrete-vs-continuous-data"
 
+cookie:
+  term: cookie
+  definition: >-
+    A small piece of information a website saves in your browser so it can
+    remember you, like keeping you logged in or what's in your cart.
+  quote: >-
+    A piece of state information supplied by a web server to a browser that is
+    temporarily stored and returned to the server on any subsequent visits or
+    requests.
+  source_title: "NIST CSRC Glossary: cookie (from NIST IR 8459)"
+  source_url: "https://csrc.nist.gov/glossary/term/cookie"
+
 correlation:
   term: correlation
   definition: >-
@@ -246,6 +320,17 @@ correlation:
     a connection or relationship between two or more facts, numbers, etc.
   source_title: "correlation, Cambridge Dictionary"
   source_url: "https://dictionary.cambridge.org/dictionary/english/correlation"
+
+cpu:
+  term: CPU (central processing unit)
+  definition: >-
+    Central processing unit. The Brain: The same thing we do every night Pinky,
+    try to take over the world!
+  quote: >-
+    A central processing unit (CPU), also known as a central processor, main
+    processor, or simply processor, is the primary processor in a computer.
+  source_title: "Wikipedia: Central processing unit"
+  source_url: "https://en.wikipedia.org/wiki/Central_processing_unit"
 
 csv:
   term: CSV
@@ -376,6 +461,15 @@ debugging:
   source_title: "Cambridge Dictionary, debug"
   source_url: "https://dictionary.cambridge.org/dictionary/english/debug"
 
+deepfake:
+  term: deepfake
+  definition: >-
+    A fake video, photo, or audio clip made with AI so it looks or sounds real.
+  quote: >-
+    A deepfake is a video, photo, or audio recording that seems real but has been manipulated with artificial intelligence technologies.
+  source_title: "Science & Tech Spotlight: Deepfakes (GAO-20-379SP), U.S. Government Accountability Office"
+  source_url: "https://www.gao.gov/products/gao-20-379sp"
+
 delimiter:
   term: delimiter
   definition: >-
@@ -440,6 +534,16 @@ discrete-data:
   source_title: "Discrete vs. Continuous Data: A Guide for Beginners (Coursera)"
   source_url: "https://www.coursera.org/articles/discrete-vs-continuous-data"
 
+disinformation:
+  term: disinformation
+  definition: >-
+    Information that is wrong on purpose to mislead
+  quote: >-
+    if you know for certain that a person is spreading a piece of bad information and they are gaining politically, they are gaining financially from spreading that information, we call that disinformation.
+  source_title: "Protect yourself from election disinformation, NPR Life Kit (October 6, 2022), Miles Parks, transcript"
+  source_url: "https://www.npr.org/transcripts/1126755307"
+  see_also: misinformation
+
 distributed-computing:
   term: distributed computing
   definition: >-
@@ -467,6 +571,17 @@ distribution:
   source_title: "The Debian GNU/Linux FAQ, Chapter 1: Definitions and overview"
   source_url: "https://www.debian.org/doc/manuals/debian-faq/basic-defs.en.html"
 
+dns:
+  term: DNS (Domain Name System)
+  definition: >-
+    The internet's phone book. It turns names like example.com into IP
+    addresses.
+  quote: >-
+    The Domain Name System (DNS) is the phonebook of the Internet. It
+    translates human-readable domain names to machine-readable IP addresses.
+  source_title: "What is DNS? How DNS works (Cloudflare Learning Center)"
+  source_url: "https://www.cloudflare.com/learning/dns/what-is-dns/"
+
 encryption:
   term: encryption
   definition: >-
@@ -475,6 +590,18 @@ encryption:
     Cryptographic transformation of data (called “plaintext”) into a form (called “ciphertext”) that conceals the data’s original meaning to prevent it from being known or used.
   source_title: "NIST CSRC Glossary, encryption (from NIST SP 800-82r3)"
   source_url: "https://csrc.nist.gov/glossary/term/encryption"
+
+end-of-support:
+  term: end of support
+  definition: >-
+    The date a company stops sending updates, including
+    security fixes. You may also see end of life (EOL).
+  quote: >-
+    End of Support is the end of Extended Support for products governed by the
+    Fixed Policy, when support and servicing will no longer be available.
+    Customers may purchase paid programs for applicable products.
+  source_title: "Microsoft Lifecycle Policy: Definitions"
+  source_url: "https://learn.microsoft.com/en-us/lifecycle/definitions"
 
 entity:
   term: entity
@@ -510,6 +637,63 @@ erd:
   source_title: "What is an entity relationship diagram? (IBM Think)"
   source_url: "https://www.ibm.com/think/topics/entity-relationship-diagram"
 
+escalation:
+  term: escalation
+  definition: >-
+    Passing a problem up to someone with more skills or access when you
+    can't fix it yourself.
+  quote: >-
+    Incident escalation occurs when an employee can’t resolve an incident
+    themselves and needs to hand off the task to a more experienced or
+    specialized employee.
+  source_title: "Escalation Policies for Incidents: Types & Tips (Atlassian), What is incident escalation?"
+  source_url: "https://www.atlassian.com/incident-management/on-call/escalation-policies"
+
+eula:
+  term: EULA (End User License Agreement)
+  definition: >-
+    The terms you agree to before you can install or use a piece of software.
+    It says what you are and aren't allowed to do with it.
+  quote: >-
+    a legal contract between a software supplier and a customer or end-user
+  source_title: "Wikipedia: End-user license agreement"
+  source_url: "https://en.wikipedia.org/wiki/End-user_license_agreement"
+
+file-extension:
+  term: file extension
+  definition: >-
+    The letters after the dot in a file name, like .docx. Windows uses them to
+    decide which program opens a file. Not every operating system needs them:
+    Linux can work out what kind of file it is by looking inside it.
+  quote: >-
+    Extensions tell your computer which application created or can open the
+    file and which icon to use for the file.
+  source_title: "Microsoft Support: Common file name extensions in Windows"
+  source_url: "https://support.microsoft.com/en-us/windows/common-file-name-extensions-in-windows-da4a4430-8e76-89c5-59f7-1cdbbc75cb01"
+
+file-system:
+  term: file system
+  definition: >-
+    How a drive organises and keeps track of the files on it.
+  quote: >-
+    A software mechanism that defines the way that files are named, stored,
+    organized, and accessed on logical volumes of partitioned memory.
+  source_title: "NIST CSRC Glossary: file system (from NIST SP 800-101 Rev. 1)"
+  source_url: "https://csrc.nist.gov/glossary/term/file_system"
+
+firmware:
+  term: firmware
+  definition: >-
+    Software built into a piece of hardware. Tells the device how to start up
+    and work.
+  quote: >-
+    Computer programs and data stored in hardware - typically in read-only
+    memory (ROM) or programmable read-only memory (PROM) - such that the
+    programs and data cannot be dynamically written or modified during
+    execution of the programs.
+  source_title: "NIST CSRC Glossary: firmware (from CNSSI 4009-2022)"
+  source_url: "https://csrc.nist.gov/glossary/term/firmware"
+
 foreign-key:
   term: foreign key
   definition: >-
@@ -530,6 +714,28 @@ front-end:
     buttons, checkboxes, graphics, and text messages.
   source_title: "Front End vs Back End - Difference Between Application Development (AWS)"
   source_url: "https://aws.amazon.com/compare/the-difference-between-frontend-and-backend/"
+
+generative-ai:
+  term: generative AI
+  definition: >-
+    AI that smooshes things together, currently seen as slop in a lot of cases.
+  quote: >-
+    the class of AI models that emulate the structure and characteristics of input data in order to generate derived synthetic content. This can include images, videos, audio, text, and other digital content.
+  source_title: "Generative Artificial Intelligence Profile, NIST AI 600-1 (July 2024), p. 1, quoting Executive Order 14110"
+  source_url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+  see_also: llm
+
+gpu:
+  term: GPU (graphics processing unit)
+  definition: >-
+    Graphics Processing Unit. Draws what you see on the screen, and helps with
+    games, video, and AI.
+  quote: >-
+    The GPU (Graphics Processing Unit) is a computer component similar to the
+    CPU (Central Processing Unit). It specializes in the drawing of graphics
+    (both 2D and 3D) on your monitor.
+  source_title: "MDN Web Docs glossary: GPU"
+  source_url: "https://developer.mozilla.org/en-US/docs/Glossary/GPU"
 
 grep:
   term: grep
@@ -579,6 +785,27 @@ guid:
     space and time.
   source_title: "RFC 9562, Universally Unique IDentifiers (UUIDs), Abstract (UUIDs are also known as GUIDs)"
   source_url: "https://www.rfc-editor.org/rfc/rfc9562.html"
+
+hallucination:
+  term: hallucination
+  definition: >-
+    When AI makes something up and says it like it's true.
+  quote: >-
+    The production of confidently stated but erroneous or false content (known colloquially as “hallucinations” or “fabrications”) by which users may be misled or deceived.
+  source_title: "Generative Artificial Intelligence Profile, NIST AI 600-1 (July 2024), p. 4"
+  source_url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+  see_also: llm
+
+https:
+  term: HTTPS
+  definition: >-
+    The secure version of HTTP. It encrypts what you send to and get from a
+    website, so others on the network can't read it. Look for https at the
+    start of the address.
+  quote: >-
+    HTTP transmitted over TLS.
+  source_title: "NIST CSRC Glossary: Hypertext Transfer Protocol Secure (from NIST SP 1800-21C)"
+  source_url: "https://csrc.nist.gov/glossary/term/hypertext_transfer_protocol_secure"
 
 infographic:
   term: infographic
@@ -638,6 +865,17 @@ kernel:
   source_title: "Linux and the GNU System, GNU Project"
   source_url: "https://www.gnu.org/gnu/linux-and-gnu.html"
 
+knowledge-base:
+  term: knowledge base
+  definition: >-
+    A collection of how-to articles and known fixes, so people don't have to
+    solve the same problem twice.
+  quote: >-
+    A knowledge base is a self-serve online library of information about a
+    product, service, department, or topic.
+  source_title: "Knowledge Base Guide (Atlassian), What is a knowledge base?"
+  source_url: "https://www.atlassian.com/itsm/knowledge-management/what-is-a-knowledge-base"
+
 license:
   term: license
   definition: >-
@@ -668,6 +906,16 @@ license:
   source_title: "GNU General Public License, version 3, Preamble"
   source_url: "https://www.gnu.org/licenses/gpl-3.0.html#preamble"
 
+llm:
+  term: LLM (large language model)
+  definition: >-
+    AI that slurps down large amounts of data and guesses the next word it thinks you want over and over and over...
+  quote: >-
+    LLMs predict the next token or word in a sentence or phrase.
+  source_title: "Generative Artificial Intelligence Profile, NIST AI 600-1 (July 2024), p. 6"
+  source_url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+  see_also: hallucination
+
 log:
   term: log
   definition: >-
@@ -695,6 +943,36 @@ loop:
   source_title: "bash(1), Linux manual page, SHELL GRAMMAR"
   source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#SHELL_GRAMMAR"
 
+mac-address:
+  term: MAC address (Media Access Control address)
+  definition: >-
+    Hardware ID on a network card.
+  quote: >-
+    To communicate with a Wi-Fi network, a device must identify itself to the
+    network using a unique network address called a Media Access Control (MAC)
+    address.
+  source_title: "Use private Wi-Fi addresses on Apple devices (Apple Support)"
+  source_url: "https://support.apple.com/en-us/102509"
+
+macro:
+  term: macro
+  definition: >-
+    A small program saved inside a document that runs steps for you.
+  quote: >-
+    A macro is an action or a set of actions that you can run as many times as you want.
+  source_title: "Microsoft Support, Quick start: Create a macro"
+  source_url: "https://support.microsoft.com/en-us/office/quick-start-create-a-macro-741130ca-080d-49f5-9471-1e5fb3d581a8"
+
+malware:
+  term: malware
+  definition: >-
+    Short for malicious software. Any program made to harm a computer or the
+    people using it, like viruses, spyware, and ransomware.
+  quote: >-
+    Software or firmware intended to perform an unauthorized process that will have adverse impact on the confidentiality, integrity, or availability of an information system. A virus, worm, Trojan horse, or other code-based entity that infects a host. Spyware and some forms of adware are also examples of malicious code.
+  source_title: "malware, NIST Computer Security Resource Center Glossary (from NIST SP 1800-21B)"
+  source_url: "https://csrc.nist.gov/glossary/term/malware"
+
 mfa:
   term: MFA (multi-factor authentication)
   definition: >-
@@ -703,6 +981,26 @@ mfa:
     Authentication using two or more different factors to achieve authentication. Factors include something you know (e.g., PIN, password); something you have (e.g., cryptographic identification device, token); or something you are (e.g., biometric).
   source_title: "NIST CSRC Glossary, multifactor authentication (from CNSSI 4009-2022)"
   source_url: "https://csrc.nist.gov/glossary/term/multi_factor_authentication"
+
+misinformation:
+  term: misinformation
+  definition: >-
+    Info that is wrong by accident
+  quote: >-
+    Misinformation is information that is false, inaccurate, or misleading according to the best available evidence at the time.
+  source_title: "Health Misinformation, U.S. Surgeon General (HHS)"
+  source_url: "https://www.hhs.gov/surgeongeneral/reports-and-publications/health-misinformation/index.html"
+  see_also: disinformation
+
+ml:
+  term: ML (machine learning)
+  definition: >-
+    AI that thinks it's learning by adding more fancy if/else.
+  quote: >-
+    The development and use of computer systems that adapt and learn from data with the goal of improving accuracy.
+  source_title: "NIST CSRC Glossary, machine learning (from NIST SP 800-55v1)"
+  source_url: "https://csrc.nist.gov/glossary/term/machine_learning"
+  see_also: ai
 
 modal-editor:
   term: modal editor
@@ -838,6 +1136,26 @@ parent-directory:
   source_title: "The Open Group Base Specifications, Issue 8 (POSIX.1-2024), 3.251 Parent Directory"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_251"
 
+passkey:
+  term: passkey
+  definition: >-
+    A way to sign in without a password. Your phone, computer, or security key
+    does the work, and you unlock it the same way you unlock your device.
+  quote: >-
+    A passkey is an authentication credential based on FIDO standards, that can be stored on your phone or computer, or in a hardware security key allowing a user to sign in to apps and websites with the same process that they use to unlock their device (biometrics, PIN, or pattern).
+  source_title: "Passkeys, FIDO Alliance"
+  source_url: "https://fidoalliance.org/passkeys/"
+
+patch:
+  term: patch
+  definition: >-
+    A small update that fixes a problem in software, such as a bug or a
+    security hole.
+  quote: >-
+    A “repair job” for a piece of programming; also known as a “fix”.
+  source_title: "NIST CSRC Glossary: patch (from NIST SP 800-45 Version 2)"
+  source_url: "https://csrc.nist.gov/glossary/term/patch"
+
 path-variable:
   term: PATH
   definition: >-
@@ -849,6 +1167,18 @@ path-variable:
   source_title: "POSIX.1-2024, 8.3 Other Environment Variables"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html#tag_08_03"
 
+peer-review:
+  term: peer review
+  definition: >-
+    When experts in the same field check a research article before it's
+    published, to make sure the methods and findings hold up.
+  quote: >-
+    Scholarly peer review or academic peer review (also known as refereeing) is
+    the process of having a researcher's methods and findings reviewed (usually
+    anonymously) by experts (or "peers") in the same field.
+  source_title: "Wikipedia: Scholarly peer review"
+  source_url: "https://en.wikipedia.org/wiki/Scholarly_peer_review"
+
 permissions:
   term: permissions
   definition: >-
@@ -859,6 +1189,17 @@ permissions:
     to a file. The bits are divided into three parts: owner, group, and other.
   source_title: "POSIX.1-2024, 3.151 File Permission Bits"
   source_url: "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_151"
+
+phishing:
+  term: phishing
+  definition: >-
+    A fake message, usually an email or text, that pretends to be from someone
+    you trust so you'll give away passwords, personal information, or money.
+  quote: >-
+    Tricking individuals into disclosing sensitive personal information through
+    deceptive computer-based means.
+  source_title: "NIST CSRC Glossary: phishing (from NIST SP 800-150)"
+  source_url: "https://csrc.nist.gov/glossary/term/phishing"
 
 pid:
   term: PID (process ID)
@@ -975,6 +1316,16 @@ quantitative-data:
   source_title: "Quantitative and qualitative data, Australian Bureau of Statistics"
   source_url: "https://www.abs.gov.au/statistics/understanding-statistics/statistical-terms-and-concepts/quantitative-and-qualitative-data"
 
+quantum-computing:
+  term: quantum computing
+  definition: >-
+    When a bit can be a 0 AND a 1 instead of or.
+  quote: >-
+    It takes advantage of the quantum world’s counterintuitive properties — which enable a bit of data to act as both a 0 and 1 at the same time — to make calculations that would be difficult or impossible on a conventional computer.
+  source_title: "What Is Post-Quantum Cryptography?, NIST"
+  source_url: "https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography"
+  see_also: encryption
+
 query:
   term: query
   definition: >-
@@ -995,6 +1346,35 @@ r-and-d:
     tries to find ways to improve existing products, and to develop new ones
   source_title: "R and D, Cambridge Dictionary"
   source_url: "https://dictionary.cambridge.org/dictionary/english/r-and-d"
+
+rage-bait:
+  term: rage bait
+  definition: >-
+    Posts trying to make you big mad. Big mad = more money
+  quote: >-
+    online content deliberately designed to elicit anger or outrage by being frustrating, provocative, or offensive, typically posted in order to increase traffic to or engagement with a particular web page or social media content
+  source_title: "The Oxford Word of the Year 2025 is rage bait, Oxford University Press"
+  source_url: "https://corp.oup.com/news/the-oxford-word-of-the-year-2025-is-rage-bait/"
+
+ram:
+  term: RAM (random access memory)
+  definition: >-
+    Random Access Memory. Keeps what you are working on right now.
+  quote: >-
+    Random-access memory (RAM; /ræm/) is a form of electronic computer memory
+    that can be read and changed in any order, typically used to store working
+    data and machine code.
+  source_title: "Wikipedia: Random-access memory"
+  source_url: "https://en.wikipedia.org/wiki/Random-access_memory"
+
+ransomware:
+  term: ransomware
+  definition: >-
+    Malware that locks up your files and demands payment to unlock them.
+  quote: >-
+    Ransomware is an ever-evolving form of malware designed to encrypt files on a device, rendering any files and the systems that rely on them unusable. Malicious actors then demand ransom in exchange for decryption.
+  source_title: "Ransomware 101, CISA"
+  source_url: "https://www.cisa.gov/stopransomware/ransomware-101"
 
 recursive:
   term: recursive
@@ -1130,6 +1510,16 @@ sql:
   source_title: "Structured vs. Unstructured Data: What’s the Difference? (IBM Blog, archived)"
   source_url: "https://web.archive.org/web/20231225235633/https://www.ibm.com/blog/structured-vs-unstructured-data/"
 
+ssd:
+  term: SSD (solid state drive)
+  definition: >-
+    Solid State Drive. Storage with no moving parts, faster and tougher than an
+    old spinning hard drive.
+  quote: >-
+    A storage device that uses solid-state memory to store persistent data.
+  source_title: "NIST CSRC Glossary: solid-state drive (from NIST SP 800-88r2)"
+  source_url: "https://csrc.nist.gov/glossary/term/solid_state_drive"
+
 structured-data:
   term: structured data
   definition: >-
@@ -1185,6 +1575,17 @@ text-editor:
     writing and editing plain text.
   source_title: "The Linux Information Project (LINFO), Text Editor Definition"
   source_url: "https://linfo.org/text_editor.html"
+
+ticket:
+  term: ticket
+  definition: >-
+    A record of one request for help. It tracks the problem, what was tried,
+    and how it was fixed, which makes it part of the documentation.
+  quote: >-
+    A ticket is a formal record tied to a specific request, with an owner,
+    status and audit trail.
+  source_title: "What is Asset Ticket Management? (IBM Think)"
+  source_url: "https://www.ibm.com/think/topics/ticket-management"
 
 touchpoint:
   term: touchpoint
@@ -1248,6 +1649,27 @@ variable:
     denoted by a name.
   source_title: "bash(1), Linux manual page, PARAMETERS"
   source_url: "https://man7.org/linux/man-pages/man1/bash.1.html#PARAMETERS"
+
+version-control:
+  term: version control
+  definition: >-
+    A system that tracks every change to files so you can go back.
+  quote: >-
+    A version control system, or VCS, tracks the history of changes as people and teams collaborate on projects together. As developers make changes to the project, any earlier version of the project can be recovered at any time.
+  source_title: "GitHub Docs, About Git"
+  source_url: "https://docs.github.com/en/get-started/using-git/about-git"
+
+vpn:
+  term: VPN (virtual private network)
+  definition: >-
+    An encrypted tunnel for your internet traffic. Be mindful of its limits:
+    it isn't a one-stop fix.
+  quote: >-
+    A virtual network built on top of existing networks that can provide a
+    secure communications mechanism for data and IP information transmitted
+    between networks.
+  source_title: "NIST CSRC Glossary, virtual private network (from NIST SP 800-113)"
+  source_url: "https://csrc.nist.gov/glossary/term/virtual_private_network"
 
 white-paper:
   term: white paper

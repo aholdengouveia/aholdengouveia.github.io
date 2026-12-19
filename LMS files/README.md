@@ -12,6 +12,8 @@ There's a folder for each course, and inside it one HTML file for each week's to
 
 The website menu and the lab assignment line are left out. Learning outcomes are left out too, so you can add them in the module section of your LMS. To make that easier, each course folder also has a `learning-outcomes.html` file with every week's outcomes in one place, in week order.
 
+Each course folder also has a `lablinks.txt` file with a ready-to-paste lab assignment line for each lab, linking the PDF and the accessible HTML version.
+
 Every link is a full web address, and links to other sites open in a new tab.
 
 ## Keeping up to date

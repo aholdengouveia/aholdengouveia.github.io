@@ -1,0 +1,208 @@
+<h1>Web Development</h1>
+
+<p>Web Development - Covers how HTML, CSS, and JavaScript work together, how to look inside a web page, and how to check it for accessibility. This matters because almost every business has a website, and knowing how one is built helps you use, fix, and talk about them.</p>
+
+<p><strong>Note:</strong> This is a copy of <a href="https://www.aholdengouveia.name/IntroIT/WebDevelopment.html" target="_blank" rel="noopener noreferrer">this topic page on the website<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>, so everything for the week is right here in Brightspace. If anything looks different, the website version is the most up to date.</p>
+
+<p>
+<a href="https://www.aholdengouveia.name/IntroIT/Intro%20to%20IT%20Week%204.pptx" rel="noopener noreferrer" target="_blank">Would you like to download <span>the</span> PowerPoint to follow along?<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+</p>
+
+<ul>
+<li>The Web
+        <ul>
+<li>Websites</li>
+<li>HTTP and <a href="https://www.aholdengouveia.name/glossary.html#https" rel="noopener noreferrer" target="_blank">https<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>HTML (<a href="https://html.spec.whatwg.org/multipage/" rel="noopener noreferrer" target="_blank">the HTML Living Standard<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>)</li>
+<li>Client side programming</li>
+</ul>
+</li>
+<li>How a web page gets to you
+        <ul>
+<li>You type an address or click a link</li>
+<li>Your browser asks the <a href="https://www.aholdengouveia.name/glossary.html#server" rel="noopener noreferrer" target="_blank">server<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> for the page (an HTTP or https request)</li>
+<li>The server sends back HTML, CSS, and JavaScript</li>
+<li>Your browser builds the page you see</li>
+</ul>
+</li>
+<li>HTML basics
+        <ul>
+<li>HyperText Markup Language</li>
+<li>Tags <code>&lt;h1&gt; &lt;/h1&gt;</code></li>
+<li>Empty Elements <code>&lt;img&gt;</code></li>
+<li>Document Type Declaration <code>&lt;!DOCTYPE html&gt;</code></li>
+<li><code>&lt;!-- This is a comment --&gt;</code></li>
+<li>Attributes (modifier to elements)
+                <ul>
+<li><code>&lt;img src="sandwich.jpg" alt="A sandwich"&gt;</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>HTML example
+            <pre style="white-space: pre-wrap; overflow-wrap: anywhere;"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;title&gt;Result&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;YEAH SANDWICHES&lt;/h1&gt;
+  &lt;img src="sandwich.jpg"
+    alt="A ham and cheese sandwich"&gt;
+  &lt;p&gt;I like eggs.&lt;/p&gt;
+  &lt;p&gt;And ham!&lt;/p&gt;
+  &lt;p&gt;But mostly sandwiches.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul>
+<li>The sandwich photo is by Glenlarson at English Wikipedia, public domain (<a href="https://commons.wikimedia.org/wiki/File:Grilled_ham_and_cheese_014.JPG" rel="noopener noreferrer" target="_blank">Wikimedia Commons<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>)</li>
+</ul>
+</li>
+<li>CSS
+        <ul>
+<li>Cascading Style Sheets</li>
+<li>Presentation and style of the page, not content!</li>
+<li>Made of Rules and Rule-sets
+                <ul>
+<li>Selectors and Declaration Blocks</li>
+</ul>
+</li>
+<li>Embedded vs Separate Sheet</li>
+<li>Pseudo-classes (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes" rel="noopener noreferrer" target="_blank">MDN: Pseudo-classes<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>)
+                <ul>
+<li>Style something in a certain state, like <code>:hover</code> when the mouse is over a link</li>
+</ul>
+</li>
+<li>Layout and fitting the screen: Flexbox, Grid, and media queries</li>
+</ul>
+</li>
+<li>JavaScript
+        <ul>
+<li>Not Java!</li>
+<li>High level language</li>
+<li>Dynamic</li>
+<li>Dynamically typed</li>
+<li>Client side vs <a href="https://www.aholdengouveia.name/glossary.html#server" rel="noopener noreferrer" target="_blank">Server<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> side
+                <ul>
+<li><a href="https://nodejs.org/en/about" rel="noopener noreferrer" target="_blank">Node.js<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> runs JavaScript on servers</li>
+</ul>
+</li>
+<li>XSS: cross-site scripting (<a href="https://owasp.org/www-community/attacks/xss/" rel="noopener noreferrer" target="_blank">OWASP: Cross Site Scripting<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>)</li>
+<li>Libraries</li>
+</ul>
+</li>
+<li>JavaScript Example
+            <pre style="white-space: pre-wrap; overflow-wrap: anywhere;"><code>&lt;h1 id="title"&gt;Hello!&lt;/h1&gt;
+&lt;button onclick="changeTitle()"&gt;Click me&lt;/button&gt;
+&lt;script&gt;
+function changeTitle() {
+  const title = document.getElementById("title");
+  title.textContent = "You clicked the button!";
+}
+&lt;/script&gt;</code></pre>
+<ul>
+<li>Click the button and the heading changes to: You clicked the button!</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" rel="noopener noreferrer" target="_blank">MDN: JavaScript<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+</ul>
+</li>
+<li>Libraries
+        <ul>
+<li>Standard Libraries</li>
+<li><a href="https://www.npmjs.com/" rel="noopener noreferrer" target="_blank">npm<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>: where most JavaScript libraries come from</li>
+<li><a href="https://react.dev/" rel="noopener noreferrer" target="_blank">React<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>: a library for building web pages and apps</li>
+<li><strong>Historical note:</strong> <a href="https://jquery.com/" rel="noopener noreferrer" target="_blank">jQuery<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> was a popular library before JavaScript added many of its features; you’ll still see it on older sites</li>
+<li><a href="https://www.aholdengouveia.name/glossary.html#open-source" rel="noopener noreferrer" target="_blank">Open source<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> <a href="https://www.aholdengouveia.name/glossary.html#license" rel="noopener noreferrer" target="_blank">licenses<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>: copyleft (GPL) vs permissive (MIT)</li>
+</ul>
+</li>
+<li>Best practices
+        <ul>
+<li><a href="https://www.aholdengouveia.name/glossary.html#responsive-design" rel="noopener noreferrer" target="_blank">Responsive Design<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>Mobile phones</li>
+<li><a href="https://www.aholdengouveia.name/glossary.html#accessibility" rel="noopener noreferrer" target="_blank">Accessibility<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li><a href="https://www.aholdengouveia.name/glossary.html#alt-text" rel="noopener noreferrer" target="_blank">Alt text<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> on images</li>
+<li>WCAG 2.2, the current web accessibility guidelines (<a href="https://www.w3.org/TR/WCAG22/" rel="noopener noreferrer" target="_blank">W3C: WCAG 2.2<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>)</li>
+<li><a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/" rel="noopener noreferrer" target="_blank">Introduction to Web Accessibility (W3C)<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>ADA rule: governments of 50,000 or more people by April 26, 2027; smaller ones by April 26, 2028 (<a href="https://www.ada.gov/resources/2024-03-08-web-rule/" rel="noopener noreferrer" target="_blank">ADA.gov: Fact Sheet on the web accessibility rule<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>)</li>
+</ul>
+</li>
+<li><a href="https://www.aholdengouveia.name/glossary.html#ux" rel="noopener noreferrer" target="_blank">UX<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>Long form content</li>
+<li>https and fast-loading pages</li>
+<li>Simplicity!</li>
+</ul>
+</li>
+<li>Meet a pioneer: Léonie Watson
+        <ul>
+<li>She taught herself HTML from a book and published her first website during the dot-com boom (<a href="https://www.w3.org/2024/09/TPAC/talk/w3c30-leonie-watson" rel="noopener noreferrer" target="_blank">W3C: TPAC 2024 talk, W3C and me<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>)</li>
+<li>She lost her sight around 2000, then learned to use computers again “with a screen reader and a keyboard instead of a monitor and a mouse” (W3C talk, 2024)</li>
+<li>She now chairs the W3C Board of Directors. The W3C publishes WCAG, the accessibility standard for HTML pages (including this course’s site), and CSS (<a href="https://tetralogical.com/about/team/lwatson" rel="noopener noreferrer" target="_blank">TetraLogical: Léonie Watson<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>; <a href="https://www.w3.org/governance/board/" rel="noopener noreferrer" target="_blank">W3C Board of Directors<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>)</li>
+<li>Co-chair of the W3C Web Applications Working Group, and co-founder of the accessibility company TetraLogical (TetraLogical)</li>
+<li>Co-creator of the Inclusive Design Principles (TetraLogical)</li>
+<li>More pioneers in web development
+                <ul>
+<li>Lisa Gelobter was “integrally involved” with Shockwave, “the genesis of animation on the web,” and with the rise of online video at Brightcove and Hulu (<a href="https://computerhistory.org/profile/lisa-gelobter/" rel="noopener noreferrer" target="_blank">Computer History Museum: Lisa Gelobter<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>)</li>
+<li>Jennifer Niederst Robbins designed “the first commercial web site, O’Reilly’s Global Network Navigator (GNN) in 1993” and wrote the beginner book <cite>Learning Web Design</cite> (<a href="https://www.learningwebdesign.com/" rel="noopener noreferrer" target="_blank">Learning Web Design<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<p>Study Ideas:</p>
+<ul>
+
+<li>Activity: <a href="https://www.w3schools.com/html/default.asp" rel="noopener noreferrer" target="_blank">W3Schools HTML Tutorial<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> or <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website" rel="noopener noreferrer" target="_blank">MDN: Your first website<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a>
+<ul>
+<li>Find where you belong and try a unit. If you’ve never used HTML before, start at basics.</li>
+</ul>
+</li>
+<li>Activity: <a href="https://www.w3schools.com/css/default.asp" rel="noopener noreferrer" target="_blank">W3Schools CSS Tutorial<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> or <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling" rel="noopener noreferrer" target="_blank">MDN: CSS text styling<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a></li>
+<li>Activity: build your first web page
+        <ol>
+<li>On Windows, open Notepad. On a Mac, open TextEdit, then click Format and choose Make Plain Text.</li>
+<li>Type the HTML example from the notes above.</li>
+<li>Save the file as <code>index.html</code>. On Windows, set Save as type to All files. On a Mac, if it asks, choose Use .html.</li>
+<li>Double-click your file. It opens in your web browser.</li>
+<li>Change the words in the <code>&lt;h1&gt;</code> tag, save, and refresh the browser to see the change.</li>
+<li>Your computer may look a little different. If you get stuck, ask in the discussion board or bring it to class.</li>
+</ol>
+</li>
+<li>Activity: add some style with CSS
+        <ol>
+<li>Open your <code>index.html</code> from the last activity.</li>
+<li>Inside the <code>&lt;head&gt;</code> section, add this line: <code>&lt;style&gt; h1 { color: darkblue; } p { font-size: 20px; } &lt;/style&gt;</code></li>
+<li>Save and refresh the browser. What changed?</li>
+<li>Try a different color name, save, and refresh again.</li>
+</ol>
+</li>
+<li>Activity: is this site responsive and accessible?
+        <ol>
+<li>Open any website you use often.</li>
+<li>Make your browser window very narrow, about the width of a phone. Does the page rearrange itself to fit?</li>
+<li>Make the window wide again. Press Ctrl and + (Command and + on a Mac) until the zoom is 200%. Can you still read and use everything?</li>
+<li>Press Ctrl and 0 (Command and 0 on a Mac) to reset the zoom.</li>
+<li>Write down one thing the site does well and one thing it could do better.</li>
+</ol>
+</li>
+<li>Discussion: why do accessibility rules matter?
+        <ol>
+<li>Read the <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" rel="noopener noreferrer" target="_blank">ADA.gov fact sheet on the web accessibility rule<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> for state and local governments, which includes public colleges.</li>
+<li>Who does this rule help? Think beyond people who are blind, for example people with a broken arm or an old phone.</li>
+<li>Why do you think the rule gives governments time before they have to follow it?</li>
+</ol>
+</li>
+<li>Activity: listen to a podcast and review it
+        <ol>
+<li>Pick one episode:
+                <ul>
+<li>English: <a href="https://www.redhat.com/en/command-line-heroes/season-7/html" rel="noopener noreferrer" target="_blank">A Language for the Web<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> (Command Line Heroes, from Red Hat, hosted by Saron Yitbarek)</li>
+<li>Español: <a href="https://www.redhat.com/es/command-line-heroes/season-3/creating-javascript" lang="es" rel="noopener noreferrer" target="_blank">El sprint de JavaScript<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">, opens in a new tab</span></a> (Command Line Heroes en español, from Red Hat)</li>
+</ul>
+</li>
+<li>Prefer to read? Each episode page has a full transcript. In the audio player, select More options, then Transcript.</li>
+<li>Listen to the whole episode.</li>
+<li>Write a short review: What was the episode about? Name one thing you learned that connects to this week's topic. Would you recommend it to a classmate? Why or why not?</li>
+</ol>
+</li>
+</ul>

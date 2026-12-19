@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 10 Lab: Map, Trace, and Protect a Network</title>
+    <link href="../../css/accessible-lab.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header role="banner">
+        <h1>Week 10 Lab: Map, Trace, and Protect a Network</h1>
+    </header>
+
+    <main role="main" id="main-content">
+        <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
+            <h2 id="pdf-version-notice">PDF Version Available</h2>
+            <p>This document is also available in PDF format: <a href="Networking.pdf" target="_blank" rel="noopener noreferrer">Networking.pdf<span class="sr-only">, opens in a new tab</span></a></p>
+            <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
+        </section>
+
+        <nav role="navigation" aria-label="Table of Contents" class="toc">
+            <h2>On this page:</h2>
+            <ul>
+                <li><a href="#questions-about-this-lab">Questions About This Lab</a></li>
+                <li><a href="#accessibility-notice">Accessibility Notice</a></li>
+                <li><a href="#learning-outcomes">Learning Outcomes</a></li>
+                <li><a href="#lab-instructions">Lab Instructions</a></li>
+                <li><a href="#deliverables">Deliverables</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#credits">Credits</a></li>
+            </ul>
+        </nav>
+
+<section role="region" aria-labelledby="questions-about-this-lab">
+<h2 id="questions-about-this-lab">Questions About This Lab</h2>
+<p>Ask the instructor for your class.</p>
+
+</section>
+
+<section role="region" aria-labelledby="accessibility-notice">
+<h2 id="accessibility-notice">Accessibility Notice</h2>
+<p>This document is also available in HTML format at:</p>
+
+<p>Link: <a href="https://aholdengouveia.name/IntroIT/labs/Networking.html"><strong>https://aholdengouveia.name/IntroIT/labs/Networking.html</strong></a></p>
+
+<p>The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.</p>
+
+</section>
+
+<section role="region" aria-labelledby="learning-outcomes">
+<h2 id="learning-outcomes">Learning Outcomes</h2>
+<p>By the end of this lab, you will be able to:</p>
+
+<ul>
+<li>Identify the addresses, connection type, and speed of your own network connection</li>
+<li>Use command line network tools to follow a request to a website</li>
+<li>Apply a troubleshooting process to a network help desk ticket</li>
+<li>Build and test firewall rules that keep a guest network away from a business device</li>
+</ul>
+
+</section>
+
+<section role="region" aria-labelledby="lab-instructions">
+<h2 id="lab-instructions">Lab Instructions</h2>
+<p>This lab has 3 parts. In Part 1, you look at your own network connection. In Part 2, you follow a request to a website, then use what you learned on a help desk ticket. In Part 3, you use a firewall to protect a device on a small business network.</p>
+
+<p>Use any computer you're allowed to use. The people and the business in this lab are made up.</p>
+
+</section>
+
+<section role="region" aria-labelledby="screenshots">
+<h2 id="screenshots">Screenshots</h2>
+<p><strong>Screenshot rules:</strong> make sure to have a note with your name and the term in each screenshot. The screenshot should be focused on the note and your answer, not the full desktop. Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:</p>
+
+<figure>
+<img src="ExampleScreenshot.png" alt="Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR">
+<figcaption>This is an image of what each of your screenshots should look like</figcaption>
+</figure>
+
+<p>Screenshots taken on a phone or tablet don't need the note. Your screenshots may show your IP address, MAC address, or internet provider. You can blur out any personal information in your screenshots that you do not wish to share, such as part of your MAC address or any public IP address. Your system may look different from the examples in this lab.</p>
+
+</section>
+
+<section role="region" aria-labelledby="part-1-map-and-measure-your-own-network">
+<h2 id="part-1-map-and-measure-your-own-network">Part 1: Map and Measure Your Own Network</h2>
+<ol>
+<li>Find these for the device you're using, and take a screenshot of where you found them:
+<ol type="a">
+<li>Your IPv4 address</li>
+<li>Your MAC address</li>
+<li>Your router's address (often called the default gateway)</li>
+<li>Your DNS server's address</li>
+</ol>
+</li>
+<li>Is your IP address static or dynamic? How can you tell?</li>
+<li>Are you connected by Wi-Fi or by cable? If you're on Wi-Fi, find which band (2.4 GHz, 5 GHz, or 6 GHz) and which Wi-Fi generation you're connected with, and take a screenshot of where you found them. If you're on a cable, explain one way that changes your connection.</li>
+<li>Find the broadband label for your home internet plan or your phone plan. If you don't have a plan of your own, use the label for a plan you might buy. Write down the provider and plan name, the typical download and upload speeds, and the monthly price.</li>
+<li>Run a speed test, and take a screenshot of the result. Write down where you ran it, such as home Wi-Fi, campus Wi-Fi, or a phone hotspot.</li>
+<li>Compare your speed test with the label. Are they close? Give two reasons your result could be different from the label.</li>
+</ol>
+
+</section>
+
+<section role="region" aria-labelledby="part-2-follow-a-web-request-then-work-a-ticket">
+<h2 id="part-2-follow-a-web-request-then-work-a-ticket">Part 2: Follow a Web Request, Then Work a Ticket</h2>
+<p>Pick two websites: your college's website, and a website hosted in another country. A website for another country often ends with that country's code. For example, google.com is Google's main website, and google.co.uk is Google's website for the United Kingdom. Use the command line on your computer for these questions, and take a screenshot of each result.</p>
+
+<ol start="7">
+<li>Use nslookup on each website. Write down the IP addresses you get. Does each website have an IPv6 address?</li>
+<li>Use ping on each website. Did each one answer? Write down the times. If a website doesn't answer a ping, does that mean the website is down? Explain.</li>
+<li>Use tracert (Windows) or traceroute (Mac or Linux) on each website. How many hops did each one take? Explain why they're different.</li>
+<li>For each tool in Questions 7 to 9, which layer of the TCP/IP model is it mostly testing? Explain each answer.</li>
+<li>Ticket: The research database won't load.
+<ul>
+<li>User: Riley, a student</li>
+<li>Device: Windows 11 laptop</li>
+<li>Contact: chat</li>
+<li>Riley wrote: “I can't get to the library's research database. My browser just says <em>This site can't be reached</em>. YouTube and my email work fine. My roommate is on the same Wi-Fi, and the database opens fine for them. My paper is due tonight!”</li>
+</ul>
+
+<ol type="a">
+<li>List 3 questions you would ask Riley before you try anything. For each one, say why you're asking it.</li>
+<li>What does it tell you that Riley's roommate can open the database on the same Wi-Fi?</li>
+<li>Which of the tools from Questions 7 to 9 would you ask Riley to run, and in what order? For each one, explain what its result would tell you.</li>
+<li>Work through the 7 steps of the troubleshooting process from Week 9 for Riley's ticket. For each step, list what you would do.</li>
+<li>Write the chat message you would send Riley. Number the steps, and give one action per step.</li>
+<li>Write the ticket note for this ticket.</li>
+</ol>
+</li>
+</ol>
+
+</section>
+
+<section role="region" aria-labelledby="part-3-protect-the-card-reader">
+<h2 id="part-3-protect-the-card-reader">Part 3: Protect the Card Reader</h2>
+<p>Open my Firewall Simulator:</p>
+
+<p>Link: <a href="https://www.aholdengouveia.name/InfoSec/labs/firewall-simulator.html"><strong>https://www.aholdengouveia.name/InfoSec/labs/firewall-simulator.html</strong></a></p>
+
+<p>You're setting up the firewall on the front-desk card reader for the small business from this week's class activity. The staff network is 192.168.1.0/24. The free guest Wi-Fi is a separate network, 192.168.50.0/24. Everything else comes from the internet. The card reader needs to:</p>
+
+<ul>
+<li>Let the staff network open its settings page, using HTTPS (port 443)</li>
+<li>Let the staff network ping it, to check that it's online</li>
+<li>Block the guest network completely</li>
+<li>Block everything from the internet</li>
+</ul>
+
+<ol start="12">
+<li>Choose a default policy, and add rules to meet these needs. Take a screenshot of your rules.</li>
+<li>Remove the sample traffic. Add your own test traffic: at least one from the staff network, at least one from the guest network, and at least one from the internet. Select Test all traffic, and take a screenshot of the results.</li>
+<li>Explain each of your rules in a sentence, and why you chose your default policy.</li>
+<li>Pick one piece of test traffic from the guest network. Which rule or policy decided what happened to it, and why?</li>
+<li>The owner asks why the card reader needs a firewall when customers only use the guest Wi-Fi to check social media. Write a short answer to the owner, in plain language.</li>
+</ol>
+
+</section>
+
+<section role="region" aria-labelledby="deliverables">
+<h2 id="deliverables">Deliverables</h2>
+<p>Turn in one document with your name, the class, and the lab name at the top, followed by your answers and screenshots. Label each answer and screenshot with its question number.</p>
+
+<p>You can use the template for this lab if you'd like:</p>
+
+<p>Word version Link: <a href="https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week10-Networking-Template.docx" target="_blank" rel="noopener noreferrer"><strong>https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week10-Networking-Template.docx</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+<p>LibreOffice version Link: <a href="https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week10-Networking-Template.odt"><strong>https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week10-Networking-Template.odt</strong></a></p>
+
+</section>
+
+<section role="region" aria-labelledby="resources">
+<h2 id="resources">Resources</h2>
+<p>References, a PowerPoint and some notes are available on the course website Link: <a href="https://www.aholdengouveia.name/IntroIT/Networking.html"><strong>https://www.aholdengouveia.name/IntroIT/Networking.html</strong></a></p>
+
+</section>
+
+<section role="region" aria-labelledby="credits">
+<h2 id="credits">Credits</h2>
+<p>This lab was created by Adrianna Holden-Gouveia Link: <a href="https://aholdengouveia.name"><strong>https://aholdengouveia.name</strong></a> and is shared under a Creative Commons Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0) Link: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer"><strong>https://creativecommons.org/licenses/by-nc/4.0/</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+</section>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 8 Lab: Take Care of Your Files</title>
+    <link href="../../css/accessible-lab.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header role="banner">
+        <h1>Week 8 Lab: Take Care of Your Files</h1>
+    </header>
+
+    <main role="main" id="main-content">
+        <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
+            <h2 id="pdf-version-notice">PDF Version Available</h2>
+            <p>This document is also available in PDF format: <a href="FileManagement.pdf" target="_blank" rel="noopener noreferrer">FileManagement.pdf<span class="sr-only">, opens in a new tab</span></a></p>
+            <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
+        </section>
+
+        <nav role="navigation" aria-label="Table of Contents" class="toc">
+            <h2>On this page:</h2>
+            <ul>
+                <li><a href="#questions-about-this-lab">Questions About This Lab</a></li>
+                <li><a href="#accessibility-notice">Accessibility Notice</a></li>
+                <li><a href="#learning-outcomes">Learning Outcomes</a></li>
+                <li><a href="#lab-instructions">Lab Instructions</a></li>
+                <li><a href="#deliverables">Deliverables</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#credits">Credits</a></li>
+            </ul>
+        </nav>
+
+<section role="region" aria-labelledby="questions-about-this-lab">
+<h2 id="questions-about-this-lab">Questions About This Lab</h2>
+<p>Ask the instructor for your class.</p>
+
+</section>
+
+<section role="region" aria-labelledby="accessibility-notice">
+<h2 id="accessibility-notice">Accessibility Notice</h2>
+<p>This document is also available in HTML format at:</p>
+
+<p>Link: <a href="https://aholdengouveia.name/IntroIT/labs/FileManagement.html"><strong>https://aholdengouveia.name/IntroIT/labs/FileManagement.html</strong></a></p>
+
+<p>The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.</p>
+
+</section>
+
+<section role="region" aria-labelledby="learning-outcomes">
+<h2 id="learning-outcomes">Learning Outcomes</h2>
+<p>By the end of this lab, you will be able to:</p>
+
+<ul>
+<li>Compare how much different kinds of files shrink when compressed, and explain why</li>
+<li>Make a backup that follows the 3-2-1 rule, and restore a file from it</li>
+<li>Identify a file's real type from its extension and its first bytes</li>
+<li>Check who can read or change a file</li>
+</ul>
+
+</section>
+
+<section role="region" aria-labelledby="lab-instructions">
+<h2 id="lab-instructions">Lab Instructions</h2>
+<p>To do this lab you need:</p>
+
+<ul>
+<li>The computer you use most (a laptop or desktop works best)</li>
+<li>Some photos from a phone or camera, and somewhere to keep a backup copy, such as a USB drive, an external drive, or cloud storage</li>
+</ul>
+
+<p>Don't install anything for this lab. Use the tools that are already on your computer. Use copies of your files, not the only copy of anything important. Remember this is a classroom: be careful which files, folders, and file names show up in your screenshots, and blur anything private.</p>
+
+</section>
+
+<section role="region" aria-labelledby="screenshots">
+<h2 id="screenshots">Screenshots</h2>
+<p><strong>Screenshot rules:</strong> make sure to have a note with your name and the term in each screenshot. The screenshot should be focused on the note and your answer, not the full desktop. Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:</p>
+
+<figure>
+<img src="ExampleScreenshot.png" alt="Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR">
+<figcaption>This is an image of what each of your screenshots should look like</figcaption>
+</figure>
+
+<p>You can blur out any personal information in your screenshots that you do not wish to share, such as your username. Your computer may look different from the examples in this lab.</p>
+
+</section>
+
+<section role="region" aria-labelledby="questions">
+<h2 id="questions">Questions</h2>
+<p>Work through the questions in order. You'll do something, then answer the questions about it before you move on.</p>
+
+<ol>
+<li>Squeeze it.
+<ol type="a">
+<li>Make a folder with at least one text document, 3 photos from a phone or camera, and 3 screenshots. Take a screenshot that shows the size of each file.</li>
+<li>Compress the folder into a zip file. Take a screenshot that shows the size of the folder and the size of the zip file.</li>
+<li>Which kinds of files got much smaller, and which barely changed? Explain why, using lossy and lossless compression.</li>
+<li>Give one time you would zip files, and one time zipping wouldn't help.</li>
+</ol>
+</li>
+<li>Back it up for real.
+<ol type="a">
+<li>Pick a folder of schoolwork, or use your folder from question 1. Write your 3-2-1 plan for it: where each of the 3 copies will be, and what type of storage media each one is on.</li>
+<li>Make at least your second copy. Take a screenshot that shows the backup and where it is. If you can't make your third copy yet, say where it will go.</li>
+<li>Add a test file called Week8Restore to your folder, and back it up again. Delete the test file from your folder, then restore it from your backup. Take a screenshot that shows the restored file back in your folder.</li>
+<li>Is a synced folder, such as OneDrive, iCloud Drive, or Google Drive, one of your 3 copies? Why or why not?</li>
+</ol>
+</li>
+<li>File detective.
+<ol type="a">
+<li>Turn on file extensions and hidden files. Take a screenshot of a folder that shows file extensions and at least one hidden file. If you can't find a hidden file, say where you looked.</li>
+<li>Make a copy of one of your photos, and change the copy's extension to .txt. What happens when you open it? Why? Change it back when you're done.</li>
+<li>Look at the first bytes of one of your photos, using a tool that is already on your computer. Take a screenshot. Look up the file signature for that type of file. Which bytes show that it's a photo? Give the link to your source. If your computer has no tool that can do this, say what you tried.</li>
+<li>Pick a file you've shared with someone, or a file in a shared folder. Choose one you're comfortable showing to your class, and don't pick anything private. Who can read it, and who can change it? Take a screenshot of its permissions or sharing settings. Would you change anything? Why or why not?</li>
+</ol>
+</li>
+</ol>
+
+</section>
+
+<section role="region" aria-labelledby="deliverables">
+<h2 id="deliverables">Deliverables</h2>
+<p>Turn in one document with your name, the class, and the lab name at the top, followed by your answers and screenshots. Label each answer and screenshot with its question number.</p>
+
+<p>You can use the template for this lab if you'd like:</p>
+
+<p>Word version Link: <a href="https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week8-FileManagement-Template.docx" target="_blank" rel="noopener noreferrer"><strong>https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week8-FileManagement-Template.docx</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+<p>LibreOffice version Link: <a href="https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week8-FileManagement-Template.odt"><strong>https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week8-FileManagement-Template.odt</strong></a></p>
+
+</section>
+
+<section role="region" aria-labelledby="resources">
+<h2 id="resources">Resources</h2>
+<p>References, a PowerPoint and some notes are available on the course website Link: <a href="https://www.aholdengouveia.name/IntroIT/FileManagement.html"><strong>https://www.aholdengouveia.name/IntroIT/FileManagement.html</strong></a></p>
+
+</section>
+
+<section role="region" aria-labelledby="credits">
+<h2 id="credits">Credits</h2>
+<p>This lab was created by Adrianna Holden-Gouveia Link: <a href="https://aholdengouveia.name"><strong>https://aholdengouveia.name</strong></a> and is shared under a Creative Commons Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0) Link: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer"><strong>https://creativecommons.org/licenses/by-nc/4.0/</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+</section>
+
+    </main>
+</body>
+</html>

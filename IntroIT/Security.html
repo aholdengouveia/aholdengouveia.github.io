@@ -1,0 +1,268 @@
+---
+title: Security
+layout: introit
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Security - Covers common ways attackers get in, including social engineering
+  and deepfakes, plus encryption and strong passwords. This matters because
+  everyone who uses a computer is a target, and IT staff are often the first
+  line of defense.
+---
+<!--Learning Outcomes for this topic-->
+<h1>Security</h1>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Describe what security is, and common attack vectors such as social engineering</li>
+    <li>Apply basic tips to stay safe online</li>
+    <li>Explain encryption, the difference between privacy and security, and how to make strong passwords</li>
+</ul>
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+<!--Download PowerPoint-->
+<p><strong>Content note:</strong> this topic may contain disturbing information, including scams and discussion of sexual abuse images made with AI (no images are shown). It’s OK to step away at any time. Your mental health is important. Where to get help is listed under “If you see a deepfake” below.</p>
+<p>
+    <a href="/IntroIT/Intro to IT Week 11.pptx" rel="noopener noreferrer" target="_blank">Would you like to download <span data-brightspace="remove">my</span><span data-brightspace="show" hidden>the</span> PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<ul>
+    <li>What is security?
+        <ul>
+            <li>Computer security
+                <ul>
+                    <li>Threats and risks</li>
+                    <li>Countermeasures</li>
+                    <li>Defense in depth</li>
+                    <li>Vulnerabilities and exploits</li>
+                </ul>
+            </li>
+            <li>Data and information security</li>
+            <li>Application security</li>
+            <li>Network and internet security</li>
+            <li>In the news: <a href="https://www.npr.org/2026/05/08/nx-s1-5815956/canvas-data-breach-school-finals" rel="noopener noreferrer" target="_blank">Canvas data breach rattles colleges during finals period (NPR, 2026)<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>The “Practice safe SECS” poster in the PowerPoint: artist unknown, shared online (<a href="https://imgur.com/ybht7" rel="noopener noreferrer" target="_blank">imgur<span class="sr-only">, opens in a new tab</span></a>)</li>
+        </ul>
+    </li>
+    <li>Attack vectors
+        <ul>
+            <li>{% include term.html id="malware" text="Malware" %}, including {% include term.html id="ransomware" text="ransomware" %}: locks your files and demands payment (<a href="https://www.cisa.gov/stopransomware/ransomware-101" rel="noopener noreferrer" target="_blank">CISA: Ransomware 101<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>Backdoors</li>
+            <li>DoS and DDoS (denial of service)</li>
+            <li>Eavesdropping</li>
+            <li>Spoofing</li>
+            <li>Privilege escalation</li>
+            <li>Clickjacking</li>
+            <li>Social engineering</li>
+            <li>The DDoS diagram in the PowerPoint: VicktoR, public domain, <a href="https://commons.wikimedia.org/wiki/File:Denial-of-service_attack.gif" rel="noopener noreferrer" target="_blank">Wikimedia Commons<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+    <li>{% include term.html id="social-engineering" text="Social engineering" %}
+        <ul>
+            <li>Pretexting: a made-up story to get you to trust them</li>
+            <li>{% include term.html id="phishing" text="Phishing" %}: fake messages that try to get your login or money
+                <ul>
+                    <li>Spear phishing targets one person; whaling targets bosses and executives</li>
+                    <li>Smishing (texts) and vishing (calls and voice messages, sometimes AI voices) (<a href="https://www.ic3.gov/PSA/2025/PSA250515" rel="noopener noreferrer" target="_blank">FBI: Senior US Officials Impersonated in Malicious Messaging Campaign, 2025<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>QR code phishing: check the link preview before you open it (<a href="https://consumer.ftc.gov/consumer-alerts/2026/09/see-qr-code-parked-somewhere-dont-scan-ityet" rel="noopener noreferrer" target="_blank">FTC: See a QR code parked somewhere? Don’t scan it…yet!, 2026<span class="sr-only">, opens in a new tab</span></a>)</li>
+                </ul>
+            </li>
+            <li>Baiting and quid pro quo: a free gift or favor in exchange for access</li>
+            <li>Catfishing: a fake online identity, often used for romance scams</li>
+            <li>People reported losing $3.5 billion to imposter scams in 2025 (<a href="https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025" rel="noopener noreferrer" target="_blank">FTC Data Show People Reported Losing $3.5 Billion to Imposter Scams in 2025<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li><a href="https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks" rel="noopener noreferrer" target="_blank">CISA: Avoiding Social Engineering and Phishing Attacks<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+    <li>Social engineering in the news
+        <ul>
+            <li>2025: Callers pretended to be IT support to break into company Salesforce data. Google was hit too. (<a href="https://cloud.google.com/blog/topics/threat-intelligence/voice-phishing-data-extortion" rel="noopener noreferrer" target="_blank">Google Threat Intelligence: The Cost of a Call: From Voice Phishing to Data Extortion<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>2025: Texts and AI-generated voice messages pretended to be senior U.S. officials (<a href="https://www.ic3.gov/PSA/2025/PSA250515" rel="noopener noreferrer" target="_blank">FBI PSA, May 15, 2025<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>2026: AI deepfake videos of an FBI leader sent scam victims to a fake complaint site (<a href="https://www.ic3.gov/PSA/2026/PSA260720" rel="noopener noreferrer" target="_blank">FBI: Warns of Scammers Impersonating the IC3, July 20, 2026<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>2025–2026, Massachusetts: “The RMV will never text residents looking for payment for fines or for transactions.” (<a href="https://www.mass.gov/news/rmv-cautions-public-to-beware-of-scam-texts-stating-money-is-owed-for-motor-vehicle-violations-0" rel="noopener noreferrer" target="_blank">Mass RMV, November 25, 2025<span class="sr-only">, opens in a new tab</span></a>; <a href="https://www.mass.gov/news/massachusetts-department-of-transportation-reminds-residents-to-beware-of-fraudulent-text-messages" rel="noopener noreferrer" target="_blank">MassDOT, April 16, 2026<span class="sr-only">, opens in a new tab</span></a>)</li>
+        </ul>
+    </li>
+    <li>Deepfakes
+        <ul>
+            <li>{% include term.html id="deepfake" text="Deepfake" %}: fake video, audio, or images made with AI to look real</li>
+            <li>“Deepfake pornography, which disproportionately targets women and girls, is a particular concern.” (<a href="https://arxiv.org/pdf/2602.21012" rel="noopener noreferrer" target="_blank">International AI Safety Report 2026<span class="sr-only">, opens in a new tab</span></a>, p. 45)</li>
+            <li>AI-made child sexual abuse material is growing fast (<a href="https://www.missingkids.org/theissues/generative-ai" rel="noopener noreferrer" target="_blank">NCMEC: Generative AI<span class="sr-only">, opens in a new tab</span></a>)
+                <ul>
+                    <li>Reports involving generative AI: 4,700 in 2023, 67,000 in 2024, and more than 400,000 in 2025</li>
+                    <li>Students are using “nudify” apps on other students</li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+    <li>Deepfakes and the law
+        <ul>
+            <li>Federal: the <a href="https://www.congress.gov/119/plaws/publ12/PLAW-119publ12.pdf" rel="noopener noreferrer" target="_blank">TAKE IT DOWN Act<span class="sr-only">, opens in a new tab</span></a> (2025) makes it a crime to share intimate images, including AI fakes, without consent</li>
+            <li>47 states make AI-generated child sexual abuse material a crime. 3 states and D.C. don’t (<a href="https://enoughabuse.org/wp-content/uploads/2026/10/State-Laws-Criminalizing-AI-or-Computer-Generated-CSAM-10-2026.pdf" rel="noopener noreferrer" target="_blank">ENOUGH ABUSE: State Laws Criminalizing AI-generated or computer-edited CSAM, 2026<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>Massachusetts
+                <ul>
+                    <li>Sharing fake nude images of someone without consent is a crime (<a href="https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter118" rel="noopener noreferrer" target="_blank">Chapter 118 of the Acts of 2024<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>The state’s child sexual abuse material law doesn’t clearly cover AI-made images yet</li>
+                    <li>Bills to fix that (<a href="https://malegislature.gov/Bills/194/S2633" rel="noopener noreferrer" target="_blank">S.2633<span class="sr-only">, opens in a new tab</span></a>, <a href="https://malegislature.gov/Bills/194/S1174" rel="noopener noreferrer" target="_blank">S.1174<span class="sr-only">, opens in a new tab</span></a>) are waiting in the Senate Ways and Means committee</li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+    <li>If you see a deepfake (of you, or of someone else without their consent)
+        <ul>
+            <li>Don’t share, forward, or comment on it. Sharing it can be a crime.</li>
+            <li>Ask the site or app to remove it. They must remove it within 48 hours (<a href="https://consumer.ftc.gov/consumer-alerts/2026/05/what-will-ftcs-enforcement-take-it-down-act-mean-you" rel="noopener noreferrer" target="_blank">FTC: What will the FTC’s enforcement of the TAKE IT DOWN Act mean for you?<span class="sr-only">, opens in a new tab</span></a>)
+                <ul>
+                    <li>If they don’t, report the site at <a href="https://TakeItDown.ftc.gov" rel="noopener noreferrer" target="_blank">TakeItDown.ftc.gov<span class="sr-only">, opens in a new tab</span></a></li>
+                </ul>
+            </li>
+            <li>Under 18 in the image: <a href="https://takeitdown.ncmec.org/" rel="noopener noreferrer" target="_blank">Take It Down<span class="sr-only">, opens in a new tab</span></a> (NCMEC)</li>
+            <li>Adults: <a href="https://stopncii.org/" rel="noopener noreferrer" target="_blank">StopNCII.org<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Report the person who shared it to local police and the FBI at <a href="https://tips.fbi.gov" rel="noopener noreferrer" target="_blank">tips.fbi.gov<span class="sr-only">, opens in a new tab</span></a> (FTC)</li>
+            <li>Support, 24/7: <a href="https://cybercivilrights.org/ccri-crisis-helpline/" rel="noopener noreferrer" target="_blank">CCRI Crisis Helpline<span class="sr-only">, opens in a new tab</span></a>, 844-878-2274</li>
+        </ul>
+    </li>
+    <li>Tips for basic safety
+        <ul>
+            <li>Backups!! (the 3-2-1 rule, <a href="FileManagement.html">Week 8</a>)</li>
+            <li>Don’t open unknown emails or attachments</li>
+            <li>Don’t download and install unknown programs</li>
+            <li>Have a lock screen on your (encrypted) phone</li>
+            <li>Updates!</li>
+            <li>Be careful who you share information with</li>
+        </ul>
+    </li>
+    <li>Tips to stay safe online
+        <ul>
+            <li>CISA’s <a href="https://www.cisa.gov/secure-our-world" rel="noopener noreferrer" target="_blank">Secure Our World<span class="sr-only">, opens in a new tab</span></a> steps
+                <ul>
+                    <li>Use strong passwords and a password manager</li>
+                    <li>Turn on {% include term.html id="mfa" text="multi-factor authentication (MFA)" %} (<a href="https://www.cisa.gov/secure-our-world/turn-mfa" rel="noopener noreferrer" target="_blank">CISA: Turn On MFA<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Recognize and report phishing</li>
+                    <li>Update your software</li>
+                </ul>
+            </li>
+            <li>{% include term.html id="passkey" text="Passkeys" %}: sign in with your phone, computer, or security key instead of a password (<a href="https://fidoalliance.org/passkeys/" rel="noopener noreferrer" target="_blank">FIDO Alliance: Passkeys<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>Use your device’s built-in protection and keep it updated</li>
+            <li>Regularly review your security and app settings</li>
+        </ul>
+    </li>
+    <li>{% include term.html id="encryption" text="Encryption" %}
+        <ul>
+            <li>Basic ciphers
+                <ul>
+                    <li>Plaintext</li>
+                    <li>Ciphertext</li>
+                </ul>
+            </li>
+            <li>Symmetric vs asymmetric</li>
+            <li>End-to-end</li>
+            <li>Alice, Bob, and Eve (<a href="https://xkcd.com/177/" rel="noopener noreferrer" target="_blank">xkcd 177: Alice and Bob<span class="sr-only">, opens in a new tab</span></a>, Randall Munroe, <a href="https://creativecommons.org/licenses/by-nc/2.5/" rel="noopener noreferrer" target="_blank">CC BY-NC 2.5<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>The padlock ({% include term.html id="https" text="HTTPS" %}) means the connection is encrypted, not that the site is safe (<a href="https://www.ic3.gov/PSA/2019/PSA190610" rel="noopener noreferrer" target="_blank">FBI: Cyber Actors Exploit 'Secure' Websites In Phishing Campaigns<span class="sr-only">, opens in a new tab</span></a>)</li>
+        </ul>
+    </li>
+    <li>Privacy vs security
+        <ul>
+            <li>Privacy
+                <ul>
+                    <li>Right to privacy?</li>
+                    <li>Control over your own information</li>
+                    <li>Data brokers collect and sell information about you, like where your phone has been (<a href="https://www.ftc.gov/news-events/news/press-releases/2024/12/ftc-takes-action-against-gravy-analytics-venntel-unlawfully-selling-location-data-tracking-consumers" rel="noopener noreferrer" target="_blank">FTC: action against Gravy Analytics and Venntel, 2024<span class="sr-only">, opens in a new tab</span></a>)</li>
+                </ul>
+            </li>
+            <li>Security
+                <ul>
+                    <li>Security theater</li>
+                    <li>Protections</li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+    <li>Passwords
+        <ul>
+            <li>New rules from NIST (<a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="noopener noreferrer" target="_blank">NIST SP 800-63B-4<span class="sr-only">, opens in a new tab</span></a>)
+                <ul>
+                    <li>Length matters most: at least 15 characters for a password used on its own</li>
+                    <li>No forced mix of character types</li>
+                    <li>No forced changes every few months, only when there’s evidence it was stolen</li>
+                </ul>
+            </li>
+            <li>Unique passwords everywhere</li>
+            <li>Don’t store in plaintext</li>
+            <li>Use a password manager</li>
+            <li>Most common passwords: is yours here? Try the <a href="https://informationisbeautiful.net/visualizations/top-500-passwords-visualized/" rel="noopener noreferrer" target="_blank">interactive Top 500 Passwords (Information is Beautiful)<span class="sr-only">, opens in a new tab</span></a> and pick a category to filter the list</li>
+        </ul>
+    </li>
+    <li>Meet a pioneer: Elizebeth Smith Friedman
+        <ul>
+            <li>Codebreaker (1892–1980), called “America’s first female cryptanalyst” (<a href="https://www.nsa.gov/History/Cryptologic-History/Historical-Figures/Historical-Figures-View/Article/1623028/elizebeth-s-friedman/" rel="noopener noreferrer" target="_blank">NSA: Elizebeth S. Friedman<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>During Prohibition, she solved over 12,000 coded messages from smugglers, with no calculators or computers (<a href="https://www.nsa.gov/History/Cryptologic-History/Historical-Figures/Historical-Figures-View/Article/1623028/elizebeth-s-friedman/" rel="noopener noreferrer" target="_blank">NSA<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>In World War II, the Coast Guard codebreaking unit she trained cracked 8,500 secret messages from German spy rings in South America and elsewhere (<a href="https://www.history.uscg.mil/Research/THE-LONG-BLUE-LINE/Article/2925266/the-long-blue-line-mrs-friedmanthe-coast-guards-cryptologist-in-charge-and-nsc/" rel="noopener noreferrer" target="_blank">U.S. Coast Guard: Mrs. Friedman, the Coast Guard’s Cryptologist-in-Charge<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>FBI director J. Edgar Hoover took much of the credit for her unit’s work (U.S. Coast Guard)</li>
+            <li>Honors: NSA Cryptologic Hall of Honor in 1999, and a Coast Guard National Security Cutter is being named for her (NSA; U.S. Coast Guard)</li>
+            <li>More pioneers in security: Dorothy E. Denning wrote the 1987 paper <a href="https://faculty.nps.edu/dedennin/publications/IDS%20model.pdf" rel="noopener noreferrer" target="_blank">An Intrusion-Detection Model (PDF)<span class="sr-only">, opens in a new tab</span></a>, an early design for systems that watch for attacks (<a href="https://faculty.nps.edu/dedennin/" rel="noopener noreferrer" target="_blank">Naval Postgraduate School: Dorothy E. Denning<span class="sr-only">, opens in a new tab</span></a>)</li>
+        </ul>
+    </li>
+</ul>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/Security.pdf" rel="noopener noreferrer" target="_blank">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/Security.html">accessible HTML version</a>)</li>
+    <li>Activity: turn on multi-factor authentication
+        <ol>
+            <li>Read CISA's <a href="https://www.cisa.gov/secure-our-world/turn-mfa" target="_blank" rel="noopener noreferrer">Turn On MFA<span class="sr-only">, opens in a new tab</span></a>.</li>
+            <li>Pick one important account, like your personal email.</li>
+            <li>Sign in, and open the account's security settings. Look for 2-step verification, two-factor authentication, or MFA.</li>
+            <li>Follow the steps to turn it on. An authenticator app is safer than a text message, but either is better than nothing.</li>
+            <li>If you are given backup codes, save them somewhere safe. Never share a code with anyone who calls, texts, or emails you.</li>
+        </ol>
+    </li>
+    <li>Activity: has your email been in a data breach?
+        <ol>
+            <li>Open <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Have I Been Pwned<span class="sr-only">, opens in a new tab</span></a>.</li>
+            <li>Type in your own email address and search. Only check addresses that belong to you.</li>
+            <li>If it shows breaches, read which sites they were and what kind of data was taken.</li>
+            <li>For each one, change your password on that site and on any other site where you used the same password.</li>
+            <li>Turn on multi-factor authentication for those accounts.</li>
+        </ol>
+    </li>
+    <li>Activity: spot the phish
+        <ol>
+            <li>Read CISA's <a href="https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks" target="_blank" rel="noopener noreferrer">Avoiding Social Engineering and Phishing Attacks<span class="sr-only">, opens in a new tab</span></a>.</li>
+            <li>Write down three warning signs of a phishing message.</li>
+            <li>Open your spam or junk folder. Don't click any links or open any attachments.</li>
+            <li>Pick one message and find as many warning signs as you can.</li>
+            <li>Share the warning signs you found, but not the message itself or any personal information.</li>
+        </ol>
+    </li>
+    <li>Discussion: a breach at school
+        <ol>
+            <li>Read <a href="https://www.npr.org/2026/05/08/nx-s1-5815956/canvas-data-breach-school-finals" target="_blank" rel="noopener noreferrer">Canvas data breach rattles colleges during finals period<span class="sr-only">, opens in a new tab</span></a> from NPR.</li>
+            <li>What kinds of information about you are stored in your school's systems?</li>
+            <li>What could a school do to protect that information? What can you do?</li>
+        </ol>
+    </li>
+    <li>Discussion: why do imposter scams work?
+        <ol>
+            <li>Read the FTC's <a href="https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025" target="_blank" rel="noopener noreferrer">report on imposter scams in 2025<span class="sr-only">, opens in a new tab</span></a>.</li>
+            <li>Why do you think people trust someone who says they are from a bank, the government, or a company?</li>
+            <li>If you got a call like that, how could you check if it was real?</li>
+        </ol>
+    </li>
+    <li>Activity: listen to a podcast and review it
+        <ol>
+            <li>Pick one episode:
+                <ul>
+                    <li>English: <a href="https://www.redhat.com/en/command-line-heroes/season-9/ransomware" rel="noopener noreferrer" target="_blank">Ruthless Ransomers<span class="sr-only">, opens in a new tab</span></a> (Command Line Heroes, from Red Hat, hosted by Saron Yitbarek)</li>
+                    <li>Español: <a href="https://www.redhat.com/es/command-line-heroes/season-2/the-one-about-devsecops" rel="noopener noreferrer" target="_blank" lang="es">Sobre DevSecOps<span class="sr-only">, opens in a new tab</span></a> (Command Line Heroes en español, from Red Hat)</li>
+                </ul>
+            </li>
+            <li>Prefer to read? Each episode page has a full transcript. In the audio player, select More options, then Transcript.</li>
+            <li>Listen to the whole episode.</li>
+            <li>Write a short review: What was the episode about? Name one thing you learned that connects to this week's topic. Would you recommend it to a classmate? Why or why not?</li>
+        </ol>
+    </li>
+</ul>
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

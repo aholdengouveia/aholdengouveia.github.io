@@ -1,0 +1,256 @@
+---
+title: Hardware
+layout: introit
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  Hardware - Covers the main parts of a computer and what to look for when
+  buying, upgrading, or replacing one. This matters because you will choose,
+  buy, or support computers at home and at work.
+---
+<!--Learning Outcomes for this topic-->
+<h1>Hardware</h1>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Identify the main parts of a computer, including the motherboard</li>
+    <li>Compare what to look for when buying a personal computer and a corporate computer</li>
+    <li>Describe upgrade and replacement options for a computer, including overclocking</li>
+    <li>Describe other hardware, such as routers and IoT devices, and the safety risks that come with them</li>
+</ul>
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+<!--Download PowerPoint-->
+<p>
+    <a href="/IntroIT/Intro to IT Week 5.pptx" rel="noopener noreferrer" target="_blank">Would you like to download <span data-brightspace="remove">my</span><span data-brightspace="show" hidden>the</span> PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<ul>
+    <li>Main Parts
+        <ul>
+            <li>Case</li>
+            <li>Motherboard</li>
+            <li>{% include term.html id="cpu" text="CPU" %}</li>
+            <li>{% include term.html id="ram" text="RAM" %}</li>
+            <li>Storage: {% include term.html id="ssd" text="SSD" %} or hard drive</li>
+            <li>Power supply</li>
+            <li>Input and output devices</li>
+            <li>Optional: ports (USB-C, USB, HDMI), expansion cards</li>
+            <li><strong>Historical note:</strong> optical drives for CDs and DVDs are rare now</li>
+        </ul>
+    </li>
+    <li>Motherboard
+        <ul>
+            <li>RAM</li>
+            <li>{% include term.html id="firmware" text="Firmware" %} (BIOS or UEFI)</li>
+            <li>CPU</li>
+            <li>Buses</li>
+            <li>{% include term.html id="gpu" text="GPU" %} (built in, or a separate card)</li>
+            <li><a href="https://www.computerhope.com/jargon/m/mothboar.htm" rel="noopener noreferrer" target="_blank">Computer Hope: What is a motherboard?<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><strong>Historical note:</strong> the picture in the PowerPoint shows an older motherboard. AGP and IDE slots aren’t used anymore. (Moxfyre, <a href="https://creativecommons.org/licenses/by-sa/2.5/" rel="noopener noreferrer" target="_blank">CC BY-SA 2.5<span class="sr-only">, opens in a new tab</span></a>, <a href="https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard_Labeled_English.svg" rel="noopener noreferrer" target="_blank">Wikimedia Commons<span class="sr-only">, opens in a new tab</span></a>)</li>
+        </ul>
+    </li>
+    <li>Shopping for a Personal Computer
+        <ul>
+            <li>$$$
+                <ul>
+                    <li><a href="https://www.npr.org/2026/07/30/nx-s1-5909318/massive-demand-from-ai-data-centers-drives-up-computer-memory-prices" rel="noopener noreferrer" target="_blank">Massive demand from AI data centers drives up computer memory prices (NPR, 2026)<span class="sr-only">, opens in a new tab</span></a></li>
+                </ul>
+            </li>
+            <li>What are you doing with it?</li>
+            <li>Portability and battery life</li>
+            <li>CPU, RAM, storage (SSD)
+                <ul>
+                    <li>CPU type: x86 (Intel, AMD) or Arm (<a href="https://support.apple.com/en-us/116943" rel="noopener noreferrer" target="_blank">Apple: Mac computers with Apple silicon<span class="sr-only">, opens in a new tab</span></a>, <a href="https://learn.microsoft.com/en-us/windows/arm/overview" rel="noopener noreferrer" target="_blank">Microsoft: Windows on Arm<span class="sr-only">, opens in a new tab</span></a>). Check that your apps run on it.</li>
+                </ul>
+            </li>
+            <li>{% include term.html id="operating-system" text="Operating system" %} (<a href="https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements" rel="noopener noreferrer" target="_blank">Microsoft: Windows 11 requirements<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>Warranty</li>
+            <li>How long will it get updates? (Example: <a href="https://support.google.com/pixelphone/answer/4457705" rel="noopener noreferrer" target="_blank">Google: Pixel 8 and later get 7 years of updates<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>Peripherals</li>
+        </ul>
+    </li>
+    <li>Shopping for Corporate Computers
+        <ul>
+            <li>How many do you need?</li>
+            <li>$$$</li>
+            <li>Who is using it?</li>
+            <li>What’s the replacement cycle?
+                <ul>
+                    <li>Plan around update end dates. <a href="https://support.microsoft.com/en-us/windows/windows-10-support-has-ended-on-october-14-2025-2ca8b313-1946-43d3-b55c-2b95b107f281" rel="noopener noreferrer" target="_blank">Microsoft: Windows 10 support ended October 14, 2025<span class="sr-only">, opens in a new tab</span></a></li>
+                </ul>
+            </li>
+            <li>Warranty and support</li>
+            <li>Managing and securing many computers</li>
+        </ul>
+    </li>
+    <li>Upgrade Options
+        <ul>
+            <li>Solid state drives
+                <ul>
+                    <li>Two kinds: NVMe (faster) and SATA. An M.2 slot may take either, so check what your computer supports (<a href="https://www.kingston.com/en/blog/pc-performance/two-types-m2-vs-ssd" rel="noopener noreferrer" target="_blank">Kingston: 2 Types of M.2 SSDs: SATA and NVMe<span class="sr-only">, opens in a new tab</span></a>)</li>
+                </ul>
+            </li>
+            <li>RAM
+                <ul>
+                    <li>Many laptops have RAM soldered to the board, so it can’t be upgraded. Check before you buy.</li>
+                </ul>
+            </li>
+            <li>USB-C and <a href="https://www.usb.org/usb4" rel="noopener noreferrer" target="_blank">USB4 (USB-IF)<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>GPU</li>
+        </ul>
+    </li>
+    <li>Right to Repair
+        <ul>
+            <li>Right to repair: the idea that you, or any repair shop, should be able to get the parts, tools, and manuals to fix your device</li>
+            <li>Massachusetts: a digital right to repair bill (<a href="https://malegislature.gov/Bills/194/S3062" rel="noopener noreferrer" target="_blank">Massachusetts Legislature: Bill S.3062<span class="sr-only">, opens in a new tab</span></a>) was sent to the Senate Ways and Means committee in April 2026. It isn’t law yet.</li>
+            <li>Some makers sell parts and manuals: <a href="https://support.apple.com/self-service-repair" rel="noopener noreferrer" target="_blank">Apple Self Service Repair<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Repair guides: <a href="https://www.ifixit.com/Guide" rel="noopener noreferrer" target="_blank">iFixit<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+    <li>Overclocking
+        <ul>
+            <li>Underclocking</li>
+            <li>CPU most popular to overclock</li>
+            <li>Video cards, chipsets and RAM</li>
+            <li>Cooling needs</li>
+            <li>Can void your warranty</li>
+        </ul>
+    </li>
+    <li>Cases
+        <ul>
+            <li>Tower</li>
+            <li>Small form factor</li>
+            <li>All-in-one</li>
+            <li>Mini PC</li>
+            <li>Laptop</li>
+        </ul>
+    </li>
+    <li>Other Hardware
+        <ul>
+            <li>Routers and modems (more in Networking, Week 10)</li>
+            <li>{% include term.html id="iot" text="IoT" %} devices: smart speakers, thermostats, cameras, doorbells</li>
+            <li>Printers</li>
+            <li>Phones and tablets</li>
+            <li>{% include term.html id="server" text="Servers" %}, and the cloud (someone else’s computers)</li>
+        </ul>
+    </li>
+    <li>New Ideas in Hardware
+        <ul>
+            <li><a href="https://www.raspberrypi.com/products/raspberry-pi-5/" rel="noopener noreferrer" target="_blank">Raspberry Pi<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Wearables: smartwatches, fitness trackers, smart glasses</li>
+        </ul>
+    </li>
+    <li>New Safety Issues
+        <ul>
+            <li>Smart glasses can record people who don’t know it
+                <ul>
+                    <li><a href="https://www.privacy.org.nz/tuhono-connect/statements-media-releases/privacy-commissioner-sets-expectations-about-smart-glasses/" rel="noopener noreferrer" target="_blank">New Zealand Privacy Commissioner: Privacy Commissioner sets expectations about smart glasses<span class="sr-only">, opens in a new tab</span></a>: tell people before you record them</li>
+                </ul>
+            </li>
+            <li>Old routers stop getting updates when they reach end of life
+                <ul>
+                    <li>Replace them, and turn off remote management (<a href="https://www.ic3.gov/PSA/2025/PSA250507" rel="noopener noreferrer" target="_blank">FBI IC3: Cyber Criminal Proxy Services Exploiting End of Life Routers, 2025<span class="sr-only">, opens in a new tab</span></a>)</li>
+                </ul>
+            </li>
+            <li>IoT devices: change the default password and install firmware updates</li>
+            <li>U.S. Cyber Trust Mark: a voluntary FCC label for smart devices, still being set up (<a href="https://www.fcc.gov/cybertrustmark" rel="noopener noreferrer" target="_blank">FCC: U.S. Cyber Trust Mark<span class="sr-only">, opens in a new tab</span></a>)</li>
+        </ul>
+    </li>
+    <li>Battery Safety
+        <ul>
+            <li>Lithium-ion batteries (phones, laptops, e-bikes) can overheat or catch fire
+                <ul>
+                    <li>Use the maker’s charger. If the battery is damaged, get it checked (<a href="https://www.cpsc.gov/Newsroom/News-Releases/2013/CPSC-CTIA-Remind-Consumers-to-Shop-Safely-When-Choosing-Replacement-Mobile-Device-Batteries" rel="noopener noreferrer" target="_blank">CPSC: Shop Safely When Choosing Replacement Mobile Device Batteries<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Don’t put them in the trash or recycling bin. Take them to a battery drop-off (<a href="https://www.epa.gov/recycle/used-lithium-ion-batteries" rel="noopener noreferrer" target="_blank">EPA: Used Lithium-Ion Batteries<span class="sr-only">, opens in a new tab</span></a>)</li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+    <li>When It’s Time to Replace It
+        <ol>
+            <li>Back up your files</li>
+            <li>Sign out of your accounts</li>
+            <li>Erase it
+                <ul>
+                    <li>Windows: <a href="https://support.microsoft.com/en-us/windows/reset-your-pc-0ef73740-b927-549b-b7c9-e6f2b48d275e" rel="noopener noreferrer" target="_blank">Microsoft: Reset your PC<span class="sr-only">, opens in a new tab</span></a></li>
+                    <li>Mac: <a href="https://support.apple.com/en-us/102664" rel="noopener noreferrer" target="_blank">Apple: Erase your Mac and reset it to factory settings<span class="sr-only">, opens in a new tab</span></a></li>
+                    <li>iPhone or iPad: <a href="https://support.apple.com/en-us/109511" rel="noopener noreferrer" target="_blank">Apple: What to do before you sell, give away, or trade in your iPhone or iPad<span class="sr-only">, opens in a new tab</span></a></li>
+                    <li>Android: <a href="https://support.google.com/android/answer/6088915" rel="noopener noreferrer" target="_blank">Google: Reset your Android device to factory settings<span class="sr-only">, opens in a new tab</span></a></li>
+                </ul>
+            </li>
+            <li>Donate, sell, or recycle (<a href="https://www.epa.gov/recycle/electronics-donation-and-recycling" rel="noopener noreferrer" target="_blank">EPA: Electronics Donation and Recycling<span class="sr-only">, opens in a new tab</span></a>)</li>
+        </ol>
+        <p>Your system may look different.</p>
+    </li>
+    <li>Meet a pioneer: Mark Dean
+        <ul>
+            <li>Engineer, born in 1957 in Jefferson City, Tennessee, who joined IBM right after college (<a href="https://www.ibm.com/history/mark-dean" rel="noopener noreferrer" target="_blank">IBM History: Mark Dean<span class="sr-only">, opens in a new tab</span></a>; <a href="https://lemelson.mit.edu/resources/mark-dean-and-dennis-moeller" rel="noopener noreferrer" target="_blank">Lemelson-MIT: Mark Dean and Dennis Moeller<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>With Dennis Moeller, he co-invented the ISA bus, which let printers, keyboards, and other devices work with a PC just by plugging them in (Lemelson-MIT)</li>
+            <li>Held 3 of the 9 patents on the original IBM PC, including work that led to the color PC monitor. He was head of all PC design at 25 (IBM)</li>
+            <li>In 1995 he became the first Black IBM Fellow, IBM’s top technical honor (IBM)</li>
+            <li>His lab built the first 1 GHz processor chip, and he’s in the National Inventors Hall of Fame (1997) (IBM; Lemelson-MIT)</li>
+            <li>More pioneers in hardware
+                <ul>
+                    <li>Lynn Conway and Carver Mead developed VLSI chip design in the 1970s, which “revolutionized microchip design.” IBM fired her when she told the company she planned to transition, and apologized in 2020 (<a href="https://spectrum.ieee.org/chip-design-innovator-lynn-conway" rel="noopener noreferrer" target="_blank">IEEE Spectrum: Honoring the Legacy of Chip Design Innovator Lynn Conway<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Lisa Su, born in Taiwan, became CEO of the struggling chipmaker AMD in 2014. Its Zen processors helped AMD’s value pass Intel’s in 2022, and Time named her 2024 CEO of the Year (<a href="https://time.com/7200909/ceo-of-the-year-2024-lisa-su" rel="noopener noreferrer" target="_blank">Time: Lisa Su, CEO of the Year 2024<span class="sr-only">, opens in a new tab</span></a>)</li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+</ul>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/Hardware.pdf" rel="noopener noreferrer" target="_blank">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/Hardware.html">accessible HTML version</a>)</li>
+    <li>Activity: find the specifications of the computer or phone you use most. Which parts would you upgrade first, and why?
+        <ol>
+            <li>On Windows, open Settings, then System, then About. On a Mac, click the Apple menu, then About This Mac. On a phone, open Settings and look for About.</li>
+            <li>Write down the processor (CPU), the memory (RAM), and the storage size.</li>
+            <li>Look at how much storage is free. On Windows it is under Settings, System, Storage. On a Mac it is under System Settings, General, Storage.</li>
+            <li>Pick the one part you would upgrade first, and explain why in 2 to 3 sentences.</li>
+            <li>Your computer may look a little different. If you get stuck, ask in the discussion board or bring it to class.</li>
+        </ol>
+    </li>
+    <li>Activity: shop for a computer on a budget
+        <ol>
+            <li>Pick who the computer is for: a student, a gamer, or a small business.</li>
+            <li>Set a budget, for example $600.</li>
+            <li>Find two computers in your budget on a store's website.</li>
+            <li>Make a small table that compares them: price, CPU, RAM, storage, screen size, and weight.</li>
+            <li>Pick one, and explain your choice in 2 to 3 sentences.</li>
+        </ol>
+    </li>
+    <li>Activity: name the parts
+        <ol>
+            <li>Open the <a href="https://www.computerhope.com/jargon/m/mothboar.htm" target="_blank" rel="noopener noreferrer">Computer Hope motherboard page<span class="sr-only">, opens in a new tab</span></a> and find the picture of a motherboard.</li>
+            <li>Find these parts in the picture: CPU socket, RAM slots, expansion slots, and the ports on the back.</li>
+            <li>For each part, write one sentence about what it does.</li>
+        </ol>
+    </li>
+    <li>Discussion: why are computers getting more expensive?
+        <ol>
+            <li>Read <a href="https://www.npr.org/2026/07/30/nx-s1-5909318/massive-demand-from-ai-data-centers-drives-up-computer-memory-prices" target="_blank" rel="noopener noreferrer">Massive demand from AI data centers drives up computer memory prices<span class="sr-only">, opens in a new tab</span></a> from NPR.</li>
+            <li>In your own words, explain why AI data centers change the price of a laptop or phone.</li>
+            <li>If you needed a new computer, would you buy now or wait? Why?</li>
+        </ol>
+    </li>
+    <li>Activity: listen to a podcast and review it
+        <ol>
+            <li>Pick one episode:
+                <ul>
+                    <li>English: <a href="https://www.redhat.com/en/command-line-heroes/season-6/mark-dean" rel="noopener noreferrer" target="_blank">Dr. Mark Dean<span class="sr-only">, opens in a new tab</span></a> (Command Line Heroes, from Red Hat, hosted by Saron Yitbarek)</li>
+                    <li>Español: <a href="https://www.redhat.com/es/command-line-heroes/season-4/personal-computers" rel="noopener noreferrer" target="_blank" lang="es">Computadoras personales: La Altair 8800 y el amanecer de una revolución<span class="sr-only">, opens in a new tab</span></a> (Command Line Heroes en español, from Red Hat)</li>
+                </ul>
+            </li>
+            <li>Prefer to read? Each episode page has a full transcript. In the audio player, select More options, then Transcript.</li>
+            <li>Listen to the whole episode.</li>
+            <li>Write a short review: What was the episode about? Name one thing you learned that connects to this week's topic. Would you recommend it to a classmate? Why or why not?</li>
+        </ol>
+    </li>
+</ul>
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

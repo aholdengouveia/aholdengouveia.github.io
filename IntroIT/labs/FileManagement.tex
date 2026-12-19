@@ -1,0 +1,126 @@
+\documentclass[12pt]{article}
+
+\usepackage{fontawesome}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[tagged, highstructure]{accessibility}
+\usepackage{bookmark}
+\usepackage{enumitem}
+
+\hypersetup{
+    pdfdisplaydoctitle=true,
+    colorlinks=false,
+    pdfborder={0 0 0},
+    pdftitle={File Management Lab},
+    pdfauthor={Adrianna Holden-Gouveia},
+    pdfsubject={Introduction to Information Technology - Lab Assignment},
+    pdflang={en-US},
+    pdfkeywords={lab assignment, information technology, file management, compression, zip, backups, 3-2-1 rule, restore, file extensions, file signatures, hidden files, permissions}
+}
+
+% Configure PDF bookmarks for navigation
+\bookmarksetup{
+    numbered,
+    open,
+}
+
+% Configure list spacing for better accessibility
+\setlist{nosep}
+
+
+\title{Week 8 Lab: Take Care of Your Files}
+\author{}
+\date{\vspace{-5ex}}
+
+
+\begin{document}
+
+\maketitle
+
+\section*{Questions About This Lab}
+Ask the instructor for your class.
+
+\section*{Accessibility Notice}
+This document is also available in HTML format at:
+
+Link: \href{https://aholdengouveia.name/IntroIT/labs/FileManagement.html}{\textbf{\nolinkurl{https://aholdengouveia.name/IntroIT/labs/FileManagement.html}}}
+
+The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.
+
+\section*{Learning Outcomes}
+By the end of this lab, you will be able to:
+\begin{itemize}
+    \item Compare how much different kinds of files shrink when compressed, and explain why
+    \item Make a backup that follows the 3-2-1 rule, and restore a file from it
+    \item Identify a file's real type from its extension and its first bytes
+    \item Check who can read or change a file
+\end{itemize}
+
+\section*{Lab Instructions}
+To do this lab you need:
+\begin{itemize}
+    \item The computer you use most (a laptop or desktop works best)
+    \item Some photos from a phone or camera, and somewhere to keep a backup copy, such as a USB drive, an external drive, or cloud storage
+\end{itemize}
+Don't install anything for this lab. Use the tools that are already on your computer. Use copies of your files, not the only copy of anything important. Remember this is a classroom: be careful which files, folders, and file names show up in your screenshots, and blur anything private.
+
+\subsection*{Screenshots}
+\textbf{Screenshot rules:} make sure to have a note with your name and the term in each screenshot. The screenshot should be focused on the note and your answer, not the full desktop. Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:
+
+\begin{figure}[H]
+    \alt{Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR}
+    \centerline{\includegraphics[scale=.2]{ExampleScreenshot.png}}
+    \caption{This is an image of what each of your screenshots should look like}
+    \end{figure}
+
+You can blur out any personal information in your screenshots that you do not wish to share, such as your username. Your computer may look different from the examples in this lab.
+
+\subsection*{Questions}
+Work through the questions in order. You'll do something, then answer the questions about it before you move on.
+
+\begin{enumerate}
+    \item Squeeze it.
+    \begin{enumerate}
+        \item Make a folder with at least one text document, 3 photos from a phone or camera, and 3 screenshots. Take a screenshot that shows the size of each file.
+        \item Compress the folder into a zip file. Take a screenshot that shows the size of the folder and the size of the zip file.
+        \item Which kinds of files got much smaller, and which barely changed? Explain why, using lossy and lossless compression.
+        \item Give one time you would zip files, and one time zipping wouldn't help.
+    \end{enumerate}
+    \item Back it up for real.
+    \begin{enumerate}
+        \item Pick a folder of schoolwork, or use your folder from question 1. Write your 3-2-1 plan for it: where each of the 3 copies will be, and what type of storage media each one is on.
+        \item Make at least your second copy. Take a screenshot that shows the backup and where it is. If you can't make your third copy yet, say where it will go.
+        \item Add a test file called Week8Restore to your folder, and back it up again. Delete the test file from your folder, then restore it from your backup. Take a screenshot that shows the restored file back in your folder.
+        \item Is a synced folder, such as OneDrive, iCloud Drive, or Google Drive, one of your 3 copies? Why or why not?
+    \end{enumerate}
+    \item File detective.
+    \begin{enumerate}
+        \item Turn on file extensions and hidden files. Take a screenshot of a folder that shows file extensions and at least one hidden file. If you can't find a hidden file, say where you looked.
+        \item Make a copy of one of your photos, and change the copy's extension to .txt. What happens when you open it? Why? Change it back when you're done.
+        \item Look at the first bytes of one of your photos, using a tool that is already on your computer. Take a screenshot. Look up the file signature for that type of file. Which bytes show that it's a photo? Give the link to your source. If your computer has no tool that can do this, say what you tried.
+        \item Pick a file you've shared with someone, or a file in a shared folder. Choose one you're comfortable showing to your class, and don't pick anything private. Who can read it, and who can change it? Take a screenshot of its permissions or sharing settings. Would you change anything? Why or why not?
+    \end{enumerate}
+\end{enumerate}
+
+\section*{Deliverables}
+Turn in one document with your name, the class, and the lab name at the top, followed by your answers and screenshots. Label each answer and screenshot with its question number.
+
+You can use the template for this lab if you'd like:
+
+Word version Link: \href{https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week8-FileManagement-Template.docx}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week8-FileManagement-Template.docx}}}
+
+LibreOffice version Link: \href{https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week8-FileManagement-Template.odt}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week8-FileManagement-Template.odt}}}
+
+\section*{Resources}
+References, a PowerPoint and some notes are available on the course website
+Link: \href{https://www.aholdengouveia.name/IntroIT/FileManagement.html}{\textbf{\nolinkurl{https://www.aholdengouveia.name/IntroIT/FileManagement.html}}}
+
+\section*{Credits}
+This lab was created by Adrianna Holden-Gouveia
+Link: \href{https://aholdengouveia.name}{\textbf{\nolinkurl{https://aholdengouveia.name}}}
+and is shared under a Creative Commons Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0)
+Link: \href{https://creativecommons.org/licenses/by-nc/4.0/}{\textbf{\nolinkurl{https://creativecommons.org/licenses/by-nc/4.0/}}}
+
+\end{document}

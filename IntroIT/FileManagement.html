@@ -1,0 +1,249 @@
+---
+title: File Management
+layout: introit
+# Shown only at the top of the Brightspace copy (brightspace-export.py), in place of the outcomes.
+brightspace_intro: >-
+  File Management - Covers file compression, backups, file permissions, and
+  how drives and file systems store your files. This matters because losing
+  files is one of the most common problems people ask IT for help with, and
+  good habits prevent it.
+---
+<!--Learning Outcomes for this topic-->
+<h1>File Management</h1>
+<p>Learning outcomes:</p>
+<ul>
+    <li>Explain how file compression works, and compare common compression types</li>
+    <li>Describe backup strategies, including the 3-2-1 rule, and file rights management</li>
+    <li>Explain how hard drives, file systems, file paths, file extensions, and hidden files work</li>
+    <li>Explain the difference between syncing and backing up files</li>
+</ul>
+<p>Want to go deeper? <span data-brightspace="remove">My</span><span data-brightspace="show" hidden>The</span> Operating Systems course covers <a href="/OperatingSystems/FileSystems.html">file systems</a> and <a href="/OperatingSystems/Storage.html">storage and backups</a> in more depth and is more technical.</p>
+<!--embed Youtube video here. When there's a video, remove the comment marks around this block and paste the embed code inside.
+<div class="video-wrapper">
+    Paste youTube embed code here
+</div>
+-->
+<!--Download PowerPoint-->
+<p>
+    <a href="/IntroIT/Intro to IT Week 8.pptx" rel="noopener noreferrer" target="_blank">Would you like to download <span data-brightspace="remove">my</span><span data-brightspace="show" hidden>the</span> PowerPoint to follow along?<span class="sr-only">, opens in a new tab</span></a>
+</p>
+<!--Outline Of lecture notes/powerpoint for the topic-->
+<ul>
+    <li>File {% include term.html id="compression" text="compression" %}
+        <ul>
+            <li>Lossy vs lossless compression</li>
+            <li>Images vs audio vs video</li>
+            <li>Archiving files</li>
+            <li>{% include term.html id="encryption" text="Encryption" %} vs compression</li>
+            <li>JPEG photos are already compressed, so zipping them barely helps (<a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/zip-and-unzip-files" rel="noopener noreferrer" target="_blank">Microsoft: Zip and unzip files<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>The PowerPoint shows a photo that gets blockier as the JPEG quality drops (Michael Gäbler, derivative work by AzaToth, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer" target="_blank">CC BY 3.0<span class="sr-only">, opens in a new tab</span></a>, <a href="https://commons.wikimedia.org/wiki/File:Felis_silvestris_silvestris_small_gradual_decrease_of_quality.png" rel="noopener noreferrer" target="_blank">Wikimedia Commons<span class="sr-only">, opens in a new tab</span></a>)</li>
+        </ul>
+    </li>
+    <li>File compression types
+        <ul>
+            <li>Zip</li>
+            <li>Gzip</li>
+            <li>Tar</li>
+            <li>Rar</li>
+            <li>7zip</li>
+            <li>Windows 11 (version 24H2) opens ZIP, RAR, 7z, and TAR by itself (<a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/zip-and-unzip-files" rel="noopener noreferrer" target="_blank">Microsoft: Zip and unzip files<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>More formats: <a href="https://en.wikipedia.org/wiki/List_of_archive_formats" rel="noopener noreferrer" target="_blank">List of archive formats<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+    </li>
+    <li>{% include term.html id="backup" text="Backups" %}
+        <ul>
+            <li>Full backups</li>
+            <li>Incremental or differential</li>
+            <li>Storage media
+                <ul>
+                    <li>Tapes</li>
+                    <li>Hard drives</li>
+                    <li>Cloud</li>
+                    <li><strong>Historical note:</strong> CDs and DVDs were common for backups, but are rarely used now. Still worth knowing because you may find old files on them that need to be copied somewhere safer.</li>
+                </ul>
+            </li>
+            <li>Data repository and warehouse</li>
+            <li>Validation of data: test that you can restore your backup</li>
+        </ul>
+    </li>
+    <li>The 3-2-1 backup rule, from <a href="https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data" rel="noopener noreferrer" target="_blank">CISA: Back Up Business Data<span class="sr-only">, opens in a new tab</span></a>
+        <ul>
+            <li>3 copies of important files</li>
+            <li>2 different types of storage media (like a hard drive and the cloud)</li>
+            <li>1 copy stored off-site</li>
+            <li>Offsite vs onsite</li>
+        </ul>
+    </li>
+    <li>Sync is not a backup
+        <ul>
+            <li>Synced folders (OneDrive, iCloud Drive, Google Drive) copy every change to every device</li>
+            <li>Apple: “When you delete a file on one device, it deletes on every device that you're signed in to with the same Apple Account.” (<a href="https://support.apple.com/en-us/109344" rel="noopener noreferrer" target="_blank">Apple Support: Add your Desktop and Documents files to iCloud Drive<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>Keep at least one backup offline (<a href="https://www.cisa.gov/stopransomware" rel="noopener noreferrer" target="_blank">CISA: Stop Ransomware<span class="sr-only">, opens in a new tab</span></a>)</li>
+        </ul>
+    </li>
+    <li>File rights management
+        <ul>
+            <li>Read</li>
+            <li>Write</li>
+            <li>Execute</li>
+            <li>User rights</li>
+            <li>Administration rights</li>
+            <li>Group rights</li>
+            <li>Where you see this: file Properties, then Security on Windows, or sharing settings in Google Drive and OneDrive. See also {% include term.html id="permissions" text="permissions" %}.</li>
+        </ul>
+    </li>
+    <li>How a hard drive works
+        <ul>
+            <li>Hard disk drive (HDD): moving parts
+                <ul>
+                    <li>Spinning platters and a read/write head</li>
+                </ul>
+            </li>
+            <li>{% include term.html id="ssd" text="Solid state drive (SSD)" %}: no moving parts</li>
+            <li><a href="https://www.backblaze.com/blog/ssd-vs-hdd-future-of-storage/" rel="noopener noreferrer" target="_blank">SSD vs. HDD: What Does the Future for Hard Drive Storage Hold? (Backblaze)<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://www.backblaze.com/blog/backblaze-drive-stats-for-q3-2026/" rel="noopener noreferrer" target="_blank">Backblaze Drive Stats for Q3 2026, real failure rates for hundreds of thousands of drives<span class="sr-only">, opens in a new tab</span></a></li>
+            <li>Pictured in the PowerPoint: a laptop hard drive (Evan-Amos, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 3.0<span class="sr-only">, opens in a new tab</span></a>, <a href="https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed.jpg" rel="noopener noreferrer" target="_blank">Wikimedia Commons<span class="sr-only">, opens in a new tab</span></a>) and an SSD (D-Kuru, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0<span class="sr-only">, opens in a new tab</span></a>, <a href="https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg" rel="noopener noreferrer" target="_blank">Wikimedia Commons<span class="sr-only">, opens in a new tab</span></a>)</li>
+        </ul>
+    </li>
+    <li>How systems see files on a drive
+        <ul>
+            <li>Hierarchical vs flat file systems</li>
+            <li>{% include term.html id="absolute-path" text="Absolute paths" %}: the full address from the top of the drive
+                <ul>
+                    <li>Example: <code style="overflow-wrap: anywhere;">C:\Users\YourName\Documents\School\essay.docx</code></li>
+                </ul>
+            </li>
+            <li>{% include term.html id="relative-path" text="Relative paths" %}: the address from where you are now
+                <ul>
+                    <li>Example, starting in Documents: <code style="overflow-wrap: anywhere;">School\essay.docx</code></li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+    <li>Linux vs Windows paths (<a href="https://learn.microsoft.com/en-us/windows/wsl/case-sensitivity" rel="noopener noreferrer" target="_blank">Microsoft: Adjust case sensitivity<span class="sr-only">, opens in a new tab</span></a>)
+        <ul>
+            <li>Windows
+                <ul>
+                    <li>Starts with a drive letter, like <code style="overflow-wrap: anywhere;">C:\</code></li>
+                    <li>Uses backslashes: <code style="overflow-wrap: anywhere;">\</code></li>
+                    <li>Not case-sensitive: FOO.txt and foo.txt are the same file</li>
+                </ul>
+            </li>
+            <li>Linux
+                <ul>
+                    <li>Starts at the root: <code style="overflow-wrap: anywhere;">/</code></li>
+                    <li>Uses forward slashes: <code style="overflow-wrap: anywhere;">/</code></li>
+                    <li>Case-sensitive: FOO.txt and foo.txt are different files</li>
+                </ul>
+            </li>
+            <li>Same file, two systems
+                <ul>
+                    <li>Absolute path on Windows: <code style="overflow-wrap: anywhere;">C:\Users\YourName\Documents\School\essay.docx</code></li>
+                    <li>Absolute path on Linux: <code style="overflow-wrap: anywhere;">/home/yourname/Documents/School/essay.docx</code></li>
+                    <li>Relative path from Documents on Windows: <code style="overflow-wrap: anywhere;">School\essay.docx</code></li>
+                    <li>Relative path from Documents on Linux: <code style="overflow-wrap: anywhere;">School/essay.docx</code></li>
+                </ul>
+            </li>
+            <li>Practice: <a href="/IntroLinux/labs/paths-practice.html">Absolute and Relative Paths Practice (for Linux paths)</a></li>
+        </ul>
+    </li>
+    <li>{% include term.html id="file-system" text="File systems" %} and the OS they match (<a href="https://support.apple.com/guide/disk-utility/file-system-formats-dsku19ed921c/mac" rel="noopener noreferrer" target="_blank">Apple: File system formats available in Disk Utility<span class="sr-only">, opens in a new tab</span></a>)
+        <ul>
+            <li>FAT32 / exFAT: USB drives and SD cards</li>
+            <li>NTFS: Windows (ReFS for some newer uses, such as a <a href="https://learn.microsoft.com/en-us/windows/dev-drive/" rel="noopener noreferrer" target="_blank">Dev Drive<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>APFS: Apple (HFS+ on older Macs)</li>
+            <li>ext4 or Btrfs: Linux, depending on the distribution (<a href="https://fedoraproject.org/wiki/Changes/BtrfsByDefault" rel="noopener noreferrer" target="_blank">Fedora switched to Btrfs<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li><strong>Historical note:</strong> HFS+ was the Mac file system before macOS 10.13. Still worth knowing because you may run into it on an older Mac.</li>
+        </ul>
+    </li>
+    <li>{% include term.html id="file-extension" text="File extensions" %}
+        <ul>
+            <li>File signatures: the first bytes of a file, seen in hex</li>
+            <li>Windows and file extensions</li>
+            <li>Linux and file extensions</li>
+            <li>Default programs and how to change them</li>
+            <li>Watch for double extensions: invoice.pdf.exe is a program, not a PDF (<a href="https://www.cisa.gov/eviction-strategies-tool/info-attack/T1036.007" rel="noopener noreferrer" target="_blank">CISA: Double File Extension<span class="sr-only">, opens in a new tab</span></a>)</li>
+        </ul>
+    </li>
+    <li>Hidden files
+        <ul>
+            <li>How systems show hidden files</li>
+            <li>Why you want to show hidden files</li>
+            <li>Why you don’t want to show hidden files</li>
+            <li>How to show hidden files</li>
+        </ul>
+    </li>
+    <li>Meet a pioneer: Ingrid Daubechies
+        <ul>
+            <li>Mathematician and physicist, born in Houthalen, Belgium. She earned a PhD in quantum physics in 1980 (<a href="https://today.duke.edu/2025/01/ingrid-daubechies-awarded-national-medal-science" rel="noopener noreferrer" target="_blank">Duke Today: Ingrid Daubechies awarded National Medal of Science<span class="sr-only">, opens in a new tab</span></a>)</li>
+            <li>In 1986 she discovered a new kind of wavelet, a math building block that shrinks image files while keeping the edges sharp (<a href="https://www.simonsfoundation.org/news/making-wavelets-a-profile-of-ingrid-daubechies/" rel="noopener noreferrer" target="_blank">Simons Foundation: Making Wavelets, A Profile of Ingrid Daubechies<span class="sr-only">, opens in a new tab</span></a>; Duke)</li>
+            <li>“Anytime you go to a movie theater, each frame has been compressed using Daubechies’ wavelet-based method.” (Duke)</li>
+            <li>First woman to be a tenured math professor at Princeton (Duke)</li>
+            <li>First woman president of the International Mathematical Union. She received the National Medal of Science in 2025 (<a href="https://www.mathunion.org/cwm/people/gallery/ingrid-daubechies" rel="noopener noreferrer" target="_blank">International Mathematical Union: Ingrid Daubechies<span class="sr-only">, opens in a new tab</span></a>; Duke)</li>
+            <li>More pioneers in file management
+                <ul>
+                    <li>Nasir Ahmed, an Indian-American engineer born in Bengaluru in 1940, invented the discrete cosine transform (DCT) and published it in 1974. It “helped make JPEGs and MPEGs possible” (<a href="https://spectrum.ieee.org/compression-algorithms" rel="noopener noreferrer" target="_blank">IEEE Spectrum: Nasir Ahmed Pioneered Digital Compression Algorithms<span class="sr-only">, opens in a new tab</span></a>)</li>
+                    <li>Margo Seltzer co-wrote “An Implementation of a Log-Structured File System for UNIX” at UC Berkeley in 1992 (<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/1992/2230.html" rel="noopener noreferrer" target="_blank">UC Berkeley technical report<span class="sr-only">, opens in a new tab</span></a>). She is now a computer science professor at the University of British Columbia, a member of the U.S. National Academy of Engineering, and winner of the USENIX Lifetime Achievement Award (<a href="https://www.cs.ubc.ca/people/margo-seltzer" rel="noopener noreferrer" target="_blank">UBC Computer Science: Margo Seltzer<span class="sr-only">, opens in a new tab</span></a>)</li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+</ul>
+<!--Discussions and activities for the topic-->
+<p>Suggested Activities and Discussion Topics:</p>
+<ul>
+    <li>Lab assignment: <a href="labs/FileManagement.pdf" rel="noopener noreferrer" target="_blank">PDF version<span class="sr-only">, opens in a new tab</span></a> (<a href="labs/FileManagement.html">accessible HTML version</a>)</li>
+    <li>Activity: compress a folder of files, and compare its size before and after. Which kinds of files got much smaller, and which didn't?</li>
+    <li>Activity: show file extensions and hidden files
+        <ol>
+            <li>On Windows 11, open File Explorer. Click View, then Show, then turn on File name extensions and Hidden items. On Windows 10, click the View tab and check the same two boxes.</li>
+            <li>On a Mac, open Finder. Press Command, Shift and the period key together to show hidden files. To show extensions, click Finder, then Settings, then Advanced, and check Show all filename extensions.</li>
+            <li>Open your Documents folder. What file extensions do you see? Did any hidden files appear?</li>
+            <li>Pick three extensions and look up which program opens each one.</li>
+            <li>If you want, turn hidden files back off the same way. Leave hidden files alone. Deleting them can break programs.</li>
+            <li>Your computer may look a little different. If you get stuck, ask in the discussion board or bring it to class.</li>
+        </ol>
+    </li>
+    <li>Activity: find a file's full path
+        <ol>
+            <li>Pick any file in your Documents folder.</li>
+            <li>On Windows, right-click the file and choose Copy as path. On a Mac, select the file and press Option, Command and C together.</li>
+            <li>Paste the path into a document. This is the absolute path, the full address from the top of the drive.</li>
+            <li>Now write the relative path, starting from your Documents folder.</li>
+            <li>Your computer may look a little different. If you get stuck, ask in the discussion board or bring it to class.</li>
+        </ol>
+    </li>
+    <li>Activity: make a 3-2-1 backup plan (the rule comes from <a href="https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data" rel="noopener noreferrer" target="_blank">CISA<span class="sr-only">, opens in a new tab</span></a>)
+        <ol>
+            <li>List the three most important files or folders you have, like school work or photos.</li>
+            <li>Write down where they are now. That is copy 1.</li>
+            <li>Pick a second place for copy 2, on a different device, such as a USB drive or external hard drive.</li>
+            <li>Pick an offsite place for copy 3, such as cloud storage from your school or email account.</li>
+            <li>Decide how often you will update your backups, and add a reminder to your calendar.</li>
+        </ol>
+    </li>
+    <li>Discussion: what would you lose?
+        <ol>
+            <li>Look at the <a href="https://www.backblaze.com/blog/backblaze-drive-stats-for-q3-2026/" target="_blank" rel="noopener noreferrer">Backblaze Drive Stats<span class="sr-only">, opens in a new tab</span></a>. Even drives in a professional data center fail.</li>
+            <li>If your computer or phone stopped working today, what would you lose?</li>
+            <li>What is one thing you could do this week to protect it?</li>
+        </ol>
+    </li>
+    <li>Activity: listen to a podcast and review it
+        <ol>
+            <li>Pick one episode:
+                <ul>
+                    <li>English: <a href="https://www.redhat.com/en/command-line-heroes/season-4/floppies" rel="noopener noreferrer" target="_blank">Floppies<span class="sr-only">, opens in a new tab</span></a> (Command Line Heroes, from Red Hat, hosted by Saron Yitbarek)</li>
+                    <li>Español: <a href="https://www.redhat.com/es/command-line-heroes/season-4/floppies" rel="noopener noreferrer" target="_blank" lang="es">Floppies: los disquetes que cambiaron el mundo<span class="sr-only">, opens in a new tab</span></a> (Command Line Heroes en español, from Red Hat)</li>
+                </ul>
+            </li>
+            <li>Prefer to read? Each episode page has a full transcript. In the audio player, select More options, then Transcript.</li>
+            <li>Listen to the whole episode.</li>
+            <li>Write a short review: What was the episode about? Name one thing you learned that connects to this week's topic. Would you recommend it to a classmate? Why or why not?</li>
+        </ol>
+    </li>
+</ul>
+<!--Link to my classes page-->
+<p>Would you like to see some more classes?
+    <a href="/classes.html">Click here </a>
+</p>

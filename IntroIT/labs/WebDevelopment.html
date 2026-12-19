@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 4 Lab: Look Under the Hood</title>
+    <link href="../../css/accessible-lab.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header role="banner">
+        <h1>Week 4 Lab: Look Under the Hood</h1>
+    </header>
+
+    <main role="main" id="main-content">
+        <section role="region" aria-labelledby="pdf-version-notice" class="accessibility-notice">
+            <h2 id="pdf-version-notice">PDF Version Available</h2>
+            <p>This document is also available in PDF format: <a href="WebDevelopment.pdf" target="_blank" rel="noopener noreferrer">WebDevelopment.pdf<span class="sr-only">, opens in a new tab</span></a></p>
+            <p>The PDF version includes bookmarks for easy navigation and is optimized for printing.</p>
+        </section>
+
+        <nav role="navigation" aria-label="Table of Contents" class="toc">
+            <h2>On this page:</h2>
+            <ul>
+                <li><a href="#questions-about-this-lab">Questions About This Lab</a></li>
+                <li><a href="#accessibility-notice">Accessibility Notice</a></li>
+                <li><a href="#learning-outcomes">Learning Outcomes</a></li>
+                <li><a href="#lab-instructions">Lab Instructions</a></li>
+                <li><a href="#deliverables">Deliverables</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#credits">Credits</a></li>
+            </ul>
+        </nav>
+
+<section role="region" aria-labelledby="questions-about-this-lab">
+<h2 id="questions-about-this-lab">Questions About This Lab</h2>
+<p>Ask the instructor for your class.</p>
+
+</section>
+
+<section role="region" aria-labelledby="accessibility-notice">
+<h2 id="accessibility-notice">Accessibility Notice</h2>
+<p>This document is also available in HTML format at:</p>
+
+<p>Link: <a href="https://aholdengouveia.name/IntroIT/labs/WebDevelopment.html"><strong>https://aholdengouveia.name/IntroIT/labs/WebDevelopment.html</strong></a></p>
+
+<p>The HTML version provides enhanced accessibility features including keyboard navigation, screen reader support, responsive design, dark mode support, and high contrast options.</p>
+
+</section>
+
+<section role="region" aria-labelledby="learning-outcomes">
+<h2 id="learning-outcomes">Learning Outcomes</h2>
+<p>By the end of this lab, you will be able to:</p>
+
+<ul>
+<li>Use browser developer tools to inspect a web page's HTML, CSS, and files</li>
+<li>Explain how HTML, CSS, and JavaScript work together on a real website</li>
+<li>Evaluate two websites for accessibility using WAVE and the keyboard</li>
+<li>Compare how two websites work on two different devices</li>
+</ul>
+
+</section>
+
+<section role="region" aria-labelledby="lab-instructions">
+<h2 id="lab-instructions">Lab Instructions</h2>
+<p>To do this lab you need:</p>
+
+<ul>
+<li>A computer with Chrome, Edge, Firefox, or Safari</li>
+<li>A second device, such as a phone, a tablet, or another computer. If you don't have one, you can use the device toolbar in Chrome or Edge developer tools to see a page the way a phone shows it. Chrome's guide Link: <a href="https://developer.chrome.com/docs/devtools/device-mode" target="_blank" rel="noopener noreferrer"><strong>https://developer.chrome.com/docs/devtools/device-mode</strong><span class="sr-only">, opens in a new tab</span></a></li>
+<li>WAVE, a free online accessibility checker. Nothing to install. Link: <a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer"><strong>https://wave.webaim.org/</strong><span class="sr-only">, opens in a new tab</span></a></li>
+</ul>
+
+<p>You'll use developer tools, which are built into your browser. To open them, right-click on a page and choose Inspect. In Safari on a Mac, first choose Safari, then Settings, click Advanced, and select Show features for web developers. More help: MDN's guide to browser developer tools Link: <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools" target="_blank" rel="noopener noreferrer"><strong>https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+<p>Anything you change in developer tools is only on your screen, and it goes away when you refresh the page.</p>
+
+</section>
+
+<section role="region" aria-labelledby="screenshots">
+<h2 id="screenshots">Screenshots</h2>
+<p><strong>Screenshot rules:</strong> make sure to have a note with your name and the term in each screenshot. The screenshot should be focused on the note and your answer, not the full desktop. Any screenshots that don't include the note, or are full desktop, or taken with a camera instead of a screenshot won't count and will earn no points. This is an example of what it should look like:</p>
+
+<figure>
+<img src="ExampleScreenshot.png" alt="Example screenshot: a web browser showing the Google home page, with a small text editor window in front of it that says YOUR NAME HERE and TERM YEAR">
+<figcaption>This is an image of what each of your screenshots should look like</figcaption>
+</figure>
+
+<p>Screenshots taken on a phone or tablet don't need the note. You can blur out any personal information in your screenshots that you do not wish to share. Your browser and devices may look different from the examples in this lab.</p>
+
+</section>
+
+<section role="region" aria-labelledby="questions">
+<h2 id="questions">Questions</h2>
+<p>Work through the questions in order. You'll do something, then answer the questions about it before you move on.</p>
+
+<ol>
+<li>Pick your sites.
+<ol type="a">
+<li>Site A: a school or government website, such as your college's site or your town's site. Give its address.</li>
+<li>Site B: a website about a topic you're interested in, such as a hobby, a sport, or a game. Give its address, and say why you picked it.</li>
+</ol>
+</li>
+<li>Look under the hood. Use developer tools on your computer for both sites.
+<ol type="a">
+<li>For each site, find the main heading (the <h1>) in the HTML. What does it say? If a site doesn't have one, say so.</li>
+<li>For each site, find one image. Does it have alt text? If it does, what does it say?</li>
+<li>On one of your sites, change the text of a heading and one CSS color in developer tools. Take a screenshot of your change.</li>
+<li>For each site, open the Network tab and refresh the page. About how many files loaded? Name one HTML, one CSS, and one JavaScript file you see.</li>
+<li>In 3 to 4 sentences: using what you saw, explain how HTML, CSS, and JavaScript work together to make one of these pages.</li>
+</ol>
+</li>
+<li>Check accessibility. Do these for both sites.
+<ol type="a">
+<li>Run each site through WAVE. How many errors did WAVE find on each site? Describe one error from each site, in your own words. Take a screenshot of one WAVE report.</li>
+<li>Use only the Tab and Enter keys on each site. Can you reach the menu and click a link? Can you see where you are on the page as you press Tab?</li>
+</ol>
+</li>
+<li>Check on 2 devices. Open both sites on your computer and on your second device.
+<ol type="a">
+<li>Take a screenshot of each site on your second device.</li>
+<li>Does each page rearrange itself to fit the smaller screen? Is anything hard to read or use?</li>
+<li>On your computer, zoom each site to 200%. Can you still read and use everything?</li>
+</ol>
+</li>
+<li>Wrap up.
+<ol type="a">
+<li>Which site did better overall, and why?</li>
+<li>Give 2 recommendations to improve the other site.</li>
+</ol>
+</li>
+</ol>
+
+</section>
+
+<section role="region" aria-labelledby="deliverables">
+<h2 id="deliverables">Deliverables</h2>
+<p>Turn in one document with your name, the class, and the lab name at the top, followed by your answers and screenshots. Label each answer and screenshot with its question number.</p>
+
+<p>You can use the template for this lab if you'd like:</p>
+
+<p>Word version Link: <a href="https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week4-WebDevelopment-Template.docx" target="_blank" rel="noopener noreferrer"><strong>https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week4-WebDevelopment-Template.docx</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+<p>LibreOffice version Link: <a href="https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week4-WebDevelopment-Template.odt"><strong>https://www.aholdengouveia.name/IntroIT/labs/CTN110-Week4-WebDevelopment-Template.odt</strong></a></p>
+
+</section>
+
+<section role="region" aria-labelledby="resources">
+<h2 id="resources">Resources</h2>
+<p>References, a PowerPoint and some notes are available on the course website Link: <a href="https://www.aholdengouveia.name/IntroIT/WebDevelopment.html"><strong>https://www.aholdengouveia.name/IntroIT/WebDevelopment.html</strong></a></p>
+
+<p>Introduction to Web Accessibility (W3C) Link: <a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/" target="_blank" rel="noopener noreferrer"><strong>https://www.w3.org/WAI/fundamentals/accessibility-intro/</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+</section>
+
+<section role="region" aria-labelledby="credits">
+<h2 id="credits">Credits</h2>
+<p>This lab was created by Adrianna Holden-Gouveia Link: <a href="https://aholdengouveia.name"><strong>https://aholdengouveia.name</strong></a> and is shared under a Creative Commons Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0) Link: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer"><strong>https://creativecommons.org/licenses/by-nc/4.0/</strong><span class="sr-only">, opens in a new tab</span></a></p>
+
+</section>
+
+    </main>
+</body>
+</html>
